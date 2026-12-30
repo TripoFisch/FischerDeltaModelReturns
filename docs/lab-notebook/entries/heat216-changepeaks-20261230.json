@@ -1,0 +1,203 @@
+{
+  "id": "heat216-changepeaks-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do better average forecasts predict the strongest temperature change at the right time?",
+  "summary": "The new weather placed the biggest changes closer on average, but the raw channels were better at predicting their size.",
+  "question": "Does the weather adjustment improve the timing and size of the strongest observed daily warming or cooling in each forecast?",
+  "method": [
+    "A forecast can get the average temperature right and still miss a rapid transition. A daily change signal may be noisy. Compute differences exactly one day apart at identical clocks, average by occupied hour, then average those hourly changes over each lead day. Timing is evaluated in forecast days, without shifting the predictions."
+  ],
+  "measured": [
+    "Daily averaging requires 18 simultaneous hourly slots and at least seven eligible days per comparison. The earlier six contributed 39 comparisons, the ten contributed 40 including 35 at the five complete sites. Changes of at least 0.5°C left nine comparisons on four starts at six and 17 on seven starts at ten."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At six fresh sites the average timing miss fell from 3.62 days for the pair to 3.02 days, and at ten it fell from 2.74 to 2.54 days. The shares within one day reached 42.4% and 57.1%. Seven-start central 95% differences versus the pair ranged from −1.86 to +0.29 days and −0.86 to +0.26 days.",
+    "The mixed-air peak magnitude errors were 0.2715°C at six and 0.3494°C at ten. Corresponding raw channel predictions missed by 0.2268 and 0.2896°C but had larger timing errors of 4.92 and 3.69 days.",
+    "For the 17 larger transitions at ten fresh sites the original physical estimate missed timing by 2.54 days versus 2.93 for the new approach. At four hours of delay the new result on all events here missed by 2.56 days, worse than the paired 2.51 and original 2.30 days."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty.",
+    "Of all 94 station and launch combinations including the additional survey, 79 had a cooling event as their largest change. Correct sign alone can overstate success. The largest change can occur on a different day when observed effects are nearly tied."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changepeaks.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Large changes combine advected water, local heating and the instrument's position. A forecast can predict the largest departure reasonably well while placing it on a different day. The point correction prioritizes conditions near the sensor and can suppress extremes present in the bulk channel.",
+  "prediction": "The error on the observed peak day fell from 0.3587 to 0.3458°C at six and 0.4952 to 0.4770°C at ten with fresh inputs. Peak timing was not consistently better than both previous methods.",
+  "decision": "Keep the adjusted thermometer experimental. Test whether the simulated channel's stronger amplitudes can help without losing timing or overall coverage.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T19:13:32.903044+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the adjusted thermometer experimental. Test whether the simulated channel's stronger amplitudes can help without losing timing or overall coverage. Recorded at 2026-12-30T19:17:22.756703+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changepeaks.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Evidence of coherent air and water errors",
+      "path": "tools/validation/heat216_change_20261230/changeair.json"
+    },
+    {
+      "label": "Regional weather sources and issue checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py"
+    },
+    {
+      "label": "Earlier daily air and station errors",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Atmospheric methods and limitations",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Atmospheric comparisons for changeaccum",
+      "path": "tools/validation/heat216_change_20261230/changeaccum-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changefront",
+      "path": "tools/validation/heat216_change_20261230/changefront-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changecycle",
+      "path": "tools/validation/heat216_change_20261230/changecycle-checks.json"
+    },
+    {
+      "label": "Registered air forecasts and heat solution receipts",
+      "path": "tools/validation/heat216_change_20261230/changeforcing.json"
+    },
+    {
+      "label": "Matched level and change outcomes",
+      "path": "tools/validation/heat216_change_20261230/changeforcing-checks.json"
+    },
+    {
+      "label": "Weather brackets at supported times",
+      "path": "tools/validation/heat216_change_20261230/interpolation.md"
+    },
+    {
+      "label": "Earlier launch-level effects",
+      "path": "tools/validation/heat216_change_20261230/changeevents.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changepeaks.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changepeaks.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changepeaks-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changepeaks.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/trial.py",
+      "label": "Matched forecasts and unadjusted water"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/assess.py",
+      "label": "Across-site and across-launch checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changesupply.py",
+      "label": "Source and thermometer controls"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeforcing.py",
+      "label": "Registered forecasts and controls"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/check_peaks.py",
+      "label": "Synthetic timing and physical response tests"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/README.md",
+      "label": "Complete study and private reconstruction instructions"
+    }
+  ]
+}

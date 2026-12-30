@@ -1,0 +1,200 @@
+{
+  "id": "heat216-changenormal-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can preserving the forecast heat anomaly rescue the independent-year transfer?",
+  "summary": "Keeping each week's mean forcing removed almost all of the 2024 penalty. The remaining error still favored direct GEFS.",
+  "question": "Did the early-hour proxy in 2024 alter the mean temperature that the seasonal model expects?",
+  "method": [
+    "The seasonal calculation learns its atmospheric response against a defined GEFS mean. Replacing that quantity with a proxy can change the average energy signal even if day-to-day changes are plausible. This is structurally different from replaying a heat-budget solver."
+  ],
+  "measured": [
+    "The earlier 2024 cohort contains 142 consecutive open daily starts at 08 UTC from 1 July through 19 November. The 12 gauges in two equal groups cover 533,569 matched hours spanning 22,471 station-days. There are 248,034 exact 24-hour changes in the rivers and 238,023 in the interior.",
+    "Recheck the GEFS control cycle 20 hours before every start, with 90 weather records and source modification times no later than the launch. Previous cycles supply only the three forecast points already valid 14, eight and two hours before each launch. Keep the first six forecasts unchanged until a complete week of this proxy is available."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The direct river and interior errors of 0.9764 and 0.9093°C became 0.9807 and 0.9138°C when the total anomaly was fixed and 0.9782 and 0.9112°C for weekly conservation. Preserving the final model state alone gave 0.9817 and 0.9153°C.",
+    "With weekly conservation the errors in matched 24-hour changes were 0.4340 and 0.3245°C versus 0.4327 and 0.3236°C from direct air. Neither group improved at more than five of fourteen launch offsets for any alternative.",
+    "Before normalization the persistent inputs had daily errors of 1.0354 and 0.9642°C. Conserving the average nearly recovered direct performance but did not improve it at any gauge."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The single-point control forecast has three daily phases. It supplies a proxy for recent temperature rather than the observed local weekly cycle used in 2026. The 2024 point-response model differs from the three-cell hydrodynamic test. Passing in either setup cannot verify the other.",
+    "The overlapping two-week runs share many verification readings. The 14 offsets select different sets of spaced launches, and these sets are dependent. Public source modification dates alone do not show when values arrived at a forecast system."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changenormal.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The simulated response is sensitive to a shift in the mean weather anomaly. Removing its time integral restricts total added forcing while allowing individual days to differ. Matching the very last hourly estimate need not match the whole final day.",
+  "prediction": "No formulation improved the direct 2024 response in both groups for absolute temperature and daily changes.",
+  "decision": "Reject all three substitutions. Preserve the earlier forcing in this sparse seasonal setup. The geographic solver still needs another year with genuine distributed forecasts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T19:03:19.402364+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject all three substitutions. Preserve the earlier forcing in this sparse seasonal setup. The geographic solver still needs another year with genuine distributed forecasts. Recorded at 2026-12-30T19:10:16.853790+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changenormal.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Evidence of coherent air and water errors",
+      "path": "tools/validation/heat216_change_20261230/changeair.json"
+    },
+    {
+      "label": "Regional weather sources and issue checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py"
+    },
+    {
+      "label": "Earlier daily air and station errors",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Atmospheric methods and limitations",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Atmospheric comparisons for changeaccum",
+      "path": "tools/validation/heat216_change_20261230/changeaccum-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changefront",
+      "path": "tools/validation/heat216_change_20261230/changefront-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changecycle",
+      "path": "tools/validation/heat216_change_20261230/changecycle-checks.json"
+    },
+    {
+      "label": "Registered air forecasts and heat solution receipts",
+      "path": "tools/validation/heat216_change_20261230/changeforcing.json"
+    },
+    {
+      "label": "Matched level and change outcomes",
+      "path": "tools/validation/heat216_change_20261230/changeforcing-checks.json"
+    },
+    {
+      "label": "Weather brackets at supported times",
+      "path": "tools/validation/heat216_change_20261230/interpolation.md"
+    },
+    {
+      "label": "GEFS provenance, clock and permission to use the 2024 development cohort",
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.json"
+    },
+    {
+      "label": "Pre-issue GEFS and seasonal model reconstruction",
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.py"
+    },
+    {
+      "label": "Prior heat pulse timing controls",
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.json"
+    },
+    {
+      "label": "Seasonal and start-date sensitivity",
+      "path": "tools/validation/heat216_tidal_20261230/yearrobust.json"
+    },
+    {
+      "label": "Earlier GEFS transfer outcome",
+      "path": "tools/validation/heat216_change_20261230/changeyear.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changenormal.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changenormal.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changenormal-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changenormal.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/annual_memory.py",
+      "label": "Archived daily transfer"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/annual_score.py",
+      "label": "Matched masks and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/seasonal_check.py",
+      "label": "Open-year support and prior controls"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.py",
+      "label": "Recover the fixed direct and entry responses"
+    }
+  ]
+}

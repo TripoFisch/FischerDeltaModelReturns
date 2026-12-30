@@ -1,0 +1,11 @@
+# Does retaining the air signal when it first reaches the water change the 2024 transfer result?
+
+Registered 2026-12-30T19:01:13.291458+00:00.
+
+Can the seasonal model store a forecast heat increment according to its reliability at entry rather than at verification?
+
+The previous annual study found different behavior when the thermal confidence factor was applied only to the entering increment. That comparison uses the same development year, so keep it an established competing control. An atmospheric intervention and a thermal-storage intervention can interact.
+
+Use the same day-specific three-knot proxy and pre-issue memory rules as changeyear. Recover the prior entry and direct controls, then evaluate serial air with the earlier entry weighting. Use the zero-persistence and immediate-first-day alternatives under this same entry law. In addition to comparisons with direct and holding require improvement against the unmodified entry control, and recover the earlier all-days and separate lead scores to numerical precision. Use identical exposure and history availability for both approaches, with the first six starts retaining their corresponding unaltered control. Use only the 142 earlier open daily starts in July through November 2024. The archive stores GEFS control air temperature at three phases at one point per day. It does not provide the 2026 distributed meteorology. Treat this as a transfer trial for a method, not an independent hydrodynamic validation. Check launch, weather cycle, source publication and the immutable controls. Keep the earlier forecasting equations, gain, damping, start and observation eligibility. No future measurements in forecasts. Score the earlier 12 stations in the same groups with 14 daily scores, weekly and final-day errors, initial and spaced launches, hourly RMSE, 24-hour changes, daily bias and absolute error, site and month subsets and omissions. Require earlier seasonal skill checks versus direct and holding, and improvement in error of hourly changes over 24 hours. Prevent a decision on the basis of one site, month or start offset. The seven 2026 replays cannot be pooled into the annual scores.
+
+See [shared controls and decision criteria](design.md).
