@@ -1,0 +1,20 @@
+{
+  "id": "sutter-meter-location-20261230",
+  "question": "Could the disagreement between two catalog locations for each slough account for the difference between observed and predicted tide?",
+  "method": [
+    "Keep the same six station windows, exact clean common observations and coverage gates as sutter-meter-physics-20261230. Use the original map survey axes and shoreline or their verified source equivalents. Compare map station coordinates against the current CDEC and Reclamation points. Project all three to the oriented axis, record distance, chainage, width context, wet support and adjacent reaches. Treat alternative descriptions only as possible locations, not proof of relocation.",
+    "Extract both ends from previously opened matching original and newer Sturgeon and DSM2 channel replays. Check orientation, sample timestamps and midpoint identity. Interpolate to all physically plausible locations on each reach and check the entire endpoint interval as an intentionally optimistic lower bound, recording what cannot be fixed this way. Repeat separately by week and season. Require no retiming, no sensor edits and no movement of operational gauges.",
+    "Include counts of strong reversals at which both simulated ends disagree with observed discharge and velocity. Check at ±5 m³/s and ±0.05 m/s for observations. State storage and index-velocity limitations, stations with no water polygon support, and whether midpoints are defensible."
+  ],
+  "measured": [
+    "Mapped distances, paired flow and stage errors, weekly and seasonal direction counts and best-case endpoint interpolation."
+  ],
+  "limitations": [
+    "A published map pin is not a measurement of the sensor mounting or its velocity correction. An interval bound is not a forecast."
+  ],
+  "reproduction": [
+    "Use the fork survey and the frozen signed water records from the three previous meter studies."
+  ],
+  "registered_at": "2026-12-30T16:13:43.281161+00:00",
+  "baseline": "cdc5a7b131431e7123b10076a9060fae39cf2526"
+}
