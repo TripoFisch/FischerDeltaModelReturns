@@ -1068,3 +1068,72 @@ fn ground_in_a_network_records_each_cells_water_and_what_its_faces_passed() {
     }
     assert!(wet > 50, "the bank passed water in {wet} steps");
 }
+
+/// A shallow floodplain can empty before the end of a long falling
+/// step. Both the river and a second, deeper basin must see exactly
+/// the water that crossed the banks, even when Newton has to resume.
+#[test]
+fn a_drying_basin_only_returns_the_water_it_delivers() {
+    for fast in [false, true] {
+        let channels = (0..2)
+            .map(|up| Channel {
+                up,
+                down: up + 1,
+                length: 800.0,
+                manning: 0.028,
+                sections: vec![Section::rectangular(-4.0, 60.0, 10.0); 5],
+                midpoints: Vec::new(),
+            })
+            .collect();
+        let net = Network::new(
+            3,
+            channels,
+            vec![flooded(1, 2, 30.0, 0.005, 2), flooded(1, 2, 30.0, 2.0, 2)],
+        )
+        .unwrap();
+        let mut s = net.at_rest(0.0);
+        let mut ws = net.workspace(&s);
+        let set = Settings {
+            tolerance: 1e-10,
+            max_iterations: 40,
+            ..Settings::default()
+        };
+        let mut f = Forcing::none(3);
+        let dt = 300.0;
+        let weighted = |old: f64, new: f64| dt * ((1.0 - set.theta) * old + set.theta * new);
+        let tide = |j: f64| 0.24 * (PI * j / 6.0).sin();
+        let through = |s: &State| s.q[0][0] - s.q[1][4];
+        let mut drained = false;
+        for i in 1..=12 {
+            let old = s.clone();
+            f.stage[0] = Some(tide(f64::from(i)));
+            f.stage[2] = Some(tide(f64::from(i) - 0.4));
+            if fast {
+                net.step_fast(&mut s, &mut ws, dt, &f, &set, 0.0, 1)
+                    .unwrap();
+            } else {
+                net.step(&mut s, dt, &f, &set).unwrap();
+            }
+            for (e, area) in net.flooded_areas() {
+                let expected = weighted(old.elements[e][0], s.elements[e][0]);
+                let held = area.volume(&s.elements[e]) - area.volume(&old.elements[e]);
+                let layout = area.layout();
+                let passed = |x: &State| {
+                    area.cell_water(&x.elements[e], &layout).1[layout.faces.len()..]
+                        .iter()
+                        .sum::<f64>()
+                };
+                let moved = passed(&s) - passed(&old); // Both openings face west.
+                assert!((held - moved).abs() < 1e-7);
+                assert!(
+                    (held - expected).abs() < 1e-7,
+                    "step {i} basin {e} stored {held}, river gave {expected}"
+                );
+                drained |= e == 0 && held < -10.0;
+            }
+            let change = net.volume(&s) - net.volume(&old);
+            assert!((change - weighted(through(&old), through(&s))).abs() < 1e-6);
+        }
+        assert!(drained);
+    }
+}

@@ -16,7 +16,9 @@
 //!    gave it over the step: the network counts a flow at a node at each
 //!    step's new time and weights it by theta in time, so that is the
 //!    breach's flow weighted the same way. So the water the network passed
-//!    is the water the basin received.
+//!    is the water the basin received. If the basin cannot supply a
+//!    withdrawal, fix its discharges at the values actually delivered
+//!    and solve the river again before accepting the step.
 //!
 //! It keeps a running count of the water each of its faces has passed
 //! (`passed`), so what carries a substance through it (our transport block,
@@ -166,6 +168,55 @@ impl Flooded {
         own[base + n + nu..base + n + nu + w.v.len()].copy_from_slice(&w.v);
     }
 
+    // Another basin can force a new node solve. Always integrate from
+    // the start of this step, including the accumulated face volumes.
+    fn route(&self, own: &mut [f64], old: &[f64], dt: f64, theta: f64, params: &[f64]) -> Vec<f64> {
+        let mut w = self.water(old);
+        let k = self.k();
+        let inflows: Vec<Inflow> = (0..k)
+            .map(|i| Inflow::FluxAt(theta * own[i] + (1.0 - theta) * old[i], own[3 * k + i]))
+            .collect();
+        let flows = self
+            .grid
+            .advance(&mut w, dt, &self.breaches, &inflows, self.wind(params));
+        self.store(own, &w);
+        let at = self.passed_at();
+        for ((p, start), f) in own[at..].iter_mut().zip(&old[at..]).zip(&flows.faces) {
+            *p = start + f;
+        }
+        flows.mean
+    }
+
+    /// Run the agreed transfers. If a donor ran short, bind every
+    /// opening of this basin to the same conservative 2D trajectory.
+    /// Return true when the river has to solve again with these flows.
+    pub(super) fn constrain(
+        &self,
+        own: &mut [f64],
+        old: &[f64],
+        dt: f64,
+        theta: f64,
+        params: &[f64],
+    ) -> bool {
+        let actual = self.route(own, old, dt, theta, params);
+        // Compare integrated volumes (m³), allowing for roundoff when
+        // accumulating the basin's short steps, including at zero flow.
+        let limited = actual.iter().enumerate().any(|(i, &q)| {
+            let wanted = theta * own[i] + (1.0 - theta) * old[i];
+            (q - wanted).abs() * dt > 1e-10 * (wanted.abs() * dt).max(1.0)
+        });
+        if limited {
+            let k = self.k();
+            for (i, q) in actual.into_iter().enumerate() {
+                // The unknown is an end flow. Match its weighted mean,
+                // leaving the current iterate for Newton to correct.
+                own[k + i] = (q - (1.0 - theta) * old[i]) / theta;
+                own[4 * k + i] = 0.0;
+            }
+        }
+        limited
+    }
+
     fn wind(&self, params: &[f64]) -> (f64, f64) {
         self.wind.map_or((0.0, 0.0), |(a, b)| {
             (
@@ -257,19 +308,7 @@ impl Element for Flooded {
     }
 
     fn advance(&self, own: &mut [f64], old: &[f64], dt: f64, theta: f64, params: &[f64]) {
-        let mut w = self.water(own);
-        let k = self.k();
-        let inflows: Vec<Inflow> = (0..k)
-            .map(|i| Inflow::FluxAt(theta * own[i] + (1.0 - theta) * old[i], own[3 * k + i]))
-            .collect();
-        let flows = self
-            .grid
-            .advance(&mut w, dt, &self.breaches, &inflows, self.wind(params));
-        self.store(own, &w);
-        let at = self.passed_at();
-        for (p, f) in own[at..].iter_mut().zip(&flows.faces) {
-            *p += f;
-        }
+        self.route(own, old, dt, theta, params);
     }
 
     fn as_flooded(&self) -> Option<&Flooded> {

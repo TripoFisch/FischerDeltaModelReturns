@@ -569,6 +569,7 @@ pub struct State {
 pub struct Network {
     channels: Vec<Channel>,
     nodes: usize,
+    has_floods: bool,
     elements: Vec<Box<dyn Element>>,
     /// Global unknown index of each element's first unknown.
     offset: Vec<usize>,
@@ -658,6 +659,48 @@ fn momentum(a: Hyd, b: Hyd, m: Option<Hyd>, qa: f64, qb: f64, za: f64, zb: f64, 
 }
 
 impl Network {
+    // A donor limit is a constraint on the river, too. Keep a constrained
+    // basin's actual water path while solving the other flows and levels
+    // again. Each basin can impose this constraint at most once per step.
+    fn finish_step(
+        &self,
+        state: &mut State,
+        old: &State,
+        dt: f64,
+        forcing: &Forcing,
+        theta: f64,
+        fixed: &mut Vec<usize>,
+    ) -> bool {
+        if self.has_floods {
+            let before = fixed.len();
+            for (e, el) in self.elements.iter().enumerate() {
+                let Some(area) = el.as_flooded() else {
+                    continue;
+                };
+                if fixed.contains(&e) {
+                    continue;
+                }
+                let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+                if area.constrain(&mut state.elements[e], &old.elements[e], dt, theta, params) {
+                    fixed.push(e);
+                }
+            }
+            if fixed.len() != before {
+                return false;
+            }
+        }
+        // Flooded areas have already routed their water. Advance other
+        // elements only after no further river correction is needed.
+        for (e, el) in self.elements.iter().enumerate() {
+            if self.has_floods && el.as_flooded().is_some() {
+                continue;
+            }
+            let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+            el.advance(&mut state.elements[e], &old.elements[e], dt, theta, params);
+        }
+        true
+    }
+
     /// A network of `nodes` nodes, the channels between them and the elements joined to them.
     ///
     /// # Errors
@@ -748,6 +791,7 @@ impl Network {
         Ok(Self {
             channels,
             nodes,
+            has_floods: elements.iter().any(|el| el.as_flooded().is_some()),
             elements,
             offset,
             pos,
@@ -907,6 +951,7 @@ impl Network {
             el.predict(&mut state.elements[e], &|n| nz[n], dt, params);
         }
         let mut change = f64::INFINITY;
+        let mut fixed = Vec::new();
         let mut worst = Place::Nowhere;
         for iteration in 1..=set.max_iterations {
             // 1. Each channel: every point's change as x0 + xu dZ_up + xd dZ_down.
@@ -1038,11 +1083,10 @@ impl Network {
             } else {
                 big_q.1
             };
-            if dz_max < set.tolerance && dq_max < set.tolerance * q_max {
-                for (e, el) in self.elements.iter().enumerate() {
-                    let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
-                    el.advance(&mut state.elements[e], &old.elements[e], dt, theta, params);
-                }
+            if dz_max < set.tolerance
+                && dq_max < set.tolerance * q_max
+                && self.finish_step(state, &old, dt, forcing, theta, &mut fixed)
+            {
                 return Ok(iteration);
             }
         }
@@ -1417,9 +1461,10 @@ impl Network {
             .map_err(|_| StepError::Singular)
     }
 
-    /// Zero-allocation, optionally multi-threaded and step-damped Newton advance.
-    /// When `max_dz <= 0.0`, produces bitwise-identical iterates to [`Network::step`]
-    /// without per-step or per-iteration heap allocations.
+    /// Optionally multi-threaded and step-damped Newton advance. When
+    /// `max_dz <= 0.0`, produces the same iterates as [`Network::step`].
+    /// The channel sweeps reuse workspace storage. Flooded areas allocate
+    /// their own grids and, on a limited withdrawal, a list of fixed areas.
     ///
     /// # Errors
     /// A channel running dry, a singular system, or no convergence within `set.max_iterations`.
@@ -1458,6 +1503,7 @@ impl Network {
 
         let n_chan = self.channels.len();
         let mut change = f64::INFINITY;
+        let mut fixed = Vec::new();
         let mut worst = Place::Nowhere;
 
         for iteration in 1..=set.max_iterations {
@@ -1673,17 +1719,11 @@ impl Network {
             } else {
                 big_q.1
             };
-            if !damped && dz_max < set.tolerance && dq_max < set.tolerance * q_max {
-                for (e, el) in self.elements.iter().enumerate() {
-                    let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
-                    el.advance(
-                        &mut state.elements[e],
-                        &ws.old.elements[e],
-                        dt,
-                        theta,
-                        params,
-                    );
-                }
+            if !damped
+                && dz_max < set.tolerance
+                && dq_max < set.tolerance * q_max
+                && self.finish_step(state, &ws.old, dt, forcing, theta, &mut fixed)
+            {
                 return Ok(iteration);
             }
         }
