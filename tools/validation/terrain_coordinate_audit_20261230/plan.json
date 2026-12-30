@@ -1,0 +1,20 @@
+{
+  "id": "terrain-coordinate-audit-20261230",
+  "question": "Where does use of a constant longitude scale displace survey-derived cells from the native ground grid in the Bay and other regions?",
+  "method": [
+    "Audit every configured terrain-derived pool and ground block in the repository. Contrast the viewer seed, source centre, geometry builder and the actual face coordinate rules. Verify which uses are operational and which are only optional generators. Preserve all surveyed coordinates, receipts, solver configuration and frozen map bytes. No copying forecast data.",
+    "Compare the existing fixed grid factor to the survey rectangle rule in native code and a separate geographic calculation of residual error. Include synthetic longitude scales at other latitudes to verify portability. For a mapped pool rebuilt from ground, test the centre displacement, shifted outline and agreement with current inputs, archived sampled positions and all available opened Sentinel scenes. Keep location-only tests separate from coverage, physics and forecast skill.",
+    "Adopt a preparation fix only where there is demonstrable inconsistent use of a known survey grid and a repeatable improvement in location without changing historical data, surveyed cell counts, area or timings. Require omitted legacy inputs and surveyed bins to retain the existing interpretation. Never select a projection by optimizing image scores. Do not regenerate mapped or live water as part of the audit."
+  ],
+  "measured": [
+    "Source scale, offsets and nearest opening faces, number of affected assets and geographic errors, old and new generation behaviour and independent sensitivity."
+  ],
+  "limitations": [
+    "A projected terrain cell is not a measured shoreline. A standing-water classification cannot itself resolve image or survey bias."
+  ],
+  "reproduction": [
+    "Use the region inputs frozen in the previous flood-order design, published point receipts and paired offline runs. Document every candidate and any withheld changes."
+  ],
+  "registered_at": "2026-12-30T18:38:15.935239+00:00",
+  "baseline": "b43da904fba49879fd58bd0f967ae7e9ebee097f"
+}
