@@ -54,6 +54,10 @@ comparisons. These historical periods overlap.
 
 ## Delta water quality and floodplain coverage in this checkout
 
+[Sturgeon 2.1.6](release-2.1.6.md) tracks offshore input age separately
+from river updates. The map can join verified adjoining water surfaces, but
+a shoreline correction cannot establish the actual extent of flooding.
+
 Check the fields and issue time in the running viewer. Sturgeon 2.1.5 adds
 experimental Delta temperature and suspended sediment layers when input
 and conservation checks pass. Older cycles can lack these fields. Each uses Sturgeon's

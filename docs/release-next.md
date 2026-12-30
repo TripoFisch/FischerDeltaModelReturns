@@ -1,4 +1,6 @@
-# After Sturgeon 2.1.5
+# After Sturgeon 2.1.6
+
+Check the [2.1.6 shoreline changes](release-2.1.6.md) at McCormack-Williamson and Liberty. Compare inundation and drainage with independent field observations. Monitor ordinary North Sea and OpenET updates after gaps, recording the issue date and the day the map actually shows. Test salt forecasts on independent starts before choosing a correction.
 
 For the [2.1.5 water quality layers](release-2.1.5.md), collect independent forecasts and keep the original issue times. Compare temperature and suspended sediment with holding the last reading at each lead. Check wetting and drainage against field observations at New Hope. Verify the timing of current reversals at Turner Cut before using trial geometry. Keep the historical regional report cards separate from new issued results.
 

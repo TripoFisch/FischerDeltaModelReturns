@@ -23,6 +23,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a separate field record support the lack of reversals at Sutter?](https://tripofisch.com/sturgeon/lab-notebook/sutter-meter-coverage-20261230.html) · 2026-12-30 · completed
 - [Does a common tidal error explain the two sloughs?](https://tripofisch.com/sturgeon/lab-notebook/sutter-head-budget-20261230.html) · 2026-12-30 · completed
 - [Can a small stage table preserve the storage of the surveyed bed?](https://tripofisch.com/sturgeon/lab-notebook/surveyed-storage-20261230.html) · 2026-12-30 · completed
+- [Does 2.1.6 preserve the nine regional comparisons and the evidence behind earlier studies?](https://tripofisch.com/sturgeon/lab-notebook/sturgeon-216-release-20261230.html) · 2026-12-30 · completed
 - [Does 2.1.5 preserve the measured comparisons and earlier experiments for all nine regions?](https://tripofisch.com/sturgeon/lab-notebook/sturgeon-215-release-20261230.html) · 2026-12-30 · completed
 - [Can we hold the volume error down everywhere instead of improving the average only?](https://tripofisch.com/sturgeon/lab-notebook/storage-volume-bounds-20261230.html) · 2026-12-30 · completed
 - [Do the table gains survive the active tidal exchange calculation?](https://tripofisch.com/sturgeon/lab-notebook/storage-pool-transfer-20261230.html) · 2026-12-30 · completed

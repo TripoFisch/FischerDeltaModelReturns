@@ -39,6 +39,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`docs/release-2.1.3.md`](release-2.1.3.md)
 - [`docs/release-2.1.4.md`](release-2.1.4.md)
 - [`docs/release-2.1.5.md`](release-2.1.5.md)
+- [`docs/release-2.1.6.md`](release-2.1.6.md)
 - [`docs/release-next.md`](release-next.md)
 - [`docs/run-times.md`](run-times.md)
 - [`docs/specification.md`](specification.md)
@@ -5460,6 +5461,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / release_215_20261230
 
 - [`tools/validation/release_215_20261230/plan.md`](../tools/validation/release_215_20261230/plan.md)
+
+## Validation archive / release_216_20261230
+
+- [`tools/validation/release_216_20261230/plan.md`](../tools/validation/release_216_20261230/plan.md)
 
 ## Validation archive / rhine_dye
 
