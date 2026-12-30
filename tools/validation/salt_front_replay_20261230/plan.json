@@ -1,0 +1,20 @@
+{
+  "id": "salt-front-replay-20261230",
+  "question": "Does a change in salt-pulse shape, rather than a constant shift across a tidal day, improve the hydraulic replay and its combination with station estimates?",
+  "method": [
+    "Keep six authorized recent starts and 43 stations. Pin separate historical hydraulic fields, old local histories and the lag and echo outputs before loading any verification. Check the original 25-hour additive shift with its 120-hour relaxation reproduces the previous corrected trajectory. No target material in predictor arrays. Do not substitute an observed tide for a modeled tide.",
+    "On each 25-hour window weight the decaying adjustment in proportion to local modeled concentration, then separately by absolute local time slope as a proxy for passage of a front. Normalize weights to average one, blend halfway toward uniform to limit extrapolation, retain the same decay and report clipping. Third test uses quantile transport. Use the opening modeled and last observed 25-hour distributions on paired slots. Estimate the departure at each rank, remove its mean and apply half the rank departure to modeled concentrations by rank in successive 25-hour blocks. Center each adjustment, including a partial last block. Require 75 paired observations as before. Keep nonnegative conductivity.",
+    "Score each hydraulic curve alone and at the original equal blend with the station series, on identical targets. Score shift removal too. Report mean station RMSE and MAE on dense observations for days one to five, full interval, day 14, each date and station. Compare 21 and 15 earlier matching QUAL records. Examine Collinsville, Jersey Point and Port Chicago separately. Demand aggregate improvement in both metrics, gains on at least four dates, no loss above 5 percent at an individual site-start and no fall in competitor wins. These are diagnostics on repeated dates and cannot authorize a live forecast change."
+  ],
+  "measured": [
+    "Absolute and squared errors, dense coverage, hydraulic and paired competitor margins, clipping and normalization."
+  ],
+  "limitations": [
+    "Concentration at a sensor is not conserved water volume. A temporal gradient can reflect local mixing or transport. Hydraulic forcing may be known only in retrospect."
+  ],
+  "reproduction": [
+    "Use the six original training and field receipts, the earlier pinned station predictions and the isolated proof files from the delivery study. No new protected observations."
+  ],
+  "registered_at": "2026-12-30T16:53:49.137963+00:00",
+  "baseline": "5f511a6e422c6f18eab9721533bb9245a49e6dd2"
+}
