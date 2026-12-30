@@ -1,0 +1,40 @@
+{
+  "id": "sturgeon-216-release-20261230",
+  "title": "Does 2.1.6 preserve the nine regional comparisons and the evidence behind earlier studies?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "running",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Check that the display and forecast delivery changes preserve the measured results and their evidence.",
+  "question": "Can a reader still check the same measurements and follow the earlier studies after the patch?",
+  "physics": "A release test cannot choose a hydraulic or transport method.",
+  "prediction": "The historical comparisons retain their own issue times and stations. This check does not score new forecasts.",
+  "decision": "Wait for the source checks before considering installation.",
+  "method": [
+    "Compare the two frozen inventories, the candidate notebook and the previous scorecard. Verify the package versions and run regression tests."
+  ],
+  "measured": [
+    "Counts of regions, studies, citations and distinct attachments. Compare file digests and structured measurement data."
+  ],
+  "results": [],
+  "limitations": [
+    "An unchanged historical comparison cannot measure the effect of new code. The live runner and forecast issues need separate checks."
+  ],
+  "reproduction": [
+    "Export ui/public/lab-notebook/manifest.json from each revision identified in the plan. Run compatibility.py with --initial and --checkpoint pointing to those files and --website pointing to the companion checkout with site/dist built."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the source and evidence checks before assembling 2.1.6."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered comparison",
+      "path": "tools/validation/release_216_20261230/plan.md"
+    }
+  ]
+}
