@@ -1,0 +1,2027 @@
+{
+  "dates": [
+    "1986-03-21",
+    "1986-04-06",
+    "1986-04-22"
+  ],
+  "intervals_s": [
+    1382380.037938,
+    1382378.018012
+  ],
+  "meaning": "One diagnostic trajectory common to both halves. Extra counts are a uniform allowance per half and date. A positive middle residual indicates a faster subsequent area loss than before.",
+  "tests": [
+    {
+      "fixed_extra": 93,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3166.506171724448,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 0,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 556,
+            "missed": 446,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 1002
+          },
+          "qa": {
+            "false": 450,
+            "missed": 527,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 977
+          }
+        },
+        {
+          "ledaps": {
+            "false": 512,
+            "missed": 377,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 889
+          },
+          "qa": {
+            "false": 413,
+            "missed": 522,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 935
+          }
+        },
+        {
+          "ledaps": {
+            "false": 694,
+            "missed": 584,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1278
+          },
+          "qa": {
+            "false": 573,
+            "missed": 711,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1284
+          }
+        }
+      ],
+      "predicted": [
+        21886,
+        16605,
+        4991
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.731581889570718,
+        8.893032812978843
+      ],
+      "rule": "any",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3565001.215343233,
+        "apparent_retreat_m2_day": [
+          336607.8032748682,
+          782239.7157569638
+        ],
+        "linear_middle_m2": 15025831.716276567,
+        "remaining_m3": [
+          27446466.647914197,
+          15264508.877337651,
+          3082568.9069698416
+        ],
+        "stage_m": [
+          1.7264960551353807,
+          1.1536783581711054,
+          0.19143459680469285
+        ],
+        "vertical_wall_area_m2": [
+          23976480.013348263,
+          23976480.013348263,
+          23976480.013348263
+        ],
+        "vertical_wall_stage_m": [
+          1.7264960551353807,
+          1.2184165637423754,
+          0.7103378147522883
+        ],
+        "wet_m2": [
+          23976480.013348263,
+          18590832.9316198,
+          6075196.497842233
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": [
+        8.731581889570718,
+        8.893032812978843
+      ],
+      "witness_m3s": 8.81230735127478
+    },
+    {
+      "fixed_extra": 195,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3151.0061457882275,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 64,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 580,
+            "missed": 401,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 981
+          },
+          "qa": {
+            "false": 471,
+            "missed": 479,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 950
+          }
+        },
+        {
+          "ledaps": {
+            "false": 554,
+            "missed": 330,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 884
+          },
+          "qa": {
+            "false": 442,
+            "missed": 462,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 904
+          }
+        },
+        {
+          "ledaps": {
+            "false": 742,
+            "missed": 492,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1234
+          },
+          "qa": {
+            "false": 614,
+            "missed": 612,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1226
+          }
+        }
+      ],
+      "predicted": [
+        21955,
+        16694,
+        5131
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.834415445273994,
+        8.883171649407405
+      ],
+      "rule": "qa",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3528273.5971340705,
+        "apparent_retreat_m2_day": [
+          335585.5617475549,
+          776626.4523043226
+        ],
+        "linear_middle_m2": 15152660.458191263,
+        "remaining_m3": [
+          27676166.667234875,
+          15429947.30717713,
+          3183745.8412268013
+        ],
+        "stage_m": [
+          1.7360608992886313,
+          1.1625555011800017,
+          0.20784800202671141
+        ],
+        "vertical_wall_area_m2": [
+          24050225.508797903,
+          24050225.508797903,
+          24050225.508797903
+        ],
+        "vertical_wall_stage_m": [
+          1.7360608992886313,
+          1.2268673636364227,
+          0.7176745720149678
+        ],
+        "wet_m2": [
+          24050225.508797903,
+          18680934.055325333,
+          6255108.4086570395
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.8587935473407
+    },
+    {
+      "fixed_extra": 137,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3152.0061735509407,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 80,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 517,
+            "missed": 514,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 1031
+          },
+          "qa": {
+            "false": 414,
+            "missed": 598,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 1012
+          }
+        },
+        {
+          "ledaps": {
+            "false": 460,
+            "missed": 449,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 909
+          },
+          "qa": {
+            "false": 376,
+            "missed": 609,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 985
+          }
+        },
+        {
+          "ledaps": {
+            "false": 658,
+            "missed": 660,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1318
+          },
+          "qa": {
+            "false": 547,
+            "missed": 797,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1344
+          }
+        }
+      ],
+      "predicted": [
+        21779,
+        16481,
+        4879
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.639541402398805,
+        8.80439007053215
+      ],
+      "rule": "ledaps",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3581598.8057170846,
+        "apparent_retreat_m2_day": [
+          336849.7539322203,
+          784556.396686233
+        ],
+        "linear_middle_m2": 14895615.737900253,
+        "remaining_m3": [
+          27114859.66705451,
+          15057788.341385428,
+          3000734.633441709
+        ],
+        "stage_m": [
+          1.712634379927034,
+          1.1425246751161244,
+          0.17780030884343656
+        ],
+        "vertical_wall_area_m2": [
+          23866732.779962577,
+          23866732.779962577,
+          23866732.779962577
+        ],
+        "vertical_wall_stage_m": [
+          1.712634379927034,
+          1.2074512265885238,
+          0.7022688114208191
+        ],
+        "wet_m2": [
+          23866732.779962577,
+          18477214.543617338,
+          5924511.804384107
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.721965736465478
+    },
+    {
+      "fixed_extra": 95,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3082.5059788466424,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 0,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 518,
+            "missed": 423,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 941
+          },
+          "qa": {
+            "false": 422,
+            "missed": 495,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 917
+          }
+        },
+        {
+          "ledaps": {
+            "false": 488,
+            "missed": 366,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 854
+          },
+          "qa": {
+            "false": 362,
+            "missed": 504,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 866
+          }
+        },
+        {
+          "ledaps": {
+            "false": 677,
+            "missed": 573,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1250
+          },
+          "qa": {
+            "false": 563,
+            "missed": 686,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1249
+          }
+        }
+      ],
+      "predicted": [
+        21109,
+        16008,
+        4742
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.750717520203045,
+        8.878715025807198
+      ],
+      "rule": "any",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3575453.3458185177,
+        "apparent_retreat_m2_day": [
+          337067.5095238374,
+          784005.9581364588
+        ],
+        "linear_middle_m2": 15003379.006489268,
+        "remaining_m3": [
+          27429667.58780758,
+          15244379.771918057,
+          3059109.7611031123
+        ],
+        "stage_m": [
+          1.7257953367630827,
+          1.1525952405672781,
+          0.18755988569492268
+        ],
+        "vertical_wall_area_m2": [
+          23971834.627808128,
+          23971834.627808128,
+          23971834.627808128
+        ],
+        "vertical_wall_stage_m": [
+          1.7257953367630827,
+          1.217478472197607,
+          0.7091623503818982
+        ],
+        "wet_m2": [
+          23971834.627808128,
+          18578832.352307785,
+          6034936.48982773
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": [
+        8.750717520203045,
+        8.878715025807198
+      ],
+      "witness_m3s": 8.814716273005121
+    },
+    {
+      "fixed_extra": 197,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3075.5059598511016,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 78,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 544,
+            "missed": 377,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 921
+          },
+          "qa": {
+            "false": 445,
+            "missed": 446,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 891
+          }
+        },
+        {
+          "ledaps": {
+            "false": 531,
+            "missed": 318,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 849
+          },
+          "qa": {
+            "false": 392,
+            "missed": 443,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 835
+          }
+        },
+        {
+          "ledaps": {
+            "false": 718,
+            "missed": 490,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1208
+          },
+          "qa": {
+            "false": 600,
+            "missed": 599,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1199
+          }
+        }
+      ],
+      "predicted": [
+        21181,
+        16099,
+        4866
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.803097086813258,
+        8.92893115926096
+      ],
+      "rule": "qa",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3542742.053317167,
+        "apparent_retreat_m2_day": [
+          336033.1704636566,
+          778882.6454808692
+        ],
+        "linear_middle_m2": 15130062.577312931,
+        "remaining_m3": [
+          27670325.5570462,
+          15414124.617283318,
+          3157941.586212881
+        ],
+        "stage_m": [
+          1.7358180247909385,
+          1.1617083400776853,
+          0.2037072712092304
+        ],
+        "vertical_wall_area_m2": [
+          24049257.72014371,
+          24049257.72014371,
+          24049257.72014371
+        ],
+        "vertical_wall_stage_m": [
+          1.7358180247909385,
+          1.2261889508966095,
+          0.7165606216694402
+        ],
+        "wet_m2": [
+          24049257.72014371,
+          18672804.6306301,
+          6210880.467160339
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.86601412303711
+    },
+    {
+      "fixed_extra": 139,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3070.5059861526206,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 87,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 487,
+            "missed": 478,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 965
+          },
+          "qa": {
+            "false": 394,
+            "missed": 553,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 947
+          }
+        },
+        {
+          "ledaps": {
+            "false": 442,
+            "missed": 428,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 870
+          },
+          "qa": {
+            "false": 330,
+            "missed": 580,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 910
+          }
+        },
+        {
+          "ledaps": {
+            "false": 642,
+            "missed": 644,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1286
+          },
+          "qa": {
+            "false": 535,
+            "missed": 764,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1299
+          }
+        }
+      ],
+      "predicted": [
+        21023,
+        15900,
+        4636
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.626055454456873,
+        8.857038219818596
+      ],
+      "rule": "ledaps",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3597615.724666074,
+        "apparent_retreat_m2_day": [
+          337279.21634902054,
+          786988.0043456744
+        ],
+        "linear_middle_m2": 14882405.406048428,
+        "remaining_m3": [
+          27147419.239619903,
+          15063279.391260639,
+          2979157.2001791075
+        ],
+        "stage_m": [
+          1.7139983549133349,
+          1.14282182975427,
+          0.17414676980698637
+        ],
+        "vertical_wall_area_m2": [
+          23876410.666504525,
+          23876410.666504525,
+          23876410.666504525
+        ],
+        "vertical_wall_stage_m": [
+          1.7139983549133349,
+          1.2078862756253148,
+          0.7017749358654417
+        ],
+        "wet_m2": [
+          23876410.666504525,
+          18480021.130714502,
+          5888413.287582642
+        ]
+      },
+      "threshold": 0.5,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.741546837137735
+    },
+    {
+      "fixed_extra": 0,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3249.0061691673545,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 0,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 652,
+            "missed": 543,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 1195
+          },
+          "qa": {
+            "false": 525,
+            "missed": 603,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 1128
+          }
+        },
+        {
+          "ledaps": {
+            "false": 650,
+            "missed": 430,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 1080
+          },
+          "qa": {
+            "false": 554,
+            "missed": 578,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 1132
+          }
+        },
+        {
+          "ledaps": {
+            "false": 808,
+            "missed": 692,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1500
+          },
+          "qa": {
+            "false": 669,
+            "missed": 801,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1470
+          }
+        }
+      ],
+      "predicted": [
+        21885,
+        16690,
+        4997
+      ],
+      "prior_rate_compatible": true,
+      "rate_at_minimum_m3s": [
+        8.477339899840151,
+        8.63404804612499
+      ],
+      "rule": "any",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3662215.645368673,
+        "apparent_retreat_m2_day": [
+          335640.0006454591,
+          793423.9012353406
+        ],
+        "linear_middle_m2": 14589213.805225026,
+        "remaining_m3": [
+          26458668.3794152,
+          14631447.820457635,
+          2804244.5433687754
+        ],
+        "stage_m": [
+          1.6850022621227716,
+          1.1193078424277434,
+          0.143580395303644
+        ],
+        "vertical_wall_area_m2": [
+          23621591.913855042,
+          23621591.913855042,
+          23621591.913855042
+        ],
+        "vertical_wall_stage_m": [
+          1.6850022621227716,
+          1.1843069405673936,
+          0.6836123506252267
+        ],
+        "wet_m2": [
+          23621591.913855042,
+          18251429.4505937,
+          5556848.8946555145
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": [
+        8.477339899840151,
+        8.63404804612499
+      ],
+      "witness_m3s": 8.55569397298257
+    },
+    {
+      "fixed_extra": 99,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3218.0061487106177,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 86,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 679,
+            "missed": 493,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 1172
+          },
+          "qa": {
+            "false": 550,
+            "missed": 551,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 1101
+          }
+        },
+        {
+          "ledaps": {
+            "false": 682,
+            "missed": 388,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 1070
+          },
+          "qa": {
+            "false": 582,
+            "missed": 532,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 1114
+          }
+        },
+        {
+          "ledaps": {
+            "false": 861,
+            "missed": 612,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1473
+          },
+          "qa": {
+            "false": 711,
+            "missed": 710,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1421
+          }
+        }
+      ],
+      "predicted": [
+        21962,
+        16764,
+        5130
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.523488381864695,
+        8.69078162460853
+      ],
+      "rule": "qa",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3615519.815899981,
+        "apparent_retreat_m2_day": [
+          336256.9748217073,
+          788203.8081753951
+        ],
+        "linear_middle_m2": 14716332.871857302,
+        "remaining_m3": [
+          26684963.252722677,
+          14786631.640410962,
+          2888317.4138750248
+        ],
+        "stage_m": [
+          1.6945632025510382,
+          1.1277914945741883,
+          0.15849566730494305
+        ],
+        "vertical_wall_area_m2": [
+          23711886.595291413,
+          23711886.595291413,
+          23711886.595291413
+        ],
+        "vertical_wall_stage_m": [
+          1.6945632025510382,
+          1.192775562647496,
+          0.6909886559532543
+        ],
+        "wet_m2": [
+          23711886.595291413,
+          18331852.687757283,
+          5720792.292676109
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.607135003236612
+    },
+    {
+      "fixed_extra": 95,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3257.506168802056,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 95,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 617,
+            "missed": 625,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 1242
+          },
+          "qa": {
+            "false": 495,
+            "missed": 690,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 1185
+          }
+        },
+        {
+          "ledaps": {
+            "false": 610,
+            "missed": 498,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 1108
+          },
+          "qa": {
+            "false": 523,
+            "missed": 655,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 1178
+          }
+        },
+        {
+          "ledaps": {
+            "false": 761,
+            "missed": 761,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1522
+          },
+          "qa": {
+            "false": 637,
+            "missed": 885,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1522
+          }
+        }
+      ],
+      "predicted": [
+        21768,
+        16582,
+        4881
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.361547320396767,
+        8.56365553291883
+      ],
+      "rule": "ledaps",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3686023.2512820177,
+        "apparent_retreat_m2_day": [
+          334581.466519543,
+          795341.3629966414
+        ],
+        "linear_middle_m2": 14454594.398406379,
+        "remaining_m3": [
+          26131812.53223852,
+          14433281.251001142,
+          2734767.0635924116
+        ],
+        "stage_m": [
+          1.6711279799351755,
+          1.1084184245909714,
+          0.13091635704386675
+        ],
+        "vertical_wall_area_m2": [
+          23493843.81150133,
+          23493843.81150133,
+          23493843.81150133
+        ],
+        "vertical_wall_stage_m": [
+          1.6711279799351755,
+          1.1731876950206055,
+          0.6752481376936021
+        ],
+        "wet_m2": [
+          23493843.81150133,
+          18140617.649688397,
+          5415358.19341224
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.462601426657798
+    },
+    {
+      "fixed_extra": 12,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3171.0059762895507,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 12,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 616,
+            "missed": 528,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 1144
+          },
+          "qa": {
+            "false": 500,
+            "missed": 580,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 1080
+          }
+        },
+        {
+          "ledaps": {
+            "false": 627,
+            "missed": 420,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 1047
+          },
+          "qa": {
+            "false": 502,
+            "missed": 559,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 1061
+          }
+        },
+        {
+          "ledaps": {
+            "false": 784,
+            "missed": 680,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1464
+          },
+          "qa": {
+            "false": 654,
+            "missed": 777,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1431
+          }
+        }
+      ],
+      "predicted": [
+        21102,
+        16093,
+        4742
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.467151910639467,
+        8.650593134685858
+      ],
+      "rule": "any",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3681523.0429136697,
+        "apparent_retreat_m2_day": [
+          335621.85434615775,
+          795819.2162431485
+        ],
+        "linear_middle_m2": 14561970.54071563,
+        "remaining_m3": [
+          26444347.589344196,
+          14612733.066759279,
+          2781135.832463503
+        ],
+        "stage_m": [
+          1.6843958879935197,
+          1.1182822356875544,
+          0.1394039996326872
+        ],
+        "vertical_wall_area_m2": [
+          23613365.710294385,
+          23613365.710294385,
+          23613365.710294385
+        ],
+        "vertical_wall_stage_m": [
+          1.6843958879935197,
+          1.1833400593690193,
+          0.6822849628845007
+        ],
+        "wet_m2": [
+          23613365.710294385,
+          18243493.5836293,
+          5510588.596985005
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.558872522662663
+    },
+    {
+      "fixed_extra": 97,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3140.5059591205027,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 97,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 638,
+            "missed": 474,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 1112
+          },
+          "qa": {
+            "false": 520,
+            "missed": 524,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 1044
+          }
+        },
+        {
+          "ledaps": {
+            "false": 655,
+            "missed": 379,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 1034
+          },
+          "qa": {
+            "false": 527,
+            "missed": 515,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 1042
+          }
+        },
+        {
+          "ledaps": {
+            "false": 833,
+            "missed": 606,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1439
+          },
+          "qa": {
+            "false": 693,
+            "missed": 693,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1386
+          }
+        }
+      ],
+      "predicted": [
+        21178,
+        16162,
+        4865
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.494079470115185,
+        8.724174966339088
+      ],
+      "rule": "qa",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3631149.61655904,
+        "apparent_retreat_m2_day": [
+          336468.68164689065,
+          790369.2697228581
+        ],
+        "linear_middle_m2": 14691605.857848812,
+        "remaining_m3": [
+          26669804.612912085,
+          14768719.002366187,
+          2867650.781620197
+        ],
+        "stage_m": [
+          1.6939238446802578,
+          1.1268141239383158,
+          0.15486936102809568
+        ],
+        "vertical_wall_area_m2": [
+          23706176.642231666,
+          23706176.642231666,
+          23706176.642231666
+        ],
+        "vertical_wall_stage_m": [
+          1.6939238446802578,
+          1.1918991702608257,
+          0.6898752293970476
+        ],
+        "wet_m2": [
+          23706176.642231666,
+          18322755.47440785,
+          5677048.245506505
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.609127218227137
+    },
+    {
+      "fixed_extra": 102,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3166.5059788466424,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 102,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 583,
+            "missed": 593,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 1176
+          },
+          "qa": {
+            "false": 471,
+            "missed": 649,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 1120
+          }
+        },
+        {
+          "ledaps": {
+            "false": 586,
+            "missed": 485,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 1071
+          },
+          "qa": {
+            "false": 472,
+            "missed": 635,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 1107
+          }
+        },
+        {
+          "ledaps": {
+            "false": 741,
+            "missed": 742,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1483
+          },
+          "qa": {
+            "false": 626,
+            "missed": 854,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1480
+          }
+        }
+      ],
+      "predicted": [
+        21004,
+        15987,
+        4637
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.356861900103633,
+        8.58530661889297
+      ],
+      "rule": "ledaps",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3696185.0438176244,
+        "apparent_retreat_m2_day": [
+          334944.39250557136,
+          796974.5323201471
+        ],
+        "linear_middle_m2": 14441142.124446511,
+        "remaining_m3": [
+          26137808.82314502,
+          14427551.043123765,
+          2717310.3740658537
+        ],
+        "stage_m": [
+          1.671383193678912,
+          1.108102509610831,
+          0.1276840777331515
+        ],
+        "vertical_wall_area_m2": [
+          23496360.062002238,
+          23496360.062002238,
+          23496360.062002238
+        ],
+        "vertical_wall_stage_m": [
+          1.671383193678912,
+          1.1729971564748427,
+          0.6746118475096708
+        ],
+        "wet_m2": [
+          23496360.062002238,
+          18137327.168264136,
+          5385937.418324719
+        ]
+      },
+      "threshold": 0.25,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 8.471084259498301
+    },
+    {
+      "fixed_extra": 209,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3154.506174646838,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 0,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 516,
+            "missed": 403,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 919
+          },
+          "qa": {
+            "false": 422,
+            "missed": 496,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 918
+          }
+        },
+        {
+          "ledaps": {
+            "false": 494,
+            "missed": 372,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 866
+          },
+          "qa": {
+            "false": 394,
+            "missed": 516,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 910
+          }
+        },
+        {
+          "ledaps": {
+            "false": 619,
+            "missed": 514,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1133
+          },
+          "qa": {
+            "false": 533,
+            "missed": 676,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1209
+          }
+        }
+      ],
+      "predicted": [
+        21889,
+        16592,
+        4986
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        9.025859103239583,
+        9.262393098600194
+      ],
+      "rule": "any",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3538774.112481499,
+        "apparent_retreat_m2_day": [
+          335652.0981783269,
+          778005.573066394
+        ],
+        "linear_middle_m2": 15442948.656567568,
+        "remaining_m3": [
+          28618359.64356859,
+          15977702.257269101,
+          3337063.341427669
+        ],
+        "stage_m": [
+          1.7749930105950456,
+          1.1916456843514758,
+          0.2318415074325283
+        ],
+        "vertical_wall_area_m2": [
+          24352078.790041253,
+          24352078.790041253,
+          24352078.790041253
+        ],
+        "vertical_wall_stage_m": [
+          1.7749930105950456,
+          1.2559138184125338,
+          0.7368353847056421
+        ],
+        "wet_m2": [
+          24352078.790041253,
+          18981722.769049067,
+          6533831.541065132
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": [
+        9.025859103239583,
+        9.262393098600194
+      ],
+      "witness_m3s": 9.144126100919888
+    },
+    {
+      "fixed_extra": 321,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3157.0061487106177,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 55,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 552,
+            "missed": 367,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 919
+          },
+          "qa": {
+            "false": 457,
+            "missed": 459,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 916
+          }
+        },
+        {
+          "ledaps": {
+            "false": 563,
+            "missed": 331,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 894
+          },
+          "qa": {
+            "false": 453,
+            "missed": 465,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 918
+          }
+        },
+        {
+          "ledaps": {
+            "false": 680,
+            "missed": 432,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1112
+          },
+          "qa": {
+            "false": 585,
+            "missed": 585,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1170
+          }
+        }
+      ],
+      "predicted": [
+        21961,
+        16702,
+        5129
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        9.148072794378757,
+        9.224760414871875
+      ],
+      "rule": "qa",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3494352.5617796853,
+        "apparent_retreat_m2_day": [
+          334024.98000763304,
+          770825.676818242
+        ],
+        "linear_middle_m2": 15586858.880920604,
+        "remaining_m3": [
+          28848289.22870134,
+          16149170.29428512,
+          3450069.915750649
+        ],
+        "stage_m": [
+          1.7844208830129418,
+          1.2006554029551408,
+          0.24886310195728575
+        ],
+        "vertical_wall_area_m2": [
+          24425533.948894635,
+          24425533.948894635,
+          24425533.948894635
+        ],
+        "vertical_wall_stage_m": [
+          1.7844208830129418,
+          1.2645092626165773,
+          0.7445984019121725
+        ],
+        "wet_m2": [
+          24425533.948894635,
+          19081211.44270029,
+          6748196.727969273
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 9.186416604625316
+    },
+    {
+      "fixed_extra": 254,
+      "halves": [
+        16232,
+        15447
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3155.0061684367574,
+        "ledaps": 3141.506171724448,
+        "qa": 3168.0061494412166
+      },
+      "minimum_extra_per_half_date": 69,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 462,
+            "missed": 470,
+            "n": 31679,
+            "observed": 21776,
+            "wrong": 932
+          },
+          "qa": {
+            "false": 375,
+            "missed": 570,
+            "n": 31679,
+            "observed": 21963,
+            "wrong": 945
+          }
+        },
+        {
+          "ledaps": {
+            "false": 429,
+            "missed": 419,
+            "n": 31679,
+            "observed": 16470,
+            "wrong": 848
+          },
+          "qa": {
+            "false": 350,
+            "missed": 584,
+            "n": 31679,
+            "observed": 16714,
+            "wrong": 934
+          }
+        },
+        {
+          "ledaps": {
+            "false": 587,
+            "missed": 586,
+            "n": 31679,
+            "observed": 4881,
+            "wrong": 1173
+          },
+          "qa": {
+            "false": 505,
+            "missed": 752,
+            "n": 31679,
+            "observed": 5129,
+            "wrong": 1257
+          }
+        }
+      ],
+      "predicted": [
+        21768,
+        16480,
+        4882
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.981224585577921,
+        9.112631188582114
+      ],
+      "rule": "ledaps",
+      "support": "pair_clear",
+      "terrain": {
+        "above_straight_middle_m2": 3552903.8436608743,
+        "apparent_retreat_m2_day": [
+          336208.5846902369,
+          780328.3027709352
+        ],
+        "linear_middle_m2": 15308522.795671785,
+        "remaining_m3": [
+          28265133.99471858,
+          15758841.47895456,
+          3252567.237315394
+        ],
+        "stage_m": [
+          1.7604543197782498,
+          1.1800776120484664,
+          0.21874947215193274
+        ],
+        "vertical_wall_area_m2": [
+          24240686.315943435,
+          24240686.315943435,
+          24240686.315943435
+        ],
+        "vertical_wall_stage_m": [
+          1.7604543197782498,
+          1.2445327673617053,
+          0.7286119688068553
+        ],
+        "wet_m2": [
+          24240686.315943435,
+          18861426.63933266,
+          6376372.327027644
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 9.046927887080017
+    },
+    {
+      "fixed_extra": 212,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3080.005979211941,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 0,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 481,
+            "missed": 387,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 868
+          },
+          "qa": {
+            "false": 396,
+            "missed": 470,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 866
+          }
+        },
+        {
+          "ledaps": {
+            "false": 472,
+            "missed": 354,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 826
+          },
+          "qa": {
+            "false": 346,
+            "missed": 492,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 838
+          }
+        },
+        {
+          "ledaps": {
+            "false": 602,
+            "missed": 500,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1102
+          },
+          "qa": {
+            "false": 523,
+            "missed": 648,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1171
+          }
+        }
+      ],
+      "predicted": [
+        21108,
+        16004,
+        4740
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        9.039114295164827,
+        9.236104803509408
+      ],
+      "rule": "any",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3540612.914176967,
+        "apparent_retreat_m2_day": [
+          335815.41487203946,
+          778398.7434590897
+        ],
+        "linear_middle_m2": 15428335.04463673,
+        "remaining_m3": [
+          28589217.94361082,
+          15957568.908135546,
+          3325938.3299553767
+        ],
+        "stage_m": [
+          1.773796075909319,
+          1.1905846128311095,
+          0.23013605393949252
+        ],
+        "vertical_wall_area_m2": [
+          24341917.009172205,
+          24341917.009172205,
+          24341917.009172205
+        ],
+        "vertical_wall_stage_m": [
+          1.773796075909319,
+          1.2548702644904575,
+          0.7359452113230966
+        ],
+        "wet_m2": [
+          24341917.009172205,
+          18968947.958813697,
+          6514766.104577496
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": [
+        9.039114295164827,
+        9.236104803509408
+      ],
+      "witness_m3s": 9.137609549337117
+    },
+    {
+      "fixed_extra": 315,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3099.0059689835725,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 71,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 528,
+            "missed": 337,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 865
+          },
+          "qa": {
+            "false": 440,
+            "missed": 417,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 857
+          }
+        },
+        {
+          "ledaps": {
+            "false": 560,
+            "missed": 312,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 872
+          },
+          "qa": {
+            "false": 420,
+            "missed": 436,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 856
+          }
+        },
+        {
+          "ledaps": {
+            "false": 655,
+            "missed": 428,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1083
+          },
+          "qa": {
+            "false": 569,
+            "missed": 569,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1138
+          }
+        }
+      ],
+      "predicted": [
+        21205,
+        16134,
+        4865
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        9.17466677589788,
+        9.269368283523788
+      ],
+      "rule": "qa",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3518256.9646593016,
+        "apparent_retreat_m2_day": [
+          334508.88132233726,
+          774297.6738245094
+        ],
+        "linear_middle_m2": 15577858.42331559,
+        "remaining_m3": [
+          28927251.86075499,
+          16178918.918168427,
+          3430604.6033748463
+        ],
+        "stage_m": [
+          1.7876522111919586,
+          1.202213839172929,
+          0.2459695268108037
+        ],
+        "vertical_wall_area_m2": [
+          24448180.20340279,
+          24448180.20340279,
+          24448180.20340279
+        ],
+        "vertical_wall_stage_m": [
+          1.7876522111919586,
+          1.266209190217653,
+          0.744766931172981
+        ],
+        "wet_m2": [
+          24448180.20340279,
+          19096115.38797489,
+          6707549.604493094
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 9.222017529710833
+    },
+    {
+      "fixed_extra": 249,
+      "halves": [
+        15493,
+        14597
+      ],
+      "middle_above_linear_count": {
+        "calculated": 3076.0059748283547,
+        "ledaps": 3060.005982134331,
+        "qa": 3126.5059605816987
+      },
+      "minimum_extra_per_half_date": 77,
+      "observed": [
+        {
+          "ledaps": {
+            "false": 430,
+            "missed": 451,
+            "n": 30090,
+            "observed": 21014,
+            "wrong": 881
+          },
+          "qa": {
+            "false": 350,
+            "missed": 539,
+            "n": 30090,
+            "observed": 21182,
+            "wrong": 889
+          }
+        },
+        {
+          "ledaps": {
+            "false": 411,
+            "missed": 406,
+            "n": 30090,
+            "observed": 15886,
+            "wrong": 817
+          },
+          "qa": {
+            "false": 305,
+            "missed": 564,
+            "n": 30090,
+            "observed": 16150,
+            "wrong": 869
+          }
+        },
+        {
+          "ledaps": {
+            "false": 570,
+            "missed": 571,
+            "n": 30090,
+            "observed": 4638,
+            "wrong": 1141
+          },
+          "qa": {
+            "false": 496,
+            "missed": 724,
+            "n": 30090,
+            "observed": 4865,
+            "wrong": 1220
+          }
+        }
+      ],
+      "predicted": [
+        20993,
+        15891,
+        4637
+      ],
+      "prior_rate_compatible": false,
+      "rate_at_minimum_m3s": [
+        8.970335211479801,
+        9.114620479353873
+      ],
+      "rule": "ledaps",
+      "support": "pair_buffer",
+      "terrain": {
+        "above_straight_middle_m2": 3558129.90706015,
+        "apparent_retreat_m2_day": [
+          336281.1698874425,
+          781054.1558036044
+        ],
+        "linear_middle_m2": 15294102.740057658,
+        "remaining_m3": [
+          28241143.498121385,
+          15741002.631120533,
+          3240880.029255785
+        ],
+        "stage_m": [
+          1.7594644793809815,
+          1.1791316155037768,
+          0.21691358199428484
+        ],
+        "vertical_wall_area_m2": [
+          24232653.670113616,
+          24232653.670113616,
+          24232653.670113616
+        ],
+        "vertical_wall_stage_m": [
+          1.7594644793809815,
+          1.243625766990295,
+          0.7277878083402574
+        ],
+        "wet_m2": [
+          24232653.670113616,
+          18852232.64711781,
+          6355564.870962457
+        ]
+      },
+      "threshold": 0.75,
+      "unrelaxed_rate_m3s": null,
+      "witness_m3s": 9.042477845416837
+    }
+  ]
+}

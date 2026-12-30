@@ -1,0 +1,161 @@
+{
+  "forcing_sha256": {
+    "BEN": "75f98881f3b4c5fc50c7426435bf10d7d08fda934ef39406a1abecb423534c05",
+    "Daymet": "f6472f0f6afd42262605822b66b5a43bc59e45d4deec93e9a95ab844e5d0dcd8",
+    "airport": "5bfeb5cafdf865033d828a862b7a57022f15c42d7741c06477287f9bfd0e8056"
+  },
+  "imagery": {
+    "1985-09-26": {
+      "sha256": "71eb0226810fc31ac2a82a58ebc1567a2e29cba7f0185839d805a2b2d80c1d41",
+      "utc": "1985-09-26T18:14:50.116019Z"
+    },
+    "1985-11-06": {
+      "sha256": "3f27bd575fd65d4e434b68b616a5049939bc0752cbc8b5997058ca7d4922eee9",
+      "utc": "1985-11-06T18:08:33.199019Z"
+    },
+    "1986-03-14": {
+      "sha256": "995666ae567ceaecf551ea20c4be72fd69010ee1b540a5fe272aae19c3c9638a",
+      "utc": "1986-03-14T18:05:59.037006Z"
+    },
+    "1986-03-21": {
+      "sha256": "1bcff336cc8ff72bb75a87bf8535b84fbafbc3d4f22f32c3c3a77f05e4a48322",
+      "utc": "1986-03-21T18:11:38.134075Z"
+    },
+    "1986-04-06": {
+      "sha256": "4941e682bb21ab53902a2f820994a52022c36dd367e3d4e9bc3aa65c9512e8a2",
+      "utc": "1986-04-06T18:11:18.172013Z"
+    },
+    "1986-04-22": {
+      "sha256": "4e8d6ee43db1a95d7e618610461c5227b89f7288e732aab665e19872015d843a",
+      "utc": "1986-04-22T18:10:56.190025Z"
+    },
+    "1986-05-08": {
+      "sha256": "6b636d029dac0ba921ba9ebb6438013b47f0bda8165f09af4a9bb3176bbef278",
+      "utc": "1986-05-08T18:10:31.948069Z"
+    }
+  },
+  "intervals": [
+    {
+      "first": "1986-03-14",
+      "last": "1986-03-21",
+      "midnight_valid": 168,
+      "midnight_window_hours": 168,
+      "nearest_hour_utc_minus_8": {
+        "available": 169,
+        "longest_gap_s": 0.0,
+        "maximum_m": 3.0266640000000002,
+        "minimum_m": 2.444496,
+        "samples": 169,
+        "span_s": 605139.097069,
+        "unsupported_s": 0.0
+      },
+      "rain_daily_counts": {
+        "Daymet": 7,
+        "airport": 7
+      },
+      "rain_mm": {
+        "Daymet": 21.04,
+        "airport": 21.3
+      }
+    },
+    {
+      "first": "1986-03-21",
+      "last": "1986-04-06",
+      "midnight_valid": 368,
+      "midnight_window_hours": 384,
+      "nearest_hour_utc_minus_8": {
+        "available": 369,
+        "longest_gap_s": 43200.0,
+        "maximum_m": 2.4475439999999997,
+        "minimum_m": 1.819656,
+        "samples": 385,
+        "span_s": 1382380.037938,
+        "unsupported_s": 57600.0
+      },
+      "rain_daily_counts": {
+        "Daymet": 16,
+        "airport": 16
+      },
+      "rain_mm": {
+        "Daymet": 15.469999999999999,
+        "airport": 8.1
+      }
+    },
+    {
+      "first": "1986-04-06",
+      "last": "1986-04-22",
+      "midnight_valid": 310,
+      "midnight_window_hours": 384,
+      "nearest_hour_utc_minus_8": {
+        "available": 311,
+        "longest_gap_s": 252000.0,
+        "maximum_m": 1.85928,
+        "minimum_m": 0.96012,
+        "samples": 385,
+        "span_s": 1382378.018012,
+        "unsupported_s": 266400.0
+      },
+      "rain_daily_counts": {
+        "Daymet": 16,
+        "airport": 16
+      },
+      "rain_mm": {
+        "Daymet": 18.9,
+        "airport": 15.0
+      }
+    },
+    {
+      "first": "1986-04-22",
+      "last": "1986-05-08",
+      "midnight_valid": 280,
+      "midnight_window_hours": 384,
+      "nearest_hour_utc_minus_8": {
+        "available": 280,
+        "longest_gap_s": 349200.0,
+        "maximum_m": 1.3167360000000001,
+        "minimum_m": 0.755904,
+        "samples": 385,
+        "span_s": 1382375.758044,
+        "unsupported_s": 378000.0
+      },
+      "rain_daily_counts": {
+        "Daymet": 16,
+        "airport": 3
+      },
+      "rain_mm": {
+        "Daymet": 6.2,
+        "airport": null
+      }
+    }
+  ],
+  "locations": {
+    "BEN_km": 2.44,
+    "Daymet_lat": 38.23,
+    "Daymet_lon": -121.48,
+    "airport_km": 30.7
+  },
+  "previous": {
+    "delta_flood_scenes_20261230/checks.json": "ec28282a03a5ad1b7ca72f9b73bde38a46a9859375566e0e81f7fb43f60d7c61",
+    "delta_flood_scenes_20261230/verified.json": "51102db0d1647d03be2eeede825a35861815d8770e2828e17a0bafd3e4541a3f",
+    "delta_island_pump_20261230/verified.json": "892914d3cf72370f69a0132f729badd1b3ec88d2f23da0da41acded50a591b84",
+    "hope216_rebank_20261230/checks.json": "f671e033d77eb8ed216ae36b01737b13e053a0f87210644db6ad3ac7ecd3bdb7",
+    "new_hope_events_20261230/stations.json": "bf7c36707490b9308fe2a93c8c562a5920f5077c8e03233e269bb94e6e8b148c",
+    "new_hope_history_20261230/sources.json": "e62f28eee9eff6772891774c8df14251655f431a590e12b6128149cfe80bb20f",
+    "new_hope_history_20261230/stage.json": "011a01cff5234157405e09a0ba28de319e44ffe5d40f01343e41966853842e1e"
+  },
+  "role": {
+    "BEN": "Hourly CDEC river stage in feet corrected by minus 0.75 ft then converted to metres. Remote proxy only.",
+    "Daymet": "Gridded daily precipitation in mm. No other meteorological variables in this extract.",
+    "March30": "Partial view with opposing labels in the earlier thermal study. No additional stage estimate.",
+    "Twitchell": "Independent 1994 to 1995 farm meter differences. No transfer as a local rate.",
+    "airport": "NOAA USW00023232 daily precipitation in mm. Complete through 25 April only.",
+    "images": "Two earlier dry controls and four historical stage proxies. The last image is an area check only."
+  },
+  "unobserved": [
+    "simultaneous interior and outlet water levels",
+    "1986 station operation, power or discharge",
+    "local evaporation and heat exchange",
+    "field inflow, groundwater and infiltration",
+    "historic terrain changes"
+  ]
+}
