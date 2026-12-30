@@ -1,0 +1,20 @@
+{
+  "id": "salt-pulse-veto-20261230",
+  "question": "Do independent checks within the preceding week prevent large first-day losses from shifting a salt wave?",
+  "method": [
+    "Use the previous four reporting scenarios, stations and masks with the same shifted wave and rate midpoint and unchanged continuous control. Reproduce all earlier predictions. For each prior week infer the existing wave and rate shifts on cycles one to three. Reserve cycles four to six for an independent compatibility check. Use the original time differences and matched interior against the first simulated tide. Do not fill any missing measurement across a gap.",
+    "First, veto the whole midpoint adjustment unless the earlier half of the week supports the same direction from an independent wave or rate estimate and neither provides an opposing direction. Second, test how well the combined change predicts those three earlier cycles after removing each paired mean. Require lower squared error on at least two cycles with 62 or more valid samples. Third, a high-risk alternative projects the measured residual onto the proposed midpoint correction after centering. Take the median of the three coefficients clipped to zero through one with a zero vote for an unsupported cycle or flat correction. No choice of estimator, coefficient or shift by site. Retain the original decay and floor after the guard.",
+    "Check immediate, one-hour, six-hour and inflated-reading inputs on the locked delivery comparison. Score days 1, 5 cumulative, 14 alone and full. Check individual wins and comparator margins on 21 and 15 matches. Count regressions against the continuous control and the previous midpoint. Require a better five-day and overall RMSE and MAE versus the continuous control with four improving dates, no losses over 5 percent or lost comparator or holding wins on those horizons, and no remaining day-one losses over 5 percent. Quantify how much of the previous midpoint improvement survives. Inspect coverage separately."
+  ],
+  "measured": [
+    "Shift agreement, early losses, corrected mean errors and margins against both earlier methods and QUAL by reporting scenario."
+  ],
+  "limitations": [
+    "The two parts of the historical week are not independent weather periods. Verification reuses six historical replays with reconstructed inputs."
+  ],
+  "reproduction": [
+    "Run synthetic disagreement, attenuation and incomplete coverage checks. Use distinct forecast and score processes and reproduce both sets before accepting."
+  ],
+  "registered_at": "2026-12-30T17:36:07.932472+00:00",
+  "baseline": "686fbb7e0c584f6a18905186e86dfc109c33355e"
+}
