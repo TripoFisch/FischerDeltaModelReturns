@@ -1,0 +1,21 @@
+{
+  "id": "delta-shear-transfer-20261230",
+  "question": "Does the same pressure correction help a separate set of seven flow and level stations, and where does it stand against the matched DSM2 replay and a held observation?",
+  "method": [
+    "Freeze the primary logged shear response and unchanged baseline from turner-shear-20261230 on the same seven previously open hydraulic caches. Use the three dates with existing bay_miner_seasons_20261227 station and DSM2 archives only, September 3, October 3 and November 2. Do not consult withheld salt or other gauges. Verify every original simulation and NPZ hash. Never open an external database for this comparison.",
+    "Use the existing midpoint convention for Sutter, Steamboat, Freeport, Georgiana, Delta Cross Channel and both Sacramento gauges. Require same channel identity, issue and target before reporting a descriptive same-window DSM2 replay comparison. Check the old Sturgeon control versus the current archived one, preserve any differences, inspect provenance and distinguish replays from actual issued forecasts. No causal competitor win if unequal inputs. Compare a held reading only when available at or before start. Show receipt-clock limitations.",
+    "Report all sample counts and missing cells, weekly and pooled RMSE, absolute flow errors, bias, direction, equilibrium sum at Sutter plus Steamboat plus Sacramento above the Delta Cross Channel and station-level losses over 1%. Use the common intersection of each method at each station and date. Score water levels with each date mean removed. If less than 75% quarter-hour coverage or either week absent mark thin and do not count a station success. Include sensor and latency limits. Preserve all failures.",
+    "Require both flow and stage benefits across supported sites without over 1% penalty at any station, and retain original Turner direction gate before any release. Do not alter solver defaults or operation."
+  ],
+  "measured": [
+    "Paired quarter-hour RMSE, MAE and bias, direction, counts, flow-split sum, initial observation receipt, control mismatches and exact date ranges."
+  ],
+  "limitations": [
+    "All historical windows have been used elsewhere for development. The forcing and complete-window mean sections contain hindsight. These comparisons are replay diagnostics."
+  ],
+  "reproduction": [
+    "Follow the seven-cache Turner protocol restricted to the three overlapping public historical windows, the original stage and flow sensor arrays and the three seasonbend control archives. Compare the coupled RMS and station diagnostics."
+  ],
+  "registered_at": "2026-12-30T15:52:23.487187+00:00",
+  "baseline": "5ac1acf9059bc828be53b6bb74287b06640bb172"
+}

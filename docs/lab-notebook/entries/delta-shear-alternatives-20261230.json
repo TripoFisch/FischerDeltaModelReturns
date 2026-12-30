@@ -1,0 +1,103 @@
+{
+  "id": "delta-shear-alternatives-20261230",
+  "title": "Can shear travel across branches with different depths and rough banks?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "summary": "Two alternate vertical profiles improved Turner discharge but worsened its level and left the rising-pulse error unchanged.",
+  "question": "Do a fixed velocity shape or the distance turbulence can travel during one tidal oscillation prevent the Sutter loss without giving up gains elsewhere?",
+  "method": [
+    "Use only the seven station development replays from Turner and the distinct seven mapped fork sites on the three matched dates. Reproduce the original and shear controls and their unchanged scores. Preserve all measured clocks, paired support, issue holds and DSM2 comparisons from the transfer study.",
+    "First alternative uses the fixed one-seventh power velocity profile for relative depth y between zero and one. Normalize its mean to one and use the profile variance 1/63 in place of log shape variance, with the same vertical adjustment time. This eliminates estimated roughness from the inertia shape.",
+    "Second alternative uses the oscillatory mixing distance sqrt(2K/omega), limited to local hydraulic depth. Integrate the normalized logarithmic deficit in that fraction with a uniform core above it. For wet fraction f the variance of the truncated log is 2f minus f squared. Keep the earlier friction scale and use the active thickness for diffusion time. No alternative selected from performance. No intervention at named stations.",
+    "Require a better reported Turner passage and original guards in full, a reduction of Sutter RMSE versus original, and no greater than 1% harm on any other supported site relative to original. Record other losses even on a regional gain. Verify nonnegative mass and energy tests. No operational change or claimed forecast result."
+  ],
+  "measured": [
+    "Pooled common-time RMSE, MAE, pooled and weekly support, sign conflicts on the marked rising and falling passage, relative levels, sensitivity across stations and conservation."
+  ],
+  "results": [
+    "Across 9,293 Turner discharge pairs, RMSE fell from 43.328 to 42.902 m³/s with a power law and to 42.413 with limited penetration. The original memory treatment scored 42.421 and a retrospective hold scored 55.750.",
+    "Turner stage error rose from 9.76 cm to 9.90 and 9.95 cm. Each option still missed the direction on 145 of 278 rising quarters. Sutter discharge error rose from 37.029 to 37.080 and 37.089 m³/s.",
+    "The penetration limit affected only 83 to 87 of 553 channels. The two alternatives passed the synthetic profile limits and the original response was reproduced on the northern forks."
+  ],
+  "limitations": [
+    "These are competing idealized physics for real flows that are not vertically resolved in these observations. Sections and forcing contain hindsight. No data outside open development windows."
+  ],
+  "reproduction": [
+    "Use the repeat commands in tools/validation/delta_shear_transfer_20261230/README.md. Only the original development dates are needed."
+  ],
+  "physics": "The one-seventh power law constrains the spread of velocity over depth. Limiting the depth reached by turbulence changes both the spread and its response time. Neither resolves the observed directional error.",
+  "prediction": "These historical replays contain hindsight. They cannot establish operational skill or a new competitive forecast result.",
+  "decision": "Reject both replacements. Keep the broad gains as evidence for investigating exchange at junctions without weakening the level or direction tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Recorded controls, acceptance criteria and exclusions before inspecting the new test results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Repeated all seven dates and checked both station groups before ruling out deployment."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/delta_shear_alternatives_20261230/plan.json"
+    },
+    {
+      "label": "Methods and repeat commands",
+      "path": "tools/validation/delta_shear_transfer_20261230/README.md"
+    },
+    {
+      "label": "Regression tests",
+      "path": "tools/validation/delta_shear_transfer_20261230/test_forks.py"
+    },
+    {
+      "label": "Physical profiles",
+      "path": "tools/validation/delta_shear_alternatives_20261230/profiles.py"
+    },
+    {
+      "label": "Turner and neighbors",
+      "path": "tools/validation/delta_shear_alternatives_20261230/table.txt"
+    },
+    {
+      "label": "Fork scores",
+      "path": "tools/validation/delta_shear_alternatives_20261230/pooled.json"
+    },
+    {
+      "label": "Matched forks",
+      "path": "tools/validation/delta_shear_alternatives_20261230/paired.json"
+    },
+    {
+      "label": "Development replay 08-19",
+      "path": "tools/validation/delta_shear_alternatives_20261230/08-19.json"
+    },
+    {
+      "label": "Development replay 09-03",
+      "path": "tools/validation/delta_shear_alternatives_20261230/09-03.json"
+    },
+    {
+      "label": "Development replay 09-18",
+      "path": "tools/validation/delta_shear_alternatives_20261230/09-18.json"
+    },
+    {
+      "label": "Development replay 10-03",
+      "path": "tools/validation/delta_shear_alternatives_20261230/10-03.json"
+    },
+    {
+      "label": "Development replay 10-18",
+      "path": "tools/validation/delta_shear_alternatives_20261230/10-18.json"
+    },
+    {
+      "label": "Development replay 11-02",
+      "path": "tools/validation/delta_shear_alternatives_20261230/11-02.json"
+    },
+    {
+      "label": "Development replay 11-19",
+      "path": "tools/validation/delta_shear_alternatives_20261230/11-19.json"
+    }
+  ]
+}
