@@ -1,0 +1,125 @@
+{
+  "id": "delta-pressure-crossing-20261230",
+  "title": "Is the change in pressure delayed while the main river sweeps past the cut?",
+  "question": "Is the change in pressure delayed while the main river sweeps past the cut?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Allowing pressure to respond over the time a current takes to cross the entrance helped slightly on all seven starts.",
+  "method": [
+    "Separate through currents from other arrivals and compare immediate and delayed pressure response over one channel width."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "The main river crossing pairs channels 25 and 30. Unresolved bend and mixing effects would require independent velocity profiles.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the existing physics. The improvement is much too small to address the pulse in the wrong direction."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "compare_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/compare_cut.py"
+    },
+    {
+      "label": "pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/pressure.py"
+    },
+    {
+      "label": "review_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/review_cut.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/table.txt"
+    },
+    {
+      "label": "test_pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/test_pressure.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Keep the existing physics. The improvement is much too small to address the pulse in the wrong direction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "For the original geometry the flow root mean square error went from 43.33 to 43.12 cubic metres per second for both immediate and delayed suction from passing water.",
+    "For the mapped fork the delayed response changed 40.92 to 40.78. Median absolute timing error was still 85.02 minutes and the rising flow magnitude remained 176% of measured.",
+    "The opposite pressure direction made errors larger. The crossing pressure never exceeded 1.74 millimetres of water."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

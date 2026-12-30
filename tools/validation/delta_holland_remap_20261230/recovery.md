@@ -1,0 +1,5 @@
+# Refresh only earlier suspended inputs
+
+Use the two prior input windows from the [preceding test](plan.md). Change only the period after the donor issue and through the transfer. Use the verified local archive, with the same inlet stations and relations, including both sensors for the sea. Inspect and record availability. Where support is inadequate, keep the earlier baseline for the missing inlet or interval and flag the limitation. Do not import any check records, later data past the transfer, a reserved case or outside sources. Leave the main replay identical. Evaluate both the full and 149-hour preceding trajectories. Repeat the original mass, support and error checks and compare to the unrefreshed runs. A partial recovery remains a diagnostic only.
+
+Before scoring the renewed inputs, register one additional shorter-interval control. The first concentration in the 149-hour interval comes from the three inlet values at that instant. Updating these also changes the initial condition. Retain the improved inlet series with the seed from the original 149-hour run to isolate that effect.

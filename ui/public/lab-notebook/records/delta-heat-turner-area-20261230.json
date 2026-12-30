@@ -1,0 +1,76 @@
+{
+  "id": "delta-heat-turner-area-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Can a changing wetted area explain the timing and size of the current?",
+  "question": "Could an incorrect conversion of measured velocity into discharge account for the excess modeled transport and early tide?",
+  "summary": "Changing the effective wetted section did little to resolve the October current error. Even switching among all tested ratings every quarter left substantial disagreement.",
+  "method": [
+    "Use the earlier November instrument relations without fitting new coefficients. Vary the stage dependence, stage clock and assumed section. Add measured discharge and the constant-area and speed-only alternatives.",
+    "Also let each sample take any value inside the widest rating interval. Test that favorable scenario alone and with an extra 0.03 metres per second of velocity uncertainty."
+  ],
+  "measured": [
+    "Use the original paired Turner current clocks and the same October marker split. Evaluate signs, mean absolute discharge and phase of the 745-minute tide."
+  ],
+  "results": [
+    "During the October rise, every fixed option gave 143 to 146 wrong signs in 278 quarters. The combined range still forced 90 disagreements. Even its largest possible average absolute flow was 50.34 cubic metres per second against 61.94 simulated.",
+    "All seven periods retained a timing discrepancy under the combined uncertainty test. The October lower bound was 24.6 minutes. The retreat had far fewer sign problems, with two conflicts forced by the widest range."
+  ],
+  "limitations": [
+    "An effective velocity rating need not equal surveyed area. The interval permits mutually inconsistent changes over time. The assumed velocity allowance is illustrative."
+  ],
+  "reproduction": [
+    "Run review_velocity.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "A larger cross section in deeper water changes the amount moved by a given speed. A positive area alone cannot reverse a current.",
+  "prediction": "The result identifies a remaining hydraulic or measurement-representation problem. It cannot identify which opening carries the flow.",
+  "decision": "Do not rescale the meter series. Check the tidal response by frequency and verify passage around the island with measurements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The full envelope failed to reconcile direction, timing and gross discharge on the rise."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_velocity_20261230/section.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_turner_gauge_20261230/rating.json",
+      "label": "Earlier velocity rating"
+    },
+    {
+      "label": "Rating and uncertainty calculations",
+      "path": "tools/validation/delta_turner_velocity_20261230/instruments.py"
+    },
+    {
+      "label": "Area and timing scenarios",
+      "path": "tools/validation/delta_turner_velocity_20261230/section.json"
+    },
+    {
+      "label": "Remaining phase discrepancies",
+      "path": "tools/validation/delta_turner_velocity_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_velocity_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_velocity_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_velocity_20261230/review_velocity.py"
+    }
+  ]
+}

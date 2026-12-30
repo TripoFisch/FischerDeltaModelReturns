@@ -1,0 +1,125 @@
+{
+  "id": "delta-pressure-inflow-20261230",
+  "title": "Can fast currents at the mouth of Turner Cut steer the tidal reversal?",
+  "question": "Can fast currents at the mouth of Turner Cut steer the tidal reversal?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Pressure from the main river was too small to correct the early reversal at Turner Cut.",
+  "method": [
+    "Compare full pressure recovery and suction limits using modeled inward energy on both original and surveyed geometries."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "Incoming speeds use channel-average areas from simulated volume. Local jets and transverse gradients can differ.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not change the junction pressure. Retain the two limits to check the scale of future proposals."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "compare_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/compare_cut.py"
+    },
+    {
+      "label": "pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/pressure.py"
+    },
+    {
+      "label": "review_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/review_cut.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/table.txt"
+    },
+    {
+      "label": "test_pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/test_pressure.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Do not change the junction pressure. Retain the two limits to check the scale of future proposals.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Across 9,293 paired flows, original root mean square error was 43.33 cubic metres per second. Full suction at the mouth gave 43.23 and full stagnation gave 43.46.",
+    "The largest incoming velocity head was 1.54 millimetres. Recovering the incoming head at the other end gave 43.36 and combining recovery at both ends gave 43.49.",
+    "On the volume-matched island geometry, suction changed 40.92 to 40.90. At least 145 of 278 rising quarters still had the wrong direction."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

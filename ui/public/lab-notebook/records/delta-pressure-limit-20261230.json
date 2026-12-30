@@ -1,0 +1,124 @@
+{
+  "id": "delta-pressure-limit-20261230",
+  "title": "Could even the most favorable trial pressure restore the rising pulse?",
+  "question": "Could even the most favorable trial pressure restore the rising pulse?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Even picking a favorable pressure after seeing each reading cannot explain the October rising flow.",
+  "method": [
+    "Measure how many readings still have the wrong sign across all the candidate pressure responses and bound the average error from below."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "The bound applies only to intervals spanned by the tested outputs at each quarter. It does not exclude every possible pressure field.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Look outside these entrance pressure mechanisms. Never use the observation-selected lower bounds to predict water movement."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "compare_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/compare_cut.py"
+    },
+    {
+      "label": "pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/pressure.py"
+    },
+    {
+      "label": "review_cut.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/review_cut.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/table.txt"
+    },
+    {
+      "label": "test_pressure.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/test_pressure.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Look outside these entrance pressure mechanisms. Never use the observation-selected lower bounds to predict water movement.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The interval spanning all nine responses per geometry gave a best possible pooled error of 42.37 cubic metres per second on the original geometry or 40.06 on the fork.",
+    "At least 145 of the 278 readings still have the wrong sign on either geometry. The lowest gross passage is 182% and 172% of measured respectively."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

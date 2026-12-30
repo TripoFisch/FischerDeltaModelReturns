@@ -1,0 +1,76 @@
+{
+  "id": "delta-heat-turner-thermal-peers-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Can other thermometers anticipate the next hour of warming?",
+  "question": "Does a difference between recent local and regional temperature anomalies help away from the original pair, including sites with no inflow proxy?",
+  "summary": "Comparing nearby gauges with their own recent temperatures improved the one-hour estimate at all five transfer stations. It required no modeled currents.",
+  "method": [
+    "Subtract the trailing 25-hour average at each thermometer. Relax the target toward the median departure at other gauges over half a lunar tide. Require three peers. Compare with local change, the prior day, regional change and adaptive responses.",
+    "Score after 49 hours of context at each start. Use no future measurements in the predictors and hold when information is missing. Evaluate Turner and Rough and Ready Island separately from five transfer targets."
+  ],
+  "measured": [
+    "The transfer group included Mallard Island, Rio Vista, Beldon Landing, Holland Cut and Old River at Highway 4. Old River had five supported periods and the others had seven. There were 9,195 matched hourly comparisons across these five."
+  ],
+  "results": [
+    "The fixed shared response reduced mean error from 0.10973 to 0.10602°C, a 3.38 percent reduction. It beat holding on all seven starts and at all five transfer sites. The fitted peer response scored 0.10791°C. The local-only response failed the stability checks.",
+    "At Turner and Rough and Ready Island the fixed estimate also improved all seven starts, averaging 0.11950°C against 0.12444°C holding."
+  ],
+  "limitations": [
+    "These are transfer sites on earlier development dates. The thermometer archive does not establish whether observations would have arrived before launch. Nearby records share weather and tidal cycles."
+  ],
+  "reproduction": [
+    "Run review_velocity.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "The earlier ungated contrast helped without a directional inflow. Nearby thermometers may register a common thermal forcing at different speeds.",
+  "prediction": "The one-hour transfer test passed the declared research checks. It does not demonstrate an operational gain.",
+  "decision": "Keep this as a research candidate. Test longer lead times, delayed data and exclusion of the original two stations.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The one-hour regional departure method passed the transfer test without changing production."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_velocity_20261230/peers.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_turner_velocity_20261230/returning.json",
+      "label": "Directional and undirected temperature comparisons"
+    },
+    {
+      "label": "Launch-time temperature controls",
+      "path": "tools/validation/delta_turner_velocity_20261230/peer_heat.py"
+    },
+    {
+      "label": "Station support and errors",
+      "path": "tools/validation/delta_turner_velocity_20261230/peers.json"
+    },
+    {
+      "label": "Transfer and omission checks",
+      "path": "tools/validation/delta_turner_velocity_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_velocity_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_velocity_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_velocity_20261230/review_velocity.py"
+    }
+  ]
+}

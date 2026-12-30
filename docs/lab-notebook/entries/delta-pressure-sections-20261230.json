@@ -1,0 +1,97 @@
+{
+  "id": "delta-pressure-sections-20261230",
+  "title": "Do the actual channel sections support the directions suggested by the flow errors?",
+  "question": "Do the actual channel sections support the directions suggested by the flow errors?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "All 63 section checks had water on the archived line. None of the three survey priorities supported the proposed direction across all three water levels.",
+  "method": [
+    "Measure seven fixed sections in each of the three leading reaches at three water levels without moving the lines."
+  ],
+  "measured": [
+    "Measure trace lengths and wet widths and areas across the three priority reaches."
+  ],
+  "limitations": [
+    "All levels are fixed terrain slices. The cross sections are grid samples normal to the mapped line. They do not measure drag, flow split or backwater directly.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject changes based on the sensitivity ranking alone. Concentrate on how the storage of 173 changes with stage and whether the connecting waterways are correctly represented."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/sections.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "leverage.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/leverage.json"
+    },
+    {
+      "label": "leverage.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/leverage.txt"
+    },
+    {
+      "label": "sections.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/sections.json"
+    },
+    {
+      "label": "sections.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/sections.py"
+    },
+    {
+      "label": "sections.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/sections.txt"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Reject changes based on the sensitivity ranking alone. Concentrate on how the storage of 173 changes with stage and whether the connecting waterways are correctly represented.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Channel 161 would need less resistance to help the Turner error. With roughness held fixed, terrain implied 26% to 87% more at the tested levels.",
+    "Channel 31 would need more inertia. Its trace is only 0.55% longer and the inferred inertia was 2% to 14% smaller.",
+    "The surface assigned to 173 was about 9% smaller at one metre and 4.5% smaller at 1.5 metres, then 9% larger at two metres."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

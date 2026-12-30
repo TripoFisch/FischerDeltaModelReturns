@@ -1,0 +1,133 @@
+{
+  "id": "delta-pressure-partition-20261230",
+  "title": "Does the wet footprint on either side of the island shift the time of reversal?",
+  "question": "Does the wet footprint on either side of the island shift the time of reversal?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The mapped footprint lowered Turner flow error on all seven starts. The surface area from a fixed terrain level did not reproduce the gain.",
+  "method": [
+    "Test fixed bank areas in the three landward channels and four adjoining main river channels with feedback to the network."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "A drawn shoreline is not a survey of active tidal storage. Assigning cells by nearest centerline can misallocate nearby side channels.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Prioritize the discrepancy between the mapped shoreline and connected terrain. Do not replace hydraulic area with the map footprint."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "banks-08-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-08-19.json"
+    },
+    {
+      "label": "banks-09-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-09-03.json"
+    },
+    {
+      "label": "banks-09-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-09-18.json"
+    },
+    {
+      "label": "banks-10-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-10-03.json"
+    },
+    {
+      "label": "banks-10-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-10-18.json"
+    },
+    {
+      "label": "banks-11-02.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-11-02.json"
+    },
+    {
+      "label": "banks-11-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-11-19.json"
+    },
+    {
+      "label": "banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.py"
+    },
+    {
+      "label": "banks.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.txt"
+    },
+    {
+      "label": "footprints.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/footprints.json"
+    },
+    {
+      "label": "footprints.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/footprints.py"
+    },
+    {
+      "label": "review_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/review_banks.py"
+    },
+    {
+      "label": "solve_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/solve_banks.py"
+    },
+    {
+      "label": "test_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/test_banks.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Prioritize the discrepancy between the mapped shoreline and connected terrain. Do not replace hydraulic area with the map footprint.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The original root mean square flow error of 43.33 cubic metres per second dropped to 41.58 and 41.54 at the two map distances. Using terrain at mean stage gave 43.34 at both distances.",
+    "With the island fork, the corresponding map errors were 39.33 and 39.30, about 9% below the original. Timing still missed by 82.61 minutes at the wider distance, with 144 of 278 directions wrong on the rise.",
+    "Peak pressure change across all storage cases was under 7 millimetres. Both unchanged geometries reproduced the previous comparisons."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

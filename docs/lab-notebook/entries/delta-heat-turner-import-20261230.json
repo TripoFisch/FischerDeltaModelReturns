@@ -1,0 +1,76 @@
+{
+  "id": "delta-heat-turner-import-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Do observed currents bring the expected river temperature changes?",
+  "question": "Do inflowing currents at Turner precede a change toward the measured temperature at Rough and Ready Island?",
+  "summary": "Replacing some Turner water with the simultaneous river temperature was worse than holding the local reading in every period.",
+  "method": [
+    "Use the reported and modeled Turner discharge separately. When water enters from the river, estimate replacement over one hour from that discharge and channel volume. Compare the predicted temperature change with the next observed value.",
+    "Check the sign association away from small velocities, retaining only agreeing velocity and discharge signs in that subset. Subtract warming at Holland Cut as a separate retrospective comparison."
+  ],
+  "measured": [
+    "Use nonoverlapping hourly starts in each of seven open histories with identical valid Turner and Rough and Ready Island readings. Keep overlapping quarter-hour comparisons separate."
+  ],
+  "results": [
+    "Mean one-hour root mean square error was 0.28934°C using measured discharge, 0.35365°C using modeled discharge and 0.10469°C holding. Neither replacement estimate beat holding on any start.",
+    "In the October rise there were 69 nonoverlapping verified hours. The corresponding errors were 0.121, 0.225 and 0.061°C."
+  ],
+  "limitations": [
+    "Rough and Ready Island is a main river proxy. Neither its temperature nor the modeled channel volume establishes the heat entering at the mouth. These are historical comparisons."
+  ],
+  "reproduction": [
+    "Run review_velocity.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "The Turner branch points toward its junction with the San Joaquin. Negative discharge could bring main-river water into the cut. Rough and Ready Island is a river proxy, not a thermometer at the junction.",
+  "prediction": "Holding was better under the tested conditions.",
+  "decision": "Reject direct thermal replacement. Test whether returning parcels or departures from recent local temperatures are more informative.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Direct thermal replacement failed even when supplied with the reported current."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_velocity_20261230/temperature.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_turner_gauge_20261230/thermal.json",
+      "label": "Earlier conditional temperature errors"
+    },
+    {
+      "label": "One-hour heat controls",
+      "path": "tools/validation/delta_turner_velocity_20261230/river_heat.py"
+    },
+    {
+      "label": "Matched changes and support",
+      "path": "tools/validation/delta_turner_velocity_20261230/temperature.json"
+    },
+    {
+      "label": "Comparison with holding",
+      "path": "tools/validation/delta_turner_velocity_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_velocity_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_velocity_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_velocity_20261230/review_velocity.py"
+    }
+  ]
+}

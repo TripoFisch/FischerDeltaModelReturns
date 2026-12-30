@@ -1,0 +1,133 @@
+{
+  "id": "delta-pressure-banks-20261230",
+  "title": "Can the daily expansion of the wet banks change which way Turner Cut flows?",
+  "question": "Can the daily expansion of the wet banks change which way Turner Cut flows?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Adding flooded area on the river and on the inland branch had opposite effects. Changing both erased the apparent gain.",
+  "method": [
+    "Allocate connected terrain cells only once. Integrate their storage contribution through each flood and ebb before solving for the new current."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "Connected terrain follows stage reversibly. This approximation cannot represent an impounded area or independently operated opening.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not select only the four reaches that helped. Seek independent evidence on which banks store moving water."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_pressure_20261230/README.md"
+    },
+    {
+      "label": "banks-08-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-08-19.json"
+    },
+    {
+      "label": "banks-09-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-09-03.json"
+    },
+    {
+      "label": "banks-09-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-09-18.json"
+    },
+    {
+      "label": "banks-10-03.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-10-03.json"
+    },
+    {
+      "label": "banks-10-18.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-10-18.json"
+    },
+    {
+      "label": "banks-11-02.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-11-02.json"
+    },
+    {
+      "label": "banks-11-19.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks-11-19.json"
+    },
+    {
+      "label": "banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.py"
+    },
+    {
+      "label": "banks.txt",
+      "path": "tools/validation/delta_turner_pressure_20261230/banks.txt"
+    },
+    {
+      "label": "footprints.json",
+      "path": "tools/validation/delta_turner_pressure_20261230/footprints.json"
+    },
+    {
+      "label": "footprints.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/footprints.py"
+    },
+    {
+      "label": "review_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/review_banks.py"
+    },
+    {
+      "label": "solve_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/solve_banks.py"
+    },
+    {
+      "label": "test_banks.py",
+      "path": "tools/validation/delta_turner_pressure_20261230/test_banks.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_transient_20261230/run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Do not select only the four reaches that helped. Seek independent evidence on which banks store moving water.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "At the 300 metre limit, changing landward storage alone raised root mean square error from 43.33 to 43.96 cubic metres per second. Changing the four river reaches alone lowered it to 42.75. Changing all seven gave 43.37.",
+    "The island fork showed the same contrast, from 40.92 to 41.51 inland, 40.38 on the river and 40.96 together. The 600 metre results were within 0.01 of those errors.",
+    "The peak free junction imbalance across the tests was below 5.1e-14 cubic metres per second. No storage case resolved the early rising current."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the network response using the seven verified development histories."
+  ]
+}

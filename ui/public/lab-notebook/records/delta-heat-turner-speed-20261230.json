@@ -1,0 +1,76 @@
+{
+  "id": "delta-heat-turner-speed-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Can velocity uncertainty explain the direction error at Turner Cut?",
+  "question": "How large would errors in the measured current need to be to reconcile the measured direction and tidal timing with the model?",
+  "summary": "Turner velocity disagreed with the modeled direction during most of the simulated October pulse rise. The timing discrepancy survived large changes in assumed reading error.",
+  "method": [
+    "Match unflagged velocity and discharge quarters from the seven earlier histories. Compare the nominal sign, inferred rounding and separate errors of 0.01, 0.03 and 0.05 metres per second.",
+    "Bound how far the measured twice-daily tidal phase could move even if each reading changed in the most favorable direction. Separately test one common offset."
+  ],
+  "measured": [
+    "All starts reported velocity on increments of 0.01 feet per second. In October, 278 velocity and discharge pairs occurred while the modeled Vernalis signal rose above one percent."
+  ],
+  "results": [
+    "Velocity was opposite the model on 150 of 278 quarters. Half a reporting step could reduce this only to 147. Independent changes of up to 0.03 metres per second left 102 conflicts, compared with 123 for a single zero offset. Even 0.05 left 51.",
+    "Reaching 90 percent sign agreement would need at least 0.067 metres per second of error allowance. The October velocity tide lagged the modeled discharge by 81.6 minutes. A 0.03 allowance still left at least 32.6 minutes."
+  ],
+  "limitations": [
+    "These are stress tests. No manufacturer uncertainty or independent calibration was available. A point velocity need not represent mean channel speed."
+  ],
+  "reproduction": [
+    "Run review_velocity.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "A nearly still current can reverse sign under small measurement errors. A constant offset does not alter the phase of a demeaned tidal component.",
+  "prediction": "This checks a measured direction discrepancy, not a forecast.",
+  "decision": "Retain the velocity evidence with its limitations and test changing effective area before attributing the discrepancy to a faulty instrument.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Velocity error alone failed to account for the simulated direction during the October rise."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_velocity_20261230/velocity.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_turner_gauge_20261230/clock.json",
+      "label": "Earlier meter checks"
+    },
+    {
+      "label": "Direction and harmonic limits",
+      "path": "tools/validation/delta_turner_velocity_20261230/instruments.py"
+    },
+    {
+      "label": "Reported resolution and sensitivity by start",
+      "path": "tools/validation/delta_turner_velocity_20261230/velocity.json"
+    },
+    {
+      "label": "Audited velocity bounds",
+      "path": "tools/validation/delta_turner_velocity_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_velocity_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_velocity_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_velocity_20261230/review_velocity.py"
+    }
+  ]
+}
