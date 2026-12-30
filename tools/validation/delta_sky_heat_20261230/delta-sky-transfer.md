@@ -1,0 +1,9 @@
+# September 18 transfer test for the local humidity and cloud cycle
+
+Register before obtaining the seventh weather driver or running the new weather calculation. The observation scores for the missing-weather baseline and thermometer adjustment on September 18 are already known. This is a new test of the frozen weather method on a previously examined water period. It is not an independent validation of all model choices.
+
+Use the open September 18 heat case, outcome matched on the common support with one verified GFS cycle obtained by the same protocol as the other six starts. Reject a later issue, unverified availability, wrong units, change in site set, altered warm-up, missing water cache hash or missing forecast data. Use only the exact hydrologic reconstruction as before. Never pull unverified weather after issue. Keep measured air only through issue and evaluate temperatures only after generating the simulated water arrays.
+
+Primary is L from delta-sky-local. Compare the fallback, full forecast river exchange A, mixed exchange C and L. Secondary attribution controls replace only cloud cover (cloud) or only dew point (humidity) in C with the previous local weekly cycle. Use the L bound on dew point for the humidity arm. Do not select an alternative as the new primary.
+
+Use the same station and start weighting, exact timestamps, paired holding and lead groups as the earlier weather study. Primary must beat fallback and C overall at this start with no site or lead group worsening more than five percent against either. For a consistent advantage over holding also require lower mean matched error at this date and after each single-date omission across all seven starts. Require heat balance residuals under 1e-7 and exact control reproduction. No production change. Retain all failures even if the pooled average still looks good.

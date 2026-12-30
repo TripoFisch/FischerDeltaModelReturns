@@ -1,0 +1,78 @@
+{
+  "id": "new-hope-event-mask-20261230",
+  "title": "Is the apparent recession sensitive to the water classifier?",
+  "question": "Do independent QA_PIXEL and LEDAPS water labels from the same instrument agree on the amount and location of water?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Two water classifiers agreed closely on the main flooded area. The extra cloud filter left too little coverage for the second interpolation test.",
+  "method": [
+    "Use the separate SR_CLOUD_QA bit 5 water flag for 21 March, 6 April, 22 April and 24 May 1986. Keep the same cells, thresholds, sensor and dates. Exclude fill, shadow, snow, adjacent cloud and cloud in either mask. Report visibility before scoring. Keep QA_PIXEL and alternate counts on matched pixel support. Retain any disagreement. These are two algorithms on the same sensor."
+  ],
+  "measured": [
+    "Repeat the volume interpolation on matched labels where support allows. Test middle-date performance relative to no change and a linear water level. Compare complete-cell rates with the earlier sensitivity tests. Report water label overlap and cell support. Zero water in either product is a valid outcome."
+  ],
+  "results": [
+    "On 21 March all 3,024 cells were supported. The primary and LEDAPS methods flagged 2,422 and 2,399 wet cells with 2,395 in common. On 22 April they flagged 613 and 588 with 581 in common.",
+    "On 6 April only 2,643 cells passed both filters, about 87.4 percent. This fell short of the 90 percent rule. No separate three-date performance result or rate was calculated.",
+    "On 24 May, 2,868 cells passed both filters and four were marked wet by both methods."
+  ],
+  "limitations": [
+    "Both classifications use the same underlying Landsat sensor. Their agreement does not provide a second independent depth observation.",
+    "The analysis used the published 2.1.4 cell centres. Its constant longitude scale differs from the terrain builder's face coordinates. No protected observations were opened."
+  ],
+  "physics": "Additional cloud and shadow flags remove some apparently clear pixels. The shared broad decline survives the classification change.",
+  "prediction": "Historical diagnostic only. No prospective skill comparison or public score change.",
+  "decision": "Withhold the second three-date test. Preserve both classification counts and the coverage failure.",
+  "physics_verdict": "withheld",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Run fetch.py with the mask argument then mask.py. The empty comparison object records the coverage failure.",
+    "The replay guide lists source URLs and commands. The verification receipt covers twelve reproduced result files from the private cache."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registration before analysis. No model decision."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the local historical checks on 30 December 2026. No production change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Question and controls",
+      "path": "tools/validation/new_hope_events_20261230/mask.md"
+    },
+    {
+      "label": "mask.py",
+      "path": "tools/validation/new_hope_events_20261230/mask.py"
+    },
+    {
+      "label": "mask.json",
+      "path": "tools/validation/new_hope_events_20261230/mask.json"
+    },
+    {
+      "label": "fetch.py",
+      "path": "tools/validation/new_hope_events_20261230/fetch.py"
+    },
+    {
+      "label": "imagery.json",
+      "path": "tools/validation/new_hope_events_20261230/imagery.json"
+    },
+    {
+      "label": "Evidence, assumptions and replay instructions",
+      "path": "tools/validation/new_hope_events_20261230/README.md"
+    },
+    {
+      "label": "Offline reproduction check",
+      "path": "tools/validation/new_hope_events_20261230/verify.py"
+    },
+    {
+      "label": "Verified hashes and runtime",
+      "path": "tools/validation/new_hope_events_20261230/verification.json"
+    }
+  ]
+}

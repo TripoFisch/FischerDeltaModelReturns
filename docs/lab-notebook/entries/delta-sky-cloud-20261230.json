@@ -1,0 +1,77 @@
+{
+  "id": "delta-sky-cloud-20261230",
+  "title": "Why does the single-run cloud cover differ from a six-hour NOAA mean?",
+  "question": "Is the processed point cloud forecast consistent with de-averaging the original GFS accumulation intervals?",
+  "phase": "Weather and runoff",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The point cloud forecasts match the last part of each averaging interval in two checks.",
+  "method": [
+    "Use the same two already-studied raw component tests, August 19 cycle 00 hour 18 and November 19 cycle 06 hour 342. Check the immediately preceding available within-block NOAA mean on the identical Gaussian cell. Difference the interval totals algebraically and compare with the point forecast, then compare the full six-hour point block with the original archive mean. Early raw steps are hourly and late raw steps three-hourly."
+  ],
+  "measured": [
+    "Record source timing, units, native interval length, weighted means, ending support and residual percentages. Verify each raw temperature and cloud metadata independently. A forecast in percent must be scaled to a zero-to-one fraction before use by Sturgeon."
+  ],
+  "results": [
+    "At hour 18 on the August run, the six-hour NOAA mean was 52.4 percent. Reconstructing just the last hour gave 5.4 percent against a forecast value of 5 percent.",
+    "At hour 342 on the last November run, the mean was 57.4 percent. The last three hours gave 85.1 percent against 85 percent. The six-hour means of the point series matched NOAA within 0.1 percentage points on both checks."
+  ],
+  "limitations": [
+    "Two sampled intervals cannot validate the entire cloud series. Ground sky observations also differ in measurement height and support.",
+    "This diagnostic uses only the six opened issues. No protected observations were opened."
+  ],
+  "physics": "A changing sky can produce different six-hour and final-interval cloud fractions. Averaging periods matter for solar heating.",
+  "prediction": "Historical weather experiment only. No issued Sturgeon water forecast comparison or score change.",
+  "decision": "Treat cloud as an interval ending at the forecast time for these diagnostics. Keep its units as a fraction in the driver.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Run cloud.py after components.py. Check the preceding and ending means against the complete point block.",
+    "The replay guide lists source URLs and commands. The verification receipt covers ten reproduced result files from the private cache."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registration before analysis. No model decision."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the local historical checks on 30 December 2026. No production change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Question and controls",
+      "path": "tools/validation/delta_sky_runs_20261230/cloud.md"
+    },
+    {
+      "label": "cloud.py",
+      "path": "tools/validation/delta_sky_runs_20261230/cloud.py"
+    },
+    {
+      "label": "cloud.json",
+      "path": "tools/validation/delta_sky_runs_20261230/cloud.json"
+    },
+    {
+      "label": "components.py",
+      "path": "tools/validation/delta_sky_runs_20261230/components.py"
+    },
+    {
+      "label": "components.json",
+      "path": "tools/validation/delta_sky_runs_20261230/components.json"
+    },
+    {
+      "label": "Evidence, assumptions and replay instructions",
+      "path": "tools/validation/delta_sky_runs_20261230/README.md"
+    },
+    {
+      "label": "Offline reproduction check",
+      "path": "tools/validation/delta_sky_runs_20261230/verify.py"
+    },
+    {
+      "label": "Verified hashes and runtime",
+      "path": "tools/validation/delta_sky_runs_20261230/verified.json"
+    }
+  ]
+}

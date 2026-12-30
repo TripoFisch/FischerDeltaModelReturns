@@ -1,0 +1,84 @@
+{
+  "incident": 138,
+  "location": [
+    -121.42178409350697,
+    38.23858011965803
+  ],
+  "district": 348,
+  "station": [
+    -121.440086,
+    38.255138
+  ],
+  "historical_peak_ft": 18.32,
+  "offset_ft": -0.75,
+  "sources": {
+    "cdec.source": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BEN",
+      "sha256": "a83cb7a0c345bc3dbe1a6b14aaf8ffa32f83493c21328c20252e1b0d1d32a9f6"
+    },
+    "cnrfc.source": {
+      "url": "https://www.cnrfc.noaa.gov/mobile/riverImage.php?id=THTC1&type=Obs",
+      "sha256": "9b4871b16936d22095fc8cca71c8c66cd5090427e50ee987b66a1596fad77b7e"
+    },
+    "breaks.json": {
+      "url": "https://utility.arcgis.com/usrsvcs/servers/2789eded174c4a89a381b97cd6c3b57e/rest/services/InlandWaters/i12_Levee_Breaks_Historic/MapServer/0/query?geometry=-121.505%2C38.19%2C-121.39%2C38.27&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=%2A&f=geojson",
+      "sha256": "cf746525724468ab1b3c909c7077528508ded4395169457448499a4384ebba79"
+    },
+    "D.source": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=BEN&SensorNums=1&dur_code=D&Start=1986-02-10&End=1986-05-31",
+      "sha256": "d4fd498a278e0169fb2c8c3d18f5b5dec3e73421d9def503edf4dc1b8b12e149"
+    },
+    "E.source": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=BEN&SensorNums=1&dur_code=E&Start=1986-02-10&End=1986-05-31",
+      "sha256": "d4fd498a278e0169fb2c8c3d18f5b5dec3e73421d9def503edf4dc1b8b12e149"
+    },
+    "H.source": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=BEN&SensorNums=1&dur_code=H&Start=1986-02-10&End=1986-05-31",
+      "sha256": "75f98881f3b4c5fc50c7426435bf10d7d08fda934ef39406a1abecb423534c05"
+    }
+  },
+  "missing": 259,
+  "rows": {
+    "D": 0,
+    "E": 0,
+    "H": 2640
+  },
+  "invalid": 0,
+  "valid": 2381,
+  "hourly_peak": [
+    "1986-02-18T15:00:00",
+    18.31
+  ],
+  "days": {
+    "1986-02-18": {
+      "good": 24,
+      "low_ft": 15.54,
+      "high_ft": 18.31
+    },
+    "1986-02-20": {
+      "good": 22,
+      "low_ft": 14.61,
+      "high_ft": 16.07
+    },
+    "1986-03-14": {
+      "good": 24,
+      "low_ft": 9.93,
+      "high_ft": 10.33
+    },
+    "1986-03-21": {
+      "good": 24,
+      "low_ft": 8.67,
+      "high_ft": 8.85
+    },
+    "1986-04-22": {
+      "good": 24,
+      "low_ft": 3.9,
+      "high_ft": 4.92
+    },
+    "1986-05-24": {
+      "good": 24,
+      "low_ft": 2.59,
+      "high_ft": 4.54
+    }
+  }
+}

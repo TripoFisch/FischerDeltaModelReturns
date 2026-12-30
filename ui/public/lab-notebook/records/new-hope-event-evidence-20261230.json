@@ -1,0 +1,74 @@
+{
+  "id": "new-hope-event-evidence-20261230",
+  "title": "What flooded at New Hope, and when?",
+  "question": "Can we find an independently recorded flood or high-water episode at New Hope Tract in the eastern Delta with coordinates, dates, stages and an observable footprint?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "New Hope flooded after structural levee failure in February 1986. The nearby river gauge had already peaked two days earlier.",
+  "method": [
+    "Use the existing 3DEP grid and levee links as the control. Search district, state and federal records for the latest documented levee breach or inundation specific to New Hope Tract, San Joaquin County. Keep other tracts, broad regional warnings and station labels distinct. If the most recent event lacks independent stage or image support, test the most recent unreserved high-water episode with both a nearby gauge and satellite imagery. Restrict event search to water year 2024 or earlier and exclude any protected dates."
+  ],
+  "measured": [
+    "Record event, sources, dates, station locations, vertical references and information gaps before attributing water to any mechanism. Do not combine unmatched floods, datum-unknown stage or adjacent tracts into an accuracy score."
+  ],
+  "results": [
+    "California water officials describe a left-bank failure near Thornton on 20 February and water crossing a railway embankment after temporary containment. The DWR inventory identifies a landside slip in district 348, incident 138. A nearby 2017 report does not establish a repeat inside the same levees.",
+    "At Benson Ferry the 18 February peak was 18.31 feet in hourly data and 18.32 in the NOAA record. The station correction gives 5.355 m NAVD88 for the NOAA peak. The observed range on 20 February was 4.225 to 4.670 m. Two hours were missing that day.",
+    "The hourly request returned 2,381 usable readings and 259 missing values among 2,640 rows. Separate event and daily requests returned no rows."
+  ],
+  "limitations": [
+    "The incident has an approximate position. No measured breach section, opening history or coincident local water level was established.",
+    "The later grid comparisons freeze the published 2.1.4 centre convention. No protected observation period was opened."
+  ],
+  "physics": "A structural failure can admit water below the height of an intact levee. The station provides a nearby river reference only.",
+  "prediction": "Historical diagnostic only. No prospective skill comparison or public score change.",
+  "decision": "Use 1986 as a historical mechanism check. Keep a damaged bank distinct from ordinary overtopping.",
+  "physics_verdict": "diagnostic",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Run stations.py and check the incident, station correction and documentary chronology against the sources in the replay guide.",
+    "The replay guide lists source URLs and commands. The verification receipt covers twelve reproduced result files from the private cache."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registration before analysis. No model decision."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The initial plan was held in a private notebook mirror during the previous local checkpoint, then imported before evaluating the grid and water labels."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the local historical checks on 30 December 2026. No production change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Question and controls",
+      "path": "tools/validation/new_hope_events_20261230/evidence.md"
+    },
+    {
+      "label": "stations.py",
+      "path": "tools/validation/new_hope_events_20261230/stations.py"
+    },
+    {
+      "label": "stations.json",
+      "path": "tools/validation/new_hope_events_20261230/stations.json"
+    },
+    {
+      "label": "Evidence, assumptions and replay instructions",
+      "path": "tools/validation/new_hope_events_20261230/README.md"
+    },
+    {
+      "label": "Offline reproduction check",
+      "path": "tools/validation/new_hope_events_20261230/verify.py"
+    },
+    {
+      "label": "Verified hashes and runtime",
+      "path": "tools/validation/new_hope_events_20261230/verification.json"
+    }
+  ]
+}

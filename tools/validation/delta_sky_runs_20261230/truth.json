@@ -1,0 +1,2163 @@
+{
+  "driver": "2aecc43aea52d6753fcbc3decbb2100d191c9ade72e2c618eed9986b070460cb",
+  "config": "93f18a0a1327ea4378fd92f538e9a6bb9d22151770b29d91e80d43ac876caf3a",
+  "unit": {
+    "air_temperature": "degC",
+    "dew_point": "degC",
+    "wind_speed": "m/s",
+    "cloud_cover": "1"
+  },
+  "stations": [
+    {
+      "ghcnh": "USW00023232",
+      "nws": "KSAC",
+      "name": "Sacramento Executive Airport"
+    },
+    {
+      "ghcnh": "USW00023237",
+      "nws": "KSCK",
+      "name": "Stockton Metropolitan Airport"
+    },
+    {
+      "ghcnh": "USW00023202",
+      "nws": "KSUU",
+      "name": "Travis Air Force Base"
+    },
+    {
+      "ndbc": "SFXC1",
+      "name": "Rush Ranch (SF Bay NERR)"
+    }
+  ],
+  "by_run": {
+    "08-19": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 2.508333333333333,
+            "mae": 2.541666666666666,
+            "rmse": 3.051911969023134,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 3.6875
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 1.8083333333333336,
+            "mae": 2.286111111111112,
+            "rmse": 2.6890897537463685,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.8166666666666664
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.18541666666666545,
+            "mae": 1.4812499999999997,
+            "rmse": 1.9741471435646436,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 3.062499999999999
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -1.2535714285714283,
+            "mae": 3.4464285714285716,
+            "rmse": 3.854841318044309,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.514285714285714
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.14553571428571424,
+            "mae": 2.7877976190476192,
+            "rmse": 3.296481559876101,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 2.8249999999999997
+          }
+        },
+        "observations_sha256": "5b4a45651edde70cdbace0bb895c8a21b97eb15cf2114a37c988f9687ebf7905",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.3196428571428574,
+            "mae": 3.066071428571429,
+            "rmse": 3.647920151068473
+          },
+          "KSCK": {
+            "n": 55,
+            "bias": -1.1818181818181812,
+            "mae": 2.5927272727272728,
+            "rmse": 3.3274614948936674
+          },
+          "KSUU": {
+            "n": 56,
+            "bias": 1.2892857142857144,
+            "mae": 3.2214285714285715,
+            "rmse": 3.725203733642344
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -4.2875000000000005,
+            "mae": 4.2875000000000005,
+            "rmse": 4.693331557764815,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.4375
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -4.347222222222222,
+            "mae": 4.347222222222222,
+            "rmse": 4.694884923450674,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.9250000000000003
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -3.664583333333333,
+            "mae": 3.664583333333333,
+            "rmse": 4.040545377104982,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 1.8000000000000003
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -2.5892857142857144,
+            "mae": 2.5892857142857144,
+            "rmse": 3.0570176876912476,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 1.942857142857143
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -3.362202380952381,
+            "mae": 3.362202380952381,
+            "rmse": 3.856812798194574,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 2.2035714285714287
+          }
+        },
+        "observations_sha256": "728443c4f6ce33aa35480ed56709ea62602935dfc60e12dae2da06b9c3aea93f",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -3.1160714285714284,
+            "mae": 3.1732142857142853,
+            "rmse": 3.648213848681884
+          },
+          "KSCK": {
+            "n": 55,
+            "bias": -3.767272727272727,
+            "mae": 3.785454545454545,
+            "rmse": 4.558548413296018
+          },
+          "KSUU": {
+            "n": 56,
+            "bias": -3.232142857142857,
+            "mae": 3.264285714285714,
+            "rmse": 3.9229180101406294
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.8449999999999999,
+            "mae": 1.5749999999999997,
+            "rmse": 1.7653178813523138,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 5.775
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.38999999999999985,
+            "mae": 1.5116666666666667,
+            "rmse": 2.144870711807677,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 5.3500000000000005
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.21000000000000002,
+            "mae": 1.2675,
+            "rmse": 1.6025552512576078,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 6.0625
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -0.39857142857142874,
+            "mae": 1.635952380952381,
+            "rmse": 2.0400441560736273,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 4.896428571428571
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -0.20642857142857154,
+            "mae": 1.5479761904761904,
+            "rmse": 1.9694620972186676,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 5.285714285714286
+          }
+        },
+        "observations_sha256": "322e32969a97569c312dece7cb886b4ccfb9f06e023df6fec14a88c2c11a13f6",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 1.6123214285714285,
+            "mae": 1.96625,
+            "rmse": 2.3797805270954835
+          },
+          "KSCK": {
+            "n": 55,
+            "bias": 1.1558181818181819,
+            "mae": 1.7812727272727273,
+            "rmse": 2.2155545170863697
+          },
+          "KSUU": {
+            "n": 56,
+            "bias": -3.3501785714285717,
+            "mae": 3.8591071428571433,
+            "rmse": 4.57092890684471
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 0.55375,
+            "mae": 0.55375,
+            "rmse": 0.719973957862366,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.0
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.2594444444444444,
+            "mae": 0.2872222222222222,
+            "rmse": 0.50413108230712,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.041666666666666664
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.48625,
+            "mae": 0.48625,
+            "rmse": 0.6272658925846359,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 0.0
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.09279761904761905,
+            "mae": 0.25648809523809524,
+            "rmse": 0.42116182370441857,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.22767857142857142
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.2505654761904762,
+            "mae": 0.33836309523809527,
+            "rmse": 0.5228859078413259,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 0.12276785714285714
+          }
+        },
+        "observations_sha256": "626441559e81e3bddcb87f0b16aa735bc2954d05e39975dcede8c57c687c692a",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.2855357142857143,
+            "mae": 0.3123214285714285,
+            "rmse": 0.5170296344090374
+          },
+          "KSCK": {
+            "n": 55,
+            "bias": 0.26645454545454544,
+            "mae": 0.303,
+            "rmse": 0.5187208918448953
+          },
+          "KSUU": {
+            "n": 56,
+            "bias": 0.19178571428571428,
+            "mae": 0.39714285714285713,
+            "rmse": 0.5834954706642669
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "09-03": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.05416666666666692,
+            "mae": 1.137499999999999,
+            "rmse": 1.3096331123214957,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.4125000000000005
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -0.9402777777777777,
+            "mae": 1.2486111111111107,
+            "rmse": 1.507918911760325,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.129166666666667
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -8.910416666666666,
+            "mae": 8.910416666666666,
+            "rmse": 10.092951679816519,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 2.8000000000000007
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -0.6940476190476179,
+            "mae": 4.2559523809523805,
+            "rmse": 5.358337961932386,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.682142857142857
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -1.829166666666666,
+            "mae": 3.83095238095238,
+            "rmse": 5.444325901689714,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 2.541964285714286
+          }
+        },
+        "observations_sha256": "8dc10f8a8a49c250b03144f7e9cbde3141f6df8556c9ec437b90953ec4f67f7c",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -1.4062499999999998,
+            "mae": 3.940178571428571,
+            "rmse": 5.3590252645153935
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": -2.6892857142857136,
+            "mae": 4.314285714285714,
+            "rmse": 5.869564354727335
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": -1.165454545454545,
+            "mae": 3.6236363636363635,
+            "rmse": 5.262578006331808
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -3.0875,
+            "mae": 3.0875,
+            "rmse": 3.510955077404944,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 1.6499999999999995
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -2.9222222222222225,
+            "mae": 2.9222222222222225,
+            "rmse": 3.1119542508300566,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.258333333333333
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.6937500000000003,
+            "mae": 1.6437499999999998,
+            "rmse": 1.9635657049810626,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 4.8
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -2.825,
+            "mae": 3.38452380952381,
+            "rmse": 5.679533711019169,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.632142857142857
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -2.3806547619047618,
+            "mae": 2.9943452380952382,
+            "rmse": 4.529406234081167,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 2.721428571428571
+          }
+        },
+        "observations_sha256": "834819f57662c6b050c466a33f89f796aacbed7e2eaa5c6178b26c8ec8275df1",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -2.482142857142857,
+            "mae": 2.9857142857142853,
+            "rmse": 4.558351832468774
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": -2.9642857142857144,
+            "mae": 3.7178571428571425,
+            "rmse": 5.026927491022722
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": -1.758181818181818,
+            "mae": 3.172727272727273,
+            "rmse": 4.689427179595315
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 0.43083333333333307,
+            "mae": 0.9958333333333332,
+            "rmse": 1.2372247168562385,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.8499999999999996
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.17972222222222203,
+            "mae": 1.4880555555555555,
+            "rmse": 1.7148526013755363,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 3.6333333333333333
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 1.23375,
+            "mae": 1.8154166666666667,
+            "rmse": 2.5100323703091956,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 1.525
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -1.359047619047619,
+            "mae": 1.9735714285714285,
+            "rmse": 2.544451323897264,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 5.2125
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -0.4032142857142858,
+            "mae": 1.7072619047619049,
+            "rmse": 2.232931467042358,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 4.009821428571429
+          }
+        },
+        "observations_sha256": "947224aeb0b7eb8b29d7342e71229f532afd3c6d20a0412275a029e082446222",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.8271428571428571,
+            "mae": 1.7100000000000002,
+            "rmse": 2.359810827769282
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 0.18785714285714286,
+            "mae": 1.5035714285714286,
+            "rmse": 2.152720869703535
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": -2.2701818181818183,
+            "mae": 3.2134545454545456,
+            "rmse": 4.088810006924664
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.42322916666666666,
+            "mae": 0.42322916666666666,
+            "rmse": 0.5467207322095786,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.5390625
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.07111111111111111,
+            "mae": 0.0988888888888889,
+            "rmse": 0.2927139926301465,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.041666666666666664
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.495,
+            "mae": 0.495,
+            "rmse": 0.6919718202354775,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 0.0
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.07967261904761905,
+            "mae": 0.13032738095238097,
+            "rmse": 0.2889686865141521,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.078125
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.06532738095238096,
+            "mae": 0.2175297619047619,
+            "rmse": 0.4137823681771442,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.982142857142857,
+            "average_station_range": 0.125
+          }
+        },
+        "observations_sha256": "adaa18b637978b8b2a46fcc5a5f82473dbb2d091c06658ad4982eb4761e69d48",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.051562500000000004,
+            "mae": 0.23200892857142857,
+            "rmse": 0.44323649866634407
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 0.09732142857142857,
+            "mae": 0.2044642857142857,
+            "rmse": 0.41792215611454314
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": 0.04704545454545454,
+            "mae": 0.23913636363636365,
+            "rmse": 0.4565394785279204
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "10-03": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 3.0916666666666655,
+            "mae": 3.0916666666666655,
+            "rmse": 3.406692759195574,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 1.525
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 3.405555555555555,
+            "mae": 3.405555555555555,
+            "rmse": 3.723747614473394,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.1166666666666654
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 2.566666666666667,
+            "mae": 2.7083333333333344,
+            "rmse": 3.239084232721754,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 3.2
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 5.301726190476191,
+            "mae": 5.439821428571428,
+            "rmse": 6.036720249361206,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.642857142857143,
+            "average_station_range": 2.6402380952380953
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 4.188958333333333,
+            "mae": 4.278244047619048,
+            "rmse": 4.9344798026356385,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.3035714285714284,
+            "average_station_range": 2.4486904761904755
+          }
+        },
+        "observations_sha256": "c623d664ce61b7e1c75c47058261c022313f68a0d15cad11ff8aeb6d8998a586",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 4.521428571428571,
+            "mae": 4.628571428571428,
+            "rmse": 5.2855936279664935
+          },
+          "KSCK": {
+            "n": 52,
+            "bias": 3.621153846153846,
+            "mae": 3.9326923076923075,
+            "rmse": 4.622499323958848
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": 4.449090909090909,
+            "mae": 4.623636363636364,
+            "rmse": 5.371219600798314
+          },
+          "SFXC1": {
+            "n": 22,
+            "bias": 5.989393939393938,
+            "mae": 5.989393939393938,
+            "rmse": 6.500383360878328
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -6.0875,
+            "mae": 6.0875,
+            "rmse": 6.258671761821531,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 4.0125
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -5.983333333333333,
+            "mae": 5.983333333333333,
+            "rmse": 6.126037327125369,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 3.0500000000000007
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -5.004166666666666,
+            "mae": 5.004166666666666,
+            "rmse": 5.589660593949829,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 2.8625000000000003
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.5648214285714284,
+            "mae": 2.7344642857142856,
+            "rmse": 3.0598819713465137,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.642857142857143,
+            "average_station_range": 4.57404761904762
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -2.5842559523809525,
+            "mae": 4.23389880952381,
+            "rmse": 4.77310694939856,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.3035714285714284,
+            "average_station_range": 3.9227380952380955
+          }
+        },
+        "observations_sha256": "177141e8c1375c4e5bb618de1a9823d3d9bf98fed3cedbd12eb22bd61ae9cd2c",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -2.7125,
+            "mae": 4.5125,
+            "rmse": 5.161343263697377
+          },
+          "KSCK": {
+            "n": 52,
+            "bias": -3.5153846153846158,
+            "mae": 4.696153846153846,
+            "rmse": 5.516199918282652
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": -1.001818181818182,
+            "mae": 3.8854545454545453,
+            "rmse": 4.524418596500952
+          },
+          "SFXC1": {
+            "n": 22,
+            "bias": -1.135151515151515,
+            "mae": 3.113939393939394,
+            "rmse": 4.187189216569218
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 1.2258333333333333,
+            "mae": 1.4891666666666667,
+            "rmse": 1.8462499529827723,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 1.5374999999999999
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.6216666666666667,
+            "mae": 1.2205555555555554,
+            "rmse": 1.3773552219407335,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 2.775
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -0.04500000000000012,
+            "mae": 1.0891666666666668,
+            "rmse": 1.2110188547940395,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 4.6875
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.5330357142857143,
+            "mae": 1.9789880952380954,
+            "rmse": 2.4022116752150886,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.642857142857143,
+            "average_station_range": 3.332142857142857
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.568422619047619,
+            "mae": 1.619375,
+            "rmse": 1.9970707094769564,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.3035714285714284,
+            "average_station_range": 3.15
+          }
+        },
+        "observations_sha256": "25b6935ebddf5b4892d65d4c59628ceac11576494e733319baede761475c55e3",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 1.481607142857143,
+            "mae": 2.028035714285714,
+            "rmse": 2.462647747561845
+          },
+          "KSCK": {
+            "n": 52,
+            "bias": 0.6675,
+            "mae": 1.670576923076923,
+            "rmse": 2.0336822420276137
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": -0.5407272727272727,
+            "mae": 2.4083636363636365,
+            "rmse": 2.997742787195362
+          },
+          "SFXC1": {
+            "n": 22,
+            "bias": 1.2924242424242425,
+            "mae": 1.888787878787879,
+            "rmse": 2.3399868341164622
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 0.1970833333333333,
+            "mae": 0.1970833333333333,
+            "rmse": 0.35673383323954255,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.21875
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.0
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.21125,
+            "mae": 0.21125,
+            "rmse": 0.42954918228300704,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 0.0
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.01660714285714286,
+            "mae": 0.04339285714285714,
+            "rmse": 0.12455834675376735,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 2.857142857142857,
+            "average_station_range": 0.04017857142857143
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.06663690476190476,
+            "mae": 0.0800297619047619,
+            "rmse": 0.22868358173589015,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.9107142857142856,
+            "average_station_range": 0.05133928571428571
+          }
+        },
+        "observations_sha256": "7ff8064654f5cac483947dad205ea96dcd6cbd17fab37ed319e51b7a709448d9",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.07928571428571429,
+            "mae": 0.08821428571428572,
+            "rmse": 0.26375042315470454
+          },
+          "KSCK": {
+            "n": 52,
+            "bias": 0.08980769230769231,
+            "mae": 0.08980769230769231,
+            "rmse": 0.2714880646193663
+          },
+          "KSUU": {
+            "n": 55,
+            "bias": 0.03754545454545454,
+            "mae": 0.06936363636363636,
+            "rmse": 0.2186726486617091
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "10-18": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 1.5515624999999997,
+            "mae": 1.7771874999999997,
+            "rmse": 2.116303713139964,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.0374999999999996
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 1.3922916666666667,
+            "mae": 1.8035416666666668,
+            "rmse": 2.231503720401709,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 1.9547222222222222
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 1.7042708333333334,
+            "mae": 2.2967708333333334,
+            "rmse": 2.5910599671702355,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.6562499999999996
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 5.072455357142857,
+            "mae": 5.072455357142857,
+            "rmse": 5.318745827153157,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.892857142857143,
+            "average_station_range": 2.2919642857142857
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 3.2996949404761904,
+            "mae": 3.5046949404761905,
+            "rmse": 4.100060043976345,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9464285714285716,
+            "average_station_range": 2.5211011904761906
+          }
+        },
+        "observations_sha256": "ab0ed42380ae4ac2db488f5ed45e23c8d01c709467844973360c302f514b4c51",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 3.4404761904761902,
+            "mae": 3.701190476190476,
+            "rmse": 4.310475427687578
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 2.9178571428571423,
+            "mae": 3.307142857142857,
+            "rmse": 3.767425123806983
+          },
+          "KSUU": {
+            "n": 53,
+            "bias": 3.0075471698113203,
+            "mae": 3.6301886792452827,
+            "rmse": 4.3210978688815675
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": 3.6954464285714286,
+            "mae": 3.8511607142857143,
+            "rmse": 4.486880528273513
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -3.93125,
+            "mae": 3.93125,
+            "rmse": 4.305083477704004,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.2249999999999996
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -2.1906944444444445,
+            "mae": 2.3656944444444448,
+            "rmse": 2.7585833639616415,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.1622222222222227
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -1.3897916666666665,
+            "mae": 2.7847916666666666,
+            "rmse": 3.4581130200909023,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 5.6925
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -6.136175595238095,
+            "mae": 6.527247023809524,
+            "rmse": 7.372165431274677,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.892857142857143,
+            "average_station_range": 2.9285714285714284
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -4.297671130952381,
+            "mae": 4.72999255952381,
+            "rmse": 5.758569312460664,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9464285714285716,
+            "average_station_range": 3.415833333333333
+          }
+        },
+        "observations_sha256": "a7c48aadfe1fcb665a240ee1745f16cf516aa1654326359beeac7d67f97db953",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -3.9684523809523813,
+            "mae": 4.432738095238095,
+            "rmse": 5.445631349407596
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": -5.585714285714286,
+            "mae": 5.8428571428571425,
+            "rmse": 6.768757007647078
+          },
+          "KSUU": {
+            "n": 53,
+            "bias": -2.54874213836478,
+            "mae": 4.107232704402516,
+            "rmse": 5.020208114990822
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -4.768839285714286,
+            "mae": 5.129553571428572,
+            "rmse": 6.2231018692449505
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.861875,
+            "mae": 1.681875,
+            "rmse": 1.8924380769261646,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 4.7575
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.17340277777777782,
+            "mae": 1.4684027777777775,
+            "rmse": 1.854974184331695,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.5716666666666668
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -0.7274479166666665,
+            "mae": 1.1583854166666665,
+            "rmse": 1.3500756232034024,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.1695833333333336
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -0.30872023809523813,
+            "mae": 1.6047916666666668,
+            "rmse": 1.902789547090238,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.857142857142857,
+            "average_station_range": 2.828928571428571
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -0.3442485119047619,
+            "mae": 1.5228050595238096,
+            "rmse": 1.8219905955527702,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9285714285714284,
+            "average_station_range": 3.097976190476191
+          }
+        },
+        "observations_sha256": "a0700ceb8db32c93b2d9c32ba586051e04d50b75a08d38b2f1b3cd8e779040b9",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.2713690476190476,
+            "mae": 1.497797619047619,
+            "rmse": 1.8571804559686023
+          },
+          "KSCK": {
+            "n": 55,
+            "bias": 0.08963636363636368,
+            "mae": 1.5645454545454545,
+            "rmse": 1.9069056324079308
+          },
+          "KSUU": {
+            "n": 53,
+            "bias": -1.5015408805031445,
+            "mae": 2.462610062893082,
+            "rmse": 3.263178128596688
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -0.3123214285714285,
+            "mae": 1.4944642857142856,
+            "rmse": 1.882743533858426
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 0.22760416666666666,
+            "mae": 0.27239583333333334,
+            "rmse": 0.5039966138830255,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.0859375
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.340787037037037,
+            "mae": 0.5805092592592592,
+            "rmse": 0.6580143585747464,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.34375
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -0.234375,
+            "mae": 0.234375,
+            "rmse": 0.46045908552709053,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.0625
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.20297619047619048,
+            "mae": 0.4682142857142857,
+            "rmse": 0.5823244677276456,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 2.892857142857143,
+            "average_station_range": 0.2544642857142857
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.17354662698412698,
+            "mae": 0.43089781746031747,
+            "rmse": 0.5735062274398225,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.9464285714285716,
+            "average_station_range": 0.22209821428571427
+          }
+        },
+        "observations_sha256": "b7135a7ca7242af437286bb69ee4b33c26fd1a1eed171d892be0e5ff42dff780",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.195,
+            "mae": 0.38642857142857145,
+            "rmse": 0.5664519901482006
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 0.18160714285714286,
+            "mae": 0.47125,
+            "rmse": 0.6341276347415062
+          },
+          "KSUU": {
+            "n": 53,
+            "bias": 0.12709119496855348,
+            "mae": 0.4239779874213837,
+            "rmse": 0.5913735322215219
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "11-02": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 7,
+            "bias": 1.430952380952381,
+            "mae": 1.9852380952380952,
+            "rmse": 2.1908215825003197,
+            "slots": 8,
+            "omitted": 1,
+            "average_station_count": 3.857142857142857,
+            "average_station_range": 2.168571428571428
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 1.832708333333333,
+            "mae": 2.2985416666666665,
+            "rmse": 2.9017743314795057,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.72
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 3.9764062499999993,
+            "mae": 3.9764062499999993,
+            "rmse": 4.1568412408417155,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.875,
+            "average_station_range": 2.317500000000001
+          },
+          "169-336h": {
+            "n": 15,
+            "bias": 6.100833333333335,
+            "mae": 6.100833333333335,
+            "rmse": 6.667173657805333,
+            "slots": 28,
+            "omitted": 13,
+            "average_station_count": 4.0,
+            "average_station_range": 1.8555555555555552
+          },
+          "1-336h": {
+            "n": 42,
+            "bias": 3.698402777777778,
+            "mae": 3.9238789682539683,
+            "rmse": 4.7299555199180725,
+            "slots": 56,
+            "omitted": 14,
+            "average_station_count": 3.9523809523809526,
+            "average_station_range": 2.2426984126984126
+          }
+        },
+        "observations_sha256": "8e9e5474251495fb67edda3df7bb8c335f654683c7e21d333e1b4ffa04a67680",
+        "by_site": {
+          "KSAC": {
+            "n": 42,
+            "bias": 3.8876984126984127,
+            "mae": 4.049603174603175,
+            "rmse": 4.815872263814279
+          },
+          "KSCK": {
+            "n": 42,
+            "bias": 3.376587301587302,
+            "mae": 3.71468253968254,
+            "rmse": 4.556193093213402
+          },
+          "KSUU": {
+            "n": 40,
+            "bias": 3.923625,
+            "mae": 4.373625,
+            "rmse": 5.231606648535419
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": 3.334285714285715,
+            "mae": 3.56,
+            "rmse": 4.429545284628144
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 7,
+            "bias": -1.893809523809524,
+            "mae": 2.691904761904762,
+            "rmse": 2.99246500821594,
+            "slots": 8,
+            "omitted": 1,
+            "average_station_count": 3.857142857142857,
+            "average_station_range": 2.454285714285714
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -3.4683333333333333,
+            "mae": 3.4683333333333333,
+            "rmse": 3.688387181411409,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 3.578333333333333
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -6.78625,
+            "mae": 6.78625,
+            "rmse": 7.021130161875651,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.875,
+            "average_station_range": 3.3099999999999996
+          },
+          "169-336h": {
+            "n": 15,
+            "bias": -5.360111111111111,
+            "mae": 5.4014444444444445,
+            "rmse": 6.352216986859639,
+            "slots": 28,
+            "omitted": 13,
+            "average_station_count": 4.0,
+            "average_station_range": 2.601555555555555
+          },
+          "1-336h": {
+            "n": 42,
+            "bias": -4.513531746031746,
+            "mae": 4.661309523809524,
+            "rmse": 5.401861203722817,
+            "slots": 56,
+            "omitted": 14,
+            "average_station_count": 3.9523809523809526,
+            "average_station_range": 2.9910317460317457
+          }
+        },
+        "observations_sha256": "13b60f384915ebf73573b2f72ad074a83eb908adb5309f8a0f28a0ea5b3cd332",
+        "by_site": {
+          "KSAC": {
+            "n": 42,
+            "bias": -3.979285714285714,
+            "mae": 4.188809523809524,
+            "rmse": 4.929485870999221
+          },
+          "KSCK": {
+            "n": 42,
+            "bias": -5.115555555555555,
+            "mae": 5.1774603174603175,
+            "rmse": 6.011647776999996
+          },
+          "KSUU": {
+            "n": 40,
+            "bias": -3.5675833333333338,
+            "mae": 3.9425833333333338,
+            "rmse": 4.80538156075503
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -5.92,
+            "mae": 6.029285714285714,
+            "rmse": 6.7154767940503355
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 7,
+            "bias": -0.21452380952380956,
+            "mae": 0.6483333333333333,
+            "rmse": 0.8668266793676185,
+            "slots": 8,
+            "omitted": 1,
+            "average_station_count": 3.857142857142857,
+            "average_station_range": 2.5114285714285716
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.11499999999999995,
+            "mae": 0.7516666666666666,
+            "rmse": 0.8658521813797087,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.4566666666666666
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -0.012656250000000022,
+            "mae": 0.55109375,
+            "rmse": 0.696100326147388,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.875,
+            "average_station_range": 2.390625
+          },
+          "169-336h": {
+            "n": 15,
+            "bias": -0.4369920634920634,
+            "mae": 1.0958809523809523,
+            "rmse": 1.3053705563190134,
+            "slots": 28,
+            "omitted": 13,
+            "average_station_count": 4.0,
+            "average_station_range": 2.448857142857143
+          },
+          "1-336h": {
+            "n": 42,
+            "bias": -0.16137613378684806,
+            "mae": 0.819173752834467,
+            "rmse": 1.0199492178828549,
+            "slots": 56,
+            "omitted": 14,
+            "average_station_count": 3.9523809523809526,
+            "average_station_range": 2.4504251700680273
+          }
+        },
+        "observations_sha256": "dc44b5234d17b7b09b2d25408117dffadd1e32fccc121a53576dbb1581fa4a99",
+        "by_site": {
+          "KSAC": {
+            "n": 42,
+            "bias": 0.371984126984127,
+            "mae": 1.0927777777777778,
+            "rmse": 1.3084045577620427
+          },
+          "KSCK": {
+            "n": 42,
+            "bias": -0.5385600907029479,
+            "mae": 1.326655328798186,
+            "rmse": 1.712425645889646
+          },
+          "KSUU": {
+            "n": 40,
+            "bias": -0.4494583333333333,
+            "mae": 1.3022083333333332,
+            "rmse": 1.5065103394194737
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -0.1882142857142857,
+            "mae": 1.0275,
+            "rmse": 1.3270294431010725
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 7,
+            "bias": 0.484047619047619,
+            "mae": 0.5040476190476191,
+            "rmse": 0.6557556528086328,
+            "slots": 8,
+            "omitted": 1,
+            "average_station_count": 2.857142857142857,
+            "average_station_range": 0.26785714285714285
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.45331018518518523,
+            "mae": 0.5088657407407408,
+            "rmse": 0.6487258453918912,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.12673611111111113
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.09156249999999999,
+            "mae": 0.0959375,
+            "rmse": 0.20512381931409135,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 2.875,
+            "average_station_range": 0.0703125
+          },
+          "169-336h": {
+            "n": 15,
+            "bias": 0.19798148148148148,
+            "mae": 0.5259814814814815,
+            "rmse": 0.6015610394269052,
+            "slots": 28,
+            "omitted": 13,
+            "average_station_count": 3.0,
+            "average_station_range": 0.3638888888888889
+          },
+          "1-336h": {
+            "n": 42,
+            "bias": 0.2983399470899471,
+            "mae": 0.4355224867724867,
+            "rmse": 0.5737303272990447,
+            "slots": 56,
+            "omitted": 14,
+            "average_station_count": 2.9523809523809526,
+            "average_station_range": 0.2242063492063492
+          }
+        },
+        "observations_sha256": "8553ae6062f933214f6ea2b7bda13599d9f5ca2baf74cac6cb4931da1b9cf8a7",
+        "by_site": {
+          "KSAC": {
+            "n": 42,
+            "bias": 0.2926190476190476,
+            "mae": 0.486547619047619,
+            "rmse": 0.6291928408305207
+          },
+          "KSCK": {
+            "n": 42,
+            "bias": 0.3308134920634921,
+            "mae": 0.44319444444444445,
+            "rmse": 0.5995936261622463
+          },
+          "KSUU": {
+            "n": 40,
+            "bias": 0.24591666666666664,
+            "mae": 0.41991666666666666,
+            "rmse": 0.5741953306826674
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "11-19": {
+      "air_temperature": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.6662878787878792,
+            "mae": 1.4570454545454548,
+            "rmse": 1.5841249851413646,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 1.4216666666666664
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.5382208994708998,
+            "mae": 0.9918320105820105,
+            "rmse": 1.2877519058723763,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.9166666666666665,
+            "average_station_range": 1.6293121693121695
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.2706802398989897,
+            "mae": 1.5319996843434343,
+            "rmse": 1.906024939990365,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 1.321862373737374
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -1.934188988095238,
+            "mae": 2.50859091553288,
+            "rmse": 3.1901960314193842,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.892857142857143,
+            "average_station_range": 2.137797619047619
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -0.9082768211451248,
+            "mae": 1.8938373370181407,
+            "rmse": 2.5142612664877837,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9285714285714284,
+            "average_station_range": 1.8099698515769944
+          }
+        },
+        "observations_sha256": "2117944b00d95cf5d6b0021ccb88f8853e955c22d64b5d3839c50fc9b44ee02c",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -0.9419874768089054,
+            "mae": 1.9274938157081016,
+            "rmse": 2.45529077147198
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": -0.9369857374768088,
+            "mae": 1.8234068362193363,
+            "rmse": 2.4192797005352267
+          },
+          "KSUU": {
+            "n": 52,
+            "bias": -0.7623397435897439,
+            "mae": 2.328621794871795,
+            "rmse": 3.0822543936923665
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -0.8626785714285715,
+            "mae": 1.9176785714285713,
+            "rmse": 2.536640424430933
+          }
+        }
+      },
+      "dew_point": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.7300757575757575,
+            "mae": 1.1953409090909093,
+            "rmse": 1.4391840975430326,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.0475
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": -0.9697652116402118,
+            "mae": 1.474209656084656,
+            "rmse": 1.6269162074681516,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.9166666666666665,
+            "average_station_range": 2.142334656084656
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": -0.940130997474747,
+            "mae": 1.3987768308080804,
+            "rmse": 1.5633071014716404,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 1.6013573232323228
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": -4.754585459183674,
+            "mae": 4.941728316326531,
+            "rmse": 5.919625876393401,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.892857142857143,
+            "average_station_range": 1.804917800453515
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": -2.8237005256648113,
+            "mae": 3.1573544758812617,
+            "rmse": 4.32818604839996,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9285714285714284,
+            "average_station_range": 1.88279594413523
+          }
+        },
+        "observations_sha256": "8d6caf4e4e0f20086ef287168d05b727e955ac8b9300a6a9eb2ba1b5613ada1c",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": -2.877639404246547,
+            "mae": 3.226827715934859,
+            "rmse": 4.359877917881467
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": -2.9311819727891155,
+            "mae": 3.2175023191094625,
+            "rmse": 4.392255871009253
+          },
+          "KSUU": {
+            "n": 52,
+            "bias": -2.1615064102564103,
+            "mae": 3.019198717948718,
+            "rmse": 4.216858013546372
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": -3.2416369047619047,
+            "mae": 3.435208333333333,
+            "rmse": 4.579149957723318
+          }
+        }
+      },
+      "wind_speed": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": 0.12438446969696959,
+            "mae": 1.327092803030303,
+            "rmse": 1.9195377265313773,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.395625
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.4161074735449736,
+            "mae": 1.0119249338624339,
+            "rmse": 1.2844176363406044,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 3.9166666666666665,
+            "average_station_range": 2.6792268518518516
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 1.827746764520202,
+            "mae": 1.961965514520202,
+            "rmse": 2.741678448290882,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 4.0,
+            "average_station_range": 2.3217073863636366
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.35225418083900223,
+            "mae": 0.9794238236961451,
+            "rmse": 1.2357158320963255,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 3.892857142857143,
+            "average_station_range": 2.171360260770975
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.5441688682101627,
+            "mae": 1.1764184430400948,
+            "rmse": 1.648397336642102,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 3.9285714285714284,
+            "average_station_range": 2.333704796691404
+          }
+        },
+        "observations_sha256": "e8bfc278084807b6ddc7cc3b333f0833c730b55cf00fe259b8fd73a9cc664d47",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.7260585317460316,
+            "mae": 1.6397473072562359,
+            "rmse": 1.991918853267093
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 0.34303615878169447,
+            "mae": 1.5124339891259535,
+            "rmse": 2.058841498664108
+          },
+          "KSUU": {
+            "n": 52,
+            "bias": 0.5070673076923077,
+            "mae": 1.4142019230769232,
+            "rmse": 1.880048017918555
+          },
+          "SFXC1": {
+            "n": 56,
+            "bias": 0.5601190476190476,
+            "mae": 1.3051190476190475,
+            "rmse": 1.7931229961620254
+          }
+        }
+      },
+      "cloud_cover": {
+        "scores": {
+          "1-48h": {
+            "n": 8,
+            "bias": -0.07031881313131312,
+            "mae": 0.2894034090909091,
+            "rmse": 0.384446081297737,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.5338541666666666
+          },
+          "49-120h": {
+            "n": 12,
+            "bias": 0.17433256172839506,
+            "mae": 0.3841936728395061,
+            "rmse": 0.52289500679951,
+            "slots": 12,
+            "omitted": 0,
+            "average_station_count": 2.9166666666666665,
+            "average_station_range": 0.36423611111111115
+          },
+          "121-168h": {
+            "n": 8,
+            "bias": 0.286953125,
+            "mae": 0.286953125,
+            "rmse": 0.4346024147396899,
+            "slots": 8,
+            "omitted": 0,
+            "average_station_count": 3.0,
+            "average_station_range": 0.158984375
+          },
+          "169-336h": {
+            "n": 28,
+            "bias": 0.2085851284958428,
+            "mae": 0.3909958427815571,
+            "rmse": 0.5084408457893755,
+            "slots": 28,
+            "omitted": 0,
+            "average_station_count": 2.75,
+            "average_station_range": 0.24759070294784583
+          },
+          "1-336h": {
+            "n": 56,
+            "bias": 0.17259730059953274,
+            "mae": 0.3601617847265169,
+            "rmse": 0.48573937138009365,
+            "slots": 56,
+            "omitted": 0,
+            "average_station_count": 2.857142857142857,
+            "average_station_range": 0.3008228812358277
+          }
+        },
+        "observations_sha256": "a30436382e3abd1a13e7cf4ede2afc954940889249c285b1c2c21b3ddf4c9c80",
+        "by_site": {
+          "KSAC": {
+            "n": 56,
+            "bias": 0.16238320707070705,
+            "mae": 0.3580731421356421,
+            "rmse": 0.5409521333186683
+          },
+          "KSCK": {
+            "n": 56,
+            "bias": 0.14072119472789116,
+            "mae": 0.3712122661564626,
+            "rmse": 0.5227569533355214
+          },
+          "KSUU": {
+            "n": 48,
+            "bias": 0.21243055555555557,
+            "mae": 0.36385416666666665,
+            "rmse": 0.5307681911015252
+          },
+          "SFXC1": {
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "air_temperature": {
+      "1-48h": {
+        "n": 47,
+        "bias": 1.3077772404900059,
+        "mae": 1.9986637653127008,
+        "rmse": 2.399389684507674,
+        "slots": 48,
+        "omitted": 1,
+        "average_station_count": 3.4680851063829787,
+        "average_station_range": 2.3798581560283685
+      },
+      "49-120h": {
+        "n": 72,
+        "bias": 1.3394720017636683,
+        "mae": 2.0056988536155202,
+        "rmse": 2.53079458999614,
+        "slots": 72,
+        "omitted": 0,
+        "average_station_count": 3.486111111111111,
+        "average_station_range": 2.2277557319223984
+      },
+      "121-168h": {
+        "n": 48,
+        "bias": -0.034496001683501774,
+        "mae": 3.4841961279461278,
+        "rmse": 4.896979496742902,
+        "slots": 48,
+        "omitted": 0,
+        "average_station_count": 3.4166666666666665,
+        "average_station_range": 2.7263520622895623
+      },
+      "169-336h": {
+        "n": 155,
+        "bias": 1.763219086021506,
+        "mae": 4.333957821300563,
+        "rmse": 5.069967037192957,
+        "slots": 168,
+        "omitted": 13,
+        "average_station_count": 3.535483870967742,
+        "average_station_range": 2.3954408602150536
+      },
+      "1-336h": {
+        "n": 322,
+        "bias": 1.334008275411614,
+        "mae": 3.3458148784876265,
+        "rmse": 4.268548834291526,
+        "slots": 336,
+        "omitted": 14,
+        "average_station_count": 3.4968944099378882,
+        "average_station_range": 2.4049999327794356
+      }
+    },
+    "dew_point": {
+      "1-48h": {
+        "n": 47,
+        "bias": -3.366963249516441,
+        "mae": 3.565022566086396,
+        "rmse": 4.166035402505971,
+        "slots": 48,
+        "omitted": 1,
+        "average_station_count": 3.4680851063829787,
+        "average_station_range": 2.6417021276595745
+      },
+      "49-120h": {
+        "n": 72,
+        "bias": -3.313595127865961,
+        "mae": 3.426835868606702,
+        "rmse": 3.9394452984966786,
+        "slots": 72,
+        "omitted": 0,
+        "average_station_count": 3.486111111111111,
+        "average_station_range": 2.852703924162258
+      },
+      "121-168h": {
+        "n": 48,
+        "bias": -2.8485287773569024,
+        "mae": 3.547053082912458,
+        "rmse": 4.380347137708982,
+        "slots": 48,
+        "omitted": 0,
+        "average_station_count": 3.4166666666666665,
+        "average_station_range": 3.344392887205387
+      },
+      "169-336h": {
+        "n": 155,
+        "bias": -3.3621159754224266,
+        "mae": 4.167642857142857,
+        "rmse": 5.409210541744424,
+        "slots": 168,
+        "omitted": 13,
+        "average_station_count": 3.535483870967742,
+        "average_station_range": 2.7595765488991297
+      },
+      "1-336h": {
+        "n": 322,
+        "bias": -3.275414532413756,
+        "mae": 3.821526192492807,
+        "rmse": 4.790433747961337,
+        "slots": 336,
+        "omitted": 14,
+        "average_station_count": 3.4968944099378882,
+        "average_station_range": 2.850372379518342
+      }
+    },
+    "wind_speed": {
+      "1-48h": {
+        "n": 47,
+        "bias": -0.019324629271437833,
+        "mae": 1.299788845905867,
+        "rmse": 1.6491969935231428,
+        "slots": 48,
+        "omitted": 1,
+        "average_station_count": 3.4680851063829787,
+        "average_station_range": 3.321382978723405
+      },
+      "49-120h": {
+        "n": 72,
+        "bias": 0.3159831900352733,
+        "mae": 1.2420453593474425,
+        "rmse": 1.595757662851832,
+        "slots": 72,
+        "omitted": 0,
+        "average_station_count": 3.486111111111111,
+        "average_station_range": 3.244315586419753
+      },
+      "121-168h": {
+        "n": 48,
+        "bias": 0.41439876630892253,
+        "mae": 1.3072546690867004,
+        "rmse": 1.8329881371798915,
+        "slots": 48,
+        "omitted": 0,
+        "average_station_count": 3.4166666666666665,
+        "average_station_range": 3.359485953282828
+      },
+      "169-336h": {
+        "n": 155,
+        "bias": -0.25564041218638,
+        "mae": 1.5824166538658475,
+        "rmse": 2.014589485111847,
+        "slots": 168,
+        "omitted": 13,
+        "average_station_count": 3.529032258064516,
+        "average_station_range": 3.568328673835125
+      },
+      "1-336h": {
+        "n": 322,
+        "bias": 0.0065509596295698375,
+        "mae": 1.4240377239004955,
+        "rmse": 1.8495659242839553,
+        "slots": 336,
+        "omitted": 14,
+        "average_station_count": 3.4937888198757765,
+        "average_station_range": 3.42870183982684
+      }
+    },
+    "cloud_cover": {
+      "1-48h": {
+        "n": 47,
+        "bias": 0.15462658499892543,
+        "mae": 0.370536750483559,
+        "rmse": 0.5414873141993286,
+        "slots": 48,
+        "omitted": 1,
+        "average_station_count": 2.978723404255319,
+        "average_station_range": 0.27437943262411346
+      },
+      "49-120h": {
+        "n": 72,
+        "bias": 0.21649755658436215,
+        "mae": 0.3099466306584362,
+        "rmse": 0.49448237857640054,
+        "slots": 72,
+        "omitted": 0,
+        "average_station_count": 2.986111111111111,
+        "average_station_range": 0.15300925925925923
+      },
+      "121-168h": {
+        "n": 48,
+        "bias": 0.2227734375,
+        "mae": 0.3016276041666667,
+        "rmse": 0.4999629335580812,
+        "slots": 48,
+        "omitted": 0,
+        "average_station_count": 2.9166666666666665,
+        "average_station_range": 0.048632812500000004
+      },
+      "169-336h": {
+        "n": 155,
+        "bias": 0.12766197303294077,
+        "mae": 0.2838286396996075,
+        "rmse": 0.4392103097738169,
+        "slots": 168,
+        "omitted": 13,
+        "average_station_count": 2.9096774193548387,
+        "average_station_range": 0.18840885816692268
+      },
+      "1-336h": {
+        "n": 322,
+        "bias": 0.16563976518363163,
+        "mae": 0.3049781019676206,
+        "rmse": 0.47706506666908505,
+        "slots": 336,
+        "omitted": 14,
+        "average_station_count": 2.937888198757764,
+        "average_station_range": 0.17220573917972987
+      }
+    }
+  }
+}

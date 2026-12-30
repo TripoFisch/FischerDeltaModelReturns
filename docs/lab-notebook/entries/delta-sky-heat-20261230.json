@@ -1,0 +1,67 @@
+{
+  "id": "delta-sky-heat-20261230",
+  "title": "What do 14 days of archived weather buy us?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The archived weather forecast made water too cold at all six starts. Average error rose from 1.05 to 1.59°C. Extending the weather beyond a week helped a little compared with repeating day seven.",
+  "question": "Does the full weather forecast help the second week more than repeating the last available day of a seven-day forecast?",
+  "method": [
+    "Compare archived GFS forcing with the missing-weather fallback, truncating the same run after a week and combining two heat laws."
+  ],
+  "measured": [
+    "Check the common horizon against actual Delta thermometers and the last reading, with heat and timing controls."
+  ],
+  "limitations": [
+    "Initial weather and hydrology are retrospective, including data retrieved later. Only the six open development dates and the shared target times were used. No claim of an archived Sturgeon forecast.",
+    "One weather point and forecast run per start. The seven-day truncation is an internal test, not an evaluation of another provider's water forecast."
+  ],
+  "results": [
+    "43,000 matched water temperatures across six starts. With equal weight by gauge then start, root mean square error was 1.051°C with the missing-weather treatment, 1.595 with the river heat law and full weather (A), 1.623 repeating the last available day near day seven (B), and 1.266 with the two heat laws averaged (C). A and B lost all six starts. C won one.",
+    "In the second week, errors were 1.112, 1.756, 1.813 and 1.341°C respectively. Forecast A was 1.06 to 1.79°C too cold across starts on average. Turner Cut rose from 1.393 to 2.426°C, while Mallard Island rose from 0.988 to 1.066°C.",
+    "On 42,391 readings with a prior thermometer value, holding it scored 0.917°C against 1.031 without forecast weather, 1.570 for A and 1.246 for C. Water and weather overlap stopped at hour 334 at five starts and 332 at the last. Day 14 is partial.",
+    "All six control hashes and entire warmups matched. The largest relative heat residual was below 3.7 parts per billion."
+  ],
+  "reproduction": [
+    "Use the six frozen Delta heat cases and the archived driver from delta-sky-forecast. Make the Delta thermal memory, quality paths and heat study modules available to Python.",
+    "Run forcing.py with date key, cases folder, driver.json and output folder for each issue. Run pairing.py with that output and the frozen reference database. The controls require the original input digests."
+  ],
+  "physics": "Atmospheric forcing can change how quickly water loses heat. Dry air, wind and the exchange law are still confounded. The signed errors warrant a separate test.",
+  "prediction": "The river exchange law with archived GFS forcing failed at every station on average. Averaging exchange laws moderated the loss. This compares reconstructed water temperatures, not issued forecasts.",
+  "decision": "Reject direct substitution of these forecasts. Retain the missing-weather fallback and isolate the causes of the cold bias.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject direct substitution of these forecasts. Retain the missing-weather fallback and isolate the causes of the cold bias."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_sky_heat_20261230/delta-sky-heat.md"
+    },
+    {
+      "label": "Single-cycle forecast adapter and three heat calculations",
+      "path": "tools/validation/delta_sky_heat_20261230/forcing.py"
+    },
+    {
+      "label": "Exact-clock water metrics and matched persistence",
+      "path": "tools/validation/delta_sky_heat_20261230/pairing.py"
+    },
+    {
+      "label": "Site, horizon, coverage and energy results",
+      "path": "tools/validation/delta_sky_heat_20261230/paired.json"
+    },
+    {
+      "label": "Single-run driver checksum and coverage",
+      "path": "tools/validation/delta_sky_runs_20261230/driver.json"
+    }
+  ]
+}

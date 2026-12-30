@@ -1,0 +1,92 @@
+{
+  "survey_sha256": "7a647da222db0cef34659921f9f839ee02c02961e2867bb6af713fca37bf34c8",
+  "water_sha256": "a88cf7d04a0e10accf2dc4ba5e200e670305873c0b54b708a0fb0e7570542dbf",
+  "slip_point_on_current_water": false,
+  "point_today_m": 4.47963285446167,
+  "water_distance_m": 2054.3721010423947,
+  "nearest_water": [
+    -121.42685000000002,
+    38.25665000000001
+  ],
+  "ground_centre_today_m": 2.7532289028167725,
+  "direct_line_peak_m": 6.742280960083008,
+  "direct_line_peak_distance_m": 1517.1005600098854,
+  "threshold_from_historical_point_m": 4.47963285446167,
+  "mapped_interior_km2": 29.957955168004577,
+  "distance_to_intact_bank_m": 2187.102209249366,
+  "bed_difference_median_m": -0.02418110224735054,
+  "bed_abs_difference_median_m": 0.07790533791477433,
+  "days": {
+    "1986-03-21": {
+      "inferred_m": 1.723,
+      "groups_with_centres": 11,
+      "wet_cells": 2382,
+      "missed_water": 74,
+      "false_water": 34,
+      "total_grounded_m3": 27363294.16505598,
+      "dominant_connected_m3": 27311721.369032014,
+      "folds": [
+        {
+          "train": 0,
+          "errors": {
+            "coarse": 79,
+            "fine": 47,
+            "connected": 59
+          }
+        },
+        {
+          "train": 1,
+          "errors": {
+            "coarse": 63,
+            "fine": 40,
+            "connected": 49
+          }
+        }
+      ]
+    },
+    "1986-04-22": {
+      "inferred_m": 0.18,
+      "groups_with_centres": 15,
+      "wet_cells": 464,
+      "missed_water": 162,
+      "false_water": 13,
+      "total_grounded_m3": 2995218.1149213254,
+      "dominant_connected_m3": 2767225.456719626,
+      "folds": [
+        {
+          "train": 0,
+          "errors": {
+            "coarse": 94,
+            "fine": 76,
+            "connected": 100
+          }
+        },
+        {
+          "train": 1,
+          "errors": {
+            "coarse": 110,
+            "fine": 88,
+            "connected": 77
+          }
+        }
+      ]
+    }
+  },
+  "recorded_peak_adjusted": {
+    "reference_m": 5.355336,
+    "nearest_low_ground_m": 4.485269016399274,
+    "connected_centres": 2996
+  },
+  "breach_day_high_adjusted": {
+    "reference_m": 4.669536,
+    "nearest_low_ground_m": 4.485269016399274,
+    "connected_centres": 2989
+  },
+  "breach_day_low_adjusted": {
+    "reference_m": 4.224528,
+    "nearest_low_ground_m": 6.677269525609098,
+    "connected_centres": 2987
+  },
+  "total_grounded_m3_loss_m3_s": 8.81381862607921,
+  "dominant_connected_m3_loss_m3_s": 8.877628861408143
+}

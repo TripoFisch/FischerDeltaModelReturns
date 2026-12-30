@@ -1,0 +1,2165 @@
+{
+  "absent_everywhere": [],
+  "cdec_repeated_requests": {
+    "by_station": {
+      "BKS": {
+        "empty_then_populated": 1,
+        "identical": 8
+      },
+      "CMN": {
+        "identical": 9
+      },
+      "DLC": {
+        "empty_then_populated": 10
+      },
+      "HRO": {
+        "empty_then_populated": 2,
+        "identical": 8
+      },
+      "INB": {
+        "empty_then_populated": 1,
+        "identical": 8
+      },
+      "LIS": {
+        "empty_then_populated": 10
+      },
+      "MRZ": {
+        "empty_then_populated": 10
+      },
+      "NHG": {
+        "empty_then_populated": 10
+      },
+      "TRP": {
+        "empty_then_populated": 1,
+        "identical": 8
+      },
+      "four_pumps_grouped": {
+        "empty_then_populated": 8
+      }
+    },
+    "counts": {
+      "empty_then_populated": 53,
+      "identical": 41
+    }
+  },
+  "sites": {
+    "11303500": {
+      "average_h": 0,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "discharge",
+      "role": "RSAN112",
+      "source": "usgs",
+      "unit": "CFS"
+    },
+    "11335000": {
+      "average_h": 0,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "discharge",
+      "role": "RCSM075",
+      "source": "usgs",
+      "unit": "CFS"
+    },
+    "11447650": {
+      "average_h": 25,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "discharge",
+      "role": "RSAC155",
+      "source": "usgs",
+      "unit": "CFS"
+    },
+    "11453000": {
+      "average_h": 0,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "discharge",
+      "role": "BYOLO040",
+      "source": "usgs",
+      "unit": "CFS"
+    },
+    "BKS": {
+      "average_h": 0,
+      "duration": "D",
+      "interval_minutes": 1440,
+      "parameter": "pumping",
+      "role": "SLBAR002",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "CMN": {
+      "average_h": 0,
+      "duration": "D",
+      "interval_minutes": 1440,
+      "parameter": "reservoir_outflow",
+      "role": "RMKL070",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "DLC": {
+      "average_h": 0,
+      "duration": "H",
+      "interval_minutes": 60,
+      "parameter": "discharge",
+      "role": "RSAC128",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "HRO": {
+      "average_h": 0,
+      "duration": "D",
+      "interval_minutes": 1440,
+      "parameter": "pumping",
+      "role": "CHSWP003",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "INB": {
+      "average_h": 0,
+      "duration": "D",
+      "interval_minutes": 1440,
+      "parameter": "pumping",
+      "role": "CHCCC006",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "LIS": {
+      "average_h": 0,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "discharge",
+      "role": "YOLO_TOEDRAIN",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "MRZ": {
+      "average_h": 0,
+      "duration": "E",
+      "interval_minutes": 15,
+      "parameter": "gage_height",
+      "role": "RSAC054",
+      "source": "cdec",
+      "unit": "FEET"
+    },
+    "NHG": {
+      "average_h": 0,
+      "duration": "H",
+      "interval_minutes": 60,
+      "parameter": "reservoir_outflow",
+      "role": "RCAL009",
+      "source": "cdec",
+      "unit": "CFS"
+    },
+    "TRP": {
+      "average_h": 0,
+      "duration": "D",
+      "interval_minutes": 1440,
+      "parameter": "pumping",
+      "role": "CHDMC004",
+      "source": "cdec",
+      "unit": "CFS"
+    }
+  },
+  "supplemental": {
+    "cdec_first_control_oct_2024": {
+      "BKS": 0,
+      "CMN": 3,
+      "DLC": 0,
+      "HRO": 0,
+      "INB": 0,
+      "LIS": 0,
+      "MRZ": 0,
+      "NHG": 0,
+      "TRP": 0
+    },
+    "cdec_first_june_short": {
+      "DLC": 0,
+      "HRO": 0,
+      "LIS": 0,
+      "MRZ": 0,
+      "NHG": 0
+    },
+    "cdec_repeat_control_oct_2024": {
+      "BKS": 3,
+      "CMN": 3,
+      "DLC": 49,
+      "HRO": 3,
+      "INB": 3,
+      "LIS": 193,
+      "MRZ": 193,
+      "NHG": 49,
+      "TRP": 3
+    },
+    "cdec_repeat_june_short": {
+      "DLC": 49,
+      "HRO": 3,
+      "LIS": 193,
+      "MRZ": 193,
+      "NHG": 49
+    },
+    "stage": {
+      "2025-12": {
+        "noaa_at_exact_quarters": {
+          "available": 640,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 738,
+          "missing": 1377,
+          "off_grid": 4032,
+          "status": {
+            "v": 640
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 3198,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 39,
+          "longest_missing": 1843,
+          "missing": 1843,
+          "off_grid": 0,
+          "status": {
+            "v": 3198
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-01": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 7
+          },
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 20
+          },
+          "identical_adjacent": 63,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-02": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 1
+          },
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 2
+          },
+          "identical_adjacent": 67,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-03": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 5
+          },
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 12
+          },
+          "identical_adjacent": 72,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-04": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 1
+          },
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 3
+          },
+          "identical_adjacent": 60,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-05": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 2
+          },
+          "identical_adjacent": 58,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-06": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 2
+          },
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 10
+          },
+          "identical_adjacent": 59,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      },
+      "2026-07": {
+        "noaa_at_exact_quarters": {
+          "available": 1009,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 1,
+          "missing": 1008,
+          "off_grid": 4032,
+          "status": {
+            "v": 1009
+          },
+          "ticks": 2017
+        },
+        "noaa_navd_m": {
+          "available": 5041,
+          "duplicate_times": 0,
+          "flags": {
+            "1,0,0,0": 2
+          },
+          "identical_adjacent": 60,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "v": 5041
+          },
+          "ticks": 5041
+        }
+      }
+    },
+    "usgs_cross_channel_discharge_end": [
+      "2025-09-30T06:45:00+00:00"
+    ],
+    "usgs_cross_channel_response_bytes": 0,
+    "usgs_toe_drain_nearby_discharge_series": 0
+  },
+  "windows": [
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11303500",
+        "11453000",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1231,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 599,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2010,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 198,
+          "longest_missing": 7,
+          "missing": 7,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2010
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1370,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 17,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 5,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 1981,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 31,
+          "longest_missing": 19,
+          "missing": 36,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1981
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 1981,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 27,
+          "longest_missing": 19,
+          "missing": 36,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1981
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 400,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2025-12-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 10,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Approved": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2025-12-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2025-12-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 673,
+        "11335000": 673,
+        "11447650": 673,
+        "11453000": 673
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11303500",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1597,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1634,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 288,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 1954,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 11
+          },
+          "identical_adjacent": 1052,
+          "longest_missing": 6,
+          "missing": 63,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1954
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 4,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 7,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 4,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 4,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 699,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 6,
+          "longest_missing": 1318,
+          "missing": 1318,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 699
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 2000,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 21,
+          "longest_missing": 13,
+          "missing": 17,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2000
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 224,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-01-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 9,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-01-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-01-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 673,
+        "11335000": 673,
+        "11447650": 4,
+        "11453000": 673
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11303500",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1119,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1084,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 251,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 1746,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 19
+          },
+          "identical_adjacent": 932,
+          "longest_missing": 7,
+          "missing": 271,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1746
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 7,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 17,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 21,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 1,
+          "missing": 1,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 21
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 1903,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 28,
+          "longest_missing": 48,
+          "missing": 114,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1903
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 1905,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 37,
+          "longest_missing": 47,
+          "missing": 112,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1905
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 223,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-03-01T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 18,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-02-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-02-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 5,
+        "11335000": 673,
+        "11447650": 3,
+        "11453000": 527
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11303500",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1201,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1357,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 287,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 1792,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 34
+          },
+          "identical_adjacent": 855,
+          "longest_missing": 7,
+          "missing": 225,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1792
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 4,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 19,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 21,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 1950,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 51,
+          "longest_missing": 59,
+          "missing": 67,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1950
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 2007,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 33,
+          "longest_missing": 4,
+          "missing": 10,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2007
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 243,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-03-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 11,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-03-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-03-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 5,
+        "11335000": 673,
+        "11447650": 3,
+        "11453000": 7
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11453000",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2012,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1165,
+          "longest_missing": 4,
+          "missing": 5,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2012
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1032,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Approved": 1960,
+            "Provisional": 57
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 294,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 756,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 10,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 5,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 2008,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 48,
+          "longest_missing": 6,
+          "missing": 9,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2008
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 2007,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 23,
+          "longest_missing": 7,
+          "missing": 10,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2007
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 313,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-04-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 12,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-04-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-04-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 13,
+        "11335000": 673,
+        "11447650": 11,
+        "11453000": 32
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11303500",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1242,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1487,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 173,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 1880,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 6
+          },
+          "identical_adjacent": 730,
+          "longest_missing": 5,
+          "missing": 137,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1880
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 13,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 6,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 1945,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 74,
+          "longest_missing": 52,
+          "missing": 72,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1945
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 1944,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 28,
+          "longest_missing": 50,
+          "missing": 73,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1944
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 302,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 3,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-05-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 11,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-05-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-05-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 5,
+        "11335000": 673,
+        "11447650": 3,
+        "11453000": 642
+      }
+    },
+    {
+      "absent": [
+        "DLC"
+      ],
+      "complete": [
+        "11447650",
+        "11303500",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1276,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 1519,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 46
+          },
+          "identical_adjacent": 1074,
+          "longest_missing": 11,
+          "missing": 498,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1519
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 183,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 1929,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 3
+          },
+          "identical_adjacent": 1212,
+          "longest_missing": 5,
+          "missing": 88,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 1929
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 13,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 4,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 21,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 1932,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 44,
+          "longest_missing": 45,
+          "missing": 85,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1932
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 1877,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 29,
+          "longest_missing": 44,
+          "missing": 140,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 1877
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 344,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 2,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-06-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 11,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-06-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ"
+      ],
+      "start_utc": "2026-06-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 5,
+        "11335000": 673,
+        "11447650": 81,
+        "11453000": 621
+      }
+    },
+    {
+      "absent": [],
+      "complete": [
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB"
+      ],
+      "drivers": {
+        "11303500": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1108,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11335000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1524,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "11447650": {
+          "available": 2010,
+          "duplicate_times": 0,
+          "flags": {
+            "['ESTIMATED']": 1
+          },
+          "identical_adjacent": 259,
+          "longest_missing": 5,
+          "missing": 7,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2010
+          },
+          "ticks": 2017
+        },
+        "11453000": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1387,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "Provisional": 2017
+          },
+          "ticks": 2017
+        },
+        "BKS": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 1,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "CMN": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 14,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "DLC": {
+          "available": 473,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 30,
+          "missing": 32,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 473
+          },
+          "ticks": 505
+        },
+        "HRO": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "INB": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 21,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        },
+        "LIS": {
+          "available": 2017,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 45,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2017
+          },
+          "ticks": 2017
+        },
+        "MRZ": {
+          "available": 2016,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 34,
+          "longest_missing": 1,
+          "missing": 1,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 2016
+          },
+          "ticks": 2017
+        },
+        "NHG": {
+          "available": 505,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 354,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 505
+          },
+          "ticks": 505
+        },
+        "TRP": {
+          "available": 22,
+          "duplicate_times": 0,
+          "flags": {},
+          "identical_adjacent": 0,
+          "longest_missing": 0,
+          "missing": 0,
+          "off_grid": 0,
+          "status": {
+            "CDEC": 22
+          },
+          "ticks": 22
+        }
+      },
+      "end_utc": "2026-07-29T08:00:00+00:00",
+      "freeport_25h_prefix": {
+        "available": 101,
+        "duplicate_times": 0,
+        "flags": {},
+        "identical_adjacent": 21,
+        "longest_missing": 0,
+        "missing": 0,
+        "off_grid": 0,
+        "status": {
+          "Provisional": 101
+        },
+        "ticks": 101
+      },
+      "issue_utc": "2026-07-15T08:00:00+00:00",
+      "present": [
+        "11447650",
+        "11303500",
+        "11453000",
+        "LIS",
+        "11335000",
+        "CMN",
+        "NHG",
+        "HRO",
+        "TRP",
+        "BKS",
+        "INB",
+        "MRZ",
+        "DLC"
+      ],
+      "start_utc": "2026-07-08T08:00:00+00:00",
+      "usgs_warmup_rows_modified_later": {
+        "11303500": 5,
+        "11335000": 673,
+        "11447650": 209,
+        "11453000": 673
+      }
+    }
+  ]
+}

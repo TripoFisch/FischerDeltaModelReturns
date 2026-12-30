@@ -1,0 +1,1214 @@
+{
+  "summary": {
+    "pathways": 33,
+    "skipped": [
+      [
+        "10-03",
+        0,
+        "A",
+        "safety limit"
+      ],
+      [
+        "10-18",
+        0,
+        "A",
+        "safety limit"
+      ],
+      [
+        "11-02",
+        0,
+        "A",
+        "safety limit"
+      ]
+    ],
+    "eligible_donors": 33,
+    "valid_readings": 3309,
+    "later_retrievals": 3309,
+    "max_relative": 8.950668903341565e-09,
+    "max_update_error": 2.4951563445113943e-16,
+    "max_restart_error": 2.4951563445113943e-16,
+    "max_joules": 1.1826613545398692e+16,
+    "max_change": 2.8956310068000426
+  },
+  "by_issue": {
+    "08-19": {
+      "issue": 1787126400,
+      "end": 1788336000,
+      "water": "e9e465dc975d9c1c6832eb8aaf7ac49e8076bc0148f4ddd72d9e0f7f35092a48",
+      "forcing": "7fb9fb7632126e936a48aaf5d45be6885a82053baf39d55ce23e723a03fdcc14",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "1e23581389a6b924421c0929b4b89eb70602eca8c77dee052a2d205092c41694",
+      "budgets": {
+        "warm": {
+          "relative_error": 2.6201077215430456e-09,
+          "exchange_J": -3882791475073589.5,
+          "start": 46380589421.63133,
+          "end": 38318518878.44755,
+          "residual": -302.3883306980133
+        },
+        "base": {
+          "relative_error": 2.274320951738625e-09,
+          "exchange_J": 7754447128016240.0,
+          "start": 38318518878.44755,
+          "end": 36751970539.697975,
+          "residual": 370.3474609851837
+        },
+        "probe": {
+          "relative_error": 2.6212062200978617e-09,
+          "exchange_J": -2667304145901567.5,
+          "start": 46380589421.63133,
+          "end": 38528663222.50668,
+          "residual": -301.7539904117584
+        },
+        "A0": {
+          "relative_error": 2.2873723665748123e-09,
+          "exchange_J": 3200372521756163.5,
+          "start": 40228022145.39933,
+          "end": 36938048582.05013,
+          "residual": 374.35198056697845
+        },
+        "B0": {
+          "relative_error": 2.285761018557517e-09,
+          "exchange_J": 2854365119900747.5,
+          "start": 40456563611.49274,
+          "end": 36972505383.306595,
+          "residual": 374.4217211008072
+        },
+        "C0": {
+          "relative_error": 2.280928223244672e-09,
+          "exchange_J": 5483297460267551.0,
+          "start": 39273270511.92344,
+          "end": 36845515862.43701,
+          "residual": 372.36356353759766
+        },
+        "A1": {
+          "relative_error": 2.2618635001833274e-09,
+          "exchange_J": 1.1877083595466624e+16,
+          "start": 36572667257.33095,
+          "end": 36578283733.21825,
+          "residual": 366.59765338897705
+        },
+        "B1": {
+          "relative_error": 2.261604667344613e-09,
+          "exchange_J": 1.2849386453709068e+16,
+          "start": 36070513445.5477,
+          "end": 36514715726.111,
+          "residual": 365.9453430175781
+        },
+        "C1": {
+          "relative_error": 2.2681421536052306e-09,
+          "exchange_J": 9820665970416966.0,
+          "start": 37445593067.88925,
+          "end": 36665552873.52022,
+          "residual": 368.4809536933899
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 9.086626982520674,
+              "peak": 2.4239737374713615,
+              "donors": 3,
+              "adjustment_J": 7993180675460161.0,
+              "relative_update_error": 6.2220196938682376e-18
+            },
+            "B": {
+              "coefficient": 1.2463170293927586,
+              "peak": 1.2463170293927586,
+              "donors": 3,
+              "adjustment_J": 8949855252527151.0,
+              "relative_update_error": 6.222019693868238e-17
+            },
+            "C": {
+              "coefficient": 4.543313491260337,
+              "peak": 1.2119868687356807,
+              "donors": 3,
+              "adjustment_J": 3996590337730080.5,
+              "relative_update_error": 3.1110098469341188e-18
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": -8.30786871249493,
+              "peak": 2.2162300281706218,
+              "donors": 3,
+              "adjustment_J": -7308134885994090.0,
+              "relative_update_error": 1.2444039387736475e-17
+            },
+            "B": {
+              "coefficient": -1.3104157316671603,
+              "peak": 1.3104157316671603,
+              "donors": 3,
+              "adjustment_J": -9410150742118786.0,
+              "relative_update_error": 1.1199635448962828e-16
+            },
+            "C": {
+              "coefficient": -4.153934356247465,
+              "peak": 1.1081150140853109,
+              "donors": 3,
+              "adjustment_J": -3654067442997045.0,
+              "relative_update_error": 1.0577433479576004e-16
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": -1.6311135265824557,
+          "response": 0.12704960662539644
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": -0.19853421537527297,
+          "response": 0.08494516882565942
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": -1.3104157316671603,
+          "response": 0.15773187769521582
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": 0.5868251313103569,
+          "response": 0.12360143661499023
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": 1.2463170293927586,
+          "response": 0.13715947972665918
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787036400,
+          "last": 1787126400,
+          "difference": 1.5072456334683768,
+          "response": 0.15060324716095877
+        }
+      }
+    },
+    "09-03": {
+      "issue": 1788422400,
+      "end": 1789632000,
+      "water": "47eed268c6ea6ed1f431057a8cdd95d3d9f9d2432d35c20b9a491b6384de3100",
+      "forcing": "7eec1619ba4ef7e63f11e00d19656d17affccd86ad0e3e43d0aae7f42908b8ef",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "bc225cd6f46f8cd44cbd8463fe399752470a69ba0c12eefb1b6ee160119471b9",
+      "budgets": {
+        "warm": {
+          "relative_error": 2.4453099528725734e-09,
+          "exchange_J": -1.0965967879017788e+16,
+          "start": 43290673283.80861,
+          "end": 35450889861.93739,
+          "residual": -271.2381339073181
+        },
+        "base": {
+          "relative_error": 1.3442455181668694e-09,
+          "exchange_J": 5986781934542340.0,
+          "start": 35450889861.93739,
+          "end": 35103235658.86284,
+          "residual": -221.90497851371765
+        },
+        "probe": {
+          "relative_error": 2.4602279970345907e-09,
+          "exchange_J": -9778793389912516.0,
+          "start": 43290673283.80861,
+          "end": 35661445819.175896,
+          "residual": -272.19513463974
+        },
+        "A0": {
+          "relative_error": 1.3650449660851945e-09,
+          "exchange_J": 1511972486942615.2,
+          "start": 37462436337.0121,
+          "end": 35350526341.35916,
+          "residual": -226.6251301765442
+        },
+        "B0": {
+          "relative_error": 1.3608759890434478e-09,
+          "exchange_J": 1208622811879678.5,
+          "start": 37663086743.61762,
+          "end": 35391309716.39756,
+          "residual": -226.10743629932404
+        },
+        "C0": {
+          "relative_error": 1.3547414158298597e-09,
+          "exchange_J": 3756019133580545.5,
+          "start": 36456663099.47475,
+          "end": 35227528807.695076,
+          "residual": -224.27822422981262
+        },
+        "A1": {
+          "relative_error": 1.3364181727237717e-09,
+          "exchange_J": 7628656677746148.0,
+          "start": 34706793932.45105,
+          "end": 35010447561.59493,
+          "residual": -220.1426181793213
+        },
+        "B1": {
+          "relative_error": 1.336780783179405e-09,
+          "exchange_J": 8072341121322971.0,
+          "start": 34476620079.82518,
+          "end": 34974391985.62183,
+          "residual": -220.0363461971283
+        },
+        "C1": {
+          "relative_error": 1.3403518889076294e-09,
+          "exchange_J": 6808619104113721.0,
+          "start": 35078841897.19422,
+          "end": 35056930101.27655,
+          "residual": -221.02670311927795
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 9.55350065349216,
+              "peak": 2.8956310068000426,
+              "donors": 3,
+              "adjustment_J": 8420333544662729.0,
+              "relative_update_error": 3.362660006985406e-17
+            },
+            "B": {
+              "coefficient": 1.3146345937999562,
+              "peak": 1.3146345937999562,
+              "donors": 3,
+              "adjustment_J": 9260256146713450.0,
+              "relative_update_error": 6.725320013970812e-17
+            },
+            "C": {
+              "coefficient": 4.77675032674608,
+              "peak": 1.4478155034000213,
+              "donors": 3,
+              "adjustment_J": 4210166772331364.5,
+              "relative_update_error": 1.681330003492703e-17
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": -3.5339580947761435,
+              "peak": 1.0711297363260501,
+              "donors": 3,
+              "adjustment_J": -3114785560829852.5,
+              "relative_update_error": 1.2778108026544541e-16
+            },
+            "B": {
+              "coefficient": -0.5789759355803134,
+              "peak": 0.5789759355803134,
+              "donors": 3,
+              "adjustment_J": -4078293307921732.0,
+              "relative_update_error": 5.380256011176649e-17
+            },
+            "C": {
+              "coefficient": -1.7669790473880718,
+              "peak": 0.5355648681630251,
+              "donors": 3,
+              "adjustment_J": -1557392780414926.2,
+              "relative_update_error": 6.389054013272271e-17
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": -0.8628339924828058,
+          "response": 0.12423403900448639
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": -0.02326108598866522,
+          "response": 0.09518230551540262
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": -0.5789759355803134,
+          "response": 0.16383214516214806
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": 0.48677182515462264,
+          "response": 0.1244670295715332
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": 1.3146345937999562,
+          "response": 0.1376076311168104
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1788332400,
+          "last": 1788422400,
+          "difference": 1.751912449583886,
+          "response": 0.148258907960193
+        }
+      }
+    },
+    "10-03": {
+      "issue": 1791014400,
+      "end": 1792224000,
+      "water": "9d03e40e80b3c4babd669abf275950eb2e54a26669fc4c072d7cbfcd8e21f71b",
+      "forcing": "122a51eb9951e67dd5e7c9d005238961c1a84b1038f954013753464c3dcd5f0b",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "a6048f2548cdd0436b12c88f77931cc18afef38061be58f12d33436849004374",
+      "budgets": {
+        "warm": {
+          "relative_error": 2.610474469941679e-09,
+          "exchange_J": -1221164614918697.0,
+          "start": 37675677061.748634,
+          "end": 35334118246.31578,
+          "residual": -262.71847945451736
+        },
+        "base": {
+          "relative_error": 4.354608426911104e-09,
+          "exchange_J": 8719597500131585.0,
+          "start": 35334118246.31578,
+          "end": 34600483351.00511,
+          "residual": 685.4171075820923
+        },
+        "probe": {
+          "relative_error": 2.640455774058093e-09,
+          "exchange_J": 132116611490517.39,
+          "start": 37675677061.748634,
+          "end": 35578971164.76539,
+          "residual": -265.0488491952419
+        },
+        "B0": {
+          "relative_error": 4.354645659642054e-09,
+          "exchange_J": 4806196293393823.0,
+          "start": 37481799710.93607,
+          "end": 35069365309.51392,
+          "residual": 690.7042953968048
+        },
+        "C0": {
+          "relative_error": 4.3541319738735636e-09,
+          "exchange_J": 6854329612285258.0,
+          "start": 36306037173.611626,
+          "end": 34808434109.57705,
+          "residual": 687.6337900161743
+        },
+        "A1": {
+          "relative_error": 4.35460425853675e-09,
+          "exchange_J": 8781524767678060.0,
+          "start": 35301740261.79656,
+          "end": 34593526307.787506,
+          "residual": 685.3398797512054
+        },
+        "B1": {
+          "relative_error": 4.354587157592157e-09,
+          "exchange_J": 8767337226480000.0,
+          "start": 35307738903.79803,
+          "end": 34594675716.39745,
+          "residual": 685.3485510349274
+        },
+        "C1": {
+          "relative_error": 4.354609978467768e-09,
+          "exchange_J": 8750562840643063.0,
+          "start": 35317929254.056175,
+          "end": 34597005067.62702,
+          "residual": 685.379067659378
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 7.938797980845028,
+              "peak": 3.3240374735625853,
+              "donors": 2,
+              "skipped": "safety limit"
+            },
+            "B": {
+              "coefficient": 1.2310988811245323,
+              "peak": 1.2310988811245323,
+              "donors": 2,
+              "adjustment_J": 8990194610900533.0,
+              "relative_update_error": 8.097054889765257e-17
+            },
+            "C": {
+              "coefficient": 3.969398990422514,
+              "peak": 1.6620187367812926,
+              "donors": 2,
+              "adjustment_J": 4068452629660403.0,
+              "relative_update_error": 3.0363955836619714e-17
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": -0.13223442352347162,
+              "peak": 0.055367598488780076,
+              "donors": 3,
+              "adjustment_J": -135534243197464.6,
+              "relative_update_error": 1.0943675749448356e-16
+            },
+            "B": {
+              "coefficient": -0.015121227050378366,
+              "peak": 0.015121227050378366,
+              "donors": 3,
+              "adjustment_J": -110423927779334.7,
+              "relative_update_error": 1.226155577707942e-16
+            },
+            "C": {
+              "coefficient": -0.06611721176173581,
+              "peak": 0.027683799244390038,
+              "donors": 3,
+              "adjustment_J": -67767121598732.3,
+              "relative_update_error": 1.6267911061077854e-16
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790924400,
+          "last": 1791014400,
+          "difference": -0.13836047358245318,
+          "response": 0.133102020414749
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790924400,
+          "last": 1791014400,
+          "difference": -0.015121227050378366,
+          "response": 0.11435166916044631
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790924400,
+          "last": 1791014400,
+          "difference": 0.09887220888379111,
+          "response": 0.18710009886486695
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790924400,
+          "last": 1791014400,
+          "difference": 1.217448334227038,
+          "response": 0.14132018136506033
+        },
+        "OH4": {
+          "n": 0,
+          "later_retrievals": 0,
+          "skipped": "insufficient history"
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790924400,
+          "last": 1791014400,
+          "difference": 1.2447494280220266,
+          "response": 0.17138762521271658
+        }
+      }
+    },
+    "10-18": {
+      "issue": 1792310400,
+      "end": 1793520000,
+      "water": "d96e033edbc36bdbc88eb4de789b11638be73db595a35b5011217d6199c4d136",
+      "forcing": "0ca39219350ae95ffd6de755b52b114d94a7583282394b185ca2b178287333fb",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "5fde19e9c30d12509fa23782587e044adf8e6bc79b8c0484e459ed5ff698ac44",
+      "budgets": {
+        "warm": {
+          "relative_error": 1.3815984005260697e-09,
+          "exchange_J": -1.2691152621728718e+16,
+          "start": 36866476451.7772,
+          "end": 32112983263.550278,
+          "residual": 127.05064010620117
+        },
+        "base": {
+          "relative_error": 4.680961977643354e-10,
+          "exchange_J": -6310494840798867.0,
+          "start": 32112983263.550278,
+          "end": 31651029736.49886,
+          "residual": -68.5055627822876
+        },
+        "probe": {
+          "relative_error": 1.3878118148537072e-09,
+          "exchange_J": -1.1306845302587262e+16,
+          "start": 36866476451.7772,
+          "end": 32372597693.709248,
+          "residual": 127.16307210922241
+        },
+        "B0": {
+          "relative_error": 5.84557481264679e-10,
+          "exchange_J": -1.1357251024975134e+16,
+          "start": 34921491760.86953,
+          "end": 32459450938.23508,
+          "residual": -87.8960862159729
+        },
+        "C0": {
+          "relative_error": 5.261495952561668e-10,
+          "exchange_J": -8817666044370011.0,
+          "start": 33421030796.60691,
+          "end": 32025127072.595146,
+          "residual": -78.00500011444092
+        },
+        "A1": {
+          "relative_error": 5.206228122958893e-10,
+          "exchange_J": -8570952022984008.0,
+          "start": 33292858516.36576,
+          "end": 31988643254.30722,
+          "residual": -77.08820581436157
+        },
+        "B1": {
+          "relative_error": 5.254553900411608e-10,
+          "exchange_J": -8746874050245708.0,
+          "start": 33475412943.59817,
+          "end": 32045255201.59845,
+          "residual": -77.9217689037323
+        },
+        "C1": {
+          "relative_error": 4.945623814482614e-10,
+          "exchange_J": -7438327416048803.0,
+          "start": 32702920889.95802,
+          "end": 31820234210.28543,
+          "residual": -72.80388164520264
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 10.076847671800675,
+              "peak": 4.838438880147611,
+              "donors": 2,
+              "skipped": "safety limit"
+            },
+            "B": {
+              "coefficient": 1.6211628761753123,
+              "peak": 1.6211628761753123,
+              "donors": 2,
+              "adjustment_J": 1.1756416569778392e+16,
+              "relative_update_error": 2.969746873342392e-17
+            },
+            "C": {
+              "coefficient": 5.038423835900337,
+              "peak": 2.4192194400738054,
+              "donors": 2,
+              "adjustment_J": 5475486973375085.0,
+              "relative_update_error": 1.4106297648376362e-16
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 4.544721385837503,
+              "peak": 2.182166225873407,
+              "donors": 3,
+              "adjustment_J": 4938957808285632.0,
+              "relative_update_error": 1.484873436671196e-16
+            },
+            "B": {
+              "coefficient": 0.7864389304149533,
+              "peak": 0.7864389304149533,
+              "donors": 3,
+              "adjustment_J": 5703130640680504.0,
+              "relative_update_error": 1.6333607803383157e-16
+            },
+            "C": {
+              "coefficient": 2.2723606929187516,
+              "peak": 1.0910831129367036,
+              "donors": 3,
+              "adjustment_J": 2469478904142816.0,
+              "relative_update_error": 7.42436718335598e-17
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1792220400,
+          "last": 1792310400,
+          "difference": 0.7864389304149533,
+          "response": 0.13952253360559444
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1792220400,
+          "last": 1792310400,
+          "difference": 0.2301330293628121,
+          "response": 0.14169832739499535
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1792220400,
+          "last": 1792310400,
+          "difference": 0.9212811158435189,
+          "response": 0.20271454235114675
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1792220400,
+          "last": 1792310400,
+          "difference": 1.0157202604186806,
+          "response": 0.14853943928633587
+        },
+        "OH4": {
+          "n": 0,
+          "later_retrievals": 0,
+          "skipped": "insufficient history"
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1792220400,
+          "last": 1792310400,
+          "difference": 2.2266054919319442,
+          "response": 0.16721725463867188
+        }
+      }
+    },
+    "11-02": {
+      "issue": 1793606400,
+      "end": 1794816000,
+      "water": "eada0dec80c8da8e2033bc7d4cb1c9857a9979b31009021e7a39bc7f497000dd",
+      "forcing": "ba10318b199a38b6c3930eb35fa7f8d0cf839938514099b8a689d9a5c483605f",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "11fb54c2e10027c0119b7455437c739fcaa36e10f8359948e0bb82bc18fccfa4",
+      "budgets": {
+        "warm": {
+          "relative_error": 8.879353677757249e-09,
+          "exchange_J": -7282620851669825.0,
+          "start": 29678947549.35658,
+          "end": 28644582951.004845,
+          "residual": 756.456493139267
+        },
+        "base": {
+          "relative_error": 5.713471418432584e-10,
+          "exchange_J": -9154436448930252.0,
+          "start": 28644582951.004845,
+          "end": 25500409098.747036,
+          "residual": -74.19468975067139
+        },
+        "probe": {
+          "relative_error": 8.950668903341565e-09,
+          "exchange_J": -5861764175311993.0,
+          "start": 29678947549.35658,
+          "end": 28912584149.67623,
+          "residual": 759.4939014911652
+        },
+        "B0": {
+          "relative_error": 6.877438523374816e-10,
+          "exchange_J": -1.3912157665459396e+16,
+          "start": 31469860912.160767,
+          "end": 26302893470.119778,
+          "residual": -92.03461790084839
+        },
+        "C0": {
+          "relative_error": 6.196325122976162e-10,
+          "exchange_J": -1.1571785799924374e+16,
+          "start": 29963997115.91479,
+          "end": 25885062830.725533,
+          "residual": -81.64036989212036
+        },
+        "A1": {
+          "relative_error": 5.980845426186626e-10,
+          "exchange_J": -1.0480980633156082e+16,
+          "start": 29370134371.305664,
+          "end": 25712401859.82752,
+          "residual": -78.29026174545288
+        },
+        "B1": {
+          "relative_error": 6.101840472033486e-10,
+          "exchange_J": -1.0694736772583786e+16,
+          "start": 29564875346.93901,
+          "end": 25763461779.44634,
+          "residual": -80.02409362792969
+        },
+        "C1": {
+          "relative_error": 5.847910787658485e-10,
+          "exchange_J": -9816865277231104.0,
+          "start": 29007358661.155254,
+          "end": 25606548758.16996,
+          "residual": -76.24519920349121
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 9.846330325766719,
+              "peak": 4.646347960666269,
+              "donors": 2,
+              "skipped": "safety limit"
+            },
+            "B": {
+              "coefficient": 1.5639662704380384,
+              "peak": 1.5639662704380384,
+              "donors": 2,
+              "adjustment_J": 1.1826613545398692e+16,
+              "relative_update_error": 1.6646678327233168e-17
+            },
+            "C": {
+              "coefficient": 4.923165162883359,
+              "peak": 2.3231739803331344,
+              "donors": 2,
+              "adjustment_J": 5523067694313024.0,
+              "relative_update_error": 9.9880069963399e-17
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 2.707269310352861,
+              "peak": 1.2775231810184968,
+              "donors": 3,
+              "adjustment_J": 3037158245379232.5,
+              "relative_update_error": 2.0808347909041458e-17
+            },
+            "B": {
+              "coefficient": 0.509438818399576,
+              "peak": 0.509438818399576,
+              "donors": 3,
+              "adjustment_J": 3852343969380400.0,
+              "relative_update_error": 1.539817745269068e-16
+            },
+            "C": {
+              "coefficient": 1.3536346551764304,
+              "peak": 0.6387615905092484,
+              "donors": 3,
+              "adjustment_J": 1518579122689616.2,
+              "relative_update_error": 1.0404173954520729e-17
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 97,
+          "later_retrievals": 97,
+          "first": 1793516400,
+          "last": 1793606400,
+          "difference": 0.9594796356603177,
+          "response": 0.1365419859738694
+        },
+        "RVB": {
+          "n": 97,
+          "later_retrievals": 97,
+          "first": 1793516400,
+          "last": 1793606400,
+          "difference": 0.3315219835453975,
+          "response": 0.14482575839327783
+        },
+        "BDL": {
+          "n": 97,
+          "later_retrievals": 97,
+          "first": 1793516400,
+          "last": 1793606400,
+          "difference": 0.509438818399576,
+          "response": 0.18817441488049694
+        },
+        "HOL": {
+          "n": 96,
+          "later_retrievals": 96,
+          "first": 1793516400,
+          "last": 1793606400,
+          "difference": 1.3998101552327473,
+          "response": 0.15484688679377237
+        },
+        "OH4": {
+          "n": 0,
+          "later_retrievals": 0,
+          "skipped": "insufficient history"
+        },
+        "TRN": {
+          "n": 97,
+          "later_retrievals": 97,
+          "first": 1793516400,
+          "last": 1793606400,
+          "difference": 1.7281223856433294,
+          "response": 0.16222392406660258
+        }
+      }
+    },
+    "11-19": {
+      "issue": 1795089600,
+      "end": 1796284800,
+      "water": "3ec90441b88a3c3c630d19b26a88f441121de9840e16755d37d4583aee383bfd",
+      "forcing": "b1b56fe049fe92a7f7710b9e65e5ca09024de6e621e028641f7e3eb24c7e6633",
+      "stations": {
+        "MAL": 412,
+        "RVB": 405,
+        "BDL": 487,
+        "HOL": 104,
+        "OH4": 86,
+        "TRN": 159
+      },
+      "control_hash": "a193127734029a16c2e6fc5bafe4d2dd6826b07dae2dd1a3e66f0e264053ac7b",
+      "budgets": {
+        "warm": {
+          "relative_error": 1.7710697187817718e-09,
+          "exchange_J": -1.5784418014507862e+16,
+          "start": 25493508149.12551,
+          "end": 22932614667.711334,
+          "residual": 127.07681941986084
+        },
+        "base": {
+          "relative_error": 7.890934356678619e-10,
+          "exchange_J": -2.6653061535052076e+16,
+          "start": 22932614667.711334,
+          "end": 21362657810.126152,
+          "residual": 99.21490859985352
+        },
+        "probe": {
+          "relative_error": 1.7826283610936542e-09,
+          "exchange_J": -1.44357353833913e+16,
+          "start": 25493508149.12551,
+          "end": 23178742510.51581,
+          "residual": 127.33182573318481
+        },
+        "A0": {
+          "relative_error": 8.059791776980641e-10,
+          "exchange_J": -3.0162002510943212e+16,
+          "start": 24408425426.406235,
+          "end": 21566735104.323597,
+          "residual": 103.2030897140503
+        },
+        "B0": {
+          "relative_error": 8.110075256915258e-10,
+          "exchange_J": -3.0614499066746976e+16,
+          "start": 24631292744.730263,
+          "end": 21608092136.296345,
+          "residual": 104.11536884307861
+        },
+        "C0": {
+          "relative_error": 7.976088090920778e-10,
+          "exchange_J": -2.840408854791086e+16,
+          "start": 23670520047.058784,
+          "end": 21465075746.575928,
+          "residual": 101.20777416229248
+        },
+        "A1": {
+          "relative_error": 8.029313392790837e-10,
+          "exchange_J": -2.9516053260997204e+16,
+          "start": 24137617077.061768,
+          "end": 21529514609.534935,
+          "residual": 102.47148132324219
+        },
+        "B1": {
+          "relative_error": 8.103900862828851e-10,
+          "exchange_J": -3.0502760699436424e+16,
+          "start": 24583581078.13316,
+          "end": 21601252374.401455,
+          "residual": 103.97580623626709
+        },
+        "C1": {
+          "relative_error": 7.960521798461723e-10,
+          "exchange_J": -2.8082263353231464e+16,
+          "start": 23535115872.38655,
+          "end": 21446339115.290367,
+          "residual": 100.84126472473145
+        }
+      },
+      "groups": {
+        "0": {
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "sources": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 5.99611462839352,
+              "peak": 1.9902172496966215,
+              "donors": 3,
+              "adjustment_J": 6177743835896872.0,
+              "relative_update_error": 1.8713672583835457e-16
+            },
+            "B": {
+              "coefficient": 0.9897378768333378,
+              "peak": 0.9897378768333378,
+              "donors": 3,
+              "adjustment_J": 7110666430401237.0,
+              "relative_update_error": 2.0792969537594953e-17
+            },
+            "C": {
+              "coefficient": 2.99805731419676,
+              "peak": 0.9951086248483108,
+              "donors": 3,
+              "adjustment_J": 3088871917948436.0,
+              "relative_update_error": 9.356836291917729e-17
+            }
+          }
+        },
+        "1": {
+          "targets": [
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "sources": [
+            "MAL",
+            "RVB",
+            "BDL"
+          ],
+          "modes": {
+            "A": {
+              "coefficient": 4.8958394776476215,
+              "peak": 1.6250163287439603,
+              "donors": 3,
+              "adjustment_J": 5044140085540938.0,
+              "relative_update_error": 2.4951563445113943e-16
+            },
+            "B": {
+              "coefficient": 0.9619385873523871,
+              "peak": 0.9619385873523871,
+              "donors": 3,
+              "adjustment_J": 6910945394025777.0,
+              "relative_update_error": 1.6634375630075962e-16
+            },
+            "C": {
+              "coefficient": 2.4479197388238108,
+              "peak": 0.8125081643719801,
+              "donors": 3,
+              "adjustment_J": 2522070042770469.0,
+              "relative_update_error": 1.2475781722556972e-16
+            }
+          }
+        }
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 1.102544533799846,
+          "response": 0.13786263985208946
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 0.4694152040974666,
+          "response": 0.13636053670750986
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 0.9619385873523871,
+          "response": 0.19648082657615737
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 0.5081786251068111,
+          "response": 0.14284218788146974
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 1.07083524257043,
+          "response": 0.17858818734046256
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794999600,
+          "last": 1795089600,
+          "difference": 0.9897378768333378,
+          "response": 0.16083231066713238
+        }
+      }
+    }
+  }
+}

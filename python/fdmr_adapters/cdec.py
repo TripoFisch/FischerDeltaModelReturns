@@ -15,16 +15,18 @@ References: ref:cdec (references.toml).
 
 from __future__ import annotations
 
+import logging
 from calendar import timegm
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from time import strptime
+from threading import Lock
+from time import monotonic, sleep, strptime
 from urllib.parse import urlencode
 
 from fdmr_store import Store, Value
 
-from .http import HttpJsonClient, JsonClient
+from .http import BACKOFF_S, HttpJsonClient, JsonClient
 from .units import AF, CFS, FT, MPH, PLAUSIBLE, PST
 
 BASE = "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet"
@@ -116,37 +118,123 @@ def screen(values: Sequence[Value], low: float, high: float, max_spike: float) -
     return out
 
 
+# A successful CDEC request can temporarily return [] even for known data.
+# Limit extra traffic across stations, threads and adapter instances in this process.
+_log = logging.getLogger(__name__)
+_probe_lock = Lock()
+_next_empty_probe = 0.0
+
+
+def _reserve_empty_probe() -> bool:
+    global _next_empty_probe
+    with _probe_lock:
+        now = monotonic()
+        if now < _next_empty_probe:
+            return False
+        _next_empty_probe = now + 120.0
+        return True
+
+
 class CdecAdapter:
     def __init__(self, store: Store, client: JsonClient | None = None) -> None:
         self.store = store
         self.client = client or HttpJsonClient()
+
+    def _has_recoverable_gap(self, stations: Sequence[str], parameters: Sequence[str], duration: str, start: int, end: int) -> bool:
+        """The store has no duration column. Require consecutive readings on this clock."""
+        step = {"E": 900, "H": 3600, "D": 86400}.get(duration)
+        if step is None or end - start <= step:
+            return False
+        for site in stations:
+            for name in parameters:
+                last = self.store.last_value(SOURCE, site, name, start, end)
+                if last is None or (last.t - PST) % step:
+                    continue
+                prior = self.store.last_value(SOURCE, site, name, start, last.t)
+                if not prior or prior.t != last.t - step or self.store.unit(SOURCE, site, name) != SENSORS[name].unit:
+                    continue
+                # A delayed station normally has a gap at the end. Only scan
+                # historical stamps when the last expected tick is present.
+                if last.t + step < end:
+                    return True
+                first = start + (PST - start) % step
+                present = {v.t for v in self.store.values(SOURCE, site, name, start, end, present=True)}
+                if any(t not in present for t in range(first, end, step)):
+                    return True
+        return False
+
+    def _probe(self, url: str, stations: Sequence[str], by_number: dict[int, str],
+               duration: str, start: int, end: int) -> Iterator[dict]:
+        """Try once after a suspicious empty page. Only fill genuinely unoccupied times."""
+        sleep(BACKOFF_S)
+        client = self.client
+        if type(client) is HttpJsonClient:
+            # Do not multiply the ordinary HTTP retry budget on this optional probe.
+            client = HttpJsonClient(timeout_s=min(15.0, client.timeout_s), retries=0, headers=client.headers)
+        try:
+            recovery = client.get_json(url)
+        except (OSError, RuntimeError, ValueError) as exc:
+            _log.warning("CDEC empty-response check failed (%s). Keeping existing data.", type(exc).__name__)
+            return
+        if not isinstance(recovery, list) or not recovery:
+            _log.warning("CDEC returned no usable page over previously observed times.")
+            return
+        known: dict[tuple[str, str], set[int]] = {}
+        for row in recovery:
+            if not isinstance(row, dict) or not row.get("date"):
+                continue
+            station, name = row.get("stationId"), by_number.get(row.get("SENSOR_NUM"))
+            if station not in stations or name is None or row.get("durCode") != duration:
+                continue
+            stamp = to_utc(row["date"])
+            if not start <= stamp < end:
+                continue
+            key = (station, name)
+            if key not in known:
+                known[key] = {v.t for v in self.store.values(SOURCE, station, name, start, end, present=True)}
+            if stamp not in known[key]:
+                yield row
+
+    def _pages(self, stations: Sequence[str], by_number: dict[int, str], start: int,
+               end: int, duration: str) -> Iterator[dict]:
+        parameters = tuple(by_number.values())
+        probed = False
+        t = start
+        while t < end:
+            t1 = min(end, t + CHUNK_DAYS * 86_400)
+            q = urlencode({"Stations": ",".join(stations), "SensorNums": ",".join(str(n) for n in by_number),
+                           "dur_code": duration, "Start": day(t), "End": end_day(t1)}, safe=",")
+            url = f"{BASE}?{q}"
+            rows = self.client.get_json(url)
+            if (rows == [] and not probed and monotonic() >= _next_empty_probe
+                    and self._has_recoverable_gap(stations, parameters, duration, t, t1) and _reserve_empty_probe()):
+                probed = True
+                yield from self._probe(url, stations, by_number, duration, t, t1)
+            else:
+                yield from rows or ()
+            t = t1
 
     def fetch_values(self, station: str, parameter: str, start: int, end: int, duration: str = "H") -> int:
         """Fetch one sensor at one station for [start, end) (s since 1970), store it,
         and return how many readings were kept."""
         sensor = SENSORS[parameter]
         raw: dict[int, Value] = {}  # by time: chunks share their boundary day
-        t = start
-        while t < end:
-            t1 = min(end, t + CHUNK_DAYS * 86_400)
-            q = urlencode({"Stations": station, "SensorNums": sensor.number, "dur_code": duration, "Start": day(t), "End": end_day(t1)})
-            for r in self.client.get_json(f"{BASE}?{q}") or []:
-                v, unit = r.get("value"), (r.get("units") or "").strip()
-                if v is None or v in MISSING:
-                    continue
-                if unit not in sensor.convert:
-                    raise ValueError(f"CDEC {station} sensor {sensor.number}: unexpected unit {unit!r}")
-                ts = to_utc(r["date"])
-                if start <= ts < end:
-                    raw[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
-            t = t1
+        for r in self._pages((station,), {sensor.number: parameter}, start, end, duration):
+            v, unit = r.get("value"), (r.get("units") or "").strip()
+            if v is None or v in MISSING:
+                continue
+            if unit not in sensor.convert:
+                raise ValueError(f"CDEC {station} sensor {sensor.number}: unexpected unit {unit!r}")
+            ts = to_utc(r["date"])
+            if start <= ts < end:
+                raw[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
         kept = screen([raw[k] for k in sorted(raw)], *sensor.plausible, sensor.max_spike)
         return self.store.put_values(SOURCE, station, parameter, sensor.unit, kept)
 
     def fetch_many(self, stations: Sequence[str], parameters: Sequence[str], start: int, end: int, duration: str = "H") -> dict[tuple[str, str], int]:
         """Several sensors at several stations for [start, end), in one request
-        per chunk of days: CDEC answers for every station and sensor asked at
-        once. Stores each series as `fetch_values` does; returns how many
+        per chunk of days plus at most one empty-response check. CDEC answers
+        for every station and sensor asked at once. Stores each series as `fetch_values` does; returns how many
         readings were kept per (station, parameter). A sensor a station lacks
         is simply absent.
 
@@ -161,24 +249,18 @@ class CdecAdapter:
             raise ValueError(f"CDEC: one sensor number asked for more than one parameter in one request: {', '.join(twice)}")
         by_number = dict(wanted)
         raw: dict[tuple[str, str], dict[int, Value]] = {}
-        t = start
-        while t < end:
-            t1 = min(end, t + CHUNK_DAYS * 86_400)
-            q = urlencode({"Stations": ",".join(stations), "SensorNums": ",".join(str(n) for n in by_number),
-                           "dur_code": duration, "Start": day(t), "End": end_day(t1)}, safe=",")
-            for r in self.client.get_json(f"{BASE}?{q}") or []:
-                p = by_number.get(r.get("SENSOR_NUM"))
-                v, unit = r.get("value"), (r.get("units") or "").strip()
-                if p is None or v is None or v in MISSING:
-                    continue
-                sensor = SENSORS[p]
-                if unit not in sensor.convert:
-                    raise ValueError(f"CDEC {r.get('stationId')} sensor {sensor.number}: unexpected unit {unit!r}")
-                ts = to_utc(r["date"])
-                if start <= ts < end:
-                    key = (str(r.get("stationId")), p)
-                    raw.setdefault(key, {})[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
-            t = t1
+        for r in self._pages(stations, by_number, start, end, duration):
+            p = by_number.get(r.get("SENSOR_NUM"))
+            v, unit = r.get("value"), (r.get("units") or "").strip()
+            if p is None or v is None or v in MISSING:
+                continue
+            sensor = SENSORS[p]
+            if unit not in sensor.convert:
+                raise ValueError(f"CDEC {r.get('stationId')} sensor {sensor.number}: unexpected unit {unit!r}")
+            ts = to_utc(r["date"])
+            if start <= ts < end:
+                key = (str(r.get("stationId")), p)
+                raw.setdefault(key, {})[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
         out = {}
         for (st, p), vals in raw.items():
             s = SENSORS[p]
