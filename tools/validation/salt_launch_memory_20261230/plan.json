@@ -1,0 +1,20 @@
+{
+  "id": "salt-launch-memory-20261230",
+  "question": "Does a tidal-cycle transition from the last measurement improve local station predictions at short leads without compromising two-week performance?",
+  "method": [
+    "Use only the same historic 43 gauges and 13 permitted pairs of clocks as salt-wave-shape-20261230. Repeat the full forecast isolation, hash checks and independent scoring process. Preserve the previous equal average as control. No new post-launch values for prediction.",
+    "First test the launch mismatch. Estimate forecast conductivity at issue by one-step backward linear extrapolation. If the last archived reading is within 15 minutes of issue, extrapolate the model to its exact age and fade the mismatch exponentially over one half of a 12.4206 hour tide. Second use a linear combination of forecast increments and holding that same measurement, fading the hold fraction from one to zero over one quarter of a tide. Third use the difference of trimmed 25-hour means ending at issue and beginning just after issue. Trim ten percent at each end and relax the difference in one 12.4206 hour tide. Require 80% recent coverage for the trimmed mean. Only the third option can activate after greater delay. Enforce nonnegative conductivity.",
+    "Repeat equal station-start RMSE, MAE and counts by calendar, 80% sensitivity, both weeks, five days, day 14, daily and one-week-earlier cuts. Primary objective is day one. Require both MAE and RMSE gains in both later groups on day one, no full-interval group loss or over 5% individual loss, and no reversal of the benefit on earlier-cut tests. Preserve all failed results and confirm exact stored control reproduction."
+  ],
+  "measured": [
+    "Conductivity MAE and RMSE, direction and magnitude of losses, start and site coverage at each lead."
+  ],
+  "limitations": [
+    "An issue measurement may not arrive in time. No transfer to live station forecasts or the hydraulic solver from a hindsight clock."
+  ],
+  "reproduction": [
+    "Use frozen historical inputs and archived station-only predictions from the prior shape test. No held-out observations, hydraulic forecasts or network retrieval."
+  ],
+  "registered_at": "2026-12-30T16:33:32.731986+00:00",
+  "baseline": "46ff6129569c35409e1d512aa593bd515f30f0cf"
+}

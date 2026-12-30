@@ -1,0 +1,74 @@
+{
+  "id": "ssc216-residue-20261230",
+  "title": "Can one extra relaxation time fix the high-frequency error?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A single additional decay time fixed the numerical failure. The improvement at some gauges still cost too much at others.",
+  "question": "Can the unresolved vertical modes be combined into a physical decay response instead of a derivative?",
+  "method": [
+    "Derive one extra relaxation time for each resolution using the analytical transfer. Replay both diffusivities with eight and sixteen resolved components."
+  ],
+  "measured": [
+    "Repeat complex harmonic, impulse, dry reset, stability and observation checks without changing forecast targets."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "Numerical convergence is conditional on the constant-viscosity formula. A solution of that formula can still be a poor representation of the actual current."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:11 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:24 UTC. Keep the numerical repair in the research calculation. Withhold the stress change from issued forecasts and check its assumptions against actual vertical velocities."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_phase_20261230/residue.md"
+    },
+    {
+      "label": "Unresolved-mode repair",
+      "path": "tools/validation/ssc216_phase_20261230/residue.py"
+    },
+    {
+      "label": "Original column and stress controls",
+      "path": "tools/validation/ssc216_phase_20261230/oscillatory.py"
+    },
+    {
+      "label": "Independent grades and resolution checks",
+      "path": "tools/validation/ssc216_phase_20261230/verify_more.py"
+    },
+    {
+      "label": "Corrected response and comparative replays",
+      "path": "tools/validation/ssc216_phase_20261230/residue.json"
+    },
+    {
+      "label": "Analytical and physical regression checks",
+      "path": "tools/validation/ssc216_phase_20261230/check_residue.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_phase_20261230/README.md"
+    }
+  ],
+  "physics": "Allocating the missing short-period response to a positive relaxation reduced the fastest harmonic error from 0.0446% to 0.000208%. The largest concentration differences on refinement fell to 0.0347 and 0.0074 mg/L, both below the 0.05 limit.",
+  "prediction": "Regional errors were 6.215 and 6.225 mg/L under the two corrected calculations. The original forecast gave 6.261. With the steady resistance matched, Holland Cut still worsened from 2.895 to 3.017 and Mallard from 4.752 to 4.899.",
+  "decision": "Keep the numerical repair in the research calculation. Withhold the stress change from issued forecasts and check its assumptions against actual vertical velocities.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "The closure uses the first two moments of the analytic response, with no fitted frequency or station score. The numerical check used all original frequencies and two distinct resolutions.",
+    "The twelve new replays conserved sediment to within 4.12 parts per billion. The repaired high-resolution formulas gave 5.563 and 5.567 mg/L over the 13 station-periods paired with a last reading. Holding gave 4.799.",
+    "The first invocation had an extra archive argument. The date guard refused it before opening a replay. Rerunning with the correct argument order retained the approved three dates."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

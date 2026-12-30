@@ -1,0 +1,20 @@
+{
+  "id": "salt-wave-shape-20261230",
+  "question": "Does transporting the measured shape of a salt pulse into an otherwise fixed tidal forecast help more than a smoothed tide, timing and echo, or holding the last reading?",
+  "method": [
+    "Use only the exact 43 sites, 13 already examined starts and their earlier seven-day cut from bay_tide_window_20261229. Preserve and verify the prior input, station and prediction hashes. Start with the frozen equal average of lag and guarded echo (mean in the earlier joined table), without reading the scores or observations during generation. Use only the corresponding training interval through each launch. Freeze and hash new predictions before scoring in a different process. Do not open other periods, the separate December verification, protected outcomes or private operating stores.",
+    "Primary test transfers the skew of the preceding fortnight's high-frequency excursions to the predicted excursions by a monotone empirical quantile map. Remove each wave's mean and standardize its amplitude, then reapply the predicted mean and spread. Blend halfway with the original wave. Retain baseline if support below 80% or variance negligible. First independent alternative uses only the difference between recent and predicted daily background at launch, smoothly relaxing in one 25-hour tide. Second alternative decomposes the lag and echo residuals into high and low frequencies and uses the guarded echo wave on the lag estimate's own slowly changing level. Keep nonnegative and use no target-dependent switches.",
+    "Repeat the earlier archive comparison down to counts and error against hold, smooth, lag and mean. Score every day, first five days, second week, last day and full available interval. Keep the prior minimum 24 observations and add an 80% coverage sensitivity. Show mean of station-start RMSE and MAE, sign and rank of losses and wins against the equal average, and days of missing data. A candidate must improve the mean primary error and MAE at full horizon for the two later calendar groups, hold its own at the seven-day earlier cut, avoid greater than 5% individual full-window losses and leave results supported on 80% coverage. Treat these tests as retrospective station diagnostics without claims about the solver or competitor."
+  ],
+  "measured": [
+    "Timing controls, counts, conductivity in µS/cm, average station RMSE, MAE, relative changes per station, both cutoffs and lead days."
+  ],
+  "limitations": [
+    "Earlier observations are archived by timestamp. They cannot demonstrate receipt at the time of launch. Starts are reused and instruments are not independent."
+  ],
+  "reproduction": [
+    "Build on frozen station-only forecasts and training and target identities from bay_tide_window_20261229. Keep raw series outside the repository. Archive only aggregate summaries and hashes."
+  ],
+  "registered_at": "2026-12-30T16:30:33.576077+00:00",
+  "baseline": "46ff6129569c35409e1d512aa593bd515f30f0cf"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-latency-20261230",
+  "title": "Can a delayed gauge still show a useful tidal pattern?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The fixed clock rejected even a perfect tide when readings arrived six hours late. Splitting the available history repaired that test and exposed a real forecast failure.",
+  "question": "Can we compare two independent earlier time blocks without automatically disabling the tide test when six hours of data are missing?",
+  "method": [
+    "Use synthetic deadline and missing-data controls before repeating the optical comparisons. Compare holding and the recent median as explicit fallbacks."
+  ],
+  "measured": [
+    "Check that no unavailable reading affects a fit. Separate the effect of a fitted tide from the performance of the fallback alone."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The three starts share a hydraulic scenario and one short observation window per instrument. A synthetic delay does not recover missing receipt history."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:27 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Keep the corrected research clock for follow-up experiments. Reject the power predictor for use across different sensor delays."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/latency.md"
+    },
+    {
+      "label": "Clock and count splits with unchanged support",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/latency.py"
+    },
+    {
+      "label": "Exact signal, gaps, flat inputs and causal response checks",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/check_latency.py"
+    },
+    {
+      "label": "Matched comparisons by delay, split and fallback",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/latency.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/README.md"
+    }
+  ],
+  "physics": "Equal-duration and equal-count halves both recovered the ideal tidal response to floating-point precision. A concentrated early gap made the two rules different. Neither requires any later reading.",
+  "prediction": "With the equal-duration split, a local power response with holding elsewhere gave absolute and root mean square errors of 2.092 and 4.775 mg/L with immediate readings and 2.071 and 4.755 at two hours. These rose to 3.897 and 6.488 at six hours.",
+  "decision": "Keep the corrected research clock for follow-up experiments. Reject the power predictor for use across different sensor delays.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "At six hours holding gave 2.910 and 5.289 mg/L equivalent. The unconditional median gave 2.180 and 4.626.",
+    "With the median fallback only 1, 3 and 3 periods had active orbit, power or excursion fits at six hours. The respective root mean square errors were 4.616, 5.864 and 4.731.",
+    "The original score was reproduced exactly before changing the split. Fallback choice did not change a single active fit."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

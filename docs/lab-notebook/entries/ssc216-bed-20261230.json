@@ -1,0 +1,70 @@
+{
+  "id": "ssc216-bed-20261230",
+  "title": "Does a velocity-supported wall law improve sediment at all five stations?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Bringing the measured velocity structure into the model removed most of the early apparent advantage in sediment.",
+  "question": "Can an unresolved moving lower layer preserve the earlier acceleration benefit without the losses at Holland and Mallard?",
+  "method": [
+    "Keep steady friction and the original water unchanged. Change unsteady erosion stress after issue across the network."
+  ],
+  "measured": [
+    "Verify phase response, numerical resolution, erosion timing, five optical stations and the last-reading control."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The calculated stresses act on sediment only. Water momentum does not respond. Available optical estimates are an indirect check on suspended mass."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:15 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Do not change bed erosion in the issued model. A better tidal velocity estimate alone gives no reliable improvement in the optical sediment comparison."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_wall_20261230/bed.md"
+    },
+    {
+      "label": "Moving-wall unsteady friction and conservative transport",
+      "path": "tools/validation/ssc216_wall_20261230/response.py"
+    },
+    {
+      "label": "Transport and resolution checks",
+      "path": "tools/validation/ssc216_phase_20261230/verify_more.py"
+    },
+    {
+      "label": "Effective-wall limits and controls",
+      "path": "tools/validation/ssc216_wall_20261230/check_wall.py"
+    },
+    {
+      "label": "Twenty-four transport runs, numerical checks and error comparisons",
+      "path": "tools/validation/ssc216_wall_20261230/bed.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_wall_20261230/README.md"
+    }
+  ],
+  "physics": "Both steady friction laws retained their original equilibrium. The eight-mode frequency error was below 0.000000273. Doubling resolution changed station estimates by less than 0.000035 mg/L.",
+  "prediction": "Regional root mean square error moved from 6.2614 to 6.2603 mg/L for the logarithmic wall and 6.2600 for the eddy wall. At Mallard Island the latter raised error from 4.752 to 4.762.",
+  "decision": "Do not change bed erosion in the issued model. A better tidal velocity estimate alone gives no reliable improvement in the optical sediment comparison.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "The 24 conservative calculations retained water, early states and initial concentrations. All bed and suspended sediment budgets closed within four parts per billion.",
+    "The eddy wall shifted absolute error from 3.5021 to 3.4985 mg/L. Its root mean square errors at Holland and Turner moved from 2.8955 and 6.4888 to 2.8935 and 6.4802.",
+    "The October Mallard Island station check failed under the eight-mode response. Only the derivative controls missed no station-period tolerance. Even about 5.61 mg/L on paired observations trails holding at 4.80."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

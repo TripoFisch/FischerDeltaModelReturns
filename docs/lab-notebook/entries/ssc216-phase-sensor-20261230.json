@@ -1,0 +1,62 @@
+{
+  "id": "ssc216-phase-sensor-20261230",
+  "title": "Does a local tidal signal help a station forecast?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "At five Delta instruments, a recent local level was hard to beat. The tide alone rarely provided enough consistent evidence to make an adjustment.",
+  "question": "Can current, bed work or accumulated displacement add useful timing beyond a recent station reading?",
+  "method": [
+    "At each configured station, combine the earlier measurements with only the modeled flow and geometry. Keep private observation estimates separate from the sediment budget."
+  ],
+  "measured": [
+    "Test supported periods, daily extremes, mean and median controls, both weeks, site losses and delayed readings."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "These comparisons concern an individual optical instrument. They cannot establish sediment mass across a channel. The observed timestamp cannot establish when a reading reached the forecaster."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:26 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Withhold the local tidal estimate. First repair the test clock that made a six-hour delay impossible to evaluate."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/protocol.md"
+    },
+    {
+      "label": "Tidal predictors, past-only calibration and matched scoring",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/predict.py"
+    },
+    {
+      "label": "Forecast support, errors and control tests",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/README.md"
+    }
+  ],
+  "physics": "The comparison separated current direction and acceleration, flow power and the recent distance traveled by settling grains. Only 2, 4 and 2 of 13 station-start combinations respectively had a usable tidal signal with immediate readings.",
+  "prediction": "Across 17,128 matched quarters, holding gave mean absolute and root mean square errors of 2.131 and 4.799 mg/L equivalent. Excursion gave 2.288 and 4.755. A simple median already gave 2.296 and 4.765.",
+  "decision": "Withhold the local tidal estimate. First repair the test clock that made a six-hour delay impossible to evaluate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "At two hours of assumed delay, the excursion prediction gave 2.303 and 4.723 mg/L. It narrowly improved on a recent median but still had station losses.",
+    "With six hours of delay all three methods returned the same median. Only 26 quarters could remain in the later block against a requirement of 32.",
+    "All future optical extremes stayed in the main comparisons. Earlier laboratory ratios, peak omissions, weekly scores and coverage gaps remain separate."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

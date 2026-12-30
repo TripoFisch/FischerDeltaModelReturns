@@ -1,0 +1,70 @@
+{
+  "id": "ssc216-transect-20261230",
+  "title": "Can two heights describe the sediment passing the whole channel?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Letting the observed Benicia profile follow the bed or the surface across the mapped section moved far more sediment into the Delta without improving the regional result.",
+  "question": "Does a bounded sediment profile across the surveyed inlet represent the observed stations better than two equal layers?",
+  "method": [
+    "Integrate profiles over connected wet cells with the specified velocity, bathymetry and vertical-coordinate alternatives."
+  ],
+  "measured": [
+    "Check quadrature, actual inlet load, sediment conservation, matched stations and gauge sensitivity."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "Measured profiles across the section are unavailable. The terrain supports geometry checks only. A reversed gradient is retained as a diagnostic and has no equilibrium interpretation."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:18 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Keep the original sediment supply. Establish actual sensor elevations and measure sediment and velocity across the section before relying on a two-point load estimate."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_transect_20261230/protocol.md"
+    },
+    {
+      "label": "Mapped section, bounded profiles and inlet accounting",
+      "path": "tools/validation/ssc216_transect_20261230/section_load.py"
+    },
+    {
+      "label": "Station and source checks",
+      "path": "tools/validation/ssc216_transect_20261230/verify_section.py"
+    },
+    {
+      "label": "Quadrature, orientation and constant-profile controls",
+      "path": "tools/validation/ssc216_transect_20261230/check_transect.py"
+    },
+    {
+      "label": "Transport, station support and source load accounting",
+      "path": "tools/validation/ssc216_transect_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_transect_20261230/README.md"
+    }
+  ],
+  "physics": "The surface and bed hypotheses gave different loads even with the same two endpoint signals. Across the three starts the lower signal fell below the upper one on 2 of 2,031, 0 of 2,038 and 128 of 1,977 incoming steps. An equilibrium settling profile cannot explain those reversals.",
+  "prediction": "Regional root mean square error was 6.261 mg/L before remapping and 6.339 with the earlier two-height wake. It was 6.345 for linear and bounded suspension profiles, and 6.344 for the moving wall. Neither lateral profile matched the original reference.",
+  "decision": "Keep the original sediment supply. Establish actual sensor elevations and measure sediment and velocity across the section before relying on a two-point load estimate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "results": [
+    "All 27 trials used the same archived water. Assumed depths at the measurement were 22.31, 24.19 and 25.54 m. At the October start a 105.54 million kg reference input could rise to about 145 or 183 million kg with extreme surface or bed assignments.",
+    "Surface-following errors were 6.354, 6.315 and 6.299 mg/L. Bed-following errors were 6.404, 6.385 and 6.376. Even the best Mallard Island case gave 4.942 against 4.752. Every alternative failed there on October 18 and November 2.",
+    "The first constant-width synthetic control exposed a shape mismatch before scoring. After repair, constant and orientation checks passed. Refinement changed concentrations by less than 0.000086 mg/L. Matched inlet increments agreed within 0.000017 kg."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
