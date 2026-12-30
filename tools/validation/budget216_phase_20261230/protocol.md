@@ -1,0 +1,9 @@
+# Is a recurring change a tide?
+
+Reconstruct the same unique 14 receiving gauges, admission clocks and three-hour trigger episodes as budget216-context-20261230 exactly. Verify episode identities before interpreting additional comparisons. Use all warnings, treating upstream agreement separately in the record. No station-specific parameter.
+
+No measurements after the alert may enter the calculation. Compare the current displacement to displacements one, two, three and four cycles earlier, using shifts of 96, 49 2/3 or 99 1/3 quarter-hours times the number of cycles then rounded to the nearest quarter. Use the same three-hour difference estimator requiring both endpoints no more than one hour stale and available by the alert. The latest-cycle rule matches only when the earlier displacement in the same direction is between 0.5 and 2 times the current one. The repeated rule requires at least two valid historical cycles and matching movement on a strict majority. Keep displacements and uncertainty on any remaining events.
+
+Compare a fixed hold on the current reading against prior-cycle movement over the next hour, anchored to that current reading. For each target strictly after the receipt, project the median difference between each corresponding shifted measurement and the shifted current point. Require two historical differences and a repeated movement or fall back to fresh hold. No extrapolation past the receipt in the analog source. Keep the existing one-hour completeness rule and all raw targets.
+
+A phase-based advisory warrants more tests only if the same repeated rule identifies at least 75% of Freeport cases on both clocks while preserving both Gridley and Vernalis changes under the uniform delay. Predictive improvement requires at least 5% lower pooled RMSE and MAE at Freeport and a majority of paired wins on each clock, without raising errors at any other gauge. Even a pass does not permit removing observations or changing defaults.

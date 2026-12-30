@@ -1,0 +1,67 @@
+{
+  "id": "budget216-context-20261230",
+  "title": "Can upstream readings corroborate abrupt flow changes as they arrive?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Changes at Vernalis and Gridley lacked coincident upstream support. Extending the check to three-hour swings raised mostly tidal alerts at Freeport.",
+  "question": "Could a downstream gauge warn of an unusual discrepancy using physically reachable upstream observations available at the same instant?",
+  "method": [
+    "Use the seven open river intervals and each previously supported route. Exclude overlapping route variants from independent counts. Take the surviving write clock and a separate uniform 15-minute delay.",
+    "Test the established abrupt movement trigger and a slower three-hour displacement against all prior visible feeds under three transit speeds."
+  ],
+  "measured": [
+    "Measure the number of changes explained by upstream flow, unavailable comparisons, first follow-up times and error against subsequent unchanged measurements."
+  ],
+  "limitations": [
+    "Input sums leave out lateral flows, demand, tidal forcing and storage. Route support can qualify a warning but cannot certify a bad gauge.",
+    "Only one receiving station showed agreement. The independent station condition failed. The older write history may be unavailable."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:43 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:45 UTC. Retain measurements and raw scores. Test a recurring tide comparison before expanding this alert."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_context_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_context_20261230/context_flow.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_context_20261230/check_context.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_context_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_context_20261230/README.md"
+    }
+  ],
+  "physics": "A route with no matching upstream movement may receive other forcing. Unmeasured tide, storage and withdrawals remain possible even where earlier gauges agree.",
+  "prediction": "Substituting a past flow hurt 54 of 55 unresolved three-hour episodes on the uniform-delay clock and all 11 on the surviving-write clock.",
+  "decision": "Retain measurements and raw scores. Test a recurring tide comparison before expanding this alert.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "retain",
+  "results": [
+    "At a uniform 15-minute delay, two abrupt episodes survived on 131,294 eligible updates. Both had another update after 15 minutes.",
+    "Of 56 slower episodes, 54 were at Freeport and only one showed upstream agreement. A previous-day sign reversal accounted for just seven.",
+    "For unresolved slower episodes on that clock, replacing the current flow with the earlier one raised one-hour RMSE from 80.79 to 245.65 m³/s."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
