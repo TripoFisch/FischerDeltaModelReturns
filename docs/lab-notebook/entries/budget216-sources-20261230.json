@@ -1,0 +1,66 @@
+{
+  "id": "budget216-sources-20261230",
+  "title": "Which upstream flows can test the Bay area freshwater budget?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Fifteen of 17 flow routes have enough timed measurements to test. The Vernalis gauge is about 1.5 km beyond the modeled handoff.",
+  "question": "Do the historic development records resolve tributary deliveries to the San Joaquin near Vernalis and comparable upstream reaches?",
+  "method": [
+    "Trace registered main gauges, tributaries and receiving reaches. Restrict discharge to seven previous development windows. Record receipt clocks independently of observation time."
+  ],
+  "measured": [
+    "Count exact hours, subhour support, missing values, qualifiers, conflicts and source agreement where a secondary gauge exists. Exclude any unsupported route."
+  ],
+  "limitations": [
+    "The historical collection can contain later revisions and missing receipts. Evidence of a route does not establish its water budget.",
+    "Missing flow measurements cannot be interchanged across sites by name. The 381,772 archive rows per snapshot are counts over overlapping windows, not independent readings."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:51 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:59 UTC. Use the 15 supported routes for diagnostic budgets. Investigate the Vernalis handoff distance separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_sources_20261230/protocol.md"
+    },
+    {
+      "label": "Exact river sources, clocks and bounds",
+      "path": "tools/validation/budget216_sources_20261230/source_case.py"
+    },
+    {
+      "label": "Tests of station identity, time bounds, unit and coverage checks",
+      "path": "tools/validation/budget216_sources_20261230/check_sources.py"
+    },
+    {
+      "label": "Dated series fingerprints, coverage and route positions",
+      "path": "tools/validation/budget216_sources_20261230/support.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_sources_20261230/README.md"
+    }
+  ],
+  "physics": "The mapped feeder order distinguishes alternate measurement routes from separate water. Below the Yuba junction, Feather flow at Boyd's Landing already includes the Yuba.",
+  "prediction": "No warm-up reading had a recorded fetch before its own nominal issue. The archive can only support retrospective tests.",
+  "decision": "Use the 15 supported routes for diagnostic budgets. Investigate the Vernalis handoff distance separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "Seven development starts span 19 August to 19 November 2026. In the two snapshots all 210 gauge-window fingerprints agreed, including the two unavailable direct series.",
+    "The direct Oroville and USGS Stevinson sources offered no matched target hours. The Boyd's Landing plus Bear and CDEC Stevinson variants were screened separately.",
+    "At Vernalis, the Crows Landing, Modesto and Ripon path supported 331 to 336 of 336 exact hours per start before interval and transit checks."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
