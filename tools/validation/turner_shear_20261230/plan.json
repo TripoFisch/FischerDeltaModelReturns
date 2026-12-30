@@ -1,0 +1,21 @@
+{
+  "id": "turner-shear-20261230",
+  "question": "When fast surface water and slower bed water accelerate at different rates, can their extra inertia and shear dissipation explain the reversal without adding energy to the branch?",
+  "method": [
+    "Use only the seven previously opened August 19 to November 19 development replays and exact gauge masks in delta_turner_transient_20261230. Check the original water and station receipts before loading any trusted local archive. No new windows, future adjustments or verification records. All water inputs are retrospective and the marks remain those of the original pulse.",
+    "At five minutes, solve a pressure correction across all 553 reaches. Retain original boundary heads and operations, endpoint storage and positive tangent Manning drag. Infer the pressure needed for the original mean flow. Add the inertia of a normalized logarithmic velocity profile, with excess shape factor (sqrt(g) n / (0.4 R^(1/6))) squared. The main case filters acceleration through the first vertical diffusion mode, using the reach hydraulic depth and K = 0.4 u* H / 6. Compare a pure excess inertia limit and a negative control with no change. Initial velocity history equals the initial flow. No local tuning.",
+    "Check identity and free-node continuity below 1e-7 cubic metres per second, momentum residual below 1e-8 m, and nonnegative extra dissipation including initial and final stored energy. Test manufactured constant flow, step changes, repeated reversals and damping. Compare flow RMSE, MAE, signs, 745-minute timing, centered levels, hold and missing counts at the seven previous stations. Compare early and late replay groups without treating either as blind.",
+    "Require Turner pooled RMSE, MAE and phase improvement, at least five starts improved, no station flow or centered level RMSE harmed over 1%, and at least 90% correct signs with gross passage 80 to 120% on both October rise and retreat. Keep operational parameters fixed even on success pending independent evidence."
+  ],
+  "measured": [
+    "Discharge in cubic metres per second, relative level in metres, absolute lag in minutes, wrong and strongly opposing directions, pulse passage ratios, conservation, extra work and sample coverage."
+  ],
+  "limitations": [
+    "A log profile is a controlled approximation. It does not prove a measured vertical velocity profile, distinguish bottom stress from unresolved form drag, or account for active gates. The issue-time mean flow and the mean sections incorporate hindsight. No new forecast or transport claim."
+  ],
+  "reproduction": [
+    "Use the documented development caches and station files in the earlier Turner transient study. Generate all seven comparisons and repeat the numerical controls with the recorded environment."
+  ],
+  "registered_at": "2026-12-30T15:37:01.024546+00:00",
+  "baseline": "0202de5fd1a3b25fc2babb8a6c82f5c8de4c7b72"
+}
