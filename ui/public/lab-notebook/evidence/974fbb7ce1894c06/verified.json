@@ -1,0 +1,65 @@
+{
+  "python": "3.13.5",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2"
+  },
+  "code": {
+    "collect.py": "aade56a4aa2e860c747834b27250da8d34ba99f38bb87c66f70a3ef4df688119",
+    "driver.py": "3e5003fa3e41fc626cf8f3e5fddc54707b19831356d65b82d0a646622d7a4dbb",
+    "verify.py": "35ba2386af7ac198acf45f0d37e6d977415cabae7b9ce034757d909907a5611f",
+    "longwave.py": "ec7b0a5000a054283c822e4083b896a9d7e8e5e31c1efde9e043b6ea40a36272"
+  },
+  "driver": "55da5f997d8e5be6d7c35e03bb2a22af5b5cc7eb22a330889ad2a244caa85816",
+  "report": "8aec4021f786387591dfd8ebd5963b77e3d7ae363e38a36d7be820f37843d065",
+  "longwave": "a6061afa017ac4eb974e738a3777ecfa0dd18378cd095d9862f37f29f9c7f054",
+  "checks": {
+    "08-19": {
+      "mj_m2": 345.08988,
+      "samples": 336,
+      "checked_blocks": 2
+    },
+    "09-03": {
+      "mj_m2": 321.39036,
+      "samples": 336,
+      "checked_blocks": 2
+    },
+    "09-18": {
+      "mj_m2": 279.79956,
+      "samples": 336,
+      "checked_blocks": 3
+    },
+    "10-03": {
+      "mj_m2": 240.63768,
+      "samples": 336,
+      "checked_blocks": 2
+    },
+    "10-18": {
+      "mj_m2": 190.64592,
+      "samples": 336,
+      "checked_blocks": 2
+    },
+    "11-02": {
+      "mj_m2": 156.23172,
+      "samples": 336,
+      "checked_blocks": 2
+    },
+    "11-19": {
+      "mj_m2": 102.456,
+      "samples": 336,
+      "checked_blocks": 3
+    }
+  },
+  "intervals": 2352,
+  "max_abs_difference_wm2": 0.3993489583332348,
+  "mean_abs_difference_wm2": 0.11554432312647211,
+  "shortwave_blocks": 16,
+  "longwave_blocks": 2,
+  "rejected": [
+    "unit",
+    "instant",
+    "late",
+    "energy"
+  ]
+}

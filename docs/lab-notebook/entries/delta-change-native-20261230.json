@@ -1,0 +1,75 @@
+{
+  "id": "delta-change-native-20261230",
+  "title": "Does predicting the change help at every quarter hour?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Forecasting the change from a recent daily cycle reduced average error by 27% against holding across 50,345 matched thermometer readings. It lost on the first day and made a Rio Vista problem worse.",
+  "question": "Can the improvement in daily temperatures survive the return to individual thermometer readings?",
+  "method": [
+    "Apply a measured tidal-day mean to the predicted change. Compare an alternate time window and a water calculation with paired temperature updates withheld."
+  ],
+  "measured": [
+    "Matched quarter-hour errors per site, period and lead group, plus persistence and deletion checks."
+  ],
+  "limitations": [
+    "Seven historical development starts, six thermometers and incomplete final days. Later retrievals and reconstructed water flows prevent an issued forecast claim. No reserved verification dates were used.",
+    "Daily results were known before this native-clock check, which reuses the same seven periods. Gauge history is required even when local updates to the simulated water are excluded."
+  ],
+  "results": [
+    "Across seven starts the equal-site and equal-start root mean square error was 0.616 °C for the change method, 0.772 °C for travel and weather alone, 0.847 °C for holding and 1.015 °C for fallback. Pooling readings instead gave 0.683, 0.884, 0.932 and 1.120 °C respectively.",
+    "The change method beat holding on five dates and travel and weather on six. Its smallest advantage with any date omitted was 0.076 °C over holding and 0.129 °C over travel and weather. It lost to holding on August 19 and September 18 and to travel and weather on November 19.",
+    "Day one error rose to 0.348 °C against 0.259 °C held. Days two to seven scored 0.491 versus 0.723 °C, week two 0.695 versus 0.965 °C and the incomplete last day 0.731 versus 1.077 °C.",
+    "Rio Vista error rose 22.8% against travel and weather. On September 18 the correction scored 0.689 °C there against 0.523 °C for travel and weather, 0.666 °C held and 0.221 °C for fallback.",
+    "Excluding paired thermometers from the water calculation while still anchoring locally scored 0.749 °C. Changing the cycle from 25 to 24 hours scored 0.614 °C and still lost on day one."
+  ],
+  "reproduction": [
+    "Use the linked replay guide and the frozen input digests. The five consistency tests use synthetic inputs and aggregate tables. Full reproduction requires the reference archive."
+  ],
+  "physics": "The gain survives a return to the native clock and a one-hour change in cycle length. This modifies the reference level at a gauge. It supplies no physical mechanism for changing the heat in an ungauged channel.",
+  "prediction": "A strong average gain hides two failures against the predeclared five percent limits. Day one was 34.5% worse than holding and mean Rio Vista error exceeded the travel control.",
+  "decision": "Keep the change method in research. Investigate a transition from the latest observation to a forecast change and verify spatial weather independently.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the change method in research. Investigate a transition from the latest observation to a forecast change and verify spatial weather independently."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_light_20261230/delta-change-native.md"
+    },
+    {
+      "label": "Reproduction and scope",
+      "path": "tools/validation/delta_light_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and comparison checks",
+      "path": "tools/validation/delta_light_20261230/checks.py"
+    },
+    {
+      "label": "Native times, eligibility and controls",
+      "path": "tools/validation/delta_light_20261230/native_clock.py"
+    },
+    {
+      "label": "Per-gauge results, weeks and date deletions",
+      "path": "tools/validation/delta_light_20261230/native.json"
+    },
+    {
+      "label": "Original change estimator",
+      "path": "tools/validation/delta_light_20261230/change.py"
+    },
+    {
+      "label": "Travel and weather comparison",
+      "path": "tools/validation/delta_travel_sky_20261230/results.json"
+    }
+  ]
+}

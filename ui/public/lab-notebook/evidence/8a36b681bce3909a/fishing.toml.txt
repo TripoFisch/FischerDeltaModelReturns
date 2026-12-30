@@ -1,0 +1,360 @@
+# The sturgeon forecast (issue #19): where, over the next 14 days, the model
+# predicts the conditions where these fish are usually found, from published
+# evidence and the fish surveys' records. It says where the conditions match,
+# not that the conditions bring the fish: salinity often stands in for the
+# fresh water mass and its food (#190). Data only; fdmr_plugins.biology.fishing applies
+# it to each cycle. Every number here is a source's, with where in it, or is
+# marked as FDMR's reading of a source, with how strong the evidence is.
+# Since #190 (owner's decision, 30 Nov and 1 Dec 2026) some months and one
+# range come from the fish surveys' own records (IEP's surveys through
+# LTMRdata, ref:ltmrdata, CC BY 4.0; tools/validation/fish_history, run 30 Nov
+# 2026), each marked so. Nothing is fitted to anglers' catches: the Central
+# Valley Angler Survey is not used (its lead asks to be contacted first).
+#
+# What is NOT used, and why: turbidity, tide stage and current speed (no
+# quantified relation to sturgeon presence or catch in this estuary was found;
+# Patton et al. 2020 could not test tide, p. 7); the anglers' location codes
+# (CDFW Report Card) have no published shapes to map onto the model.
+# Validation (#25), 27 Nov 2026: the rules, not yet the daily forecast, were
+# checked against CDFW's trammel-net sets (ref:stompe2024; method and numbers
+# in tools/validation/cdfw_sturgeon/results.md; catch per 100 net-fathom-hours
+# with 95% intervals from resampling sampling days):
+# - Salinity was measured only in 2021-2022 (170 sets, 8.3-29.4 psu), so the
+#   fresh, low and medium bands are untested. Above 16 psu white sturgeon
+#   catch fell, as the scores do: 2.05 [1.25, 3.10] at 10-16 psu, 0.55
+#   [0.11, 1.16] at 16-25 and 0.31 [0.11, 0.59] above 25, that is 0.27 and
+#   0.15 of 10-16's (the scores give 0.57 and 0.29). But
+#   salinity there follows place (Suisun about 12 psu, San Pablo about 26), so
+#   the two are not separated. 10-16 psu caught the most: no evidence for
+#   scoring it below 0.5-10 (only 6 sets below 10, at 8-10 psu).
+# - Temperature: fish were caught across 10-24.5 degC, more in warmer water:
+#   no avoidance, as assumed.
+# - Months: the nets fish August to October only, and their catch per effort
+#   is near flat (2.4, 2.5, 2.0) while the Report Card's angler catch rises
+#   six-fold; the season factor is angler catch, effort included, as it says.
+# - Green sturgeon: catch inside and outside the tracked temperatures was the
+#   about the same (0.11 and 0.14 per effort), as Kelly et al.'s "no apparent
+#   preferences" implies; nearly every set (166 of 170) was inside the salinities.
+# Nothing was changed: two years, with salinity tied to place, are too few to
+# choose new scores, which would need data held out to judge them. Still to
+# obtain: the Report Card's daily records (on request from CDFW), to score
+# the daily forecast itself through the prediction ledger.
+
+[white_sturgeon]
+kind = "target"   # fished for: scored (fdmr_plugins.biology.fishing)
+name = "White sturgeon"
+status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
+reaches = ["delta", "bay"]   # where its daily score is given (salinity and temperature from the model)
+# Season: the share of the Report Card's white sturgeon catch in each month,
+# 2007-2023 mean (Hause et al. 2024, ref:hause2024, figure 12, read from the
+# figure to about 0.3 percentage points), divided by its largest (March). Not
+# corrected for effort, which CDFW does not publish (p. 15). Months the season
+# is closed score 0.
+monthly_catch_percent = [11.0, 13.5, 15.3, 10.7, 5.2, 2.9, 1.8, 1.4, 2.7, 8.4, 13.7, 13.0]
+closed_months = [7, 8, 9]
+# Salinity (psu, the day's mean): FDMR's bands from the habitat classes of
+# Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
+# high > 10 psu; "medium" most used, 48-75% of each year to age 18, and
+# excursions above 10 brief), with setline catches up to about 16 ppt (Patton
+# et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
+# (McEnroe and Cech 1985, ref:mcenroe1985). Moderate to weak evidence: the
+# classes describe lifetime habitat use, not where fish are caught.
+salinity_bands = [
+  { below = 0.5, score = 0.4, score_in_migration = 0.7 },
+  { below = 10.0, score = 1.0 },
+  { below = 16.0, score = 0.7 },
+  { below = 25.0, score = 0.4 },
+  { below = 99.0, score = 0.2 },
+]
+migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
+# Temperature: catches were made across 9-24 degC (Patton et al. 2020, results
+# p. 5). Outside it the model does not score lower (no evidence of
+# avoidance); the place is flagged "outside the temperatures fish were caught in".
+caught_temperature_c = [9.0, 24.0]
+# The spawning run: upstream movement "often stimulated by small increases in
+# river flow" (Schaffter 1997, ref:schaffter1997), and spawning followed
+# increases of about 40 m3/s (Heublein et al. 2017, p. 28). A day whose mean
+# flow at a river reach's end rises this much over the day before, in the
+# migration months, is flagged. Weak evidence: the size and the day-over-day
+# timescale are FDMR's reading; not calibrated.
+migration_rivers = ["river", "san_joaquin"]
+migration_rise_m3s = 40.0
+default_legal_mode = "catch_and_release_only"
+
+[white_sturgeon.legal_zones.bay]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch and release only under CESA candidate rules; closed 1 July to 30 September (ref:cdfw_sturgeon_regs)."
+
+[white_sturgeon.legal_zones.delta]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch and release only; check CDFW upper-Bay/Delta seasonal closure boundaries (ref:cdfw_sturgeon_regs)."
+
+[white_sturgeon.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "potamocorbula_amurensis"
+# Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017).
+post_scour_window_days = [2.0, 21.0]
+# Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020).
+optic_ssc_mg_l = [18.0, 240.0, 700.0]
+# Active tidal bottom current moving scent across shoals [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.18, 1.15]
+# Dissolved oxygen comfort floor, mg/L (ref:chapra1997).
+min_do_mg_l = 4.5
+# Mild ENSO sensitivity for long-lived estuarine benthic resident per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.03
+# Coastal upwelling herring/shrimp forage boost (#294).
+upwelling_sensitivity = 0.08
+# Multi-year drought depresses spawning recruitment while concentrating adults over brackish clam beds (#294, ref:sellheim2022).
+drought_sensitivity = -0.18
+# Yolo/floodplain drain invertebrate prey boost (#294).
+floodplain_prey_boost = 0.40
+
+[green_sturgeon]
+kind = "protected"   # to avoid: its places flagged (fdmr_plugins.biology.fishing)
+name = "Green sturgeon"
+status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Shown so it can be avoided."
+reaches = ["delta", "bay"]
+# In the estuary from spring through autumn (Kelly et al. 2007,
+# ref:kelly2007); in the lower estuary more often February-March and
+# June-September, present all months (Chapman et al. 2019, ref:chapman2019).
+# Adult spawners pass through the Delta and Bay in winter too: 151 tagged
+# fish, 2006-2018, entered the Sacramento River on 22 Mar +- 22 days (10 Feb
+# to 14 Jun), and 68% left their holding reaches late, on 14 Dec +- 37 days
+# (22 Sep to 24 Mar), the rest on 12 Jun +- 31 days (Colborne et al. 2022,
+# ref:colborne2022, results, "Timing and duration of migration"; read from
+# its preprint). So since 29 Nov 2026 (#25) every month is flagged; before,
+# November to January were not, and late out-migrants were missed.
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+# The ranges they were tracked in (Kelly et al. 2007; Moser and Lindley 2007,
+# as compiled by Heublein et al. 2017, p. 21): 11.9-21.9 degC, 8.8-32.1 ppt.
+# Ranges observed, not preferences: Kelly et al. found "no apparent
+# preferences".
+# Salinity from 0 since 1 Dec 2026 (#190): the tracked fish were adults and
+# sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the
+# Delta and Bay reaches; tools/validation/fish_history/results.json,
+# green_sturgeon "ranges") caught 126 green sturgeon, mostly juveniles and
+# sub-adults, and 63% of them (62.7%) in water fresher than 8.8 psu, 0.8%
+# above 32.1: only 31% were inside both ranges. So the flag now reaches into
+# the Delta's fresh water, where the surveys meet them; before, it began at
+# 8.8 psu. The temperature range is unchanged.
+temperature_c = [11.9, 21.9]
+salinity_psu = [0.0, 32.1]
+
+# ---- More species (#25, 29 Nov 2026). Each number is a source's, with
+# where in it; a score is FDMR's reading of a range the source gives, with
+# how strong the evidence is. They are checked against the fish surveys'
+# catches (tools/validation/fish_history, #183), and since #190 their months
+# are the surveys' where the surveys disagreed; no angler catch is used (the
+# Central Valley Angler Survey asks to be contacted first; CDFW's tag returns
+# by month are figures only).
+
+[striped_bass]
+kind = "target"
+name = "Striped bass"
+status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
+reaches = ["river", "delta", "bay"]
+# Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the
+# season factor says when adults are in the water the model covers. Since 1
+# Dec 2026 (#190) it is each month's share of the fish surveys' samples that
+# caught an adult-size striped bass (fork length 457 mm or more, the legal
+# 18 inches), relative to June's, in the river, Delta and Bay reaches
+# (ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/
+# fish_history/results.json, striped_bass presence fo_adult_size, rounded to
+# 0.01): high April to June, low August to October, as the text below says of
+# the spawning run and the return to the bays and the ocean. Before, every
+# month scored 1. Moderate evidence: the surveys' gears and stations differ
+# by month, and they do not fish the ocean or the upper rivers.
+monthly_season = [0.23, 0.22, 0.17, 0.40, 0.81, 1.00, 0.16, 0.10, 0.09, 0.09, 0.13, 0.28]
+# Where adults are, by season: the spawning run to fresh water, spawning April
+# to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
+# ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
+# about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San
+# Pablo and San Francisco Bays and the near ocean for the summer, into the
+# bays in autumn, and spread from the Bay to the Delta in winter; 6-9 months
+# a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+# p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:
+# fresh water (< 0.5 psu) scores 1 in the spawning months and 0.5 otherwise,
+# brackish and salt water the reverse. Moderate evidence for the pattern; the
+# scores are FDMR's.
+migration_months = [4, 5, 6]
+salinity_bands = [
+  { below = 0.5, score = 0.5, score_in_migration = 1.0 },
+  { below = 99.0, score = 1.0, score_in_migration = 0.5 },
+]
+default_legal_mode = "open_retention"
+
+[striped_bass.evolutionary_cues]
+# Pelagic open-water broadcast spawner: eggs stay suspended in gently moving current, NOT a gravel-scour spawner (ref:hassler1988).
+spawns_after_bed_scour = false
+primary_prey_guild = "threadfin_shad_anchovy_smelt"
+# Unused post-scour window kept bounded for schema completeness, days (#294).
+post_scour_window_days = [4.0, 14.0]
+# Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987).
+optic_ssc_mg_l = [12.0, 95.0, 260.0]
+# Moving tidal current window across points and shoal edges [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.25, 1.30]
+# Dissolved oxygen floor for active pelagic chase, mg/L (ref:hassler1988).
+min_do_mg_l = 5.0
+# Warm coastal anomalies mildly expand bay/coastal forage residence per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = 0.05
+# Coastal upwelling anchovy forage sensitivity (#294).
+upwelling_sensitivity = 0.10
+# Drought low-flow water-clarity shift (#294).
+drought_sensitivity = -0.10
+# Floodplain drain baitfish flush boost (#294).
+floodplain_prey_boost = 0.55
+
+[american_shad]
+kind = "target"
+name = "American shad"
+status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
+reaches = ["river", "american", "feather", "delta"]
+# Season: since 1 Dec 2026 (#190), each month's share of the fish surveys'
+# samples that caught an adult-size shad (fork length 280 mm or more, the
+# spawning run's smallest; FDMR's reading), relative to June's, in the river,
+# American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples
+# with one; tools/validation/fish_history/results.json, american_shad
+# presence fo_adult_size, rounded to 0.01): May and June highest, still common
+# in July and August (0.58), nearly none in March and April. Before, it was
+# the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
+# p. 68: March 0.3%, April 18.2%, May 65.5%, June 15.9%, nothing after), which
+# scored April at 0.28 of May and July and August at 0. Moderate evidence:
+# few adult-size fish, and the gears differ by month.
+monthly_season = [0.04, 0.00, 0.00, 0.02, 0.71, 1.00, 0.58, 0.58, 0.19, 0.04, 0.07, 0.03]
+# Temperature: on the Columbia 90% of the run passed at 16.0-19.5 degC, its
+# peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
+# at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
+# 16-20 degC, 0.7 at 20-24, 0.5 below 16, 0.3 above 24. Moderate evidence,
+# not from this river system for the run itself.
+temperature_bands = [
+  { below = 16.0, score = 0.5 },
+  { below = 20.0, score = 1.0 },
+  { below = 24.0, score = 0.7 },
+  { below = 99.0, score = 0.3 },
+]
+# Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity
+# tolerance was found, so brackish water scores low (FDMR's reading, weak).
+salinity_bands = [
+  { below = 0.5, score = 1.0 },
+  { below = 99.0, score = 0.2 },
+]
+# Active spawning run months in freshwater rivers (May-July, ref:stevens1987).
+migration_months = [5, 6, 7]
+default_legal_mode = "open_retention"
+
+[american_shad.evolutionary_cues]
+# Pelagic mainstem current spawner over sand/pebble flats after spring peak recedes, not dependent on boulder scour (ref:stevens1987).
+spawns_after_bed_scour = false
+primary_prey_guild = "zooplankton_and_drift_insects"
+# Post-peak settling window, days (#294).
+post_scour_window_days = [5.0, 20.0]
+# Sight-striking plankton/flash feeder shuts down in muddy blowout [clear, prime_green, mud_lockout], mg/L (ref:stevens1987).
+optic_ssc_mg_l = [5.0, 45.0, 110.0]
+# Current seam speed window [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.35, 1.20]
+# Dissolved oxygen floor, mg/L (ref:chapra1997).
+min_do_mg_l = 5.5
+# Ocean thermal anomaly response per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.05
+# Coastal upwelling plankton productivity boost (#294).
+upwelling_sensitivity = 0.12
+# Low-flow warm spring drought sensitivity (#294).
+drought_sensitivity = -0.15
+# Floodplain zooplankton export boost (#294).
+floodplain_prey_boost = 0.65
+
+[fall_run_chinook]
+kind = "target"
+name = "Chinook salmon, fall run"
+status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chinook). Winter- and spring-run Chinook, listed, are shown separately to avoid."
+reaches = ["river", "american", "feather", "mokelumne", "san_joaquin", "delta"]
+# Season: adults pass Red Bluff mostly August to November; spawning peaks mid
+# October to early November in the Sacramento, late October to early December
+# in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
+# adults crossed the Delta September to November (ref:hallock1970). The
+# season is closed before 16 July and after 16 December (ref:ccr14_740;
+# ref:cdfw2026chinook): check each year.
+# Since 1 Dec 2026 (#190) the months are weighted by the fish surveys'
+# adult-size Chinook (fork length 400 mm or more; FDMR's reading), each
+# month's share of samples with one relative to October's, in the rule's
+# reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/
+# fish_history/results.json, fall_run_chinook presence fo_adult_size: August
+# 0.12, September 0.54, October 1, November 0.42, December 0.30), rounded:
+# August 0.1, September 0.55, October 1, November 0.4, and December 0.3 up to
+# the season's close. Before, August to November each scored 1 and December
+# 0. Weak evidence: the surveys catch few adult-size Chinook and do not tell
+# the runs apart.
+monthly_season = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.55, 1.0, 0.4, 0.3]
+closed_months = [1, 2, 3, 4, 5, 6]
+season_last_day = "12-16"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed
+# Temperature: tagged adults in the Delta avoided water above 66 degF, 18.9
+# degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
+# Joaquin and above 19 degC inhibits it, as Williams reads Hallock et al.,
+# though more than 500 fish passed water at or above 21 degC in 2003
+# (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
+# 1 below 18.9 degC, 0.5 to 21, 0.1 above. Moderate evidence.
+temperature_bands = [
+  { below = 18.9, score = 1.0 },
+  { below = 21.0, score = 0.5 },
+  { below = 99.0, score = 0.1 },
+]
+# Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
+migration_months = [8, 9, 10, 11, 12]
+default_legal_mode = "open_retention"
+
+[fall_run_chinook.legal_zones.delta]
+mode = "closed_season"
+inseason_check_required = true
+note = "Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook)."
+
+[fall_run_chinook.legal_zones.river]
+mode = "open_retention"
+inseason_check_required = true
+note = "Check annual 14 CCR 7.40 reach boundaries and dates (16 July to 16 December in 2026 rules, ref:cdfw2026chinook)."
+
+[fall_run_chinook.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "coastal_krill_anchovy_marine_reserve"
+# Clean flushed tailwater/riffle gravel window in days after freshet scour (#294, ref:williams2006).
+post_scour_window_days = [2.0, 21.0]
+# Visual lure/roe strike clarity window [spooky_clear, prime_green, mud_blowout], mg/L (ref:williams2006).
+optic_ssc_mg_l = [6.0, 55.0, 150.0]
+# River seam holding/strike current speed [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.30, 1.35]
+# Cold well-oxygenated dissolved-oxygen floor, mg/L (ref:hallock1970).
+min_do_mg_l = 6.0
+# Strong negative El Nino / marine-heatwave forage collapse sensitivity per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.24
+# Strong positive California Current upwelling krill/anchovy boost (#294).
+upwelling_sensitivity = 0.22
+# Multi-year warm-reservoir drought penalty (#294, ref:williams2006).
+drought_sensitivity = -0.30
+# Floodplain juvenile/prey export factor (#294).
+floodplain_prey_boost = 0.20
+
+[winter_run_chinook]
+kind = "protected"
+name = "Chinook salmon, winter run"
+status = "endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided."
+reaches = ["river", "delta"]
+# In the Delta and the lower Sacramento from December to July, most January
+# to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
+# adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
+# p. 13). No salinity range: adults pass through the estuary.
+months = [12, 1, 2, 3, 4, 5, 6, 7]
+temperature_c = [13.9, 19.4]
+
+[spring_run_chinook]
+kind = "protected"
+name = "Chinook salmon, spring run"
+status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
+reaches = ["river", "feather", "delta"]
+# Adults enter the Sacramento March to September, mostly May and June, and
+# hold in fresh water until spawning in September (ref:nmfs2014recovery,
+# p. 31). Holding water must stay below about 21 degC: in Butte Creek a few
+# days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123).
+# FDMR flags their months in water up to 21 degC; no salinity range.
+months = [3, 4, 5, 6, 7, 8, 9]
+temperature_c = [0.0, 21.0]

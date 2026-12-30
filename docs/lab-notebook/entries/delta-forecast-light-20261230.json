@@ -1,0 +1,79 @@
+{
+  "id": "delta-forecast-light-20261230",
+  "title": "Can forecast sunlight replace the Delta cloud proxy?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Replacing the weekly sunlight proxy with archived solar forecasts improved Rio Vista but increased Delta-wide water temperature error. Conserving the incoming energy within each hour did not remove the loss.",
+  "question": "Does predicted surface solar energy improve water temperatures, especially in the western Delta?",
+  "method": [
+    "Preserve forecast mean energy when distributing it to water steps. Compare with constant interval power and a model of cloud effects on longwave heating."
+  ],
+  "measured": [
+    "Energy budgets, coverage, control hashes and gauge temperature errors by region, period and lead."
+  ],
+  "limitations": [
+    "Seven historical development starts, six thermometers and incomplete final days. Later retrievals and reconstructed water flows prevent an issued forecast claim. No reserved verification dates were used.",
+    "The radiation feed interpolates 1,566 hourly values from coarser support. The archive checks verify timing and sampled energy, not local radiation accuracy. No complete matching forecast longwave series was available."
+  ],
+  "results": [
+    "Seven 336-hour radiation series passed the separate source checks. Across 2,352 hourly intervals, the largest error in redistributing energy to five-minute steps was below 0.000001 J/m². No fully dark interval carried positive energy. The unscored two-hour tails on six dates were dark under both inputs.",
+    "On 50,954 quarter hours the new sunlight scored 1.035 °C, compared with 0.870 °C for the earlier weather method L and 1.032 °C for fallback. Distributing power uniformly instead scored 1.035 °C. Inferring daytime cloud from sunlight for longwave heating scored 0.990 °C.",
+    "Mean absorbed solar power fell by 18.63 W/m². Inferred cloud added back 5.16 W/m² as longwave heat. The largest relative heat imbalance was below 3.7 parts per billion.",
+    "The primary trial beat L on one start and fallback on four. Rio Vista improved from 0.481 to 0.440 °C, but on September 18 still scored 0.355 against 0.221 °C for fallback. OH4 rose from 0.897 to 1.277 °C.",
+    "On 50,345 matched times, holding scored 0.847 °C, L 0.871 °C and the new solar method 1.027 °C. Even in week two the new method trailed holding, 1.033 versus 0.965 °C."
+  ],
+  "reproduction": [
+    "Use the linked replay guide and the frozen input digests. The five consistency tests use synthetic inputs and aggregate tables. Full reproduction requires the reference archive."
+  ],
+  "physics": "The same interval energy with two different within-hour shapes produced nearly identical errors. Neither sunlight alone nor sunlight with inferred cloud represents a complete local heat budget.",
+  "prediction": "The loss against the previous weather treatment was geographically uneven. Applying one point forecast to the entire area failed the predeclared comparisons.",
+  "decision": "Reject uniform replacement of the solar input. Retain the interval checks for future spatial weather trials.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject uniform replacement of the solar input. Retain the interval checks for future spatial weather trials."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_light_20261230/delta-forecast-light.md"
+    },
+    {
+      "label": "Reproduction and scope",
+      "path": "tools/validation/delta_light_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and comparison checks",
+      "path": "tools/validation/delta_light_20261230/checks.py"
+    },
+    {
+      "label": "Energy distribution and inversion",
+      "path": "tools/validation/delta_light_20261230/sunlight.py"
+    },
+    {
+      "label": "Heat replay and warmup identity",
+      "path": "tools/validation/delta_light_20261230/sky.py"
+    },
+    {
+      "label": "Matched score checks",
+      "path": "tools/validation/delta_light_20261230/judge.py"
+    },
+    {
+      "label": "Site errors and interval budgets",
+      "path": "tools/validation/delta_light_20261230/direct.json"
+    },
+    {
+      "label": "Radiation source receipt",
+      "path": "tools/validation/delta_sky_radiation_20261230/driver.json"
+    }
+  ]
+}

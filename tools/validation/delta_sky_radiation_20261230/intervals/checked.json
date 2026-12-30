@@ -1,0 +1,63 @@
+{
+  "driver": "55da5f997d8e5be6d7c35e03bb2a22af5b5cc7eb22a330889ad2a244caa85816",
+  "source": "7f9270c106d10cff32b0e6414a6acf79792fe1c812d929c2721e45b9d8c53d9c",
+  "verified": true,
+  "windows": [
+    {
+      "partial": {
+        "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf017.grib2",
+        "sha256": "b28a6e4af613d08a6b19ee74ff7510649619431b37548ebdd354b464f9da1640",
+        "index_sha256": "1a00c581b71f63567c185739a09fb22903168642a98c7ba26ca61b06e8e9c2fd",
+        "index_row": "87:223493679:d=2026091800:DSWRF:surface:12-17 hour ave fcst:",
+        "offset": 223493679,
+        "bytes": 3935884,
+        "etag": "\"4af1b43cc68ebf2a9f4dda853e403528\""
+      },
+      "whole_block": "a8c96dad9ba30a8feef85bdacbec981bd46129a15d7c0ffb5b65f47219dff76a",
+      "partial_mean": 161.52000427246094,
+      "whole_mean": 239.7440185546875,
+      "interval_hours": 1,
+      "interval_end_model_h": 18,
+      "unit": "[W/(m^2)]",
+      "interval_utc": [
+        "2026-09-18T17:00:00+00:00",
+        "2026-09-18T18:00:00+00:00"
+      ],
+      "interval_mean": 630.8640899658203,
+      "driver_mean": 631.0,
+      "difference": 0.1359100341796875,
+      "shifted_one_hour_earlier": -166.8640899658203,
+      "shifted_one_hour_later": 119.13591003417969,
+      "tolerance": 18.92592269897461,
+      "passes": true
+    },
+    {
+      "partial": {
+        "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf333.grib2",
+        "sha256": "80775bb49fa1be7ba4662169e25318017ac10fa834ae2569654e80e13fabc024",
+        "index_sha256": "8230df9edfeccc89921c0ca9a3f88cc2f016b28341524c69f806ccb8bef4f247",
+        "index_row": "87:214106366:d=2026091800:DSWRF:surface:330-333 hour ave fcst:",
+        "offset": 214106366,
+        "bytes": 3497174,
+        "etag": "\"299fd636929fac48043cf8c046b7a9e3\""
+      },
+      "whole_block": "7050569b44035a323cc949e26470028586d0cd66965908d05c795c475ff27a51",
+      "partial_mean": 784.4400024414062,
+      "whole_mean": 684.416015625,
+      "interval_hours": 3,
+      "interval_end_model_h": 336,
+      "unit": "[W/(m^2)]",
+      "interval_utc": [
+        "2026-10-01T21:00:00+00:00",
+        "2026-10-02T00:00:00+00:00"
+      ],
+      "interval_mean": 584.3920288085938,
+      "driver_mean": 584.0,
+      "difference": -0.39202880859375,
+      "shifted_one_hour_earlier": 124.10797119140625,
+      "shifted_one_hour_later": -170.05869547526044,
+      "tolerance": 17.531760864257812,
+      "passes": true
+    }
+  ]
+}

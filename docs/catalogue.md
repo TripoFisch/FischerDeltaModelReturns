@@ -3720,6 +3720,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_inundation_view_20261230/delta-inundation-view.md`](../tools/validation/delta_inundation_view_20261230/delta-inundation-view.md)
 - [`tools/validation/delta_inundation_view_20261230/replay.md`](../tools/validation/delta_inundation_view_20261230/replay.md)
 
+## Validation archive / delta_light_20261230
+
+- [`tools/validation/delta_light_20261230/README.md`](../tools/validation/delta_light_20261230/README.md)
+- [`tools/validation/delta_light_20261230/delta-change-native.md`](../tools/validation/delta_light_20261230/delta-change-native.md)
+- [`tools/validation/delta_light_20261230/delta-cloud-square.md`](../tools/validation/delta_light_20261230/delta-cloud-square.md)
+- [`tools/validation/delta_light_20261230/delta-fish-change.md`](../tools/validation/delta_light_20261230/delta-fish-change.md)
+- [`tools/validation/delta_light_20261230/delta-fish-days.md`](../tools/validation/delta_light_20261230/delta-fish-days.md)
+- [`tools/validation/delta_light_20261230/delta-forecast-light.md`](../tools/validation/delta_light_20261230/delta-forecast-light.md)
+
 ## Validation archive / delta_mud_clock_20261230
 
 - [`tools/validation/delta_mud_clock_20261230/README.md`](../tools/validation/delta_mud_clock_20261230/README.md)
@@ -3749,6 +3758,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_sky_heat_20261230/delta-sky-heat.md`](../tools/validation/delta_sky_heat_20261230/delta-sky-heat.md)
 - [`tools/validation/delta_sky_heat_20261230/delta-sky-local.md`](../tools/validation/delta_sky_heat_20261230/delta-sky-local.md)
 - [`tools/validation/delta_sky_heat_20261230/delta-sky-transfer.md`](../tools/validation/delta_sky_heat_20261230/delta-sky-transfer.md)
+
+## Validation archive / delta_sky_radiation_20261230
+
+- [`tools/validation/delta_sky_radiation_20261230/README.md`](../tools/validation/delta_sky_radiation_20261230/README.md)
+- [`tools/validation/delta_sky_radiation_20261230/intervals/plan.md`](../tools/validation/delta_sky_radiation_20261230/intervals/plan.md)
+- [`tools/validation/delta_sky_radiation_20261230/plan.md`](../tools/validation/delta_sky_radiation_20261230/plan.md)
 
 ## Validation archive / delta_sky_runs_20261230
 
@@ -3811,6 +3826,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_travel_sky_20261230/forcing-note.md`](../tools/validation/delta_travel_sky_20261230/forcing-note.md)
 - [`tools/validation/delta_travel_sky_20261230/plan.md`](../tools/validation/delta_travel_sky_20261230/plan.md)
 
+## Validation archive / delta_turner_maps_20261230
+
+- [`tools/validation/delta_turner_maps_20261230/README.md`](../tools/validation/delta_turner_maps_20261230/README.md)
+- [`tools/validation/delta_turner_maps_20261230/plan.md`](../tools/validation/delta_turner_maps_20261230/plan.md)
+
 ## Validation archive / delta_water_tags_20261230
 
 - [`tools/validation/delta_water_tags_20261230/README.md`](../tools/validation/delta_water_tags_20261230/README.md)
@@ -3818,6 +3838,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_water_tags_20261230/delta-heat-switch.md`](../tools/validation/delta_water_tags_20261230/delta-heat-switch.md)
 - [`tools/validation/delta_water_tags_20261230/delta-tag-closure.md`](../tools/validation/delta_water_tags_20261230/delta-tag-closure.md)
 - [`tools/validation/delta_water_tags_20261230/delta-water-tags.md`](../tools/validation/delta_water_tags_20261230/delta-water-tags.md)
+
+## Validation archive / delta_west_air_20261230
+
+- [`tools/validation/delta_west_air_20261230/README.md`](../tools/validation/delta_west_air_20261230/README.md)
+- [`tools/validation/delta_west_air_20261230/plan.md`](../tools/validation/delta_west_air_20261230/plan.md)
 
 ## Validation archive / delta_wet_fraction_20261230
 

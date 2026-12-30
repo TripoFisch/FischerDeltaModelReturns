@@ -1,0 +1,59 @@
+{
+  "issue": "2026-09-18T08:00:00+00:00",
+  "cycle": "2026-09-18T00:00:00+00:00",
+  "native": [
+    {
+      "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+      "index_row": "90:236708684:d=2026091800:DLWRF:surface:12-18 hour ave fcst:",
+      "idx_sha256": "fd151720a00f536e6fa3dd4bc8ee9e67fe78ea7b8d0e4a0322dd77a4ab6ba6ab",
+      "sha256": "a80485e1779b7af78b51a907d911fc3f63477eeb5988cd324e16ef987cd83a43",
+      "offset": 236708684,
+      "bytes": 3679950,
+      "etag": "\"0b50aceb314ca61dfc6ae1487e034c5a\"",
+      "start_h": 12,
+      "end_h": 18,
+      "mean_wm2": 322.1000061035156,
+      "unit": "[W/(m^2)]"
+    },
+    {
+      "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf336.grib2",
+      "index_row": "90:235938358:d=2026091800:DLWRF:surface:330-336 hour ave fcst:",
+      "idx_sha256": "f9b132ee6836e5954dd929636fe3a467478ea569d48d7aa534fd163f03b9e17e",
+      "sha256": "87422fc03bf607705e73800ff414bbfe3ac6c529da576771094d3998d22cc42f",
+      "offset": 235938358,
+      "bytes": 3641683,
+      "etag": "\"bedac8c42be353c9ed50868799421776\"",
+      "start_h": 330,
+      "end_h": 336,
+      "mean_wm2": 311.20001220703125,
+      "unit": "[W/(m^2)]"
+    }
+  ],
+  "publication": {
+    "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+    "tail_sha256": "29e62ac2a705608cf22243d938a5126559d3ec4d2954dfaa1d1436b4dc96cfe0",
+    "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+    "sha256": "41a7c6264e8e234c6011a41da1e47c53d4d3ba3bec80ab9f06fa98ae5cf406bb",
+    "receipts": 392,
+    "through_h": 348,
+    "latest": "2026-09-18T05:21:43+00:00",
+    "margin_s": 9497
+  },
+  "point_queries": [
+    {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-09-18T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=longwave_radiation&models=gfs_global&cell_selection=nearest&elevation=nan&forecast_hours=19",
+      "sha256": "ac67ddbc20677797a92c5acee6ee028927568852aa0ddf167312dbfa68b1f9ba",
+      "status": 400,
+      "units": null,
+      "error": "Invalid value: Cannot initialize SurfacePressureAndHeightVariable<VariableAndPreviousDay, VariableOrSpread<ForecastPressureVariable>, ForecastHeightVariable> from invalid String value longwave_radiation"
+    },
+    {
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-09-18T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=downward_longwave_radiation&models=gfs_global&cell_selection=nearest&elevation=nan&forecast_hours=19",
+      "sha256": "3ee52c7537b57f776d9feaa4e39c3b2847451a77e8e78432ffb53cd3bd0c43ad",
+      "status": 400,
+      "units": null,
+      "error": "Invalid value: Cannot initialize SurfacePressureAndHeightVariable<VariableAndPreviousDay, VariableOrSpread<ForecastPressureVariable>, ForecastHeightVariable> from invalid String value downward_longwave_radiation"
+    }
+  ],
+  "full_driver": false
+}

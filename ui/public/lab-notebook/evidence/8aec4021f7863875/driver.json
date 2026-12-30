@@ -1,0 +1,588 @@
+{
+  "driver_sha256": "55da5f997d8e5be6d7c35e03bb2a22af5b5cc7eb22a330889ad2a244caa85816",
+  "grid": "MTR/116,114",
+  "unit": "W/m²",
+  "interval_seconds": 3600,
+  "coverage": {
+    "08-19": {
+      "origin": "2026-08-19T08:00:00+00:00",
+      "cycle": "2026-08-19T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "b26e14d1711fffee6431b19e3636e50044e35dad8dba9a117a4ebfdd1fdf5e18",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "8d92a9be81a444b11cbabf5c0b3a35e0f7a1248ca70986ddff65b472e5cd0a33",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-08-19T05:21:38+00:00",
+          "margin_s": 9502
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "32c71970fd42fefa8f0199979d1d8f93f8847bd20b315111f5b50ebcc290d96e",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260819%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "b29a60a48791cd9c2ed22c77d47063499ab77c6b60e28d76152b552acf71f7d9",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-08-19T05:07:40+00:00",
+          "margin_s": 10340
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-08-19T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "efc7a68f0c563173faba34e16a9a8c7e8467aa08e5822671e2fae8d9f0cfaa26",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-08-19T08:00:00+00:00",
+      "last_utc": "2026-09-02T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 933.0,
+      "mj_m2_total": 345.08988,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260819/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:227860767:d=2026081900:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "56b5fb87eb281148b41c9d5909b7a2ac1c70b05d32d22346adb8c14d5eb94a94",
+          "sha256": "e8625cb6e592f8fde3efea01697c9498144e75d52e15c5a5a7c9ccf1373b9407",
+          "offset": 227860767,
+          "bytes": 4081880,
+          "etag": "\"fa686a0bd76adfc0cec9355633e6300f\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 299.0559997558594,
+          "extracted_mean_wm2": 298.8333333333333,
+          "difference_wm2": -0.22266642252606061,
+          "limit_wm2": 8.971679992675782,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260819/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:223210848:d=2026081900:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "844e27967eb736e80ddf0138862f0b211c69de10f985c5c25927afa2c4bf9fa9",
+          "sha256": "7d5695b067dbf09eed7d3eb002e9b05c80bc972e1453dd96e3a589db02c96ee6",
+          "offset": 223210848,
+          "bytes": 4018968,
+          "etag": "\"854f58deec4ca2cce819d2df0a2a9492\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 91.16800689697266,
+          "extracted_mean_wm2": 90.98333333333333,
+          "difference_wm2": -0.18467356363932197,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "09-03": {
+      "origin": "2026-09-03T08:00:00+00:00",
+      "cycle": "2026-09-03T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "79e40f219715eb03ef868310d1ac2e5dcc1b4e4642df486976826e216bcb1a53",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "42fdff9fd277dae4f34ed98f5370b03cf5d6b26cd156ad46939f5d4ab0ce8985",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-09-03T05:10:28+00:00",
+          "margin_s": 10172
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "964e8eb91102fcdbbaf815790b9da1464b4a4dc47b947e432ee4a8998d7e5ec2",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260903%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "a720eebf6e8860a0cf01e797646452b5d6fdf801c65e4c13ebe777b1daf1b327",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-09-03T05:11:11+00:00",
+          "margin_s": 10129
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-09-03T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "1ad4b58e469f3172b740389e909632fb5be8fa20dd30473d18d9e2b058002a89",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-09-03T08:00:00+00:00",
+      "last_utc": "2026-09-17T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 890.0,
+      "mj_m2_total": 321.39036,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260903/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:222091435:d=2026090300:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "037ec4da0578c8489c4ca053e40db976d70ad525ca905ea47f433159bf4f8483",
+          "sha256": "b4a9c99bf6ab0fffe7717370546a15178e9910fc1f9a447e626d30cadcde527e",
+          "offset": 222091435,
+          "bytes": 4080578,
+          "etag": "\"793866d43937503478d84efedce98a8a\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 263.6000061035156,
+          "extracted_mean_wm2": 263.6666666666667,
+          "difference_wm2": 0.06666056315106061,
+          "limit_wm2": 7.908000183105468,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260903/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:224451526:d=2026090300:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "820cb5944f8045da98fd5f42ed1b60e43400925061a33b2f4871c14ce5dbe4a3",
+          "sha256": "20a814f49ae46528fb549fa60e053ecc38ad618543417dc357d1bb0727c04cd6",
+          "offset": 224451526,
+          "bytes": 3980376,
+          "etag": "\"346f0d397620d0226bb3790dc889a3e7\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 64.97600555419922,
+          "extracted_mean_wm2": 65.0,
+          "difference_wm2": 0.02399444580078125,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "09-18": {
+      "origin": "2026-09-18T08:00:00+00:00",
+      "cycle": "2026-09-18T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "39bad6ac197ea8d718b04d19200b58622a0f3a2cbee92b48163fcb35379d2de9",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "1d3fe72060f44303c3d5df5e8640dcf30ce18205be3897317c2f23c2ff5e61be",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-09-18T05:07:23+00:00",
+          "margin_s": 10357
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "29e62ac2a705608cf22243d938a5126559d3ec4d2954dfaa1d1436b4dc96cfe0",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260918%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "41a7c6264e8e234c6011a41da1e47c53d4d3ba3bec80ab9f06fa98ae5cf406bb",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-09-18T05:21:43+00:00",
+          "margin_s": 9497
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-09-18T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "4987a692f88c0d500d05a74daea18da217907d9844d4ca4e709470c010bf262b",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-09-18T08:00:00+00:00",
+      "last_utc": "2026-10-02T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 824.0,
+      "mj_m2_total": 279.79956,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:226649450:d=2026091800:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "fd151720a00f536e6fa3dd4bc8ee9e67fe78ea7b8d0e4a0322dd77a4ab6ba6ab",
+          "sha256": "a8c96dad9ba30a8feef85bdacbec981bd46129a15d7c0ffb5b65f47219dff76a",
+          "offset": 226649450,
+          "bytes": 4118779,
+          "etag": "\"0b50aceb314ca61dfc6ae1487e034c5a\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 239.7440185546875,
+          "extracted_mean_wm2": 239.66666666666666,
+          "difference_wm2": -0.07735188802084281,
+          "limit_wm2": 7.192320556640625,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf336.grib2",
+          "index_row": "87:226154504:d=2026091800:DSWRF:surface:330-336 hour ave fcst:",
+          "idx_sha256": "f9b132ee6836e5954dd929636fe3a467478ea569d48d7aa534fd163f03b9e17e",
+          "sha256": "7050569b44035a323cc949e26470028586d0cd66965908d05c795c475ff27a51",
+          "offset": 226154504,
+          "bytes": 4043601,
+          "etag": "\"bedac8c42be353c9ed50868799421776\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 330,
+          "end_h": 336,
+          "native_mean_wm2": 684.416015625,
+          "extracted_mean_wm2": 684.0166666666668,
+          "difference_wm2": -0.3993489583332348,
+          "limit_wm2": 20.53248046875,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20260918/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:226521799:d=2026091800:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "209f7e5b09c13cb00c0bcc64dea39baef1883f3eaadecae6efc781a4a3c430d3",
+          "sha256": "02463f419009d1a5d031d76b1421c47057b3df174cf90e3b261b0490797b6cbb",
+          "offset": 226521799,
+          "bytes": 3967107,
+          "etag": "\"2adc233518421a8ba012e88735b204f6\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 41.87200164794922,
+          "extracted_mean_wm2": 42.0,
+          "difference_wm2": 0.12799835205078125,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "10-03": {
+      "origin": "2026-10-03T08:00:00+00:00",
+      "cycle": "2026-10-03T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "ab69e64482e6568c2e61b0ad868217af5a7c152aa1b0cbc2d380cecde12d802c",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "f857d74f6c7279d799720cc92e1cefec83ad96b2555d960223fd177384e632f0",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-10-03T05:21:23+00:00",
+          "margin_s": 9517
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "4904ba34f6e22eeee294530bd800ece0f3c5ea792f8e8116ca5c6f064915d68a",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261003%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "529a6a13944aa6bbd2475dee25875c98c67f9719acb6017ac22282dc03c120fa",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-10-03T05:24:42+00:00",
+          "margin_s": 9318
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-10-03T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "89561994c8cba5a4cb9ac699ac6d74b84ee6ac36d44356f7f2ca75e9e3669f1c",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-10-03T08:00:00+00:00",
+      "last_utc": "2026-10-17T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 760.0,
+      "mj_m2_total": 240.63768000000002,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261003/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:228004532:d=2026100300:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "3d85de93829450e8bec6fc19991e1ab0f9d275c0870552fea0c2ed4a39505a96",
+          "sha256": "5aaf78c86327f742913133e939539df0b48245eb9ed2a578712b453cbd3ff68c",
+          "offset": 228004532,
+          "bytes": 4111801,
+          "etag": "\"262d23ba5582b3f1424b22999ab0c9e5\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 212.38400268554688,
+          "extracted_mean_wm2": 212.5,
+          "difference_wm2": 0.115997314453125,
+          "limit_wm2": 6.371520080566406,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261003/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:230695769:d=2026100300:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "11a3a41f79e54df56cac147c364a2e1e0a1fa241b7211b8406496011c80d9bf6",
+          "sha256": "69d778302a457e6b178a15e244b2c691ab9550b168b17050219f0cb979f1f100",
+          "offset": 230695769,
+          "bytes": 4004141,
+          "etag": "\"7dcc40bf1fbed6250aa10633a7130bf8\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 22.48000144958496,
+          "extracted_mean_wm2": 22.5,
+          "difference_wm2": 0.019998550415039062,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "10-18": {
+      "origin": "2026-10-18T08:00:00+00:00",
+      "cycle": "2026-10-18T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "1a033226a453583e7320cb699a7f71e2cd8b3e14aa0816500d00aa1aa0dfdf48",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "99070d9e8889136a1e2ab06b323d4aa7394ba0099830925ad02f8add3b6ed729",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-10-18T05:09:43+00:00",
+          "margin_s": 10217
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "0687030eae609d1a0a48fa70f599fc968743cf10347cf93430f738b395e5f2d3",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261018%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "8ba4c7fbde9a574bc44c39d5af6db5b6766a31f45a956351eb149c46b69d6ea2",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-10-18T05:05:43+00:00",
+          "margin_s": 10457
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-10-18T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "94b0c22a81c63dc7f3a55525723523e956bd4bc3fd351b25dba87036e76554bd",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-10-18T08:00:00+00:00",
+      "last_utc": "2026-11-01T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 695.0,
+      "mj_m2_total": 190.64592,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261018/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:224355039:d=2026101800:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "a70675a2e8d83352e6cdf90c41ebd5ba2e774bc9a5fb6abef75fc413cab278eb",
+          "sha256": "4b9ce90dc8b882db2d89039c464bf729fe07821a5515174febd789befeac38ff",
+          "offset": 224355039,
+          "bytes": 3926532,
+          "etag": "\"cc7098f0007664d684f7568ba0c0b5d0\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 182.6599884033203,
+          "extracted_mean_wm2": 182.66666666666666,
+          "difference_wm2": 0.006678263346344693,
+          "limit_wm2": 5.479799652099609,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261018/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:232586688:d=2026101800:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "7073e2add8761398d71f6a91b6ac815c2d1eeace76f3360cdc6c060c3532d361",
+          "sha256": "6a4253bde8cd2f726c5bb33525bc56f355dadfd7a5ca7e2751004e31dfe2b383",
+          "offset": 232586688,
+          "bytes": 3755463,
+          "etag": "\"9f1d73b48d34dd91942c8a25a705f97c\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 12.179999351501465,
+          "extracted_mean_wm2": 12.0,
+          "difference_wm2": -0.17999935150146484,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "11-02": {
+      "origin": "2026-11-02T08:00:00+00:00",
+      "cycle": "2026-11-02T00:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&start-after=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "086166c38c3910005b93966c6cfe5096c208fff4986bb041a8c29946ba5ef2a3",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "7e716c8547a23a3b91c09e66b5a051b474634382660bde859c11f049b035d144",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-11-02T05:12:15+00:00",
+          "margin_s": 10065
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&start-after=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "d9fe3b868258d09eeaf9783a029e611220adcb9f80ef2b6c9699b6b4629645e6",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261102%2F00%2Fatmos%2Fgfs.t00z.sfluxgrbf&max-keys=390",
+          "sha256": "2ea5520a4c83bfcd8f8fb6f96d8a0bf67f7eeeb6386896808cdc33ccd00bf7e9",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-11-02T05:06:43+00:00",
+          "margin_s": 10397
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-11-02T00%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "56c895ded8b34b6059db48ed6b7912760463be09cbe7d1483e43441e785ed6be",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-11-02T08:00:00+00:00",
+      "last_utc": "2026-11-16T08:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 112,
+      "native_three_hour": 224,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 602.0,
+      "mj_m2_total": 156.23172,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261102/00/atmos/gfs.t00z.sfluxgrbf018.grib2",
+          "index_row": "87:228803244:d=2026110200:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "4b756d59d01348ebb15030762b35ed13f7e3840885fec9661a7cca683e2dc25c",
+          "sha256": "975b738026df0f43f0d13d41c60c86fcbdb510da4822056688e99e3300ffd61b",
+          "offset": 228803244,
+          "bytes": 3856888,
+          "etag": "\"2aa51be1b3a3829a03d84ef6ec702b0c\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 111.29999542236328,
+          "extracted_mean_wm2": 111.33333333333333,
+          "difference_wm2": 0.033337910970047346,
+          "limit_wm2": 5.0,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261102/00/atmos/gfs.t00z.sfluxgrbf342.grib2",
+          "index_row": "87:231144873:d=2026110200:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "bb71fa97d145096c9ab3e326f00624920c27500834b07fbcc8e0d756a8daa6a3",
+          "sha256": "299a11d6c635baa671baf3c1a76b720f14d7bb889c513a3c4af083e70f4161da",
+          "offset": 231144873,
+          "bytes": 4373687,
+          "etag": "\"4459eb1d94ca8cb0699ecb6473ebf3d6\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 5.920000076293945,
+          "extracted_mean_wm2": 6.0,
+          "difference_wm2": 0.07999992370605469,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    "11-19": {
+      "origin": "2026-11-19T12:00:00+00:00",
+      "cycle": "2026-11-19T06:00:00+00:00",
+      "metadata": {
+        "0p25": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.pgrb2.0p25.f&start-after=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.pgrb2.0p25.f342.idx&max-keys=8",
+          "tail_sha256": "815cb1c682d1eaccf68e3b586884404bbfaddcb950905b154eaf43ba2bcd4c84",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.pgrb2.0p25.f&max-keys=390",
+          "sha256": "400e661be9015fba356a4a0500508db7aa94bfe1556d6395bed44a7cc69bb8f1",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-11-19T11:09:06+00:00",
+          "margin_s": 3054
+        },
+        "surface": {
+          "tail_url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.sfluxgrbf&start-after=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.sfluxgrbf342.grib2.idx&max-keys=8",
+          "tail_sha256": "8f0d8fc707d4e3cb9cd2117fb92aca3d299fa6716cb7e979ceffc1926b78f6bf",
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261119%2F06%2Fatmos%2Fgfs.t06z.sfluxgrbf&max-keys=390",
+          "sha256": "1bc67a1c0b9294b37aeb5844300bb77660aa7440ad37ae05cf994bb5d78251d3",
+          "receipts": 392,
+          "through_h": 348,
+          "latest": "2026-11-19T11:04:11+00:00",
+          "margin_s": 3349
+        }
+      },
+      "source": {
+        "source": "https://single-runs-api.open-meteo.com/v1/forecast?run=2026-11-19T06%3A00&latitude=38.10515&longitude=-121.6032&timezone=UTC&hourly=shortwave_radiation&models=gfs_global&elevation=nan&cell_selection=nearest&forecast_hours=346",
+        "sha256": "e886471d1e699aa23a1481ba0dcf1c13aa1cd52761b533644f13f6b309aedd2c",
+        "latitude": 38.132126,
+        "longitude": -121.640625,
+        "unit": "W/m²"
+      },
+      "first_utc": "2026-11-19T12:00:00+00:00",
+      "last_utc": "2026-12-03T12:00:00+00:00",
+      "intervals": 336,
+      "native_hourly": 114,
+      "native_three_hour": 222,
+      "minimum_wm2": 0.0,
+      "maximum_wm2": 516.7,
+      "mj_m2_total": 102.456,
+      "checks": [
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261119/06/atmos/gfs.t06z.sfluxgrbf018.grib2",
+          "index_row": "87:230684953:d=2026111906:DSWRF:surface:12-18 hour ave fcst:",
+          "idx_sha256": "a55ef239ce49575245149290bc9bfaa320e678a17b40c978ea0207596e6e02dc",
+          "sha256": "59fb222db43ee68ec7f880123e5db0b3dcb32aae8207657abb19e08773e0fffa",
+          "offset": 230684953,
+          "bytes": 3866632,
+          "etag": "\"f7ff64335e1715de7cf07e7c11786ef8\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 12,
+          "end_h": 18,
+          "native_mean_wm2": 111.1199951171875,
+          "extracted_mean_wm2": 111.16666666666667,
+          "difference_wm2": 0.046671549479171404,
+          "limit_wm2": 5.0,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261119/06/atmos/gfs.t06z.sfluxgrbf330.grib2",
+          "index_row": "87:230977601:d=2026111906:DSWRF:surface:324-330 hour ave fcst:",
+          "idx_sha256": "2d039e3c9cd9eda7f35b2a66d6867502a3d9a74a7bbe2d73203bf4ae298bf6d6",
+          "sha256": "413d7c59e82fca4b6331d2afd3c55b2e264bedc9b618c0ec6a1aba1feeffc8ec",
+          "offset": 230977601,
+          "bytes": 3773004,
+          "etag": "\"55c36f93ec11b8ee67b54fd8c46795e5\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 324,
+          "end_h": 330,
+          "native_mean_wm2": 366.7799987792969,
+          "extracted_mean_wm2": 366.51666666666665,
+          "difference_wm2": -0.2633321126302235,
+          "limit_wm2": 11.003399963378905,
+          "passes": true
+        },
+        {
+          "source": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20261119/06/atmos/gfs.t06z.sfluxgrbf342.grib2",
+          "index_row": "87:229962010:d=2026111906:DSWRF:surface:336-342 hour ave fcst:",
+          "idx_sha256": "968c6d65fb4f4347f068fa146fd623d648333277931f9755d462b01add3cc4d7",
+          "sha256": "2b672522a8abc17c31e259fed424be91b2dcbce4eecca691171f94e760378aea",
+          "offset": 229962010,
+          "bytes": 3856242,
+          "etag": "\"cb486e5e015b4e9de2ca330193c99f58\"",
+          "unit": "[W/(m^2)]",
+          "start_h": 336,
+          "end_h": 342,
+          "native_mean_wm2": 0.0,
+          "extracted_mean_wm2": 0.0,
+          "difference_wm2": 0.0,
+          "limit_wm2": 5.0,
+          "passes": true
+        }
+      ],
+      "passes": true
+    }
+  }
+}
