@@ -1,0 +1,69 @@
+{
+  "id": "ssc216-mixing-plume-20261230",
+  "title": "Can a moving plume of mixing energy help sediment forecasts?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A tiny negative energy in one cell stopped the comparison before all cases were complete.",
+  "question": "Does allowing turbulent energy to travel downstream and reverse before perturbing the bed prevent the broader losses of an instantaneous model?",
+  "method": [
+    "Transport incoming energy with the existing channel flows, carry positive inventories through reversals and debit the energy before applying either erosion or suppressed deposition."
+  ],
+  "measured": [
+    "Compare storage, advection and decay energy budgets and all earlier matched optical error guards. Stress the time discretization."
+  ],
+  "limitations": [
+    "No direct estimates of local turbulent energy are available. Neither spectrum nor decay time is measured by an optical gauge.",
+    "The arithmetic belongs only to this isolated research scenario. No operational state was altered."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:24 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:45 UTC. Keep the failed trial and repeat all cases using a single fractional debit to each cell."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_mixing_plume_20261230/protocol.md"
+    },
+    {
+      "label": "Moving and stationary energy stores",
+      "path": "tools/validation/ssc216_mixing_plume_20261230/plume.py"
+    },
+    {
+      "label": "Flow direction, decay, dry and two-outflow checks",
+      "path": "tools/validation/ssc216_mixing_plume_20261230/check_plume.py"
+    },
+    {
+      "label": "Full matrix comparison against prior experiments",
+      "path": "tools/validation/ssc216_mixing_plume_20261230/grade_plume.py"
+    },
+    {
+      "label": "Reproduced stop and completed case inventory",
+      "path": "tools/validation/ssc216_plume_precision_20261230/guard.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_mixing_plume_20261230/README.md"
+    }
+  ],
+  "physics": "Transporting energy with water is physically testable. Dividing a vanishing energy by a large local volume before multiplying back can produce an invalid negative inventory.",
+  "prediction": "No forecast comparison was made from an incomplete matrix.",
+  "decision": "Keep the failed trial and repeat all cases using a single fractional debit to each cell.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "All 20 combinations on 18 October and 19 November completed. Six of ten on 2 November completed. The moving friction-clock erosion case stopped at the second energy substep.",
+    "The repeated diagnostic found −5.636 × 10⁻³²⁰ J in one cell despite a total relative error of only 8.85 × 10⁻¹⁷. The local positivity guard caught the problem."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

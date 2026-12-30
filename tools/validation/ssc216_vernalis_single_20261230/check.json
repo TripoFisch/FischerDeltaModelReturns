@@ -1,0 +1,410 @@
+{
+  "location": "USGS-11303500",
+  "source": {
+    "file": "earlier.csv",
+    "url": "https://api.waterdata.usgs.gov/samples-data/results/fullphyschem?boundingBox=-122.3,37.65,-121.15,38.65&usgsPCode=80154&activityStartDateLower=2025-01-01&activityStartDateUpper=2026-11-01",
+    "retrieved": "2026-12-30T06:09:15.129787+00:00",
+    "sha256": "a5262f87ffed7d286ecc9a4049731602d964029e4048e5cdb4bfc99e3c9d8140"
+  },
+  "frozen_sha256": "484b1675e14ade0eb1172c9550af7f6bfb2dceb1312eaa7cc08d603bd0b62a47",
+  "all_records": 391,
+  "status": {
+    "Provisional": 391
+  },
+  "methods": {
+    "Single vertical DI": 323,
+    "EDI": 39,
+    "Grab/dip": 15,
+    "": 1,
+    "Multiple verticals": 10,
+    "EWI": 2,
+    "EDI, non-isokinetic, multiple verticals": 1
+  },
+  "all_equipment": {
+    "US D-74-AL": 362,
+    "Open-mouth bottle": 17,
+    "Weighted bottle": 1,
+    "": 5,
+    "US DH-95, Teflon bottle": 4,
+    "US DH-81, nozzle removed": 2
+  },
+  "single_equipment": {
+    "US D-74-AL": 323
+  },
+  "analysis_days": {
+    "n": 391,
+    "min_median_max": [
+      37.0,
+      376.0,
+      647.0
+    ]
+  },
+  "delay_above_90": 385,
+  "rejections": {},
+  "reporting_limit_mg_L": {
+    "1": 323
+  },
+  "accepted_methods": {
+    "Single vertical DI": 323
+  },
+  "single_days": 305,
+  "triplets": 0,
+  "misses": {
+    "count": 305
+  },
+  "results": {
+    "forward": {
+      "all": {
+        "groups": {
+          "all": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "low": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "high": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          }
+        },
+        "guards": {
+          "particle": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          },
+          "relative": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          }
+        },
+        "cutoff_mg_L": 40.0,
+        "first_last_date": null,
+        "order_check": {
+          "second": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          },
+          "last": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          }
+        }
+      },
+      "later": {
+        "groups": {
+          "all": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "low": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "high": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          }
+        },
+        "guards": {
+          "particle": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          },
+          "relative": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          }
+        },
+        "cutoff_mg_L": 40.0,
+        "first_last_date": null,
+        "order_check": {
+          "second": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          },
+          "last": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          }
+        }
+      }
+    },
+    "reverse_within_visit": {
+      "all": {
+        "groups": {
+          "all": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "low": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "high": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          }
+        },
+        "guards": {
+          "particle": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          },
+          "relative": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          }
+        },
+        "cutoff_mg_L": 39.5,
+        "first_last_date": null,
+        "order_check": {
+          "second": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          },
+          "last": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          }
+        }
+      },
+      "later": {
+        "groups": {
+          "all": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "low": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          },
+          "high": {
+            "fixed": {
+              "n": 0
+            },
+            "particle": {
+              "n": 0
+            },
+            "relative": {
+              "n": 0
+            }
+          }
+        },
+        "guards": {
+          "particle": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          },
+          "relative": {
+            "checks": {
+              "support": false,
+              "coverage": false,
+              "score": false,
+              "mae": false,
+              "groups": false
+            },
+            "all": false
+          }
+        },
+        "cutoff_mg_L": 39.5,
+        "first_last_date": null,
+        "order_check": {
+          "second": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          },
+          "last": {
+            "first_to_other_mg_L": {
+              "n": 0,
+              "min_median_max": null
+            },
+            "higher": 0,
+            "lower": 0,
+            "equal": 0
+          }
+        }
+      }
+    }
+  },
+  "passes": {
+    "particle": false,
+    "relative": false
+  },
+  "identifiers": {
+    "Activity_ActivityIdentifier": {
+      "unique_nonempty": 390,
+      "conflicting_records": 2,
+      "methods": {
+        "Multiple verticals": 2
+      },
+      "dates": {
+        "2026-03-24": 2
+      }
+    },
+    "Result_MeasureIdentifier": {
+      "unique_nonempty": 391,
+      "conflicting_records": 0,
+      "methods": {},
+      "dates": {}
+    }
+  },
+  "all_method_stop": "Ambiguous primary key",
+  "target_records": 323,
+  "non_target_records": 68
+}

@@ -1,0 +1,1120 @@
+{
+  "source": {
+    "file": "earlier.csv",
+    "url": "https://api.waterdata.usgs.gov/samples-data/results/fullphyschem?boundingBox=-122.3,37.65,-121.15,38.65&usgsPCode=80154&activityStartDateLower=2025-01-01&activityStartDateUpper=2026-11-01",
+    "retrieved": "2026-12-30T06:09:15.129787+00:00",
+    "sha256": "a5262f87ffed7d286ecc9a4049731602d964029e4048e5cdb4bfc99e3c9d8140"
+  },
+  "matched_station_n": 333,
+  "omitted": {},
+  "reporting_limits_mg_L": {
+    "1": 333
+  },
+  "methods": {
+    "EDI": {
+      "n_dates": 11,
+      "n_analyses": 48,
+      "dates_by_year": {
+        "2025": 7,
+        "2026": 4
+      },
+      "analyses_per_visit": {
+        "1": 7,
+        "13": 3,
+        "2": 1
+      },
+      "concentration_mg_L": {
+        "n": 11,
+        "min_median_max": [
+          9.0,
+          35.0,
+          96.0
+        ]
+      },
+      "analysis_lag_in_days": {
+        "n": 48,
+        "min_median_max": [
+          145.0,
+          245.0,
+          573.0
+        ]
+      },
+      "lag_over_90_days": 48,
+      "recorded_depth_ft": {
+        "n": 10,
+        "min_median_max": [
+          19.0,
+          27.0,
+          28.2
+        ]
+      },
+      "variation": {
+        "5min": {
+          "n_dates": 1,
+          "n_analyses": 2,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "range_over_median": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mad_mg_L": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 1,
+            "min_median_max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "15min": {
+          "n_dates": 1,
+          "n_analyses": 2,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "range_over_median": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mad_mg_L": {
+            "n": 1,
+            "min_median_max": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 1,
+            "min_median_max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "60min": {
+          "n_dates": 4,
+          "n_analyses": 41,
+          "multiple_depths_recorded": 1,
+          "range_above_2_mg_L": 3,
+          "range_above_20_pct": 3,
+          "range_mg_L": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              17.0,
+              94.0
+            ]
+          },
+          "range_over_median": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              0.5062388591800356,
+              10.444444444444445
+            ]
+          },
+          "mad_mg_L": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              2.5,
+              5.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 4,
+            "min_median_max": [
+              1.0,
+              24.5,
+              26.0
+            ]
+          }
+        },
+        "all": {
+          "n_dates": 4,
+          "n_analyses": 41,
+          "multiple_depths_recorded": 1,
+          "range_above_2_mg_L": 3,
+          "range_above_20_pct": 3,
+          "range_mg_L": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              17.0,
+              94.0
+            ]
+          },
+          "range_over_median": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              0.5062388591800356,
+              10.444444444444445
+            ]
+          },
+          "mad_mg_L": {
+            "n": 4,
+            "min_median_max": [
+              0.0,
+              2.5,
+              5.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 4,
+            "min_median_max": [
+              1.0,
+              24.5,
+              26.0
+            ]
+          }
+        }
+      }
+    },
+    "EDI, non-isokinetic, multiple verticals": {
+      "n_dates": 6,
+      "n_analyses": 6,
+      "dates_by_year": {
+        "2026": 6
+      },
+      "analyses_per_visit": {
+        "1": 6
+      },
+      "concentration_mg_L": {
+        "n": 6,
+        "min_median_max": [
+          6.0,
+          14.0,
+          28.0
+        ]
+      },
+      "analysis_lag_in_days": {
+        "n": 6,
+        "min_median_max": [
+          50.0,
+          71.5,
+          113.0
+        ]
+      },
+      "lag_over_90_days": 2,
+      "recorded_depth_ft": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "variation": {
+        "5min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "15min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "60min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "all": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        }
+      }
+    },
+    "Grab/dip": {
+      "n_dates": 6,
+      "n_analyses": 6,
+      "dates_by_year": {
+        "2025": 6
+      },
+      "analyses_per_visit": {
+        "1": 6
+      },
+      "concentration_mg_L": {
+        "n": 6,
+        "min_median_max": [
+          13.0,
+          14.5,
+          126.0
+        ]
+      },
+      "analysis_lag_in_days": {
+        "n": 6,
+        "min_median_max": [
+          239.0,
+          484.0,
+          526.0
+        ]
+      },
+      "lag_over_90_days": 6,
+      "recorded_depth_ft": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "variation": {
+        "5min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "15min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "60min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "all": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        }
+      }
+    },
+    "Single vertical DI": {
+      "n_dates": 86,
+      "n_analyses": 255,
+      "dates_by_year": {
+        "2025": 82,
+        "2026": 4
+      },
+      "analyses_per_visit": {
+        "3": 84,
+        "1": 1,
+        "2": 1
+      },
+      "concentration_mg_L": {
+        "n": 86,
+        "min_median_max": [
+          9.0,
+          27.0,
+          369.0
+        ]
+      },
+      "analysis_lag_in_days": {
+        "n": 255,
+        "min_median_max": [
+          118.0,
+          385.0,
+          564.0
+        ]
+      },
+      "lag_over_90_days": 255,
+      "recorded_depth_ft": {
+        "n": 120,
+        "min_median_max": [
+          15.0,
+          15.0,
+          15.0
+        ]
+      },
+      "variation": {
+        "5min": {
+          "n_dates": 85,
+          "n_analyses": 254,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 57,
+          "range_above_20_pct": 20,
+          "range_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              3.0,
+              52.0
+            ]
+          },
+          "range_over_median": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              0.1111111111111111,
+              0.7777777777777778
+            ]
+          },
+          "mad_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              1.0,
+              26.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 85,
+            "min_median_max": [
+              1.0,
+              3.0,
+              5.0
+            ]
+          }
+        },
+        "15min": {
+          "n_dates": 85,
+          "n_analyses": 254,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 57,
+          "range_above_20_pct": 20,
+          "range_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              3.0,
+              52.0
+            ]
+          },
+          "range_over_median": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              0.1111111111111111,
+              0.7777777777777778
+            ]
+          },
+          "mad_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              1.0,
+              26.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 85,
+            "min_median_max": [
+              1.0,
+              3.0,
+              5.0
+            ]
+          }
+        },
+        "60min": {
+          "n_dates": 85,
+          "n_analyses": 254,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 57,
+          "range_above_20_pct": 20,
+          "range_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              3.0,
+              52.0
+            ]
+          },
+          "range_over_median": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              0.1111111111111111,
+              0.7777777777777778
+            ]
+          },
+          "mad_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              1.0,
+              26.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 85,
+            "min_median_max": [
+              1.0,
+              3.0,
+              5.0
+            ]
+          }
+        },
+        "all": {
+          "n_dates": 85,
+          "n_analyses": 254,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 57,
+          "range_above_20_pct": 20,
+          "range_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              3.0,
+              52.0
+            ]
+          },
+          "range_over_median": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              0.1111111111111111,
+              0.7777777777777778
+            ]
+          },
+          "mad_mg_L": {
+            "n": 85,
+            "min_median_max": [
+              0.0,
+              1.0,
+              26.0
+            ]
+          },
+          "first_to_last_min": {
+            "n": 85,
+            "min_median_max": [
+              1.0,
+              3.0,
+              5.0
+            ]
+          }
+        }
+      }
+    },
+    "Single vertical, partial-depth": {
+      "n_dates": 3,
+      "n_analyses": 18,
+      "dates_by_year": {
+        "2025": 3
+      },
+      "analyses_per_visit": {
+        "6": 3
+      },
+      "concentration_mg_L": {
+        "n": 3,
+        "min_median_max": [
+          7.5,
+          34.0,
+          40.0
+        ]
+      },
+      "analysis_lag_in_days": {
+        "n": 18,
+        "min_median_max": [
+          145.0,
+          245.0,
+          573.0
+        ]
+      },
+      "lag_over_90_days": 18,
+      "recorded_depth_ft": {
+        "n": 4,
+        "min_median_max": [
+          15.0,
+          15.0,
+          15.0
+        ]
+      },
+      "variation": {
+        "5min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "15min": {
+          "n_dates": 0,
+          "n_analyses": 0,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 0,
+          "range_above_20_pct": 0,
+          "range_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "range_over_median": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "mad_mg_L": {
+            "n": 0,
+            "min_median_max": null
+          },
+          "first_to_last_min": {
+            "n": 0,
+            "min_median_max": null
+          }
+        },
+        "60min": {
+          "n_dates": 3,
+          "n_analyses": 18,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 2,
+          "range_above_20_pct": 2,
+          "range_mg_L": {
+            "n": 3,
+            "min_median_max": [
+              2.0,
+              4.0,
+              12.0
+            ]
+          },
+          "range_over_median": {
+            "n": 3,
+            "min_median_max": [
+              0.058823529411764705,
+              0.3,
+              0.5333333333333333
+            ]
+          },
+          "mad_mg_L": {
+            "n": 3,
+            "min_median_max": [
+              0.5,
+              1.5,
+              3.5
+            ]
+          },
+          "first_to_last_min": {
+            "n": 3,
+            "min_median_max": [
+              33.0,
+              37.0,
+              38.0
+            ]
+          }
+        },
+        "all": {
+          "n_dates": 3,
+          "n_analyses": 18,
+          "multiple_depths_recorded": 0,
+          "range_above_2_mg_L": 2,
+          "range_above_20_pct": 2,
+          "range_mg_L": {
+            "n": 3,
+            "min_median_max": [
+              2.0,
+              4.0,
+              12.0
+            ]
+          },
+          "range_over_median": {
+            "n": 3,
+            "min_median_max": [
+              0.058823529411764705,
+              0.3,
+              0.5333333333333333
+            ]
+          },
+          "mad_mg_L": {
+            "n": 3,
+            "min_median_max": [
+              0.5,
+              1.5,
+              3.5
+            ]
+          },
+          "first_to_last_min": {
+            "n": 3,
+            "min_median_max": [
+              33.0,
+              37.0,
+              38.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "EDI_minus_single_vertical_DI": {
+    "15min": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "60min": {
+      "n": 1,
+      "years": [
+        "2025"
+      ],
+      "positive": 0,
+      "negative": 1,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 1,
+        "min_median_max": [
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "absolute_mg_L": {
+        "n": 1,
+        "min_median_max": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minutes": {
+        "n": 1,
+        "min_median_max": [
+          31.0,
+          31.0,
+          31.0
+        ]
+      },
+      "directional": false
+    },
+    "all": {
+      "n": 2,
+      "years": [
+        "2025",
+        "2026"
+      ],
+      "positive": 1,
+      "negative": 1,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 2,
+        "min_median_max": [
+          -1.0,
+          13.5,
+          28.0
+        ]
+      },
+      "absolute_mg_L": {
+        "n": 2,
+        "min_median_max": [
+          1.0,
+          14.5,
+          28.0
+        ]
+      },
+      "minutes": {
+        "n": 2,
+        "min_median_max": [
+          31.0,
+          56.0,
+          81.0
+        ]
+      },
+      "directional": false
+    }
+  },
+  "direction_repeats": false,
+  "other_same_day": {
+    "EDI minus EDI, non-isokinetic, multiple verticals": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "EDI minus Grab/dip": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "EDI minus Single vertical, partial-depth": {
+      "n": 3,
+      "years": [
+        "2025"
+      ],
+      "positive": 1,
+      "negative": 2,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 3,
+        "min_median_max": [
+          -6.0,
+          -1.0,
+          1.5
+        ]
+      },
+      "absolute_mg_L": {
+        "n": 3,
+        "min_median_max": [
+          1.0,
+          1.5,
+          6.0
+        ]
+      },
+      "minutes": {
+        "n": 3,
+        "min_median_max": [
+          1.0,
+          2.0,
+          2.0
+        ]
+      },
+      "directional": false
+    },
+    "EDI, non-isokinetic, multiple verticals minus Grab/dip": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "EDI, non-isokinetic, multiple verticals minus Single vertical DI": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "EDI, non-isokinetic, multiple verticals minus Single vertical, partial-depth": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "Grab/dip minus Single vertical DI": {
+      "n": 1,
+      "years": [
+        "2025"
+      ],
+      "positive": 1,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 1,
+        "min_median_max": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "absolute_mg_L": {
+        "n": 1,
+        "min_median_max": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minutes": {
+        "n": 1,
+        "min_median_max": [
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "directional": false
+    },
+    "Grab/dip minus Single vertical, partial-depth": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    },
+    "Single vertical DI minus Single vertical, partial-depth": {
+      "n": 0,
+      "years": [],
+      "positive": 0,
+      "negative": 0,
+      "tie": 0,
+      "delta_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "absolute_mg_L": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "minutes": {
+        "n": 0,
+        "min_median_max": null
+      },
+      "directional": false
+    }
+  }
+}

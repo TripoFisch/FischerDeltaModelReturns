@@ -1,0 +1,162 @@
+{
+  "source": {
+    "file": "earlier.csv",
+    "url": "https://api.waterdata.usgs.gov/samples-data/results/fullphyschem?boundingBox=-122.3,37.65,-121.15,38.65&usgsPCode=80154&activityStartDateLower=2025-01-01&activityStartDateUpper=2026-11-01",
+    "retrieved": "2026-12-30T06:09:15.129787+00:00",
+    "sha256": "a5262f87ffed7d286ecc9a4049731602d964029e4048e5cdb4bfc99e3c9d8140"
+  },
+  "inputs": {
+    "sac": [
+      "usgs",
+      "11447650",
+      "turbidity_fnu_bgc"
+    ],
+    "sjr": [
+      "cdec",
+      "MSD",
+      "turbidity_ntu"
+    ]
+  },
+  "screened": 1258,
+  "locations": 34,
+  "river_candidates": [
+    {
+      "id": "USGS-11303500",
+      "name": "SAN JOAQUIN R NR VERNALIS CA",
+      "latitude": 37.67601248567997,
+      "longitude": -121.26629072468957,
+      "records": 391
+    },
+    {
+      "id": "USGS-11304810",
+      "name": "SAN JOAQUIN R BL GARWOOD BRIDGE A STOCKTON CA",
+      "latitude": 37.9354798657834,
+      "longitude": -121.330224451947,
+      "records": 13
+    },
+    {
+      "id": "USGS-11313460",
+      "name": "SAN JOAQUIN R A PRISONERS PT NR TERMINOUS CA",
+      "latitude": 38.0594444444444,
+      "longitude": -121.557222222222,
+      "records": 18
+    },
+    {
+      "id": "USGS-11337190",
+      "name": "SAN JOAQUIN R A JERSEY POINT CA",
+      "latitude": 38.0521424217496,
+      "longitude": -121.688842816828,
+      "records": 10
+    },
+    {
+      "id": "USGS-11447650",
+      "name": "SACRAMENTO R A FREEPORT CA",
+      "latitude": 38.4556638888889,
+      "longitude": -121.501616666667,
+      "records": 333
+    },
+    {
+      "id": "USGS-11447903",
+      "name": "GEORGIANA SLOUGH NR SACRAMENTO R",
+      "latitude": 38.2372222222222,
+      "longitude": -121.5175,
+      "records": 7
+    },
+    {
+      "id": "USGS-11455338",
+      "name": "SACRAMENTO R DEEP WATER SHIP CHANNEL MARKER 51 CA",
+      "latitude": 38.23739166666667,
+      "longitude": -121.67395555555557,
+      "records": 11
+    },
+    {
+      "id": "USGS-11455420",
+      "name": "SACRAMENTO R A RIO VISTA CA",
+      "latitude": 38.153281,
+      "longitude": -121.687008,
+      "records": 6
+    }
+  ],
+  "sacramento": {
+    "n": 333,
+    "locations": [
+      [
+        "USGS-11447650",
+        "SACRAMENTO R A FREEPORT CA",
+        38.4556638888889,
+        -121.501616666667
+      ]
+    ],
+    "days": 106,
+    "first": "2025-01-04",
+    "last": "2026-09-29",
+    "methods": {
+      "Activity_TypeCode": {
+        "Sample-Routine": 333
+      },
+      "Activity_Media": {
+        "Water": 333
+      },
+      "Activity_StartTimeZone": {
+        "PST": 160,
+        "PDT": 173
+      },
+      "SampleCollectionMethod_Name": {
+        "EDI": 48,
+        "Single vertical DI": 255,
+        "Single vertical, partial-depth": 18,
+        "EDI, non-isokinetic, multiple verticals": 6,
+        "Grab/dip": 6
+      },
+      "SampleCollectionMethod_EquipmentName": {
+        "US D-96": 21,
+        "US D-74-AL": 255,
+        "US P-72": 57
+      },
+      "Result_MeasureUnit": {
+        "mg/L": 333
+      },
+      "Result_SampleFraction": {
+        "Unfiltered": 333
+      },
+      "Result_MeasureStatusIdentifier": {
+        "Provisional": 333
+      },
+      "ResultAnalyticalMethod_Name": {
+        "Sediment conc from size analysis": 78,
+        "Sediment conc by filtration": 255
+      },
+      "Activity_HydrologicCondition": {
+        "Stable, high stage": 3,
+        "Stable, normal stage": 315,
+        "Stable, low stage": 12,
+        "Rising stage": 1,
+        "Not determined": 1,
+        "Falling stage": 1
+      },
+      "Activity_HydrologicEvent": {
+        "Flood": 1,
+        "Routine sample": 332
+      },
+      "Activity_DepthHeightMeasureUnit": {
+        "": 199,
+        "ft": 134
+      }
+    },
+    "analysis_delay_days": {
+      "n": 333,
+      "min_median_max": [
+        50.0,
+        368.0,
+        573.0
+      ]
+    },
+    "over_90_days": 329,
+    "analysis_date_missing": 0,
+    "end_time_given": 0
+  },
+  "san_joaquin": {
+    "mossdale": 0,
+    "vernalis_excluded": 391
+  }
+}
