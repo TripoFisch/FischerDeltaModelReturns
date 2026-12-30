@@ -113,7 +113,11 @@ def _text(a) -> str:
     return str(a)
 
 
-def read(path: Path, names: list[str]) -> dict[str, np.ndarray]:
+class MissingVariable(KeyError):
+    """A required field was absent from an otherwise readable subset."""
+
+
+def read(path: Path, names: list[str], required: tuple[str, ...] = ()) -> dict[str, np.ndarray]:
     """A subset file's variables (float32, NaN where filled, scale and
     offset applied) and its coordinates: `time` (s since 1970, UTC), `depth` (m,
     down), `lat`, `lon` (1D), each where the file has it."""
@@ -121,6 +125,9 @@ def read(path: Path, names: list[str]) -> dict[str, np.ndarray]:
 
     out: dict[str, np.ndarray] = {}
     with h5py.File(path, "r") as f:
+        for name in (*required, *names):
+            if name not in f:
+                raise MissingVariable(name)
         for key, name in (("lat", "latitude"), ("lon", "longitude"), ("depth", "depth")):
             if name in f:
                 out[key] = np.asarray(f[name][...], dtype=float)

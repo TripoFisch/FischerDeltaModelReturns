@@ -21,7 +21,9 @@ is fetched by the next run. Preserve the previous publication until all
 four fields cover the common window. If a file contains all hourly timestamps
 but lacks a published quantity at a wet node, mark it unusable. Retry its
 uncovered hours on the next scheduled run, keeping other inputs and their
-original clocks. Freshness describes a successful
+original clocks. Keep one rejected sample per component while retrying.
+A new subset missing a required variable is rejected before registration.
+Freshness describes a successful
 check of the provider, not the issue time of a new ocean simulation.
 
 **The grid** is the model's own, cut to the box: its explicit static
@@ -196,7 +198,7 @@ def to_fetch(cfg: dict, done: list[dict], hours: np.ndarray, now: int) -> list[t
 
 
 def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], deadline: float | None, run=None,
-          now: int | None = None) -> int:
+          now: int | None = None, *, created: set[str] | None = None) -> int:
     """Fetch each window (module docstring); returns how many were fetched."""
     done = ledger(work)
     n = 0
@@ -213,7 +215,7 @@ def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], dea
                          **({"run": run} if run else {}))
             # A catalogue can briefly lead the subset service. A short file
             # must not become a cache hit for times it does not contain.
-            times = cmems.read(work / "files" / name, []).get("time")
+            times = cmems.read(work / "files" / name, [], tuple(ds["variables"])).get("time")
             if not np.array_equal(times, np.arange(t0, t1 + 1, HOUR)):
                 raise ValueError("subset does not contain the requested hourly times")
         except (cmems.Failed, ValueError, OSError, KeyError) as e:
@@ -224,6 +226,8 @@ def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], dea
         print(f"sea: {kind} {cmems.iso(t0)} to {cmems.iso(t1)}: {size / 1e6:.1f} MB in {time.time() - t:.0f} s", flush=True)
         done.append({"kind": kind, "file": name, "t0": t0, "t1": t1, "fetched": int(now if now is not None else time.time()),
                      "bytes": size})
+        if created is not None:
+            created.add(name)
         n += 1
         save_ledger(work, done)
     return n
@@ -297,10 +301,18 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
         e = source(done, kind, t, now, refresh_s)
         if e is None:
             return None
+        if e["file"] in missing_keys:
+            return None
         if e["file"] not in cache:
             if len(cache) > 4:  # a few files read at once at most
                 cache.clear()
-            cache[e["file"]] = cmems.read(work / "files" / e["file"], cfg["datasets"][kind]["variables"])
+            try:
+                cache[e["file"]] = cmems.read(work / "files" / e["file"], cfg["datasets"][kind]["variables"])
+            except cmems.MissingVariable:
+                # A complete-clock file may predate key checks at ingestion.
+                missing_keys.add(e["file"])
+                gaps.setdefault(e["file"], t)
+                return None
         f = cache[e["file"]]
         if not np.array_equal(f["lon"], g.lon[0]) or not np.array_equal(f["lat"], g.lat[:, 0]):
             raise ValueError(f"{kind} coordinates differ from static grid; refusing field/node misalignment")
@@ -313,6 +325,7 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
     w = None
     reference_depth = None
     gaps: dict[str, int] = {}
+    missing_keys: set[str] = set()
     for t in hours:
         parts = [at(kind, int(t)) for kind in KINDS]
         if any(p is None for p in parts):
@@ -367,7 +380,8 @@ def run_once(region_dir: Path, work: Path, out: Path | None, cmd: str, deadline:
     hours = wanted(cfg, now, end)
     todo = to_fetch(cfg, ledger(work), hours, now)
     t0 = time.time()
-    n = fetch(cfg, work, cmd, todo, deadline, run, now)
+    created: set[str] = set()
+    n = fetch(cfg, work, cmd, todo, deadline, run, now, created=created)
     print(f"sea: {n} of {len(todo)} fetches in {time.time() - t0:.0f} s", flush=True)
     if out is None or n != len(todo):
         return None
@@ -388,11 +402,25 @@ def run_once(region_dir: Path, work: Path, out: Path | None, cmd: str, deadline:
         got = assemble(cfg, work, g, m, hours, now)
     except MissingSeaFields as error:
         # Preserve the last good publication. Never restamp valid inputs.
-        # Rejected source files follow the ordinary post-success pruning rule.
+        # Keep the first rejected sample of each kind until normal pruning.
+        # Only discard failed downloads from this invocation. Existing source
+        # files and valid siblings stay in place, even during a long outage.
+        retained = {e["kind"] for e in done if "missing_on_mesh" in e or
+                    (e["file"] in error.files and e["file"] not in created)}
+        discard = set()
         for entry in done:
-            if entry["file"] in error.files:
-                entry["missing_on_mesh"] = error.files[entry["file"]]
-        save_ledger(work, done)
+            name, kind = entry["file"], entry["kind"]
+            if name not in error.files:
+                continue
+            if name in created and kind in retained:
+                discard.add(name)
+            else:
+                entry["missing_on_mesh"] = error.files[name]
+                retained.add(kind)
+        # Commit the ledger before retiring any unreferenced temporary input.
+        save_ledger(work, [e for e in done if e["file"] not in discard])
+        for name in discard:
+            (work / "files" / name).unlink(missing_ok=True)
         raise
     if len(got) != len(hours):
         print("sea: incomplete common time axis, retaining previous publication")

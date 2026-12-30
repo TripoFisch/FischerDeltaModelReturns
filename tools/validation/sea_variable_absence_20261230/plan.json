@@ -1,0 +1,20 @@
+{
+  "id": "sea-variable-absence-20261230",
+  "question": "Some invalid ocean inputs include every time but omit a current, level, temperature or salinity dataset. Does the next run fetch the necessary component without losing accepted input history?",
+  "method": [
+    "Use only small synthetic archives in temporary guest directories. Remove one required data variable at a time, both before first ingestion and inside a synthetic previously fetched component. Include both currents separately. Check that an absent variable is treated as unusable even when timestamps are complete. Preserve the actual reference snapshot, unexpired inputs, requested lead and age.",
+    "For new input prefer explicit dataset presence validation at ingestion before registration. For simulated existing files, route a missing expected key into an isolated retry without widening the error boundary over unrelated programming exceptions. Include negative controls for nonmissing data, clock gaps and the normal unavailable network case. Do not access a live service or any real caches.",
+    "Repeat independently and run the ordinary ocean tests. Only retain a code correction if all missing variables recover and the assembled field, age and component selection match an uncorrupted run. Report which exceptions remain outside this test."
+  ],
+  "measured": [
+    "File, time, component, ledger eligibility and successful complete recovery, including reference identity."
+  ],
+  "limitations": [
+    "These files are synthetic. They do not quantify the incidence of archive damage, and no program can supply data a provider has not reported."
+  ],
+  "reproduction": [
+    "Run tests in disposable study directories with the installed mock toolbox and no network access, on the private compute guest."
+  ],
+  "registered_at": "2026-12-30T19:22:20.070729+00:00",
+  "baseline": "2e8891a4081d8c7d7884dae596c3065caf7fb0c1"
+}
