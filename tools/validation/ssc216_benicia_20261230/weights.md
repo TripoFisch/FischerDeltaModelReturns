@@ -1,0 +1,9 @@
+# Does unequal transport at depth explain the Mallard loss?
+
+The preceding test supplied a simple mean of two estimated concentrations. Near-bed water can move more slowly. A higher concentration near the bed need not contribute the same share of horizontal mass transport. Test a sensitivity envelope before interpreting the Mallard result. Use the previously registered open dates, wake and unchanged water. Replace only the post-issue sea concentration. Compare the arithmetic mean and original forecast with the following prescriptions.
+
+* With two equally thick representative strata, assign a weight to each depth proportional to its height above the bed raised to the one-seventh power. This is a weak shear illustration. It is not a measured velocity profile.
+* Use the same calculation for linear shear, an intentionally strong gradient.
+* Apply the upper estimate alone as the limiting zero contribution from near-bed flow. Do not interpret this limit as an operational candidate.
+
+Use the documented sensor heights, 71 and 19 feet. Verify bounds and receipt checks exactly as before. Compare nominal five-station, station-level and week scores, the paired last reading, and each origin at Mallard. Apply the propagation study guard. As independent sensitivity, multiply the inlet-neighbor Mallard observations and its pre-issue hold by the earlier instrument study's 25th, 50th and 75th percentile of bottle-to-optical ratios. Compare on identical ticks, preserving extreme readings. Require gains at every calibration, not only at a favorable one. Keep the other four sites in the decision. Do not use verification observations to choose or calibrate weights. There are no vertical currents, no coincident laboratory measurements here and no claim to resolve the distance between the source and Martinez. No forecast changes from these development periods.

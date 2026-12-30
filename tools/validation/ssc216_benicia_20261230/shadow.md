@@ -1,0 +1,10 @@
+# Can a portable shadow forecast keep both sensor heights reliable?
+
+Registered after the gap test. A simulated 10% rise in old lower sensor readings compromised that depth's guard on two starts. Test two separate alternatives to the unchanged wake before relying on it. This is exclusively a forecast of incoming sensor estimates. It must never alter an issued field or be presented as the deployed model.
+
+Use an independent NumPy module with no site names, station defaults, network access or observation fetches. Require explicit model issue, signed five-minute flow and clock, quarter-hour concentration pairs and the time both were available. Reject impossible timestamps, degenerate flow fits, sparse support, negative or nonfinite predictions. Require a new result if inputs differ. Compare the wake with the archived implementation to within 0.001 mg/L. Exercise missing and delayed sensor support and malformed input with synthetic records. Actual pre-issue receipt counts in the frozen archive were zero. For the observation-time benchmark, assign collection time as a clearly marked optimistic availability scenario only.
+
+* **Shared**. Use the same absolute tide excursion at both heights and retain each depth's own 25-hour level. This suppresses a spurious difference between sensors, without changing the paired mean.
+* **Relative**. Compute the common relative excursion as the mean of the two single-height fractional excursions and apply it to each height's 25-hour level. This preserves the starting ratio, avoiding reliance on a single device for the amplitude. Reject undefined ratios.
+
+Use all prior gap and drift scenarios, including the known eight-hour refusal, and the same weighting, both-depth accuracy guard and last-reading and daily baselines. Require no ineligible predictions, better incoming paired errors and no depth loss above the prior tolerance across all eligible cases. The best retrospective mechanism may still fail the strict test. Save all failures. Keep the module isolated for reproduction and prospective shadow checks only.
