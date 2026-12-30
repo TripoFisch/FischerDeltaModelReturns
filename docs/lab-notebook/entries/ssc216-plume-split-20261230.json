@@ -1,0 +1,71 @@
+{
+  "id": "ssc216-plume-split-20261230",
+  "title": "Is the local sensitivity at Holland an artifact of when energy dissipates?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Changing when energy dissipates reduced sensitivity to the numerical step. Sediment forecasts still lost on the same observations.",
+  "question": "Does sharing dissipation across both sides of transport recover the refinement threshold and improve concentration error?",
+  "method": [
+    "Use symmetric half steps of the exact nonlinear decay on either side of conservative transport, adding half the power before each decay. Keep the same 250 m geometry and stable fractional transfers."
+  ],
+  "measured": [
+    "Repeat the prior controls and both moving nonlinear sediment processes at standard and doubled substeps. Require unchanged issue state, energy and sediment closure, five-site refinement and all broad checks."
+  ],
+  "limitations": [
+    "A split update still uses piecewise constant sources and first-order water transport. Two resolutions test sensitivity only.",
+    "The driver and clocks are historical development inputs. All scores are against optical proxies. Two resolutions do not establish full numerical convergence."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:43 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:48 UTC. Reject these adjustments for prediction. Keep the split test as a numerical reference."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_plume_split_20261230/protocol.md"
+    },
+    {
+      "label": "Source and dissipation on both sides of energy transport",
+      "path": "tools/validation/ssc216_plume_split_20261230/energy_split.py"
+    },
+    {
+      "label": "Exact still-water decay and energy during outward flow",
+      "path": "tools/validation/ssc216_plume_split_20261230/check_energy_split.py"
+    },
+    {
+      "label": "Unchanged controls, refinement and skill checks",
+      "path": "tools/validation/ssc216_plume_split_20261230/grade_split.py"
+    },
+    {
+      "label": "All 18 calculations, gauges, weeks and energy closure",
+      "path": "tools/validation/ssc216_plume_split_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_plume_split_20261230/README.md"
+    }
+  ],
+  "physics": "Sharing power and dissipation across both sides of transport brought settling inhibition inside the local threshold of 0.05 mg/L. Erosion remained slightly outside it at Holland Cut.",
+  "prediction": "Both physical responses increased regional errors and lost more than 1% in at least one metric on every Holland start. The result persisted after halving the step.",
+  "decision": "Reject these adjustments for prediction. Keep the split test as a numerical reference.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "results": [
+    "Erosion missed the numerical checks. The largest station change when doubling substeps moved from 0.1542 to 0.0526 mg/L, with the new maximum at HOL on the run starting 2026-11-19.",
+    "Suspension passed the numerical checks. The largest station change when doubling substeps moved from 0.0573 to 0.0450 mg/L, with the new maximum at HOL on the run starting 2026-11-19.",
+    "Across 17,745 matched optical readings, the station-balanced mean root mean square error for the control was 6.2614 mg/L. Erosion gave 6.2679 and settling inhibition gave 6.2947 mg/L.",
+    "Holding the last observation gave 4.7992 mg/L on the common 17,128 observations. The control gave 5.6095, erosion 5.6206 and inhibited settling 5.6458 mg/L."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
