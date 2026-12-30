@@ -1,0 +1,133 @@
+{
+  "id": "heat216-pulsepath-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does the older-year heat-memory improvement survive in the moving Delta?",
+  "summary": "Weighting incoming temperature changes when they arrived gave small, unreliable gains on the moving water simulations.",
+  "question": "When moving a shared temperature change through a flowing channel, should each increment keep the forecast confidence it had on arrival?",
+  "method": [
+    "The 2024 statistical forecast improved when the lead-time weighting for incoming air was separated from the clock for heat transported forward. In a flowing channel, a persistent forecast increment also has two effects in the current point formula. Its temperature change retains heat according to depth-dependent exchange. The outer correction shrinks the whole accumulated signal toward channel temperature. Applying that outer weight at entry may avoid repeated discounting. This changes gauge guidance only."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At the earlier six thermometers, forecast error declined from 0.5310°C to 0.5295°C, and at the ten added sites from 0.7227°C to 0.7219°C. The joint comparisons against holding and water stayed at six and four of seven launches.",
+    "Bacon Island worsened from 0.503°C to 0.513°C. Unweighted increments worsened both groups and doubling physical decay gave mixed results. The small gains reversed when omitting part of the evidence."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_pulsepath.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The heat confidence clock can be separated from thermal memory. The result from the older air-only forecast did not establish that the same operation helps increments from a hydrodynamic model.",
+  "prediction": "Both primary estimates have uncertainty extending to a loss. The ten added gauges still fail the launch requirement.",
+  "decision": "Reject the transferred weighting. Carry forward the original rolling comparison.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:50:11.846774+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Corrected a wording error before evaluation. The study concerns the forecast lead time of incoming heat. Equations and criteria unchanged. 2026-12-30T17:50:24.954196+00:00"
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the transferred weighting. Carry forward the original rolling comparison. Recorded at 2026-12-30T17:59:33.607662+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/pulsepath.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Earlier-year physical clock hypothesis",
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.md"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/pulsepath.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/pulsepath.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/pulsepath-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_pulsepath.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/compare.py",
+      "label": "Matched controls, omissions and launch resampling"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time observations and location locks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Thermometry and section capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/scenes.py",
+      "label": "Thermal signal and depth response"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Time bands and interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "heat216-newwater-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Are there untested Delta thermometer sites on the existing water simulations?",
+  "summary": "Old River at Bacon Island was the sole additional thermometer with complete coverage. Four more sites offered shorter tests.",
+  "question": "Can another real instrument test the cooling-window hypothesis away from the gauges that suggested it?",
+  "method": [
+    "An independent site check requires a credible location in modeled water and enough matched temperature readings. Nearby channels, inferred coordinates and an existing calibration channel can make a new name uninformative."
+  ],
+  "measured": [
+    "Screen source, site, water temperature units, channel geometry, time since the last reading and the number of later measurements. Require at least a week of verification on existing open forecasts."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 93 station and source combinations, six passed the fixed geographic screen. One had no qualifying launches.",
+    "Bacon Island supplied 2,308 verification temperatures on seven starts. First and Second Mallard supplied 3,966 and 4,000 measurements on three starts each. The two northern Delta gauges each offered one start."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Geographic separation applies to the earlier point-temperature study. These gauges or waterways may have appeared in unrelated work."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_newwater.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The distance between the mapped gauge and the nearest modeled channel can separate two branches. It does not establish the exact location or depth of an installed sensor.",
+  "prediction": "The planned group of three locations on five launches was unavailable. No forecast error was inspected to choose a site.",
+  "decision": "Keep all five usable sites in a separate test. Only Bacon Island can test all seven launches.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:39:30.308906+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep all five usable sites in a separate test. Only Bacon Island can test all seven launches. Recorded at 2026-12-30T17:58:02.039542+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Axis directions and UTM measurement",
+      "path": "tools/validation/heat216_optics_20261230/chainage.py"
+    },
+    {
+      "label": "Registered source coordinates and structure exclusions",
+      "path": "tools/validation/heat216_residence_20261230/pondsites.py"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/newwater.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/newwater-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_newwater.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

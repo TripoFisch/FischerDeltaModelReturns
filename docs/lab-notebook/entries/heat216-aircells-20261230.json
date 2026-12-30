@@ -1,0 +1,161 @@
+{
+  "id": "heat216-aircells-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can a representative sample of regional air forecasts improve on one central grid point?",
+  "summary": "Averaging three distinct forecast cells improved regional air accuracy on six of seven launches.",
+  "question": "Does treating a western marine incursion and the inland forecast as two separate sources make the common air forecast more accurate?",
+  "method": [
+    "The earlier spatial experiments retained the central air curve and assigned station differences. A common regional error cannot be resolved that way. The earlier temperature fields and pre-issue local air history permit a distinct regional mean with no post-issue adjustment. Use one value for the shared western forecast cell, not two votes."
+  ],
+  "measured": [
+    "Compare Sacramento, Stockton, Travis and Rush Ranch station temperatures at the original forecast times and two time tolerances. Keep the 332 or 334 hour common horizon of the water simulations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Equal-station air root mean square error fell from 4.221°C to 4.114°C, and error in daily regional air means fell from 3.506°C to 3.420°C. Six launches improved. This held under the tighter measurement window.",
+    "The western wind-weighted estimate won only three launches. The day-to-day change alternative cut daily mean error to 2.995°C but won just two launches at the original matching width."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Travis and Rush Ranch share one forecast cell. Measurements remain separate. Historical archive clocks do not establish actual receipt of all extractions before issue."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_aircells.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A central grid location can miss the mix of marine and inland air. A common regional forecast represents a different hypothesis from redistributing air differences while retaining that same central mean.",
+  "prediction": "Measured air improved. This alone does not establish improved water temperatures.",
+  "decision": "Take all three archived alternatives into direct heat-budget tests. Keep the equal forecast as the primary regional candidate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:16:07.671692+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Take all three archived alternatives into direct heat-budget tests. Keep the equal forecast as the primary regional candidate. Recorded at 2026-12-30T18:23:18.150840+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Extended site receipts and paired thermal controls",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json"
+    },
+    {
+      "label": "Mapped currents and temperature variations",
+      "path": "tools/validation/heat216_tidal_20261230/tideflow.json"
+    },
+    {
+      "label": "Local solar storage responses",
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.json"
+    },
+    {
+      "label": "Survey, light and current estimate under fresh inputs",
+      "path": "tools/validation/heat216_tidal_20261230/jointlag.json"
+    },
+    {
+      "label": "Prior simultaneous reporting lags and omissions",
+      "path": "tools/validation/heat216_tidal_20261230/jointclock.json"
+    },
+    {
+      "label": "Physical and harmonic timing alternatives",
+      "path": "tools/validation/heat216_tidal_20261230/phaseproof.json"
+    },
+    {
+      "label": "Active thermal response analysis",
+      "path": "tools/validation/heat216_tidal_20261230/activeheat.json"
+    },
+    {
+      "label": "Signed daily error after forecasts were frozen",
+      "path": "tools/validation/heat216_tidal_20261230/coherentbias.json"
+    },
+    {
+      "label": "Independent atmospheric controls",
+      "path": "tools/validation/delta_marine_air_20261230/forecasts.json"
+    },
+    {
+      "label": "Verified wind clock",
+      "path": "tools/validation/delta_marine_air_20261230/join-frozen.json"
+    },
+    {
+      "label": "Earlier weather observations, sources and units",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Separate evidence on signed weather errors",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/aircells-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_aircells.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/energybias.py",
+      "label": "Verified atmospheric archives and clock dependencies"
+    },
+    {
+      "path": "tools/validation/delta_marine_air_20261230/verify.py",
+      "label": "Weather matching and units"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "heat216-yearsignal-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do the measured daily cycle and shared slow signal transfer to 2024?",
+  "summary": "The 2026 idea of sharing slow temperature changes did not transfer to the earlier statistical forecast.",
+  "question": "Do the temperature components from 2026 still help an independently dated set of Delta and upstream forecasts?",
+  "method": [
+    "The earlier seasonal model supplies a forecast, air-driven water memory and a guard at each instrument. It lacks hydraulic channels, net surface exchange, vertical profiles, humidity and forecast wind here. Test the components on their own terms. Three same-cycle daily air samples versus predicted water at the same hours are a sensible heat direction proxy. They cannot represent all heat fluxes."
+  ],
+  "measured": [
+    "Compare 533,569 historical hourly readings on 22,471 site-days across 142 July to November 2024 launches at six interior gauges and six river or boundary gauges. Daily errors refer to means over identical observed hours."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Interior daily temperature error rose from 0.909°C to 0.960°C, compared with 1.282°C for holding. In the rivers it rose from 0.976°C to 1.056°C, compared with 1.455°C for holding.",
+    "Constant decay, retaining only the local cycle and borrowing only slow changes all failed at least one predeclared requirement."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Many starts share the same weather, river events and instrument readings. Atmospheric guidance uses three issued air samples per day. The 2024 statistical water model cannot establish skill of the 2026 hydraulic forecast."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_yearsignal.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Air colder than water is an incomplete measure of surface cooling. Borrowing changes also risks removing a genuine river signal from a model already informed by weather.",
+  "prediction": "Beating holding was insufficient. The earlier direct weather method was stronger in both groups.",
+  "decision": "Reject this transfer. Isolate the weather response clock and the short temperature cycle separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:47:15.214304+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject this transfer. Isolate the weather response clock and the short temperature cycle separately. Recorded at 2026-12-30T17:58:13.748930+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/yearsignal.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Open 2024 thermometer dates and support",
+      "path": "tools/validation/heat216_margin_20261230/transfer.md"
+    },
+    {
+      "label": "Pre-issue climate control reconstruction",
+      "path": "tools/validation/heat216_margin_20261230/season.py"
+    },
+    {
+      "label": "Original fortnight air method",
+      "path": "tools/validation/bay_hybrid_20261228/extended_heat.py"
+    },
+    {
+      "label": "Historical issue and field provenance checks",
+      "path": "tools/validation/bay_hybrid_20261228/noaa_air.py"
+    },
+    {
+      "label": "2024 paired clocks and matched air-weather controls",
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.json"
+    },
+    {
+      "label": "Daily and tidal observation decomposition",
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.md"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearsignal.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearsignal.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearsignal-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearsignal.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/seasonal_check.py",
+      "label": "Checked archive and common support"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.py",
+      "label": "Issue clocks and frozen 2024 forecast"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

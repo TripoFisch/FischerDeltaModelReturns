@@ -1,0 +1,197 @@
+{
+  "id": "heat216-regionalheat-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does an air improvement over six launches transfer to water?",
+  "summary": "Using three distinct air forecasts reduced mean water errors by about half a percent. The original six thermometers missed the five-launch requirement.",
+  "question": "If the average of three independent air forecast cells better represents the region, does it also improve water temperatures?",
+  "method": [
+    "Air forecast errors strongly co-varied with water errors in the retrospective diagnostic. The equal average across distinct cells met the air-only criteria. Replacing only that forcing is a causal test of whether the change helps modeled water."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At six earlier gauges the unadjusted simulated temperature improved from 0.8156°C to 0.8117°C on average. Four of seven starts improved. At ten more it improved from 0.9793°C to 0.9744°C on five starts.",
+    "Current-driven marine weighting and a changing-air alternative each had weaker launch consistency. Relative budget errors stayed below four parts in a billion."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_regionalheat.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The improvement from a broader air estimate was much smaller in water than in air. Initial conditions and incoming water remain relevant.",
+  "prediction": "This atmospheric change is promising in one group and insufficiently consistent in the other. A trial start failed from colliding study module names. Isolating the import paths allowed all 21 solver cases to complete.",
+  "decision": "Keep the regional mean as a research hypothesis. Do not replace atmospheric inputs from these historical comparisons.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:18:21.174534+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the regional mean as a research hypothesis. Do not replace atmospheric inputs from these historical comparisons. Recorded at 2026-12-30T18:25:35.736462+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/regionalheat.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Extended site receipts and paired thermal controls",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json"
+    },
+    {
+      "label": "Mapped currents and temperature variations",
+      "path": "tools/validation/heat216_tidal_20261230/tideflow.json"
+    },
+    {
+      "label": "Local solar storage responses",
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.json"
+    },
+    {
+      "label": "Survey, light and current estimate under fresh inputs",
+      "path": "tools/validation/heat216_tidal_20261230/jointlag.json"
+    },
+    {
+      "label": "Prior simultaneous reporting lags and omissions",
+      "path": "tools/validation/heat216_tidal_20261230/jointclock.json"
+    },
+    {
+      "label": "Physical and harmonic timing alternatives",
+      "path": "tools/validation/heat216_tidal_20261230/phaseproof.json"
+    },
+    {
+      "label": "Active thermal response analysis",
+      "path": "tools/validation/heat216_tidal_20261230/activeheat.json"
+    },
+    {
+      "label": "Signed daily error after forecasts were frozen",
+      "path": "tools/validation/heat216_tidal_20261230/coherentbias.json"
+    },
+    {
+      "label": "Independent atmospheric controls",
+      "path": "tools/validation/delta_marine_air_20261230/forecasts.json"
+    },
+    {
+      "label": "Verified wind clock",
+      "path": "tools/validation/delta_marine_air_20261230/join-frozen.json"
+    },
+    {
+      "label": "Earlier weather observations, sources and units",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Separate evidence on signed weather errors",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Matched air temperature forecast and station checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Heat budgets and unaffected controls",
+      "path": "tools/validation/heat216_tidal_20261230/moisture.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/regionalheat.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/regionalheat.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/regionalheat-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_regionalheat.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/sections.py",
+      "label": "Sensor geometry and flow phases"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/phase_check.py",
+      "label": "Phase denominator check"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/compare.py",
+      "label": "Matched controls, omissions and launch resampling"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time observations and location locks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Thermometry and section capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/scenes.py",
+      "label": "Thermal signal and depth response"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Time bands and interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/moisture_runs.py",
+      "label": "Three fully coupled moisture trajectories"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py",
+      "label": "Proposed regional forecast curves"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}
