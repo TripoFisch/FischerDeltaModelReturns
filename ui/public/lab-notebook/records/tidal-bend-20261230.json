@@ -1,0 +1,63 @@
+{
+  "id": "tidal-bend-20261230",
+  "title": "Can a small bend around a bank recover the remaining network gaps?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "rejected",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Just one of 103 open-channel misses had one short, fully wet alternative. It did not repeat on the check sample.",
+  "question": "Can a single unambiguous short detour remain continuously on mapped water between two positions of the same open channel?",
+  "physics": "A straight chord can clip a shallow bend. Gates, competing branches and islands do not support assuming a new route.",
+  "prediction": "A display reconstruction does not measure forecast skill.",
+  "decision": "Reject the generic five-metre detour. Keep all affected positions visible in the audit and the existing gaps explicit. No release or model path changed.",
+  "method": [
+    "At each dry channel probe keep same-channel anchors 20 m on either side, where available. Try an intermediate point 5 m to the left or right within the channel width. Require continuous polygon support for both segments and exactly one valid side. Keep lock and gate misses separate."
+  ],
+  "measured": [
+    "Count unambiguous detours in the alternating samples on the four affected non-Delta networks."
+  ],
+  "results": [
+    "The Columbia had 123 gate misses and 55 open misses. Rhine–Meuse had 112 gate and 34 open misses. New York had one open miss. None supported the short detour.",
+    "Venice had 13 open misses. One of four diagnostic misses on Chioggia–Millecampi at fraction 0.965 had a fully wet single-sided proposal. None of nine check misses passed."
+  ],
+  "limitations": [
+    "This rules out a single small adjustment as a general remedy. It cannot identify missing culverts, lock operation, a different arm of the channel or a mislabelled island."
+  ],
+  "reproduction": [
+    "Run bend.mjs from the repository root with the pinned geometry cache as its argument."
+  ],
+  "evidence": [
+    {
+      "label": "Registered bend check",
+      "path": "tools/validation/water_support_20261230/bend-plan.md"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/bend-results.json",
+      "label": "Channel results and rejected detour"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/inputs.json",
+      "label": "Input receipts"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/javascript.txt",
+      "label": "Segment checks"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/replay.md",
+      "label": "Inputs, limitations and replay commands"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before testing new path alternatives. The missing points are known from the static support study."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the generic five-metre detour. Keep all affected positions visible in the audit and the existing gaps explicit. No release or model path changed."
+    }
+  ]
+}

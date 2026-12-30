@@ -12,7 +12,7 @@
 // the canals they feed, a network of their own (index.json `handoffs`). Each
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
-import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
+import init, { Engine, MeshEngine, NetworkEngine, PoolBanks, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
 import { frameTransfers } from "./frameTransfers";
@@ -180,6 +180,17 @@ interface Net {
   outlets: { to: string; node: number }[];
 }
 const nets: Net[] = [];
+let poolBanks: { reaches: Set<string>; banks: PoolBanks | null } | null = null;
+
+function setPoolMotion(net: Net, ne: NetworkEngine): void {
+  // The network and map arrive independently. Until a declared map arrives,
+  // seed the original pool points without letting the random walk escape.
+  const mixing = index?.display_water && !poolBanks ? 0 : MESH_DIFFUSIVITY;
+  if (poolBanks?.banks && poolBanks.reaches.has(net.id)) ne.set_pool_banks(poolBanks.banks);
+  net.poolWater.forEach((w, q) => {
+    if (w) ne.set_pool_water(q, w, mixing);
+  });
+}
 
 /** Another river reach (a tributary from its dam), run like the main river. */
 interface Line {
@@ -562,6 +573,8 @@ async function open(cycle: string, reach: string, n: number, substances?: string
     ? cycle.replace(/\/current\/?$/, `/${ix.cycle}`)
     : cycle.replace(/\/$/, "");
   const geometry = (await fetch(`${pinnedCycle}/geometry/${reach}.json`).then((r) => r.json())) as LineGeometry;
+  poolBanks?.banks?.free();
+  poolBanks = null;
   index = ix;
   // The kinds of place (uptake by place) and the sturgeon forecast (risk where its fish are), in the background.
   if (ix.places) void fetch(`${pinnedCycle}/${ix.places}`).then((r) => r.json()).then((p: Places) => { places = p; rebuildSoon(); }).catch((e) => console.warn("places not loaded:", e));
@@ -1028,9 +1041,7 @@ function build(t: number): void {
     if (netFlow) ne.set_net_flow(true);
     // A pool's particles drift over its mapped water at the horizontal mixing
     // the Bay's mesh uses (its currents are not known: drawing only).
-    net.poolWater.forEach((w, q) => {
-      if (w) ne.set_pool_water(q, w, MESH_DIFFUSIVITY);
-    });
+    setPoolMotion(net, ne);
     net.count = NETWORK_PARTICLES;
     if (net.widths) {
       // The engine gets the channels' true widths (settling divides by the
@@ -1595,6 +1606,13 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         await open(r.cycle, r.reach, r.particles, r.substances);
         frame(r.seq);
         return;
+      case "pool-banks": {
+        const banks = r.segments.length ? new PoolBanks(r.segments) : null;
+        poolBanks?.banks?.free();
+        poolBanks = { reaches: new Set(r.reaches), banks };
+        for (const net of nets) if (net.engine) setPoolMotion(net, net.engine);
+        break;
+      }
       case "seek":
         // The days about the time sought first (#133), then the engines there.
         await need(r.t);

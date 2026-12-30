@@ -8,6 +8,16 @@ Research results can describe a rejected trial. Check the decision before using 
 
 ## Experiments
 
+- [Can mapped banks explain gaps in eight regions?](https://tripofisch.com/sturgeon/lab-notebook/water-support-20261230.html) · 2026-12-30 · completed
+- [Can empty forecast histories be filled from issued, matched tidal observations?](https://tripofisch.com/sturgeon/lab-notebook/tidal-score-coverage-20261230.html) · 2026-12-30 · completed
+- [Can a small bend around a bank recover the remaining network gaps?](https://tripofisch.com/sturgeon/lab-notebook/tidal-bend-20261230.html) · 2026-12-30 · completed
+- [Do ambient pool particles drift through mapped banks?](https://tripofisch.com/sturgeon/lab-notebook/pool-drift-20261230.html) · 2026-12-30 · completed
+- [Can a daily satellite feed stay inside a monthly request budget?](https://tripofisch.com/sturgeon/lab-notebook/openet-poll-budget-20261230.html) · 2026-12-30 · completed
+- [Can an older overlap recover unequal or two-week delays in satellite coverage?](https://tripofisch.com/sturgeon/lab-notebook/openet-coverage-edge-20261230.html) · 2026-12-30 · completed
+- [Do two restored tracts contain repeated open water outside the basemap?](https://tripofisch.com/sturgeon/lab-notebook/marsh-water-20261230.html) · 2026-12-30 · completed
+- [Can the browser preserve the satellite mask at its boundary?](https://tripofisch.com/sturgeon/lab-notebook/marsh-projection-20261230.html) · 2026-12-30 · completed
+- [Can we distinguish a late satellite update from a broken OpenET feed?](https://tripofisch.com/sturgeon/lab-notebook/delta-openet-refresh-20261230.html) · 2026-12-30 · completed
+- [Can Sturgeon carry heat and fine sediment through its own tidal channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-mud-20261230.html) · 2026-12-30 · completed
 - [Can shallow flats hold only the water they actually contain?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wet-20261229.html) · 2026-12-29 · completed
 - [Can a two-dimensional tide reveal an omitted hydraulic shortcut?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wave-20261229.html) · 2026-12-29 · completed
 - [Can a public survey recover the missing tidal channels at Marollegat?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-terrain-20261229.html) · 2026-12-29 · completed

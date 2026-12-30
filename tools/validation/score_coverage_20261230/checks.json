@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-30",
+  "base": "1194c3aae756e811de8766539a78a645bff24d0e",
+  "python": "3.13.5",
+  "node": "v22.17.0",
+  "python_tests": "29 passed in 2.32s",
+  "viewer_tests": [
+    "ok 1 - empty and unmeasured comparisons produce no rows or artificial zero error",
+    "ok 2 - daily summary separates units, source, date and availability",
+    "ok 3 - do not double count gauges, or score model inputs as independent checks",
+    "ok 4 - model comparisons require both centered errors on the matching station record",
+    "ok 5 - identify the scored tributary and only its declared last-reading policy",
+    "ok 6 - Puget outlook drops expired hours and rejects future issues or wrong datums",
+    "ok 7 - a stopped radar shows its source timestamp without inventing a reading",
+    "ok 8 - the tidal matrix shows gauge error but cannot inflate river or baseline scores",
+    "# pass 8",
+    "# fail 0"
+  ],
+  "sha256": {
+    "python/fdmr_runner/nightly.py": "08ab3151c3f06eabad8b1f2462851d2ae0b7ae425563c27feaf1bf274f7ecfa8",
+    "python/fdmr_runner/tidal_history.py": "35da1a0a60cc1e2cb0e243de1e1e59abedddc77f0c8902a70526241fa31a0ff5",
+    "python/fdmr_runner/tidal_scores.py": "32418b0a41e62d04e56e4ea73db0e2787301b550d67a4f273905ea746b8645f3",
+    "python/tests/test_tidal_calendar.py": "e9986f688baf807b2a5df24461036d83f2e9e1adad443e64c771a3a4610d68fa",
+    "tools/validation/score_coverage_20261230/check.py": "826fddb51334f404ead86866bd5ab925f66c60073f23fb7f7063c6e02ec94349",
+    "tools/validation/score_coverage_20261230/plan.json": "449837c7203e6509f3cb29d8fcfffa68d2f10f556bf3b0ab1eb6f79823d4f0ea",
+    "tools/validation/score_coverage_20261230/published.json.gz": "cf75479eb08975e704dc33e4b6542b0f2bdb9514d0316654ddf98d81c59708d5",
+    "tools/validation/score_coverage_20261230/receipts.json": "eb63c29aaaac892f0ae54085e32a5e1e40032c1a5cdd7d6ad70b07fd02c2f9a5",
+    "tools/validation/score_coverage_20261230/review.json": "0d58b70b885be54f474af6641ffe9218043010526dfb69abeee3efacbf675654",
+    "tools/validation/score_coverage_20261230/review.py": "dc284c3fdf4a76b1a56033dedbdd9a3e5ecb8a2a1f3cc374f033128787fe4bf6",
+    "ui/src/ui/review/Review.svelte": "cd0803c58c8fc239885157536c2cf0c4365e5c03d28faa0e6ddcd837783003e2",
+    "ui/src/ui/review/TidalScores.svelte": "e8f1222d22e13e5c7e4c9400318acde3938dac92a713bd40de46570229f5b9bb",
+    "ui/src/ui/review/data.ts": "de6caefc4f6a2981b049f52a1ce7a9e802a6215704e76a4be9b579594142bf35",
+    "ui/src/ui/review/tidal.test.ts": "46007b66bcb898e5a5c995d0b59091dd49e489b28225896c37cf4cb0df3b659b",
+    "ui/src/ui/review/tidal.ts": "f3213de4bc364c700aaefd4e1589f67b034d7ad24c0e9ec0c7b805b6d5e69c66",
+    "tools/validation/score_coverage_20261230/candidate.patch.gz": "b1df847a928f77d9fbfd3cca351c2e314e4cfbdb191c7cf422cccd78fe807f00"
+  }
+}

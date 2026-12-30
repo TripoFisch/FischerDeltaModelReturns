@@ -1,0 +1,77 @@
+{
+  "id": "marsh-projection-20261230",
+  "title": "Can the browser preserve the satellite mask at its boundary?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "A one-metre inward margin on the artificial sample envelope resolved the coordinate mismatch. The browser now supports exactly 1,900 more Delta pool seeds.",
+  "question": "Can metric and browser coordinates agree on all admitted seed positions after reprojection?",
+  "physics": "The clipping hull of sampled locations is not a surveyed bank. A point exactly on its boundary has an ambiguous classification when converted between projections.",
+  "prediction": "A display reconstruction does not measure forecast skill.",
+  "decision": "Keep the conservative map locally for display only. No change to solver geometry, storage, releases, particle coordinates or production.",
+  "method": [
+    "Rebuild the same six water polygons. Move only the clipping limit of the sample hull one metre inward in projected coordinates. Preserve the satellite water threshold, twenty-metre pixel margin, all original map features and all actual seed positions.",
+    "Check the exact newly admitted indices in the browser, then repeat static samples in all nine maps and both walks on the final map. Verify any new blocked crossing."
+  ],
+  "measured": [
+    "Compare against the first export for integration errors, the original map for net coverage and the previously inspected 2026 dates for retained agreement."
+  ],
+  "results": [
+    "All 10,062 Delta pool seed indices agreed across representations. Liberty added 1,081 supported seeds with 4,310 water classifications among 4,316 observed pairs. McCormack-Williamson added 819 with 3,046 of 3,104. The classification rules still passed. Neither tract was extrapolated to its banks.",
+    "The Delta retained 4,052 unsupported starts. New Hope accounted for 3,008, West of Snodgrass 67, Liberty 332, McCormack-Williamson 642, Discovery Bay two and Franks Tract one. Keep the conditional floodplain cells separate from permanent water.",
+    "Among the 6,010 supported Delta walkers, the guard prevented all dry endpoints in 360,600 steps and none froze. Channel 400 fractions 0.415 and 0.445 had line-only alternatives inside the new water polygon but separated from the model centre by its edge. Both were declined. All other regions kept their earlier results."
+  ],
+  "limitations": [
+    "This margin only avoids a coordinate ambiguity. The imagery and dates were already examined. It is not a new validation set. The July shortfall in McCormack-Williamson remains. These polygons identify repeated observed water, not a current inundation boundary."
+  ],
+  "reproduction": [
+    "Use the hull option and compare the candidate file byte for byte with the regional display water. Check indices with check_indices.mjs and compare the paired movement and channel receipts."
+  ],
+  "evidence": [
+    {
+      "label": "Registered boundary check",
+      "path": "tools/validation/water_support_20261230/hull-plan.md"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/hull-results.json",
+      "label": "Projected indices, imagery, dates and counts"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/hull-indices.json",
+      "label": "Browser index comparison by pool"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/pool-hull.json",
+      "label": "Movement results on final support"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/check-cells.json",
+      "label": "Two newly blocked line-only positions"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/marsh.py",
+      "label": "Reprojection and fixed-margin test"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/javascript.txt",
+      "label": "Checks in the browser's coordinate system"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/replay.md",
+      "label": "Inputs, limitations and replay commands"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after the original holdout and first conversion. This is a numerical integration test, with no new independent holdout."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the conservative map locally for display only. No change to solver geometry, storage, releases, particle coordinates or production."
+    }
+  ]
+}

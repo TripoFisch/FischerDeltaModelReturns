@@ -5,6 +5,12 @@
 use super::*;
 
 impl NetworkTracer {
+    /// Limit only the ambient random walk. Real parcel positions, pool surface
+    /// areas, gate exchange and water volumes never depend on the basemap.
+    pub fn set_pool_banks(&mut self, banks: PoolBanks) {
+        self.pool_banks = Some(banks);
+    }
+
     /// Each pool's water surface, m². With the channels' widths given, flow
     /// particles start evenly over all the network's water, pools included:
     /// a flooded island or a forebay shows its water like a channel does.
@@ -60,7 +66,12 @@ impl NetworkTracer {
                         x + s * self.pool_rng.normal(),
                         y + s * self.pool_rng.normal(),
                     );
-                    if w.on_water(nx, ny) {
+                    if w.on_water(nx, ny)
+                        && self
+                            .pool_banks
+                            .as_ref()
+                            .is_none_or(|banks| banks.clear(w.lonlat(x, y), w.lonlat(nx, ny)))
+                    {
                         (q, nx, ny)
                     } else {
                         (q, x, y)

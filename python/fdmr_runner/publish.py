@@ -463,7 +463,10 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
             for e in own:
                 over = e.pop("maths_chosen", None)
                 rec = registry.record(e["kind"], {**(chosen.get(e["id"]) or {}), **(over or {})})
-                e["maths"] = {p: m for p, m in rec.items() if p in by_id[e["id"]].get("maths", rec)}
+                e["maths"] = {p: m for p, m in rec.items() if p in by_id[e["id"]].get("maths", rec) or p in (over or {})}
+                if (over or {}).get("sediment") == "operated-fine-bed":
+                    # Suspended concentration alone cannot drive particle-bound pollutants.
+                    e["maths"].pop("bound-pollutant", None)
                 available = set(e.get("fields", []) + e.get("quality_fields", []))
                 for part, field in (("temperature", "temperature"), ("sediment", "ssc"),
                                     ("bound-pollutant", "ssc"), ("well-mixed-check", "ri_e")):

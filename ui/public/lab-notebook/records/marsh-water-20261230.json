@@ -1,0 +1,73 @@
+{
+  "id": "marsh-water-20261230",
+  "title": "Do two restored tracts contain repeated open water outside the basemap?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Satellite images support about 1,900 missing positions in Liberty and McCormack-Williamson. The first polygon export failed at its numerical boundary and was withheld.",
+  "question": "Which missing positions in Liberty and McCormack-Williamson are reliably inside water in clear images across seasons?",
+  "physics": "Open water seen on one pass can reflect stage, season, shoreline vegetation or a classification error. Repeated water inside a tract may support ambient symbols at existing positions.",
+  "prediction": "A display reconstruction does not measure forecast skill.",
+  "decision": "Withhold the initial mask despite strong classification agreement. Test a conservative inward boundary separately. No change to forecasts or production.",
+  "method": [
+    "Select the least cloudy Sentinel-2 Level-2A 10SFH scene in February, March, July and September 2025 by catalogue metadata. Use class 6 on all four dates, erode by one 20 m pixel in every direction and retain large connected interiors inside each pool's sample envelope. Keep holes. No scene substitution was needed.",
+    "Check original satellite pixels and newly covered seed locations on separate images from the same four months in 2026. Label only vegetation, bare ground or water as observed. Check converted polygons with the same TypeScript and Rust helpers as the other studies."
+  ],
+  "measured": [
+    "Water classifications among usable seed-date and pixel-date pairs. Classifications on different dates are correlated. The map is derived from Copernicus Sentinel data for 2025 and 2026."
+  ],
+  "results": [
+    "In UTM coordinates 1,082 Liberty starts were newly supported. Water appeared in 4,314 of 4,320 observed seed-date pairs and 99,631 of 99,724 observed pixel-date pairs. Eight seed-date pairs were unobserved.",
+    "McCormack-Williamson added 819. Water appeared in 3,046 of 3,104 observed seed-date pairs and 29,124 of 29,711 observed pixel-date pairs. July was weakest, with 610 water, 52 other and 157 unobserved at seeds. Both tracts passed the preregistered image tests.",
+    "After conversion to longitude and latitude the browser counted 1,903 extra supported seeds instead of 1,901. The paired walk recorded 60 dry step endpoints and one immobile guarded position in the Bay. The discrepancy led to a separate projection study."
+  ],
+  "limitations": [
+    "Clear images cannot establish permanent flooding, subpixel bank positions, hydraulic links or the water present at the viewer's selected time. The check uses new dates with the same sensor classification and is not independent field evidence."
+  ],
+  "reproduction": [
+    "Run marsh.py without the hull option, then the first export checks in a disposable copy as described in the replay guide. Source IDs, times and checksums accompany the results."
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/water_support_20261230/marsh-plan.md"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/inputs.json",
+      "label": "Geometry receipts"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/marsh-results.json",
+      "label": "Scene identifiers, hashes, coverage and counts"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/static-marsh.json",
+      "label": "First export in browser coordinates"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/pool-marsh.json",
+      "label": "Movement over the first export"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/marsh.py",
+      "label": "Satellite mask and separate-date check"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/replay.md",
+      "label": "Inputs, limitations and replay commands"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after locating the two gaps and inspecting scene catalogue metadata only. No imagery or pixels yet inspected."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Withhold the initial mask despite strong classification agreement. Test a conservative inward boundary separately. No change to forecasts or production."
+    }
+  ]
+}

@@ -750,38 +750,57 @@ def main(argv: list[str] | None = None) -> int:
     # files of their own: each study is written first, then they run side by
     # side (#37). jobs: (program, main, unlimited stack, label, required).
     jobs: list[tuple[str, str, bool, str, bool]] = [(settings.qual, main, False, f"qual ({main})", True) for main in settings.mains[1:]]
+    # Capture the vectors once, before either solution runs. The separate
+    # operated transport must never import a QUAL or GTM output field.
+    own_quality = not hindcast and cfg.get("shadow", {}).get("transport_quality", False)
+    forcing_weather = forcing_temp = forcing_sed = None
     tcfg = cfg.get("temperature")
     if tcfg and len(settings.mains) > 1:
         from fdmr_plugins.dsm2 import temperature
 
-        wx, how = weather(store, tcfg, t0, n, now, use_forecast=not hindcast)
+        try:
+            wx, how = weather(store, tcfg, t0, n, now, use_forecast=not hindcast)
+            measured = [carried_on(store, f, t0, n, now, use_river_forecasts=False) for f in tcfg["water"]]
+        except ValueError as error:
+            # Missing optional heat inputs must not discard EC or the independent mud run.
+            if not own_quality:
+                raise
+            problems.append({"step": "temperature inputs", "error": str(error)[:300]})
+            tcfg = None
+    if tcfg and len(settings.mains) > 1:
         for p, h in how.items():
             print(f"weather {p:28s} {h}")
             assumed.append({"input": f"weather {p}", "how": h})
         climate = temperature.Climate(t0, wx["air_temperature"], wx["dew_point"], wx["wind_speed"], wx["cloud_cover"], wx["air_pressure"])
         water = {}
-        for f in tcfg["water"]:
-            water[f["name"]], h = carried_on(store, f, t0, n, now, use_river_forecasts=False)
+        for f, (values, h) in zip(tcfg["water"], measured, strict=True):
+            water[f["name"]] = values
             print(f"water temperature {f['name']:10s} {f['source']} {f['site']:9s} {h}")
             assumed.append({"input": f"inflow temperature {f['name']} ({f['source']} {f['site']})", "how": h, "last_reading": last_reading(f)})
         outputs = [(c["output"], c["channel"], str(c["distance"])) for c in cfg.get("temp_checks", [])]
+        forcing_weather, forcing_temp = wx, water
         counts = temperature.write_study(run_dir, settings.mains[1], summary["env"], settings.tool, climate, water,
                                          tcfg["inflows"], tcfg.get("scalars", {}), outputs)
         jobs.append((settings.qual, temperature.MAIN, False,
                      f"qual (temperature: {', '.join(f'{g} {k} inflows' for g, k in counts.items())})", True))
     scfg = cfg.get("sediment")
     gtm = root / "bin" / "gtm"
-    if scfg and len(settings.mains) > 1 and gtm.exists():
+    if scfg and len(settings.mains) > 1 and (gtm.exists() or own_quality):
         from fdmr_plugins.dsm2 import sediment
 
         water = {}
+        complete = True
         for f in scfg["water"]:
             try:
                 water[f["name"]], h = ssc_series(store, f, t0, n, now)
             except ValueError as e:  # a gauge with nothing: that inflow brings none, and says so
+                complete = False
                 water[f["name"]], h = [0.0] * n, f"no data ({e}); taken as 0 mg/L"
             print(f"sediment {f['name']:10s} {f['source']} {f['site']:9s} {h}")
             assumed.append({"input": f"inflow sediment {f['name']} ({f['source']} {f['site']})", "how": h, "last_reading": last_reading(f)})
+        if complete:
+            forcing_sed = water
+    if scfg and len(settings.mains) > 1 and gtm.exists():
         outputs = [(c["output"], c["channel"], str(c["distance"])) for c in cfg.get("sediment_checks", [])]
         counts = sediment.write_study(run_dir, settings.mains[1], summary["env"], settings.tool, t0, water,
                                       scfg["inflows"], scfg["scalars"], scfg["diameter_mm"], outputs, scfg.get("constants"))
@@ -793,6 +812,10 @@ def main(argv: list[str] | None = None) -> int:
                             "how": f"{counts['none']} inflows (eastside streams, treatment plants and any others) bring no sediment: no live gauge"})
         # Not required: a failed sediment run leaves the rest of the run as it is.
         jobs.append((str(gtm), sediment.MAIN, True, f"gtm (sediment: {', '.join(f'{g} {k} inflows' for g, k in counts.items())})", False))
+    if own_quality:
+        from fdmr_plugins.dsm2 import operated_quality
+
+        operated_quality.write_inputs(run_dir, t0, now // STEP * STEP, forcing_weather, forcing_temp, forcing_sed)
     t_side = time.time()
     done = study.side_by_side([(p, m, big) for p, m, big, _, _ in jobs], run_dir, settings.temp_dir)
     for _, main, _, label, required in jobs:

@@ -1,0 +1,179 @@
+{
+  "base": "1194c3aae756e811de8766539a78a645bff24d0e",
+  "date_utc": "2026-12-30",
+  "inputs": {
+    "gauges_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752",
+    "issue": 1795089600,
+    "latest_observation": 1795089600,
+    "rows_retrieved_later": 16797,
+    "weather": {
+      "air_temperature": "held at its 25 h mean",
+      "dew_point": "held at its 25 h mean",
+      "wind_speed": "held at its 25 h mean",
+      "cloud_cover": "held at its 25 h mean",
+      "air_pressure": "held at its 25 h mean"
+    },
+    "input_sha256": "fefcd329412981426e3b40449abd643187bf5c52c95790e5b23a89cecb3653f5"
+  },
+  "study": "Nov 19 reconstructed forcing, observed through issue but including late retrievals. Mechanics only.",
+  "time": "UTC epoch seconds",
+  "local_cache_sha256": "3ec90441b88a3c3c630d19b26a88f441121de9840e16755d37d4583aee383bfd",
+  "initial_attempt": {
+    "temperature_error": "ValueError: temperature budget failed at 1.15872e-07",
+    "trace": {
+      "first_interval": -20846.695919036865,
+      "largest_later": 19.79376983642578,
+      "full_residual": -20615.862159729004,
+      "check": {
+        "mass_start": 25463664545.41503,
+        "mass_end": 19695552968.17225,
+        "in": 138952852915.97894,
+        "out": 131218430684.19731,
+        "unaccounted": -13502533809.02443,
+        "substeps_most": 18
+      },
+      "exchange": -13502513193.16226
+    },
+    "sediment": {
+      "quantity": "ssc",
+      "unit": "mg/L",
+      "channels": 553,
+      "pools": 10,
+      "started": 1794470400,
+      "issue": 1795089600,
+      "ended": 1796284800,
+      "step": 300,
+      "published": 2017,
+      "after_issue": 1328,
+      "budget": {
+        "mass_start": 28473977191.07183,
+        "mass_end": 14658630633.138927,
+        "in": 198914102091.2319,
+        "out": 189132476042.40472,
+        "unit": "mg/L m3",
+        "initial": 17.208162259467866,
+        "exchange": -23596949633.76038,
+        "unaccounted": -22972.99969100952,
+        "relative_error": 9.153135463985099e-08,
+        "deposited_kg": 1206630428.7703478,
+        "eroded_kg": 1183033479.1365888,
+        "bed_kg": 23596949.63376038
+      },
+      "minimum": 0.0,
+      "maximum": 89.17223358154297,
+      "percentiles": [
+        1.6839871189523928e-17,
+        3.8726004362106323,
+        22.308220462799074
+      ],
+      "varying_channels": 551,
+      "digest": "fa7733cbc354431fd4d424ea6a9941b47a3cda344550bea89e9be36dd6a7084b"
+    }
+  },
+  "first_solved": {
+    "temperature": {
+      "quantity": "temperature",
+      "unit": "degC",
+      "channels": 553,
+      "pools": 10,
+      "started": 1794470400,
+      "issue": 1795089600,
+      "ended": 1796284800,
+      "step": 300,
+      "published": 2017,
+      "after_issue": 1328,
+      "budget": {
+        "mass_start": 25493508149.12551,
+        "mass_end": 19695709211.19846,
+        "in": 138920148183.34937,
+        "out": 131217358760.6763,
+        "initialized_at": 1794470700,
+        "unit": "degC m3",
+        "initial": 15.388888888888888,
+        "exchange": -13500588591.413752,
+        "unaccounted": 230.81362342834473,
+        "relative_error": 1.297330764757405e-09,
+        "heat_J": -5.651346384365797e+16
+      },
+      "minimum": 7.899733066558838,
+      "maximum": 15.324987411499023,
+      "percentiles": [
+        8.551225728988648,
+        10.335976600646973,
+        13.625465393066406
+      ],
+      "varying_channels": 553,
+      "digest": "c45671c5261f46848532fbc204d33b6093c4b8b8e4b47a4cbd0994a21b08e58d"
+    },
+    "ssc": {
+      "quantity": "ssc",
+      "unit": "mg/L",
+      "channels": 553,
+      "pools": 10,
+      "started": 1794470400,
+      "issue": 1795089600,
+      "ended": 1796284800,
+      "step": 300,
+      "published": 2017,
+      "after_issue": 1328,
+      "budget": {
+        "mass_start": 28507348903.53042,
+        "mass_end": 14658477836.579332,
+        "in": 198848084031.34515,
+        "out": 189102729546.3171,
+        "initialized_at": 1794470700,
+        "unit": "mg/L m3",
+        "initial": 17.208162259467866,
+        "exchange": -23594225892.46748,
+        "unaccounted": 340.48835372924805,
+        "relative_error": 1.3567994286993985e-09,
+        "deposited_kg": 1206090782.83939,
+        "eroded_kg": 1182496556.9469228,
+        "bed_kg": 23594225.89246748
+      },
+      "minimum": 0.0,
+      "maximum": 89.06326293945312,
+      "percentiles": [
+        1.6843728415438325e-17,
+        3.872738480567932,
+        22.30726528167725
+      ],
+      "varying_channels": 551,
+      "digest": "ef010cc31413671bd2a6091528198662360419c21db211e6bab2bf5e6d2ff3b3"
+    }
+  },
+  "comparisons": {
+    "flow": "7c46c57100d7eacc84debb0b16c54c12099336db7de2dd7e14a2c7b4088dff7e",
+    "volume": "8e6dad49a92c020d2dc850ab48e0e200bd02bad13944f29cf6893b138948119d",
+    "qext": "269a10d99b754c9d4a09fb52cc0191831527be0d22641ee4d1177d93c6143bd5",
+    "channel_ec": "018148dc4bce8a080e843fa2ee33933a16d45b3533e6cdf589d05f4c5dd17678",
+    "pool_ec": "63c4a4e8838f0290ffefca169e7a8ff8866d8c3fedc9bd2923503119ca276ada",
+    "flooded_ec_0": "43d4a46e2705a0ff881ed210fc7e39b5409cfaa37dfe3620bbf43703f1071ef4",
+    "flooded_ec_1": "a7a08ae4a2a736ddf0525db5a7c82e340ca85f919a2628ccab85db8eec1ad580"
+  },
+  "browser": {
+    "n": 12000,
+    "pools": 865,
+    "elements": 492,
+    "max_error_degC": 5.245208740234375e-05,
+    "max_error_mg_L": 0.000438690185546875,
+    "time": 1795132800,
+    "chromium": "156.0.8078.79"
+  },
+  "packages": "Initial standalone trials used the 2.1.3 native library with 2.1.4 source. The 2.1.4 wheel rerun matched exactly. The full combined solver and regression suite ran with 2.1.4 installed.",
+  "regression": "460 passed, including conservation, missing data, issue clocks, midnight alignment, publication and regional checks.",
+  "changed_source_sha256": {
+    "tools/validation/delta_heat_mud_20261230/boundaries.py": "1143a5840d0e13fe495d74d719d2d371f6ace17db1b18799151588891c3790d8",
+    "tools/validation/delta_heat_mud_20261230/browser.py": "23d811026e52f8a7f4aeadf6c0a3721a2df55acf17a5fc1f42925bc9611e0e2c",
+    "tools/validation/delta_heat_mud_20261230/integrated.py": "4cc9089bd29da8b6036aa6b50dd1ff7a9e72f765079b4e9b8cab144195a7db12",
+    "tools/validation/delta_heat_mud_20261230/simulate.py": "a48350f1372a5fbe2487946601b3b51bcb443480c95afc87b8dfb9f90e0f16c4",
+    "tools/validation/delta_heat_mud_20261230/water.py": "d39bc5640bf9739d6e81458f0de8259e8111aedb2f6d941ef0d303b052a2d9c9",
+    "python/fdmr_plugins/transport/surface_exchange.py": "dc7d004258363dbc0423d06168154b6623bbf57068363f77695cafe05b971b89",
+    "python/fdmr_plugins/dsm2/operated_quality.py": "f33b0f8d9c68db4519b1972f1684f97efb598c5ba5c2b21c32a182b96235a512",
+    "python/fdmr_plugins/transport/reach.py": "afe75b28fe2d13675c9d9ff2d41b1f93080fff986c1eab808d0d326c925282f7",
+    "python/fdmr_runner/delta.py": "67bcf67a86c8cbbb7483f53262ef659a07544f1e95640987a2a35d50e4e5f689",
+    "python/fdmr_runner/shadow.py": "0ad04d029f83c882ef777030b79dade9301d08b285a681f6dd756abe613f42ac",
+    "python/fdmr_runner/solver_publish.py": "714d9d91e60dc4b1107011bfd62fd5f18669675b31b15eed60eb99bfb774d271",
+    "regions/sf-bay-delta/dsm2.toml": "d1f46dc55bd8bcdff27686062ba651ce4a08c0167e6384b97188ab07868b36a8"
+  }
+}

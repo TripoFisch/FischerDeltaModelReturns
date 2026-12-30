@@ -41,6 +41,8 @@ interface Station {
   measure: "flow" | "level" | "change";
   role: "regional" | "boundary" | "independent";
   scores: Record<Lead, TidalBand | null>;
+  last_reading?: number | null;
+  provider_last?: number | null;
 }
 export interface TidalReport {
   schema: number;
@@ -48,6 +50,17 @@ export interface TidalReport {
   region: string;
   window_days: number;
   stations: Station[];
+}
+
+/** A station listing is evidence of a delay. It cannot fill a score. */
+export function gaugeGap(s: Station, now: number): string | null {
+  const t = s.provider_last;
+  if (typeof t !== "number" || !Number.isInteger(t) || t <= 0 ||
+      !Number.isFinite(now) || now - t <= 2 * 86400 || (s.last_reading ?? 0) > t) return null;
+  const stamp = new Date(t * 1000);
+  if (!Number.isFinite(stamp.getTime())) return null;
+  return s.name + " · The latest radar reading listed by IOC is " +
+    stamp.toISOString().slice(0,16).replace("T"," ") + " UTC. Missing readings are left unscored.";
 }
 
 function validDays(b: TidalBand, key: Lead, now: number): boolean {

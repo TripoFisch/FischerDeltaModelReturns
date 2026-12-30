@@ -7366,6 +7366,12 @@
      "what": "QUAL's surface heat budget for every channel under the region's weather",
      "source": "California DWR, DSM2 QUAL (heat; ref:dsm2)",
      "refs": []
+    },
+    {
+     "name": "operated-surface-heat",
+     "what": "Experimental atmospheric heat flux across the wetted channel width",
+     "source": "Surface heat balance (ref:chapra2008qual2k)",
+     "refs": []
     }
    ],
    "island-water-use": [
@@ -7381,6 +7387,12 @@
      "name": "gtm-cohesive-settled-bed",
      "what": "Suspended mud carried on HYDRO's flows by DSM2's General Transport Model; deposition ws*c, erosion M(tau_b/tau_ce - 1) (Partheniades) from a bed that holds only what has settled on it; bed shear from Manning's n; inflow SSC from gauges, turbidity through published Delta relations",
      "source": "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 (ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
+     "refs": []
+    },
+    {
+     "name": "operated-fine-bed",
+     "what": "Experimental finite mud bed with settling and shear-driven resuspension",
+     "source": "Delta sediment parameters (ref:achete2015) and shear erosion (ref:partheniades1965)",
      "refs": []
     }
    ],

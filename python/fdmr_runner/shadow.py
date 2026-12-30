@@ -230,7 +230,7 @@ def salt_inputs(store, stations, issue: int, captured: int) -> dict:
 
 
 def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | None = None,
-        native_inflow: str | None = None, salt_start=None) -> dict:
+        native_inflow: str | None = None, salt_start=None, quality_issue=None) -> dict:
     """Solve water and EC on the expanded grid. Optional `then(result, net,
     rivers, ground)` publishes it; publication failure preserves diagnostics."""
     import h5py
@@ -294,6 +294,16 @@ def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | 
     t = time.time()
     res["checks"] = checks(cfg, tf, run_dir, result, pts, first, steps, tool)
     secs["compare"] = round(time.time() - t)
+    if quality_issue is not None:
+        from fdmr_plugins.dsm2 import operated_quality
+
+        t = time.time()
+        try:
+            result.quality = operated_quality.calculate(cfg, run_dir / operated_quality.INPUT, quality_issue,
+                                                        result, net_op.channels, pts.z)
+        except (KeyError, OSError, TypeError, ValueError, FloatingPointError) as error:
+            result.checks["operated_quality"] = {"unavailable": str(error)[:180]}
+        secs["operated_quality"] = round(time.time() - t)
     del pts
     if then is not None:
         t = time.time()
@@ -358,6 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         callback = as_version if version else None
         run_options = {"region_dir": a.region}
+        if version and cfg["shadow"].get("transport_quality"):
+            run_options["quality_issue"] = int(datetime.fromisoformat(reach["now"]).timestamp())
         if stations := cfg["shadow"].get("salt_start"):
             from contextlib import closing
             from fdmr_store import Store

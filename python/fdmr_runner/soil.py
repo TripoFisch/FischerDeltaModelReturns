@@ -76,6 +76,30 @@ def _sum(store: Store, source: str, site: str, p: str, t0: int, t1: int) -> tupl
     return float(sum(vs)), len(vs)
 
 
+def _openet_week(store: Store, site: str, now: int) -> dict:
+    """Latest seven completed dates shared by every planned sample.
+
+    An isolated gap must not change the spatial footprint or allow a future
+    observation to advance the end date. Allow six days before the age bound
+    for the start of a week ending on its oldest eligible day.
+    """
+    day = openet.DAY
+    first = now - (OPENET_AGE_DAYS + 6) * day
+    end = now - now % day
+    samples = []
+    for i in range(SAMPLE_GRID[0] * SAMPLE_GRID[1]):
+        rows = store.values(openet.SOURCE, f"{site}/s{i+1}", openet.PARAMETER, first, end, present=True)
+        if len(rows) < 7:
+            return {}
+        samples.append({r.t: r.value for r in rows})
+    for t in range(end - day, now - OPENET_AGE_DAYS * day - 1, -day):
+        week = range(t - 6 * day, t + day, day)
+        if all(d in s for s in samples for d in week):
+            mean = sum(s[d] for s in samples for d in week) / len(samples)
+            return {"et_day_end": t + day, "et_7d_mm": round(mean, 1), "et_samples": len(samples)}
+    return {}
+
+
 def water_in(store: Store, site: str, now: int) -> dict:
     """An area's rain over its latest day and the 7 days to it, against the
     normal for the same valid days. Also its snowmelt over the 7 days to the
@@ -96,14 +120,7 @@ def water_in(store: Store, site: str, now: int) -> dict:
             normal_week = sum(normal[t] for t in rain)
             if normal_week > 0:
                 out["rain_7d_percent_normal"] = round(100 * week / normal_week)
-    samples = [f"{site}/s{k}" for k in range(1, SAMPLE_GRID[0] * SAMPLE_GRID[1] + 1)]
-    lasts = [x[0] for x in (store.latest(openet.SOURCE, s, "evapotranspiration") for s in samples) if x]
-    if lasts and min(lasts) >= now - OPENET_AGE_DAYS * 86_400:  # OpenET runs days to weeks behind
-        t = min(lasts)  # the last day every sample has
-        weeks = [_sum(store, openet.SOURCE, s, "evapotranspiration", t - 6 * 86_400, t + 1) for s in samples]
-        weeks = [w for w, n in weeks if n == 7]
-        if weeks:
-            out.update({"et_day_end": t + 86_400, "et_7d_mm": round(sum(weeks) / len(weeks), 1), "et_samples": len(weeks)})
+    out.update(_openet_week(store, site, now))
     last = store.latest(snodas.SOURCE, site, "snow_water_equivalent")
     if last and last[0] >= now - 4 * 86_400:
         t = last[0]

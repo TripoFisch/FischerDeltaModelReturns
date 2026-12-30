@@ -195,7 +195,10 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                    "system (ref:venice1958)",
                                    "fdmr_plugins.stratification, fdmr_runner.network_run, fdmr_runner.delta vertical_checks")],
         "temperature": [Maths("dsm2-qual-heat", "QUAL's surface heat budget for every channel under the region's weather",
-                              "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature")],
+                              "California DWR, DSM2 QUAL (heat; ref:dsm2)", "fdmr_plugins.dsm2.temperature"),
+                        Maths("operated-surface-heat", "Experimental atmospheric heat flux across the wetted channel width",
+                              "Surface heat balance (ref:chapra2008qual2k)",
+                              "fdmr_plugins.transport.surface_exchange, fdmr_plugins.dsm2.operated_quality")],
         "island-water-use": [Maths("live-ndcu-follow",
                                    "DWR's per-node island water use for the same days of a reference year, each day's net "
                                    "(diversion and seepage less drainage) moved to the live Delta net channel depletion by adding "
@@ -209,7 +212,10 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                            "Manning's n; inflow SSC from gauges, turbidity through published Delta relations",
                            "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
                            "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
-                           "fdmr_plugins.dsm2.sediment, fdmr_runner.delta ssc_series")],
+                           "fdmr_plugins.dsm2.sediment, fdmr_runner.delta ssc_series"),
+                     Maths("operated-fine-bed", "Experimental finite mud bed with settling and shear-driven resuspension",
+                           "Delta sediment parameters (ref:achete2015) and shear erosion (ref:partheniades1965)",
+                           "fdmr_plugins.transport.surface_exchange, fdmr_plugins.dsm2.operated_quality")],
         "bound-pollutant": [Maths("partition-settle-scour",
                                   "A release that sticks to sediment splits at release by its partition coefficient, Kd c / (1 + Kd c) bound "
                                   "(c the local suspended sediment); bound parcels settle at the mud's ws / depth and are scoured back up at the "
@@ -657,6 +663,14 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_transport.py::test_a_soil_store_can_start_where_a_pass_before_ended",
         "python/tests/test_transport.py::test_the_regions_land_types_give_their_own_salt_with_sources",
         "check: delta-land-drains (tools/validation/land_drains/drains_128.py)",
+    ),
+    "operated-surface-heat": (
+        "python/tests/test_operated_quality.py::test_heat_budget",
+        "python/tests/test_solver_publish.py::test_operated_layers",
+    ),
+    "operated-fine-bed": (
+        "python/tests/test_operated_quality.py::test_reversing_bed",
+        "python/tests/test_solver_publish.py::test_operated_layers",
     ),
     "dsm2-qual-heat": (
         "python/tests/test_dsm2.py::test_temperature_study_gives_every_inflow_a_series",

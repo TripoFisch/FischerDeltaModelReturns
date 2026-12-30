@@ -11,6 +11,16 @@ import type { ModelVersionEntry, Versions } from "../compute-interface/format";
 
 export type { ModelVersionEntry, Versions };
 
+/** A missing layer in an older or partial run must remain visible to the reader. */
+export function deltaQuality(fields: string[]): string {
+  const temperature = fields.includes("temperature");
+  const mud = fields.includes("ssc");
+  if (temperature && mud) return "Experimental temperature and suspended sediment";
+  if (temperature) return "Experimental temperature · Sediment unavailable";
+  if (mud) return "Experimental suspended sediment · Temperature unavailable";
+  return "Temperature and sediment unavailable";
+}
+
 /** The key a browser keeps a region's chosen version under. */
 export const versionKey = (region: string) => `fdmr-version-${region}`;
 

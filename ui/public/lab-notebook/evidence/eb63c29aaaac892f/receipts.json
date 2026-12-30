@@ -1,0 +1,364 @@
+{
+  "basis": "2.1.4 public report summaries and IOC radar, UTC",
+  "inputs": {
+    "stations": {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=stationlist&format=json",
+      "bytes": 1303903,
+      "sha256": "81919518b679c25cb8ce82592851b67636a282359d761f943f47fbd31ca71eac"
+    },
+    "ista": {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=ista&format=json&timestart=2026-12-27T00:00:00&timestop=2026-12-29T23:59:59",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ista-early": {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=ista&format=json&timestart=2026-12-03T00:00:00&timestop=2026-12-05T23:59:59",
+      "bytes": 326160,
+      "sha256": "d45cd64313558b6df07b2c0646b929aa779f8cc44ad5afd68d98f12bf7755d35"
+    },
+    "sile": {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=sile&format=json&timestart=2026-12-27T00:00:00&timestop=2026-12-29T23:59:59",
+      "bytes": 621649,
+      "sha256": "4c4edbd7bda57c0071cfc6cc4094247f417f3fdba9037e902e6eb7c0d528d4eb"
+    },
+    "yalo": {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=yalo&format=json&timestart=2026-12-27T00:00:00&timestop=2026-12-29T23:59:59",
+      "bytes": 463587,
+      "sha256": "e83178b36f908befcad8c2548a7502add76b3319fd54ced0e4b29034bfbd6d77"
+    },
+    "bosporus-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/bosporus/data/bosporus/validation/forecasts.json",
+      "bytes": 9719,
+      "sha256": "254a9e2eb9793c9f5b873e8328b5c1a84a234579e736d07bf92900b99950cb5f"
+    },
+    "bosporus-tidal-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/bosporus/data/bosporus/validation/tidal-forecasts.json",
+      "bytes": 25037,
+      "sha256": "dc43e4571923416a478c2d4c9d7a43f826c7bc4e9b35759d1c53c6d7c5db1f77"
+    },
+    "humboldt-bay-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/humboldt-bay/data/humboldt-bay/validation/forecasts.json",
+      "bytes": 3000,
+      "sha256": "c98a9777857c27b5345e7ec2d1d3fa5789b56e63fc30fc3c7445928678b3a082"
+    },
+    "humboldt-bay-tidal-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/humboldt-bay/data/humboldt-bay/validation/tidal-forecasts.json",
+      "bytes": 13328,
+      "sha256": "e59334d95d11e863115dc1da5f5c8ed525a46a1c0bf5d721b7c81ece7e1e64ca"
+    },
+    "mississippi-atchafalaya-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/mississippi-atchafalaya/data/mississippi-atchafalaya/validation/forecasts.json",
+      "bytes": 2857,
+      "sha256": "ef15d2888457e3532722a518f6ee48eb64d381474bdaa62b536647e8cf51a481"
+    },
+    "mississippi-atchafalaya-tidal-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/mississippi-atchafalaya/data/mississippi-atchafalaya/validation/tidal-forecasts.json",
+      "bytes": 37156,
+      "sha256": "57d88b43a2f4720d8eb8ddc0036846c4a385bb77b035f747c7fc095441856164"
+    },
+    "venice-lagoon-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/venice-lagoon/data/venice-lagoon/validation/forecasts.json",
+      "bytes": 42721,
+      "sha256": "e4454545f7311e5d79a39c189da3f40064ba35fe1b454f47a1df6da13f27e702"
+    },
+    "venice-lagoon-tidal-forecasts": {
+      "url": "https://tripofisch.com/sturgeon/venice-lagoon/data/venice-lagoon/validation/tidal-forecasts.json",
+      "bytes": 13016,
+      "sha256": "95ae710ba0bb9d6e6109974965e756d5e7d7f9fea3928e01c18b135c8f076801"
+    }
+  },
+  "regions": {
+    "bosporus": {
+      "ordinary_generated": 1798518622,
+      "tidal_generated": 1798601460,
+      "ordinary_rows": 61,
+      "added_next_day_rows": 6,
+      "gauges": {
+        "ista": {
+          "name": "Istanbul",
+          "role": "independent",
+          "measure": "change",
+          "unit": "cm",
+          "n": 0,
+          "days": 0,
+          "rmse": null,
+          "cells": []
+        },
+        "sile": {
+          "name": "Şile · Black Sea",
+          "role": "regional",
+          "measure": "change",
+          "unit": "cm",
+          "n": 288,
+          "days": 3,
+          "rmse": 3.015,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 96,
+              "rmse": 3.056,
+              "bias": -0.342
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 96,
+              "rmse": 2.664,
+              "bias": 0.052
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 96,
+              "rmse": 3.293,
+              "bias": 0.225
+            }
+          ]
+        },
+        "yalo": {
+          "name": "Yalova · Sea of Marmara",
+          "role": "regional",
+          "measure": "change",
+          "unit": "cm",
+          "n": 221,
+          "days": 3,
+          "rmse": 1.014,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 59,
+              "rmse": 0.711,
+              "bias": -0.233
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 66,
+              "rmse": 0.862,
+              "bias": -0.425
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 96,
+              "rmse": 1.243,
+              "bias": 0.145
+            }
+          ]
+        }
+      }
+    },
+    "humboldt-bay": {
+      "ordinary_generated": 1798592438,
+      "tidal_generated": 1798603238,
+      "ordinary_rows": 0,
+      "added_next_day_rows": 3,
+      "gauges": {
+        "9418767": {
+          "name": "North Spit",
+          "role": "boundary",
+          "measure": "level",
+          "unit": "cm",
+          "n": 144,
+          "days": 3,
+          "rmse": 21.081,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 48,
+              "rmse": 17.082,
+              "bias": -4.876
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 48,
+              "rmse": 22.18,
+              "bias": -9.982
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 48,
+              "rmse": 23.441,
+              "bias": 12.486
+            }
+          ]
+        }
+      }
+    },
+    "mississippi-atchafalaya": {
+      "ordinary_generated": 1798600023,
+      "tidal_generated": 1798603621,
+      "ordinary_rows": 0,
+      "added_next_day_rows": 9,
+      "gauges": {
+        "07374525": {
+          "name": "Belle Chasse",
+          "role": "independent",
+          "measure": "flow",
+          "unit": "m3/s",
+          "n": 288,
+          "days": 3,
+          "rmse": 985.525,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 96,
+              "rmse": 646.525,
+              "bias": 521.462
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 96,
+              "rmse": 1187.941,
+              "bias": 957.388
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 96,
+              "rmse": 1041.433,
+              "bias": 797.843
+            }
+          ]
+        },
+        "07381590": {
+          "name": "Wax Lake at Calumet",
+          "role": "independent",
+          "measure": "flow",
+          "unit": "m3/s",
+          "n": 288,
+          "days": 3,
+          "rmse": 296.753,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 96,
+              "rmse": 206.493,
+              "bias": -170.966
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 96,
+              "rmse": 387.46,
+              "bias": -301.685
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 96,
+              "rmse": 267.25,
+              "bias": -232.782
+            }
+          ]
+        },
+        "07381600": {
+          "name": "Morgan City",
+          "role": "independent",
+          "measure": "flow",
+          "unit": "m3/s",
+          "n": 256,
+          "days": 3,
+          "rmse": 344.219,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 92,
+              "rmse": 368.543,
+              "bias": 135.478
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 92,
+              "rmse": 358.705,
+              "bias": -73.525
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 72,
+              "rmse": 288.655,
+              "bias": 103.286
+            }
+          ]
+        }
+      }
+    },
+    "venice-lagoon": {
+      "ordinary_generated": 1798598553,
+      "tidal_generated": 1798602213,
+      "ordinary_rows": 345,
+      "added_next_day_rows": 3,
+      "gauges": {
+        "ve19": {
+          "name": "Lido inlet",
+          "role": "boundary",
+          "measure": "level",
+          "unit": "cm",
+          "n": 143,
+          "days": 3,
+          "rmse": 23.641,
+          "cells": [
+            {
+              "issue_day": "2026-12-28",
+              "target_day": "2026-12-29",
+              "n": 48,
+              "rmse": 22.557,
+              "bias": 4.195
+            },
+            {
+              "issue_day": "2026-12-27",
+              "target_day": "2026-12-28",
+              "n": 48,
+              "rmse": 26.476,
+              "bias": 5.058
+            },
+            {
+              "issue_day": "2026-12-26",
+              "target_day": "2026-12-27",
+              "n": 47,
+              "rmse": 21.564,
+              "bias": 10.475
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ioc": {
+    "ista": {
+      "raw": 0,
+      "quarter_hours": 0,
+      "provider_last": "2026-12-04 13:45:00.000",
+      "last_matched_time": null
+    },
+    "ista-early": {
+      "raw": 4531,
+      "quarter_hours": 152,
+      "provider_last": "2026-12-04 13:45:00.000",
+      "last_matched_time": 1796391900
+    },
+    "sile": {
+      "raw": 8639,
+      "quarter_hours": 288,
+      "provider_last": "2026-12-30 04:06:00.000",
+      "last_matched_time": 1798587900
+    },
+    "yalo": {
+      "raw": 6744,
+      "quarter_hours": 225,
+      "provider_last": "2026-12-30 04:06:00.000",
+      "last_matched_time": 1798587900
+    }
+  }
+}

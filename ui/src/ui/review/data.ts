@@ -6,6 +6,7 @@
 import type { ModelVersion } from "../site";
 
 export interface Point {
+  role?: "independent" | "regional" | "boundary";
   reach: string;
   source: string;
   site: string;

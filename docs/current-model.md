@@ -52,7 +52,10 @@ comparisons. These historical periods overlap.
   A fast central stream through channels 259 and 258 carried a larger
   pulse but worsened days three to five. It stays out of the forecast.
 
-Delta temperature and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
+The 2.1.4 Delta map lacks temperature and sediment. The local experiment adds
+independent temperature and suspended sediment layers from Sturgeon's flows when
+inputs and conservation checks pass. These layers still need forecast validation.
+NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
 The other eight tidal networks all use Sturgeon. See the
 [publication policy](format.md#model-versions-172) and

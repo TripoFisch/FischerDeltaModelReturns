@@ -23,7 +23,7 @@
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
   import WhatIfMenu from "./WhatIfMenu.svelte";
-  import { solverOnly, mapFolder, requireSolver, chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
+  import { deltaQuality, solverOnly, mapFolder, requireSolver, chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
   import { FramePainter } from "./framePainter";
 
@@ -53,6 +53,7 @@
   let whatif = $state<WhatIfAbout | null>(null);
   /** The release and build that made this cycle (index.json, #171). */
   let releaseName = $state<string | null>(null);
+  let qualityNote = $state("");
   let modelVersion = $state<Index["model_version"] | null>(null);
   let displayWater: DisplayWater | undefined;
   let waterSupportState = $state<"loading" | "ready" | "unavailable" | null>(null);
@@ -770,6 +771,11 @@
             if (!response.ok) throw new Error(`Display water HTTP ${response.status}`);
             displayWater = new DisplayWater(await response.json());
             addUnmodelledConnections(map, displayWater);
+            if (r.networks.length) {
+              const reaches = r.networks.filter((id) => displayWater!.reaches.has(id));
+              const segments = reaches.length ? displayWater.poolBankSegments() : new Float64Array();
+              engine.send({ type: "pool-banks", reaches, segments });
+            }
             waterSupportState = "ready";
           } catch (e) {
             waterSupportState = "unavailable";
@@ -917,6 +923,7 @@
       whatif = index.whatif ?? null;
       releaseName = index.release ?? null;
       modelVersion = index.model_version ?? null;
+      qualityNote = deltaQuality(index.reaches.find((r) => r.id === "delta")?.quality_fields ?? []);
       missingInterfaces = interfaceGaps(index);
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
@@ -1076,7 +1083,7 @@
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
         {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
-        {#if solverOnly(region)}<p class="release-line">Delta · Sturgeon solver · Temperature and sediment unavailable</p>{/if}
+        {#if solverOnly(region)}<p class="release-line">Delta · Sturgeon solver{qualityNote ? " · " + qualityNote : ""}</p>{/if}
         {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
         {#if whatifId}
           <div class="whatif">

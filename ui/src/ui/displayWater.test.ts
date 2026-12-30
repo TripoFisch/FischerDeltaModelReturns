@@ -115,6 +115,12 @@ test("network bank placement preserves particle counts, fractions and concentrat
   assert.ok(Math.abs(output.pollutant.features[0].geometry.coordinates[1] + 0.05) < 1e-8);
   assert.deepEqual(output.pollutant.features.map((x: any) => x.geometry.coordinates[0]), [0.1, 0.8]);
   assert.equal(output.pollutant.features[1].properties.c, Math.log10(70));
+  const m = 1 / 111195;
+  const parcels = structuredClone(output.pollutant.features);
+  const line = new DisplayWater({ ...mask.file, waterway_lines: [[[0.79, 8 * m], [0.81, 8 * m]]] });
+  assert.deepEqual(draw(map, {}, frame, [net], [], new Map(), line), { omitted: 0, unmatchedParcels: 1 });
+  assert.ok(Math.abs(output.flow.features[2].geometry.coordinates[1] / m - 8) < 1e-8);
+  assert.deepEqual(output.pollutant.features, parcels);
   assert.deepEqual(frame, before);
 });
 
@@ -150,9 +156,26 @@ test("a stream crossing needs a single continuous nearby course and no interveni
   };
   const near: Point[] = [[-15*m, 11*m], [15*m, 11*m]];
   assert.ok(Math.abs(check([near])![1] / m - 11) < 1e-8);
+  const detailed: Point[] = [[-15*m, 10*m], [-1*m, 11*m], [1*m, 11*m], [15*m, 12*m]];
+  assert.ok(Math.abs(check([detailed])![1] / m - 11) < 1e-8);
+  assert.equal(check([detailed], true), null);
+  assert.equal(check([detailed.slice(1)]), null); // short fragment
+  assert.equal(check([detailed.slice(0, 3), detailed.slice(2)]), null); // two ways
+  assert.equal(check([[[-20*m,40*m],[-1*m,11*m],[20*m,11*m]]]), null); // sharp corner
+  assert.equal(check([[[-1*m,11*m],[-3*m,11*m],[20*m,11*m]]]), null); // reversal
   assert.equal(check([near], true), null);
   assert.equal(check([near, [[-20*m,-15*m],[20*m,-15*m]]]), null);
   assert.equal(check([[[-20*m,30*m],[20*m,30*m]]]), null);
   assert.equal(check([[[-2*m,11*m],[20*m,11*m]]]), null);
   assert.equal(check([[[-9*m,-10*m],[9*m,30*m]]]), null);
+});
+
+test("pool packet keeps hole edges and the coverage boundary, without point segments", () => {
+  const w = water([[rect(-1, -1, 1, 1), rect(-0.25, -0.25, 0.25, 0.25)]]);
+  const packet = w.poolBankSegments();
+  assert.equal(packet.length, 12 * 4);
+  assert.deepEqual([...packet.slice(0, 4)], [-2, -2, -2, 2]);
+  assert.deepEqual([...packet.slice(32, 36)], [-0.25, -0.25, 0.25, -0.25]);
+  for (let i = 0; i < packet.length; i += 4)
+    assert.notDeepEqual(packet.slice(i, i + 2), packet.slice(i + 2, i + 4));
 });

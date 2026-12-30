@@ -191,6 +191,28 @@ pub struct RiverFrame {
     pub values: Vec<f32>,
 }
 
+/// Shared index of mapped shore segments for ambient pool motion.
+#[wasm_bindgen]
+pub struct PoolBanks(fdmr_compute::network::PoolBanks);
+
+#[wasm_bindgen]
+impl PoolBanks {
+    /// Flat lon, lat, lon, lat edges from the current mapped water polygons.
+    ///
+    /// # Errors
+    /// Reject nonfinite or incomplete geometry.
+    #[wasm_bindgen(constructor)]
+    pub fn new(values: &[f64]) -> Result<Self, JsValue> {
+        let (edges, tail) = values.as_chunks::<4>();
+        if !tail.is_empty() {
+            return Err(JsValue::from_str("Incomplete pool bank"));
+        }
+        fdmr_compute::network::PoolBanks::new(edges)
+            .map(Self)
+            .ok_or_else(|| JsValue::from_str("Invalid pool banks"))
+    }
+}
+
 /// Parcels and flow particles moving through a channel network (a network reach).
 ///
 /// Junctions and pools are indices from 0. Positions come back as an element
@@ -434,6 +456,11 @@ impl NetworkEngine {
     /// The areas the network's water lies in, a bit mask (#197; `Region::visits`).
     pub fn set_area(&mut self, mask: u8) {
         self.core.borrow_mut().set_area(mask);
+    }
+
+    /// Reuse the mapped bank index when rebuilding the engine for a seek.
+    pub fn set_pool_banks(&mut self, banks: &PoolBanks) {
+        self.core.borrow_mut().set_pool_banks(banks.0.clone());
     }
 
     /// Each pool's water surface, m² (the geometry's pools' `area_m2`): flow

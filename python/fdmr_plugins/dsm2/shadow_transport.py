@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -24,6 +24,7 @@ class Result:
     stations: list  # QUAL's station names and locations on the solver grid
     station_ec: np.ndarray
     channel_level: np.ndarray  # m, solver end stages on the same clock as channel_ec
+    quality: dict = field(default_factory=dict)  # independent operated tracer layers
 
 
 @dataclass

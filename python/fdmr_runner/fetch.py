@@ -65,7 +65,6 @@ from fdmr_adapters.noaa_tides import SOURCE as TIDES
 from fdmr_adapters.noaa_tides import NoaaTidesAdapter
 from fdmr_adapters.noaa_weather import GHCNH, NoaaWeatherAdapter
 from fdmr_adapters.nws_precip import NwsPrecipAdapter
-from fdmr_adapters.openet import KEY_FILE as OPENET_KEY, OpenEtAdapter
 from fdmr_adapters.opera import OperaAdapter
 from fdmr_adapters.rws import SOURCE as RWS
 from fdmr_adapters.rws import RwsAdapter
@@ -80,7 +79,7 @@ from fdmr_adapters.usgs import DATUM, PARAMETERS, UsgsAdapter
 from fdmr_adapters.usgs import SOURCE as USGS
 from fdmr_store import Store
 
-from . import bay, delta, land, overlays, soil, virtual, water_extent
+from . import bay, delta, land, openet_poll, overlays, soil, virtual, water_extent
 from .region import Region, load_region
 
 DAY = 86_400
@@ -197,6 +196,7 @@ class Run:
     failures: int = 0
     failed: list[dict] = field(default_factory=list)
     last_ask: dict[str, float] = field(default_factory=dict)
+    openet_status: dict = field(default_factory=dict)
     tally: threading.Lock = field(default_factory=threading.Lock)  # the counts, shared by the hosts' threads
 
     def __post_init__(self) -> None:
@@ -562,10 +562,7 @@ def plan_land(r: Run) -> None:
         r.attempt("smap soil moisture", lambda: SmapAdapter(r.store).fetch(areas, since, int(r.now)))
         r.attempt("nws precipitation", lambda: NwsPrecipAdapter(r.store).fetch(areas, since, int(r.now)))
         r.attempt("snodas snowmelt", lambda: SnodasAdapter(r.store).fetch(areas, since, int(r.now)))
-        for name in (soil.load(r.region_dir) or {}).get("openet", []) if OPENET_KEY.exists() else []:
-            area = next((a for a in areas if a["site"] == f"area:{name}"), None)
-            for sample in soil.openet_samples(area) if area else []:
-                r.attempt(f"openet {sample['site']}", lambda sample=sample: OpenEtAdapter(r.store).fetch(sample, int(r.now - OPENET_DAYS * DAY), int(r.now)))
+        openet_poll.plan(r, areas, OPENET_DAYS)
     vareas = virtual.areas(r.region_dir)  # the virtual gauges' catchments (#116): their rain and forecast rain, and the model's flow
     if vareas:
         vsince = int(r.now - VIRTUAL_DAYS * DAY)
@@ -915,6 +912,8 @@ def main(argv: list[str] | None = None) -> int:
     # network blip marking the whole cycle failed. Only a run where every
     # fetch failed is a failure.
     status = {"finished": int(time.time()), "attempts": r.attempts, "failures": r.failures, "failed": r.failed}
+    if r.openet_status:
+        status["openet"] = r.openet_status
     r.beside_store.joinpath(f"fetch-status-{r.region.id}.json").write_text(json.dumps(status), encoding="utf-8")
     return 1 if r.attempts and r.failures == r.attempts else 0
 

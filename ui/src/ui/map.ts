@@ -477,8 +477,12 @@ export function drawFrame(
     const span = ambient ? net.geometry.elements[e]?.ambient_width_m : undefined;
     const hw = span && span > 0 ? span / 2 : net.halfWidth(e);
     const centre = net.place(e, fraction);
-    const p = displayWater.channel(centre, net.place(e, fraction, -1, hw), net.place(e, fraction, 1, hw), lateral);
-    return !p && ambient && displayWater.onStream(centre) ? centre : p;
+    const left = net.place(e, fraction, -1, hw), right = net.place(e, fraction, 1, hw);
+    const p = displayWater.channel(centre, left, right, lateral);
+    if (p || !ambient) return p;
+    // As on routed rivers, only a unique mapped line along this section
+    // can support an ambient marker. A parcel keeps its model position.
+    return displayWater.onStream(centre) ? centre : displayWater.streamCrossing(centre, left, right);
   };
   const pts: GeoJSON.Feature[] = [];
   // Each flow particle's colour from the layer (layers.ts), faded with certainty.

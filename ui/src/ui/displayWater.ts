@@ -14,6 +14,7 @@ export interface DisplayWaterFile {
   geojson: { type: "FeatureCollection"; features: { type: "Feature"; geometry: { type: "Polygon"; coordinates: Polygon } | { type: "MultiPolygon"; coordinates: Polygon[] } }[] };
 }
 type Edge = { a: Point; b: Point; box: Box };
+type StreamEdge = Edge & { line: Point[]; end: number };
 type Ring = { polygon: number; hole: boolean; box: Box; bins: Edge[][] };
 const overlaps = (a: Box, b: Box) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 const box = (a: Point, b: Point): Box => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
@@ -72,7 +73,7 @@ class Grid<T extends { box: Box }> {
 export class DisplayWater {
   private rings: Grid<Ring>;
   private edges: Grid<Edge>;
-  private streams: Grid<Edge>;
+  private streams: Grid<StreamEdge>;
   readonly reaches: ReadonlySet<string>;
   readonly file: DisplayWaterFile;
   constructor(file: DisplayWaterFile) {
@@ -110,14 +111,46 @@ export class DisplayWater {
     }
     this.rings = new Grid(file.coverage_bbox, indexedRings);
     this.edges = new Grid(file.coverage_bbox, edges);
-    const streams: Edge[] = [];
+    const streams: StreamEdge[] = [];
     for (const line of file.waterway_lines ?? []) {
       for (let i = 1; i < line.length; i++) {
         const a = line[i - 1], b = line[i];
-        streams.push({ a, b, box: box(a, b) });
+        streams.push({ a, b, box: box(a, b), line, end: i });
       }
     }
     this.streams = new Grid(file.coverage_bbox, streams);
+  }
+
+  /** Transfer the real banks and holes once. The ambient pool engine has
+   * no basemap and cannot infer them from the spacing of water samples. */
+  poolBankSegments(): Float64Array {
+    const [w, s, e, n] = this.file.coverage_bbox;
+    const boundary: Point[] = [[w, s], [w, n], [e, n], [e, s], [w, s]];
+    const rings = [boundary];
+    let count = 4;
+    for (const { geometry: g } of this.file.geojson.features) {
+      for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) {
+        for (const ring of poly) {
+          rings.push(ring);
+          count += ring.length;
+        }
+      }
+    }
+    const packed = new Float64Array(4 * count);
+    let offset = 0;
+    for (const ring of rings) {
+      let a = ring[ring.length - 1];
+      for (const b of ring) {
+        if (a[0] !== b[0] || a[1] !== b[1]) {
+          packed[offset++] = a[0];
+          packed[offset++] = a[1];
+          packed[offset++] = b[0];
+          packed[offset++] = b[1];
+        }
+        a = b;
+      }
+    }
+    return packed.subarray(0, offset);
   }
 
   /** Some small tributaries are mapped as lines only. Two metres cover
@@ -142,19 +175,35 @@ export class DisplayWater {
     const span = Math.hypot(d[0] * cos, d[1]) * 111195;
     if (!span || this.contains(centre)) return null;
     let hit: Point | null = null;
-    for (const { a, b } of this.streams.query(box(left, right))) {
+    for (const { a, b, line, end } of this.streams.query(box(left, right))) {
       const v = sub(b, a), q = sub(a, left), den = cross(d, v);
       if (Math.abs(den) < 1e-24) continue;
       const t = cross(q, v) / den, u = cross(q, d) / den;
       if (t < 0 || t > 1 || u < 0 || u > 1) continue;
       const length = Math.hypot(v[0] * cos, v[1]) * 111195;
-      // Same segment for at least 10 m on each side, within 45 degrees
-      // of the flow direction. A second crossing is always ambiguous.
-      if (hit || Math.abs(t - 0.5) * span > 25 || Math.min(u, 1-u) * length < 10 ||
-          Math.abs(den * cos) * 111195 ** 2 < Math.SQRT1_2 * span * length) return null;
+      // Require ten continuous metres in both directions on this one
+      // mapped path. Tile vertices need not be ten metres apart, but
+      // each contributing segment must follow the channel within 45°.
+      // Do not stitch ways or jump a reversal, branch or separate bank.
+      const aligned = (edge: Point, metres: number) =>
+        Math.sign(den) * cross(d, edge) * cos * 111195 ** 2 >= Math.SQRT1_2 * span * metres;
+      if (hit || Math.abs(t - 0.5) * span > 25 || !aligned(v, length)) return null;
+      const extendsAlong = (sign: -1 | 1, metres: number) => {
+        for (let i = end + sign; metres < 10; i += sign) {
+          if (i < 1 || i >= line.length) return false;
+          const edge = sub(line[i], line[i - 1]);
+          const m = Math.hypot(edge[0] * cos, edge[1]) * 111195;
+          if (!m || !aligned(edge, m)) return false;
+          metres += m;
+        }
+        return true;
+      };
+      if (!extendsAlong(-1, u * length) || !extendsAlong(1, (1 - u) * length)) return null;
       hit = [left[0] + t*d[0], left[1] + t*d[1]];
     }
     if (!hit) return null;
+    const [w, s, e, n] = this.file.coverage_bbox;
+    if ([centre, hit].some(([x, y]) => x < w || x > e || y < s || y > n)) return null;
     const step = sub(hit, centre);
     for (const {a, b} of this.edges.query(box(centre, hit))) {
       const v = sub(b, a), q = sub(a, centre), den = cross(step, v);

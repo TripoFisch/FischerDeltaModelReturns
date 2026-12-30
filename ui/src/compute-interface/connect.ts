@@ -17,7 +17,9 @@ export function connect(): ComputeEngine {
   return {
     send: (request) => {
       seq += 1;
-      worker.postMessage({ ...request, seq });
+      // The dedicated, single-use edge buffer can be large on a coast.
+      const transfer = request.type === "pool-banks" ? [request.segments.buffer as ArrayBuffer] : [];
+      worker.postMessage({ ...request, seq }, transfer);
       return seq;
     },
     onReply: (handler) => worker.addEventListener("message", (e: MessageEvent<Reply>) => handler(e.data)),

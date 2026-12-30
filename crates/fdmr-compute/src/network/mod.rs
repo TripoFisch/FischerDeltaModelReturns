@@ -29,7 +29,9 @@ mod backward;
 mod banks;
 mod joins;
 mod places;
+mod pool_banks;
 mod pools;
+pub use pool_banks::PoolBanks;
 mod routing;
 mod sediment;
 use pools::PoolWater;
@@ -261,6 +263,7 @@ pub struct NetworkTracer {
     /// Each pool's mapped water, where given (`set_pool_water`): what a pool
     /// particle drifts over, for drawing.
     pool_water: Vec<Option<PoolWater>>,
+    pool_banks: Option<PoolBanks>,
     /// Where each flow particle in a pool is on its water: (pool, x, y in the
     /// pool's own metres), or None.
     pool_at: Vec<Option<(usize, f64, f64)>>,
@@ -344,6 +347,7 @@ impl NetworkTracer {
             min_seed_width: 0.0,
             pool_area: Vec::new(),
             pool_water: Vec::new(),
+            pool_banks: None,
             pool_at: Vec::new(),
             pool_rng: Rng::new(seed ^ 0x9E37_79B9_7F4A_7C15),
             outlet: Vec::new(),

@@ -12,11 +12,11 @@ import math
 import sqlite3
 import sys
 import time
+import tomllib
 from contextlib import closing
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-
-import tomllib
 
 from . import ledger
 
@@ -64,6 +64,11 @@ def archive(data: Path, region: str):
         proof TEXT, version TEXT, predictions TEXT);
     CREATE TABLE IF NOT EXISTS radar(
         site TEXT, t INTEGER, value REAL, PRIMARY KEY(site,t)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS radar_review(
+        id INTEGER PRIMARY KEY, checked INTEGER, day INTEGER);
+    INSERT OR IGNORE INTO radar_review VALUES (1,0,-1);
+    CREATE TABLE IF NOT EXISTS radar_latest(
+        site TEXT PRIMARY KEY, checked INTEGER, t INTEGER) WITHOUT ROWID;
     """)
     return db
 
@@ -209,6 +214,93 @@ def refresh_radar(db, gauges, now, get=None):
             )
 
 
+def radar_updates(db, sites, now, get=None):
+    """Explain stopped IOC reports and retry one delayed day per station.
+
+    A station catalogue timestamp is diagnostic only. Even a long outage
+    cannot create a score without an actual quarter-hour radar reading.
+    """
+    from fdmr_adapters import http
+    from fdmr_adapters.ispra import IOC_BASE, quarter_hour_radar
+
+    pending = [g.site for g in sites if g.source == "ioc"]
+    if not pending:
+        return
+    latest = {}
+    for site in pending:
+        t, = db.execute("SELECT MAX(t) FROM radar WHERE site=? AND t<=?", (site, now)).fetchone()
+        if t is None or t < now - 2 * DAY:
+            latest[site] = None
+    # A six-hour budget per region bounds the extra cost of missing data.
+    last, cursor = db.execute("SELECT checked,day FROM radar_review WHERE id=1").fetchone()
+    if last and now - last < 6 * HOUR:
+        return
+    if latest:
+        try:
+            catalogue = (get or http.get_json)(
+                IOC_BASE + "?query=stationlist&format=json", timeout=7, retries=0, max_bytes=5_000_000
+            )
+            if not isinstance(catalogue, list):
+                raise TypeError("unexpected IOC station list")
+            for item in catalogue:
+                if not isinstance(item, dict):
+                    continue
+                key = item.get("Code")
+                if (key not in latest or item.get("sensor") != "rad"
+                        or item.get("units") != "M" or item.get("UTCOffset") != 0):
+                    continue
+                try:
+                    stamp = datetime.fromisoformat(item["lasttime"])
+                    if stamp.tzinfo is not None and stamp.tzinfo != UTC:
+                        continue
+                    t = int(stamp.replace(tzinfo=UTC).timestamp())
+                except (ValueError, KeyError, TypeError, OverflowError):
+                    continue
+                if 0 < t <= now:
+                    latest[key] = t
+        except (OSError, ValueError, TypeError) as err:
+            print(f"IOC station catalogue: {err}", file=sys.stderr)
+    with db:
+        db.executemany(
+            "INSERT OR REPLACE INTO radar_latest VALUES (?,?,?)",
+            [(site, now, t) for site, t in latest.items() if t is not None],
+        )
+
+    # Check only dates with actual public issue tokens. Rotate through
+    # missing older UTC dates instead of repeatedly hitting a single gap.
+    dates = {site: set() for site in pending}
+    first = now - WINDOW
+    for (raw,) in db.execute(
+        "SELECT predictions FROM issues WHERE proof IN ('current','receipt') AND clock BETWEEN ? AND ?",
+        (first - 2 * DAY, now - 2 * DAY),
+    ):
+        fields = json.loads(raw)
+        for site in pending:
+            dates[site].update(t for t, _ in fields.get(site, []) if first < t < now - 2 * DAY)
+    missing = {}
+    for site, targets in dates.items():
+        values = db.execute("SELECT t FROM radar WHERE site=? AND t>=?", (site, first))
+        targets.difference_update(t for t, in values)
+        for t in targets:
+            if t <= (latest.get(site) or now):
+                missing.setdefault(t // DAY, set()).add(site)
+    day = min((day for day in missing if day > cursor), default=min(missing, default=-1))
+    with db:
+        db.execute("UPDATE radar_review SET checked=?,day=? WHERE id=1", (now, day))
+    for site in sorted(missing.get(day, set())):
+        try:
+            rows = quarter_hour_radar(site, day * DAY, min((day + 1) * DAY - 1, now), get)
+        except (OSError, TypeError, ValueError) as err:
+            print(f"IOC delayed {site}: {err}", file=sys.stderr)
+            continue
+        with db:
+            # Fill holes only. Never replace an already archived instrument reading.
+            db.executemany(
+                "INSERT OR IGNORE INTO radar VALUES (?,?,?)",
+                [(site, t, v) for t, v in rows if t in dates[site]],
+            )
+
+
 def observations(db, store, g, start, now):
     if g.source == "ioc":
         query = db.execute(
@@ -307,6 +399,10 @@ def summarize(rows, now=None):
 
 def score(db, store, region, now, sites):
     start = now - WINDOW
+    latest = dict(db.execute(
+        "SELECT site,t FROM radar_latest WHERE checked BETWEEN ? AND ? AND t<=?",
+        (now - DAY, now, now),
+    ))
     obs = {g.site: observations(db, store, g, start - HOUR, now) for g in sites}
     bands = {
         g.site: {
@@ -314,6 +410,9 @@ def score(db, store, region, now, sites):
         }
         for g in sites
     }
+    # Keep the latest eligible publication on each UTC issue day per target.
+    # Raw lead bands can overlap and cannot safely populate a forecast matrix.
+    calendars = {g.site: {} for g in sites}
     issues = db.execute(
         """SELECT cycle,published,clock,proof,version,predictions FROM issues
         WHERE clock>=? AND clock<? ORDER BY published DESC, rowid DESC""",
@@ -343,6 +442,8 @@ def score(db, store, region, now, sites):
                     if lead < 6 * HOUR:
                         bucket["recovered"].setdefault(t, (p, v, issue))
                     continue
+                day = published // DAY
+                calendars[g.site].setdefault(day, {}).setdefault(t, (p, v, issue))
                 # Count a target once per lead band. Next day is a separate
                 # view of the same pairs and excludes today's incomplete day.
                 key = "short" if lead < 6 * HOUR else "medium" if lead < DAY else "long"
@@ -358,6 +459,10 @@ def score(db, store, region, now, sites):
             {
                 **vars(g),
                 "last_reading": max(obs[g.site], default=None),
+                "provider_last": latest.get(g.site) if g.source == "ioc" else None,
+                "issued_days": [
+                    cell for rows in calendars[g.site].values() for cell in daily(rows, now)
+                ],
                 "scores": {k: summarize(v, None if k == "recovered" else now) for k, v in bands[g.site].items()},
             }
             for g in sites
@@ -376,6 +481,7 @@ def update(data, region_dir):
             db.execute("DELETE FROM issues WHERE clock<?", (now - WINDOW - 2 * DAY,))
             db.execute("DELETE FROM radar WHERE t<?", (now - WINDOW - HOUR,))
         refresh_radar(db, gauges, now)
+        radar_updates(db, gauges, now)
         path = (data / "store/fdmr.sqlite").resolve().as_uri() + "?mode=ro"
         with closing(sqlite3.connect(path, uri=True)) as store:
             result = score(db, store, region, now, gauges)

@@ -1,0 +1,95 @@
+{
+  "id": "water-support-20261230",
+  "title": "Can mapped banks explain gaps in eight regions?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The final Delta map recovers 2,920 routed river positions, 2,622 network positions and 1,900 existing pool samples. The other regions benefit from safer movement inside pools. Open gaps remain.",
+  "question": "Can missing ambient markers be recovered from mapped channels without crossing banks, shifting tracers or changing the water balance?",
+  "physics": "Model width, model position and mapped bank support are distinct. A shoreline alone cannot identify bed elevation or tidal storage.",
+  "prediction": "A display reconstruction does not measure forecast skill.",
+  "decision": "Keep the measured line and marsh improvements locally. Keep mesh positions unchanged and preserve warnings. No hydraulic change or deployment.",
+  "method": [
+    "Compare the 27 declared reach geometries in all nine maps. Test 100 positions per channel, even and odd samples separately. Test four interior locations in each triangle and every published pool seed. Preserve all unsupported points in the counts.",
+    "Allow the existing ten metres on either side of a mapped stream crossing to span consecutive vertices of the same way. Each segment must remain within 45° of the channel direction. Reject sharp turns, reversals, multiple crossings, offsets beyond 25 m and intervening banks. Apply the same rule to ambient channel symbols. Use the separately tested marsh polygons in the final map.",
+    "Count mixed triangles to see whether a nearby wet sample would justify moving an unsupported one. An isolated interior point cannot establish a connected path or preserve its barycentric position. Do not relocate mesh particles."
+  ],
+  "measured": [
+    "Counts are fixed spatial probes. They include gates and hidden sections, and do not represent the number of particles visible in any given frame. All points fell inside the declared map extents. The accompanying CSV lists all before and after counts by category."
+  ],
+  "results": [
+    "San Francisco Bay–Delta missing river points fell from 30,588 to 27,668 of 129,500, a reduction of 1,462 and 1,458 in the alternating samples. The Delta network fell from 8,974 to 6,352 of 55,300. Two potential additions on channel 400 crossed the new observed core boundary and were refused. Pool starts fell from 5,952 to 4,052 unsupported of 10,062.",
+    "The Bay and coastal meshes still have 4,402 unsupported positions among 59,596. Of those, 2,108 were in triangles where all four probes missed. The remaining 2,294 shared a triangle with at least one wet probe.",
+    "Network gaps including gates held at 178 of 5,700 sampled positions in Columbia, 146 of 9,100 in Rhine–Meuse, one of 3,800 in New York and 13 of 2,400 in Venice. Eight of 14,352 Rhine sea samples missed. No static positions missed in the declared layers in Humboldt Bay, Puget Sound, Mississippi–Atchafalaya or the Bosporus control. Even these maps could lose moving pool markers before the separate movement repair.",
+    "Local checks passed for 56 Python cases, 70 browser code tests and 117 Rust cases. The WebAssembly build, Rust lint and UI type checks passed."
+  ],
+  "limitations": [
+    "Stream continuity does not prove that a waterway carries the model discharge. Sparse branches and gaps require independent mapping. Neither locks nor a flooded field can be treated as permanently open by assumption. These checks cover the declared bank layers, not every upstream reach in the system."
+  ],
+  "reproduction": [
+    "Use the pinning helper and four static runs described in the replay guide. Compare disaggregated counts and the CSV. See the paired pool, marsh projection and short-bend studies from the same day."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/water_support_20261230/plan.md"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/regions.csv",
+      "label": "Region-by-region comparison"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/inputs.json",
+      "label": "Pinned map and geometry receipts"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/static-before.json",
+      "label": "Original map and stream handling"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/static-streams.json",
+      "label": "Same-way continuity only"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/static-networks.json",
+      "label": "Apply to network symbols too"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/static-after.json",
+      "label": "Final map at all sampled locations"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/check-cells.json",
+      "label": "Mixed mesh triangles and two channel 400 exceptions"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/javascript.txt",
+      "label": "Browser geometry tests"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/table.py",
+      "label": "Region table builder"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/pin.py",
+      "label": "Input pinning"
+    },
+    {
+      "path": "tools/validation/water_support_20261230/replay.md",
+      "label": "Inputs, limitations and replay commands"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before new position measurements."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the measured line and marsh improvements locally. Keep mesh positions unchanged and preserve warnings. No hydraulic change or deployment."
+    }
+  ]
+}

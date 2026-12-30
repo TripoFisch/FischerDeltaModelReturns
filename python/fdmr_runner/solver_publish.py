@@ -148,8 +148,25 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
     exports = [name.lower() in export_names for name in grid.qext_names]
     days = list(dict.fromkeys(writer.utc(t, "%Y-%m-%d") for t in times))
     start = writer.utc(times[0])
+    layers = getattr(result, "quality", {}) or {}
+    maths = {"flow": "saint-venant-preissmann", "salinity": "network-advection-dispersion"}
+    omit = []
+    if "temperature" in layers:
+        maths["temperature"] = "operated-surface-heat"
+    else:
+        omit.extend(["weather ", "inflow temperature"])
+    if "ssc" in layers:
+        maths["sediment"] = "operated-fine-bed"
+    else:
+        omit.append("inflow sediment")
     assumptions = [a for a in reference.get("assumptions", []) if a.get("input") not in ("flows", "salinity")
-                   and not a.get("input", "").startswith(("weather ", "inflow temperature", "inflow sediment"))]
+                   and not a.get("input", "").startswith(tuple(omit))]
+    if layers:
+        assumptions.append({"input": "experimental channel water quality",
+                            "how": "Each extra layer starts at its mean incoming concentration or temperature. "
+                                   "Channels exchange heat with the air or mud with an initially bare bed. "
+                                   "Pools and flooded areas transport these properties without local exchange. "
+                                   "Accuracy against independent readings remains untested."})
     assumptions.extend([{"input": "flows", "how": "Our Saint-Venant solver from the reference run's starting water, with operated gates."},
                         {"input": "salinity", "how": "Our network transport carries EC on the solver's water. Salinity is PSS-78 from EC."}])
     for source, report in result.checks.get("salt_supply", {}).items():
@@ -193,10 +210,10 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
     for name, block in ground:
         assumptions.extend({"input": name, "how": s} for s in block.assumptions)
     entry = {"id": rid, "kind": "1d-tidal-network", "dims": 1, "network": True, "layers": 1,
-             "elements": len(geo["elements"]), "fields": ["flow_up", "flow_down", "area", "level"], "quality_fields": ["ec", "salinity"],
+             "elements": len(geo["elements"]), "fields": ["flow_up", "flow_down", "area", "level"], "quality_fields": ["ec", "salinity", *layers],
              "time": {"start": start, "step_s": STEP, "days": days}, "now": reference["now"], "certainty": certainty,
              "flow_source": f"our Saint-Venant solver beside reference run {run_dir.name}",
-             "maths_chosen": {"flow": "saint-venant-preissmann", "salinity": "network-advection-dispersion"},
+             "maths_chosen": maths,
              "transport_checks": result.checks, "assumptions": assumptions}
     if native_inflow:
         entry["native_inflow"] = native_inflow
@@ -215,7 +232,7 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         _write_json(stage / "geometry" / f"{rid}.json", geo)
         reach.write(grid.net, result.water, stage / rid, grid.qext_at, grid.qext_pool, exports, STEP, rid,
                     records=water_rows, quality=(ec_rows, result.channel_ec, result.pool_ec, result.basin_ec),
-                    level=result.channel_level[ec_rows], write_geometry=False)
+                    tracers=layers, level=result.channel_level[ec_rows], write_geometry=False)
         _write_json(stage / "reach.json", entry)
         dest = out_root / stamp
         if dest.exists():

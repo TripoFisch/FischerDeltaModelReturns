@@ -19,7 +19,9 @@ Each night (00:00 Pacific Standard Time, runner/schedule):
    DATA_ROOT/publish/<region>/validation/forecasts.json, for the validation
    review page (#103, #131); and each scored station's hourly series over
    the same 30 days, measured beside each issue day's forecast, persistence
-   and the source model (ledger.station_series):
+   and the source model (ledger.station_series). Regions with tidal_scores.toml
+   also receive separate published tidal calendar cells without inferred
+   baselines or river series. The hourly river drill-down lives in
    DATA_ROOT/publish/<region>/validation/series.json, for its drill-down (#146).
 4. A matched contest across archived predictions, observations, raw source
    fields and baselines, in validation/contest.json.
@@ -42,7 +44,7 @@ from pathlib import Path
 
 from fdmr_store import Store
 
-from . import contest, ledger
+from . import contest, ledger, tidal_history
 from .region import load_region
 
 DAY = 86_400
@@ -124,6 +126,15 @@ def main(argv: list[str] | None = None) -> int:
         t0 = time.time()
         try:
             got = make(db, store, now) | {"region": region.id}
+            if name == "forecasts.json" and (region_dir / "tidal_scores.toml").is_file():
+                # The published tidal report was made under the same cycle
+                # lock. A missing or bad file must not suppress river history.
+                try:
+                    report = json.loads((val / "tidal-forecasts.json").read_bytes())
+                    count_tidal = tidal_history.extend(got, report, region_dir)
+                    steps.append({"step": "issued tidal calendar", "ok": True, "rows": count_tidal})
+                except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as error:
+                    steps.append({"step": "issued tidal calendar", "ok": False, "error": str(error)[:300]})
             val.mkdir(parents=True, exist_ok=True)
             tmp = val / f"{name}.tmp"
             tmp.write_text(json.dumps(got, separators=(",", ":"), allow_nan=False), encoding="utf-8")

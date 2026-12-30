@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { descriptions, type Lead, type TidalReport } from "./tidal";
+  import { descriptions, gaugeGap, type Lead, type TidalReport } from "./tidal";
   let { report }: { report: TidalReport | null } = $props();
   let selected = $state<Lead | null>(null);
   const choices: [Lead, string][] = [
@@ -26,6 +26,10 @@
   {:else}
     <p class="muted">Last {report.window_days} days · Updated {date(report.generated)} UTC · {descriptions[report.region].provider}</p>
     <p>{descriptions[report.region].text}</p>
+    {#each report.stations as station}
+      {@const gap = gaugeGap(station, report.generated)}
+      {#if gap}<p class="notice">{gap}</p>{/if}
+    {/each}
 
     <div class="choices" role="group" aria-label="How far ahead">
       {#each choices as [key, title]}
@@ -71,13 +75,13 @@
             {#each report.stations as station}
               {@const score = station.scores[lead]}
               <tr>
-                <th scope="row">{station.name}{#if station.role === "regional"}<span>Regional only</span>{/if}</th>
+                <th scope="row">{station.name}<span>{station.role === "regional" ? "Regional only" : station.role === "boundary" ? "Model boundary" : "Independent"}</span></th>
                 {#if score}
                   <td>{date(score.latest.published)}</td><td>{date(score.latest.target)}</td>
                   <td>{amount(score.latest.forecast)}</td><td>{amount(score.latest.reading)}</td>
                   <td>{score.n.toLocaleString("en-US")}</td><td><strong>{amount(score.rmse)}</strong></td>
                 {:else}
-                  <td class="missing" colspan="6">N/A · {station.site === "ista" ? "Waiting for matching Istanbul readings" : "No matching readings yet"}</td>
+                  <td class="missing" colspan="6">N/A · No matching readings for this gauge and lead</td>
                 {/if}
               </tr>
             {/each}

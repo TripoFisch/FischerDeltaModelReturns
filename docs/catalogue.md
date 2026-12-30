@@ -3694,6 +3694,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md)
 
+## Validation archive / delta_heat_mud_20261230
+
+- [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
+- [`tools/validation/delta_heat_mud_20261230/start.md`](../tools/validation/delta_heat_mud_20261230/start.md)
+
 ## Validation archive / delta_thermal_20261227
 
 - [`tools/validation/delta_thermal_20261227/README.md`](../tools/validation/delta_thermal_20261227/README.md)
@@ -4080,6 +4085,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/PRE_REGISTRATION.md`](../tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/RESULTS.md`](../tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/RESULTS.md)
+
+## Validation archive / openet_refresh_20261230
+
+- [`tools/validation/openet_refresh_20261230/README.md`](../tools/validation/openet_refresh_20261230/README.md)
+- [`tools/validation/openet_refresh_20261230/edge-plan.md`](../tools/validation/openet_refresh_20261230/edge-plan.md)
+- [`tools/validation/openet_refresh_20261230/plan.md`](../tools/validation/openet_refresh_20261230/plan.md)
+- [`tools/validation/openet_refresh_20261230/poll-plan.md`](../tools/validation/openet_refresh_20261230/poll-plan.md)
 
 ## Validation archive / particle_adaptive_audit
 
@@ -4643,6 +4655,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/virtual_gauges/README.md`](../tools/validation/virtual_gauges/README.md)
 - [`tools/validation/virtual_gauges/results.md`](../tools/validation/virtual_gauges/results.md)
+
+## Validation archive / water_support_20261230
+
+- [`tools/validation/water_support_20261230/bend-plan.md`](../tools/validation/water_support_20261230/bend-plan.md)
+- [`tools/validation/water_support_20261230/hull-plan.md`](../tools/validation/water_support_20261230/hull-plan.md)
+- [`tools/validation/water_support_20261230/marsh-plan.md`](../tools/validation/water_support_20261230/marsh-plan.md)
+- [`tools/validation/water_support_20261230/plan.md`](../tools/validation/water_support_20261230/plan.md)
+- [`tools/validation/water_support_20261230/pool-plan.md`](../tools/validation/water_support_20261230/pool-plan.md)
+- [`tools/validation/water_support_20261230/replay.md`](../tools/validation/water_support_20261230/replay.md)
 
 ## Validation archive / watershed_20261227
 

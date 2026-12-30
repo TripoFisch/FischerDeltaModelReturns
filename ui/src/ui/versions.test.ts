@@ -1,7 +1,14 @@
 // Which model version a page shows (#172): node --experimental-strip-types --test src/ui/versions.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { forecastKind, mapFolder, requireSolver, chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
+import { deltaQuality, forecastKind, mapFolder, requireSolver, chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
+
+test("Delta announces only the layers in this solver run", () => {
+  assert.equal(deltaQuality(["ec", "salinity"]), "Temperature and sediment unavailable");
+  assert.match(deltaQuality(["ssc"]), /Temperature unavailable/);
+  assert.match(deltaQuality(["temperature"]), /Sediment unavailable/);
+  assert.equal(deltaQuality(["temperature", "ssc"]), "Experimental temperature and suspended sediment");
+});
 
 const two: Versions = {
   default: "dsm2",

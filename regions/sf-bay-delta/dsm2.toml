@@ -599,6 +599,8 @@ held_out = [
 # and transports conductivity on its own water for the last 21 days
 # (one week of history plus two weeks of forecasts).
 [shadow]
+# Local trial. Use the same issue-time inputs, never reference model output.
+transport_quality = true
 days = 21
 version = "ours"
 # Only a dry section in this added river may trigger a full-window restart

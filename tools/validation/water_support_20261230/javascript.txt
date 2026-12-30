@@ -1,0 +1,238 @@
+// File bend.mjs
+// Diagnostic only. Use the real placement helper and reject contact with any bank.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {DisplayWater} from '../../../ui/src/ui/displayWater.ts';
+import {pointOnLine,cumulative,metres} from '../../../ui/src/ui/reach.ts';
+const read=p=>JSON.parse(readFileSync(p));
+const results={};
+const side=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+for(const name of ['columbia','ny-harbor','rhine-meuse','venice-lagoon']){
+  const body=read(process.argv[2]+'/data/'+name+'/tidal.json');
+  const water=new DisplayWater(read('regions/'+name+'/display_water.json'));
+  const clear=(a,b)=>{
+    if(!water.contains(a)||!water.contains(b))return false;
+    const box=[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
+    return !water.edges.query(box).some(({a:p,b:q})=>side(a,b,p)*side(a,b,q)<=0&&side(p,q,a)*side(p,q,b)<=0);
+  };
+  const blank=()=>({gate:0,open:0,ambiguous:0,found:0});
+  const stats=[blank(),blank()],hits=[];
+  for(const [k,line] of body.lines.entries()){
+    const g=body.elements[k],cum=cumulative(line);
+    const half=(g.ambient_width_m??g.display_width_m??g.width_m??50)/2;
+    const length=line.slice(1).reduce((s,p,j)=>s+metres(p,line[j]),0);
+    const offset=20/length;
+    for(let i=0;i<100;i++){
+      const step=(i+.5)/100, pos=(u,side=0,width=0)=>pointOnLine(line,cum,u,side,width);
+      const c=pos(step),r=stats[i%2];
+      if(water.contains(c)||water.onStream(c)||water.streamCrossing(c,pos(step,-1,half),pos(step,1,half)))continue;
+      if(g.name.startsWith('gate:')){ r.gate++;continue }
+      r.open++;
+      if(step<=offset||step+offset>=1||half<=5) continue;
+      const choices=[-1,1].filter(sign=>{
+        const pt=pos(step,sign,5);
+        return clear(pos(step-offset),pt)&&clear(pt,pos(step+offset));
+      });
+      if(choices.length===1){r.found++; hits.push({name:g.name,step,side:choices[0]})}
+      if(choices.length>1)r.ambiguous++;
+    }
+  }
+  console.log(name,stats);
+  results[name]={diagnostic:stats[0],check:stats[1],hits};
+}
+writeFileSync(new URL('./bend-results.json',import.meta.url),JSON.stringify(results,null,2)+'\n');
+
+// File check_cells.mjs
+// Distinguish mixed mesh footprints from entirely unsupported interiors.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [root,cache,output]=process.argv.slice(2);
+const read=p=>JSON.parse(readFileSync(p));
+const {DisplayWater}=await import(pathToFileURL(resolve(root,'ui/src/ui/displayWater.ts')));
+const {pointOnLine,cumulative}=await import(pathToFileURL(resolve(root,'ui/src/ui/reach.ts')));
+const inputs=read(new URL('./inputs.json',import.meta.url));
+const results={};
+for(const [name, fields] of Object.entries(inputs)){
+    const file=read(resolve(root,'regions',name,'display_water.json'));
+    const water=new DisplayWater(file);
+    for(const reach of Object.keys(fields.geometry)){
+        const body=read(resolve(cache,'data',name,reach+'.json'));
+        if(!body.triangles)continue;
+        const mixed={total:0,allDry:0,allWet:0,mixed:0,dryInMixed:0,dryInAllDry:0};
+        for (const tri of body.triangles){
+            let count=0;
+            for (const weights of [[1/3,1/3,1/3],[.1,.2,.7],[.7,.1,.2],[.2,.7,.1]]){
+                const xy=['lon','lat'].map(a=>tri.reduce((v,i,j)=>v+body[a][i]*weights[j],0));
+                count+=Number(water.contains(xy));
+            }
+            if(count===0){mixed.allDry++;mixed.dryInAllDry+=4}
+            else if(count===4)mixed.allWet++;
+            else {mixed.mixed++;mixed.dryInMixed+=4-count}
+            mixed.total++;
+        }
+        results[name+' '+reach]=mixed;
+    }
+    if(name!=='sf-bay-delta')continue;
+    const body=read(resolve(cache,'data',name,'delta.json'));
+    const base=new DisplayWater({...file,geojson:{...file.geojson,features:file.geojson.features.filter(f=>f.properties?.study!=="marsh-water-20261230")}});
+    const blocked=[];
+    for(const [k,line] of body.lines.entries()){
+        const el=body.elements[k];
+        const half=(el.ambient_width_m??el.display_width_m??el.width_m??50)/2;
+        const dist=cumulative(line);
+        for(let i=0;i<100;i++){
+            const step=(i+.5)/100;
+            const c=pointOnLine(line,dist,step);
+            if(water.contains(c)||water.onStream(c))continue;
+            const a=pointOnLine(line,dist,step,-1,half),b=pointOnLine(line,dist,step,1,half);
+            const former=base.streamCrossing(c,a,b);
+            if(!former||water.streamCrossing(c,a,b))continue;
+            blocked.push({id:el.id,step,centre:c,stream:former,marshEdgeBetween:true,
+                waterOnLine:water.contains(former)});
+        }
+    }
+    results.blocked=blocked;
+}
+console.log(results);
+writeFileSync(output,JSON.stringify(results,null,2)+'\n');
+
+// File check_indices.mjs
+import {readFileSync,writeFileSync} from 'node:fs';
+import {DisplayWater} from '../../../ui/src/ui/displayWater.ts';
+const H='tools/validation/water_support_20261230', G=process.argv[2];
+const file=JSON.parse(readFileSync('regions/sf-bay-delta/display_water.json'));
+const candidate=new DisplayWater(file);
+file.geojson.features=file.geojson.features.filter(f=>!f.properties?.study);
+const original=new DisplayWater(file);
+const body=JSON.parse(readFileSync(G+'/data/sf-bay-delta/delta.json'));
+const metric=JSON.parse(readFileSync(H+'/hull-results.json'));
+const results={};
+for(const p of body.pools){
+  const name=p.id.split(':')[0], a=results[name]??={samples:0,before:0,after:0,disagree:0};
+  const target=new Set(metric.areas[name]?.new_indices??[]);
+  for(const [i,point] of (p.points??[]).entries()){
+    const prior=original.contains(point), after=candidate.contains(point);
+    a.samples++;
+    if(!prior)a.before++;
+    if(!after)a.after++;
+    if((after&&!prior)!==target.has(i))a.disagree++;
+  }
+}
+console.log(results);
+writeFileSync(H+'/hull-indices.json',JSON.stringify(results,null,2)+'\n');
+
+// File probe.mjs
+// Use the actual TypeScript bank checks and the candidate Rust collision guard.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+const root=process.argv[2], cache=process.argv[3];
+const load=(path)=>JSON.parse(readFileSync(path));
+const {DisplayWater}=await import(pathToFileURL(resolve(root,'ui/src/ui/displayWater.ts')));
+const inputs=load(new URL('./inputs.json',import.meta.url));
+const blank=()=>({dryStarts:0,starts:0,steps:0,controlMoves:0,guardedMoves:0,controlDry:0,guardedDry:0,
+    controlCrossings:0,rejectedCrossings:0,wetToWetAcrossBank:0,controlFinalDry:0,guardedFinalDry:0,controlStuck:0,guardedStuck:0});
+const results={};
+for(const [name, fields] of Object.entries(inputs)){
+    const file=load(resolve(root,'regions',name,'display_water.json'));
+    if(!process.argv.includes('--marsh')&&!process.argv.includes('--hull')) file.geojson.features=file.geojson.features.filter(f=>f.properties?.study!=="marsh-water-20261230");
+    const water=new DisplayWater(file);
+    const edges=water.poolBankSegments(), pools=[];
+    for(const reach of Object.keys(fields.geometry)){
+        const body=load(resolve(cache,'data',name,reach+'.json'));
+        pools.push(...(body.pools??[]).map(p=>p.points??[]).filter(p=>p.length));
+    }
+    const xyz=[edges.length/4,...pools.map(p=>[p.length,...p.flat()])];
+    const packet=Buffer.concat([new Float64Array([xyz[0]]),edges,...xyz.slice(1).map(v=>new Float64Array(v))].map(a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)));
+    const child=spawnSync(resolve(cache,'probe'),[],{input:packet,maxBuffer:100*1024**2});
+    assert.equal(child.status,0,String(child.stderr));
+    const output=child.stdout;
+    let offset=0;
+    const stats=[blank(),blank()];
+    for(const pool of pools) for(const [i,start] of pool.entries()){
+        const r=stats[i%2];
+        if(!water.contains(start)){r.dryStarts++; offset+=33*60; continue}
+        r.starts++;
+        let wetA=true,wetB=true,movesA=0,movesB=0;
+        for(let j=0;j<60;j++){
+            const oldA=wetA;
+            wetA=water.contains([output.readDoubleLE(offset),output.readDoubleLE(offset+8)]);
+            wetB=water.contains([output.readDoubleLE(offset+16),output.readDoubleLE(offset+24)]);
+            const status=output[offset+32]; offset+=33;
+            r.steps++;movesA+=status&1;movesB+=(status>>1)&1;
+            if(!wetA)r.controlDry++;
+            if(!wetB)r.guardedDry++;
+            if(status&4){r.controlCrossings++; if(oldA&&wetA)r.wetToWetAcrossBank++}
+            if(status&8)r.rejectedCrossings++;
+        }
+        r.controlMoves+=movesA;r.guardedMoves+=movesB;
+        if(!wetA)r.controlFinalDry++;
+        if(!wetB)r.guardedFinalDry++;
+        if(!movesA)r.controlStuck++;
+        if(!movesB)r.guardedStuck++;
+    }
+    assert.equal(output.length,offset);
+    console.log(name,stats.map(r=>[r.starts,r.dryStarts,r.controlDry,r.guardedDry,r.guardedMoves/r.controlMoves,r.guardedStuck]));
+    results[name]={pools:pools.length,edges:edges.length/4,diagnostic:stats[0],check:stats[1]};
+}
+writeFileSync(new URL(process.argv.includes('--hull')?'./pool-hull.json':process.argv.includes('--marsh')?'./pool-marsh.json':'./pool-results.json',import.meta.url),JSON.stringify(results,null,2)+'\n');
+
+// File static.mjs
+// Static support at interleaved centre positions and representative cell interiors.
+// Only the ambient layer is tested. No filtering by zoom, gate or particle count.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [root,cache,output]=process.argv.slice(2);
+const read=path=>JSON.parse(readFileSync(path));
+const {DisplayWater}=await import(pathToFileURL(resolve(root,'ui/src/ui/displayWater.ts')));
+const {pointOnLine,cumulative}=await import(pathToFileURL(resolve(root,'ui/src/ui/reach.ts')));
+const inputs=read(new URL('./inputs.json',import.meta.url));
+const results={};
+for(const [name, fields] of Object.entries(inputs)){
+    const file=read(resolve(root,'regions',name,'display_water.json'));
+    if(!process.argv.includes("--marsh")) file.geojson.features=file.geojson.features.filter(f=>f.properties?.study!=="marsh-water-20261230");
+    const water=new DisplayWater(file);
+    const [w,s,e,n]=water.file.coverage_bbox;
+    const blank=()=>({tested:0,water:0,stream:0,unsupported:0,outside:0});
+    results[name]={};
+    for(const reach of Object.keys(fields.geometry)){
+        const body=read(resolve(cache,'data',name,reach+'.json'));
+        const r={diagnostic:blank(),check:blank(),poolSeeds:blank()};
+        if(body.lines) r.byChannel={};
+        function check(p,hit,stream){
+            hit.tested++;
+            if(p[0]<w||p[0]>e||p[1]<s||p[1]>n)hit.outside++;
+            else if(water.contains(p))hit.water++;
+            else if(stream?.())hit.stream++;
+            else hit.unsupported++;
+        }
+        for (const [k,line] of (body.lines??[]).entries()){
+            const g=body.elements[k], half=(g.ambient_width_m??g.display_width_m??g.width_m??50)/2;
+            const seen=r.diagnostic.unsupported+r.check.unsupported;
+            const cumulativeDistances=cumulative(line);
+            for(let j=0;j<100;j++){
+                const step=(j+0.5)/100;
+                const p=pointOnLine(line,cumulativeDistances,step);
+                const hit=j%2===0?r.diagnostic:r.check;
+                const left=()=>pointOnLine(line,cumulativeDistances,step,-1,half);
+                const right=()=>pointOnLine(line,cumulativeDistances,step,1,half);
+                check(p,hit,()=>water.onStream(p)||((!body.network||process.argv[5]==="networks")&&water.streamCrossing(p,left(),right())));
+            }
+            const missed=r.diagnostic.unsupported+r.check.unsupported-seen;
+            if(missed)r.byChannel[g.name??g.id??k]=missed;
+        }
+        for (const p of body.pools??[])for(const point of p.points??[])check(point,r.poolSeeds);
+        for (const tri of body.triangles??[]){
+            for (const [k,weights] of [[1/3,1/3,1/3],[.1,.2,.7],[.7,.1,.2],[.2,.7,.1]].entries()){
+                const xy=['lon','lat'].map(a=>tri.reduce((v,i,j)=>v+body[a][i]*weights[j],0));
+                check(xy,k%2===0?r.diagnostic:r.check);
+            }
+        }
+        results[name][reach]=r;
+        console.log(name,reach,r.diagnostic.unsupported+r.check.unsupported,r.diagnostic.outside+r.check.outside,r.diagnostic.tested*2,r.poolSeeds.unsupported);
+    }
+}
+writeFileSync(output,JSON.stringify(results,null,2)+'\n');

@@ -50,9 +50,11 @@
   let issue = $state<string | null>(null);
 
   // A turbidity gauge scored as sediment is "ssc (from turbidity_ntu)": one quantity, ssc.
-  const quantityOf = (p: Point) => p.parameter.replace(/ \(from .*\)$/, "");
-  const UNITS: Record<string, string> = { discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
-  const qName = (q: string) => t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q;
+  const quantityOf = (p: Point) => p.role === "regional" && p.parameter === "hourly_change_cm"
+    ? "regional_change_cm" : p.parameter.replace(/ \(from .*\)$/, "");
+  const UNITS: Record<string, string> = { water_level_cm: "cm", hourly_change_cm: "cm", regional_change_cm: "cm", discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
+  const tidalNames: Record<string, string> = { water_level_cm: "Water level", hourly_change_cm: "Hourly water level change", regional_change_cm: "Hourly change outside the strait" };
+  const qName = (q: string) => tidalNames[q] ?? (t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q);
 
   function scorecardFile() {
     return json<ScoreFile>("/sturgeon/scorecards/" + release + ".json");
@@ -83,7 +85,7 @@
     regions = Object.entries(blocks?.regions ?? {}).map(([id, r]) => [id, r.name]);
     // Show published forecasts first. A longer replay archive is a separate test.
     const daysOf = (k: string) => new Set(all.filter((r) => r.kind === k).map((r) => r.issue_day)).size;
-    kind = solverOnly(selected) ? forecastKind(selected) : daysOf("live") ? "live" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
+    kind = solverOnly(selected) ? forecastKind(selected) : daysOf("live") ? "live" : daysOf("tidal") ? "tidal" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
     const qs = quantities(kind);
     quantity = qs[0]?.[0] ?? null;
     loaded = true;
@@ -145,6 +147,7 @@
   const fmt = (v: number | null, d = 2) => (v === null ? "–" : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(d)).replace(/^-/, "−"));
   /** A kind of forecast as the buttons name it: a model version's live forecasts by its name, where the region publishes several (#172). */
   function kindLabel(k: string): string {
+    if (k === "tidal") return "Published tidal forecasts";
     if (solverOnly(selected) && (k === "live" || k === "live:ours")) return k === "live" ? "DSM2 comparison" : "Sturgeon";
     const v = index?.versions && index.versions.list.length > 1 ? kindVersion(index.versions, k) : null;
     if (v) return t("review_kind_version", { name: v.name });
@@ -157,7 +160,7 @@
   function pick(p: number | null) {
     point = point === p ? null : p;
     hovered = null;
-    if (point !== null && seriesFile === null) {
+    if (kind !== "tidal" && point !== null && seriesFile === null) {
       seriesFile = "loading";
       json<SeriesFile>(data("validation/series.json")).then((f) => (seriesFile = f && Array.isArray(f.points) ? f : "none"));
     }
@@ -219,7 +222,12 @@
   {#if loaded && forecasts && all.length}
   <details class="history">
     <summary>Explore the daily scores by station and forecast date</summary>
-    <p>{t("review_intro")}</p>
+    {#if kind === "tidal"}
+      <p>Each square compares forecasts published on one UTC date with readings on another or the same date. For each reading we take the latest eligible forecast from that issue day, up to 48 hours ahead. A two-day date difference can be less than 48 hours. Blank squares have no matched readings.</p>
+      <p class="note">These gauges have no verified last-reading baseline in the tidal archive. Boundary gauges help drive the model. Regional gauges measure nearby water. Only independent gauges test the interior directly.</p>
+    {:else}
+      <p>{t("review_intro")}</p>
+    {/if}
     {#if index?.versions && index.versions.list.length > 1}
       <p class="note">{t("review_versions_note", { own: [...new Set(index.versions.list.flatMap((v) => v.own))].map((r) => regionWord(region, `reach_${r}`) ?? r).join(", ") })}</p>
     {/if}
@@ -253,7 +261,7 @@
           {#if hovered}
             {t("review_cell", { issue: hovered.issue, target: hovered.target, lead: hovered.lead })}:
             <b>{measureText(measure)} {valueText(hovered.value)}</b>;
-            {t("review_cell_rmse", { model: fmt(hovered.model_rmse), base: fmt(hovered.persistence_rmse), unit })}
+            {#if kind === "tidal"}{hovered.pairs} matched pairs{:else}{t("review_cell_rmse", { model: fmt(hovered.model_rmse), base: fmt(hovered.persistence_rmse), unit })}{/if}
             {#if hovered.points > 1}{t("review_cell_median", { n: hovered.points })}{/if}
           {:else}
             {t("review_hover")}
@@ -267,22 +275,24 @@
         <ol class="column">
           {#each column as c (c.issue)}
             <li class:sel={point !== null && issueShown === c.issue}>
-              <button class="row" disabled={point === null} onclick={() => (issue = c.issue)}
-                title={point === null ? undefined : t("review_series_show", { day: c.issue })}>
+              <button class="row" disabled={point === null || kind === "tidal"} onclick={() => (issue = c.issue)}
+                title={point === null || kind === "tidal" ? undefined : t("review_series_show", { day: c.issue })}>
               <span class="lead">{c.lead === 0 ? t("review_same_day") : c.lead === 1 ? t("review_day_ahead") : t("review_days_ahead", { n: c.lead })}</span>
               <i style:background={colour(c.value, measure, sp)}></i>
               <span class="v">{valueText(c.value)}</span>
+              {#if kind === "tidal"}<span>{c.pairs} pairs</span>{:else}
               <span class="bars" title={t("review_cell_rmse", { model: fmt(c.model_rmse), base: fmt(c.persistence_rmse), unit })}>
                 <b style:width={`${Math.min(100, ((c.model_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></b>
                 <s style:width={`${Math.min(100, ((c.persistence_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></s>
               </span>
+              {/if}
               </button>
             </li>
           {:else}
             <li class="note">{t("review_column_none")}</li>
           {/each}
         </ol>
-        <p class="sub barkey"><b></b> {t("review_bar_model")} <s></s> {t(measure === "skill_vs_source" ? "review_bar_source" : "review_bar_persistence")}</p>
+        {#if kind !== "tidal"}<p class="sub barkey"><b></b> {t("review_bar_model")} <s></s> {t(measure === "skill_vs_source" ? "review_bar_source" : "review_bar_persistence")}</p>{/if}
 
         <h2>{t("review_by_lead")}</h2>
         <LeadCurve
@@ -298,7 +308,7 @@
       </div>
     </section>
 
-    {#if point !== null}
+    {#if point !== null && kind !== "tidal"}
       <section class="hourly">
         <h2>{t("review_series_title", { name: forecasts.points[point].name })}</h2>
         <p class="sub wide">{t("review_series_sub")}</p>

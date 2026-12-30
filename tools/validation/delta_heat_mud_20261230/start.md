@@ -1,0 +1,3 @@
+## Follow-up after the first replay
+
+The temperature check failed at 1.15872e-7. Per-interval accounting isolated a loss of 20,846.70 degree C m3 on the first step, versus 20,615.86 over the whole run and at most 19.80 on any later step. The input junction flows are not balanced before the first solver update (see transport/state.py). Sediment passed at 9.15314e-8. Keep the original checks. Test initializing both tracers on the first solved water volumes, one hydraulic step into spin-up. Show a uniform initial state before that point. Require at least one further step before issue, no change to the scored window, no offsetting mass term and the same 1e-7 gate. Check a balanced control independently, including the actual first transport update there.

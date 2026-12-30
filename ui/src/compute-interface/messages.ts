@@ -10,6 +10,8 @@ export type Layer = "plain" | "contaminant" | "speed" | "temperature" | "salinit
 export type Request = { seq?: number } & (
   /** `substances`: the substance library's URL (substances.json, #32). */
   | { type: "open"; cycle: string; reach: string; particles: number; substances?: string }
+  /** Mapped outer and inner edges (lon, lat, lon, lat). Ambient pool drift only. */
+  | { type: "pool-banks"; reaches: string[]; segments: Float64Array }
   | { type: "seek"; t: number }
   | { type: "advance"; to: number }
   | { type: "drift"; dt: number }

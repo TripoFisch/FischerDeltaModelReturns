@@ -1,0 +1,1455 @@
+{
+  "baseline_revision": "1194c3aae756e811de8766539a78a645bff24d0e",
+  "source_schema": "https://openet-api.org/openapi.json",
+  "schema_bytes": 35587,
+  "schema_sha256": "d3eb17026e6dc41043df66ab3bb1514d1271cb5a4b2d2ec0ab011c943d7bd1d4",
+  "data": "Scripted cases only. No external service requests in the replays.",
+  "final_sha256": {
+    "python/fdmr_adapters/openet.py": "ed8562b06b1d8f16bc18d1d66b398aa941dc9cb8d4e2e2b8c340b7c68507ed93",
+    "python/fdmr_runner/openet_poll.py": "5397b7e7f601a5a3572366b52dd7d386100bd53045310f5dca31fe2b562d2fb7",
+    "tools/validation/openet_refresh_20261230/replay.py": "c7f89ebf3efcec728f40b09a3faaf0e517ddf0e017cf0868db595536500c0308",
+    "python/fdmr_runner/fetch.py": "ffd7406b254ef5d7ad83aa0c5e7b1e3cbd15581ef354a89e7df547a2585c9c1a",
+    "python/fdmr_runner/soil.py": "981735452f7bc9eec6cb6c0dc33290e29574768d6f66f31ce9dacc329cbbad6f",
+    "python/tests/test_openet_refresh.py": "6d24db02f6c818a651075dc424fe0db7ac42dc9689fe0a667a1c3fc0a24c3644"
+  },
+  "cases": {
+    "control": {
+      "sha256": "725e406cd5c827b52e4531383cdd5878c10de4c3ac84cc12c976e5d387e1ce36",
+      "report": {
+        "no-new-dates": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 6,
+          "first_two_batches": [
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "late-gap": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 6,
+          "first_two_batches": [
+            [
+              "2026-12-29",
+              "2026-12-30"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28"
+          ],
+          "before": {
+            "et_day_end": 1798502400,
+            "et_7d_mm": 7.0,
+            "et_samples": 5
+          },
+          "after": {
+            "et_day_end": 1798502400,
+            "et_7d_mm": 7.0,
+            "et_samples": 5
+          }
+        },
+        "reject-edge": {
+          "hours": 49,
+          "requests": 294,
+          "attempts": 294,
+          "failures": 294,
+          "first_two_batches": [
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ],
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 49,
+          "requests": 294,
+          "attempts": 294,
+          "failures": 294,
+          "first_two_batches": [
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ],
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "four-day-lag": {
+          "hours": 744,
+          "requests": 4464,
+          "attempts": 4464,
+          "failures": 4278,
+          "first_two_batches": [
+            [
+              "2026-12-18",
+              "2026-12-30"
+            ],
+            [
+              "2026-12-27",
+              "2026-12-30"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1800921600,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "candidate": {
+      "sha256": "27eb5c5e9647734ce655b919ef10f1978e55b06340933f275066c3dd181d024e",
+      "report": {
+        "no-new-dates": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 1,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "late-gap": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 5,
+          "first_two_batches": [
+            [
+              "2026-12-28",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28"
+          ],
+          "before": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798502400,
+            "et_7d_mm": 7.2,
+            "et_samples": 6
+          }
+        },
+        "reject-edge": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 6,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-17",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 12,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-17",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "four-day-lag": {
+          "hours": 744,
+          "requests": 96,
+          "attempts": 96,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-26",
+              "2026-12-31"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1800921600,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "candidate-seven": {
+      "sha256": "cb23a370399ab702c3bee7aa69fa8f6b97af9b23234c11e250b7b0658ee487a8",
+      "report": {
+        "no-new-dates": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "late-gap": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-22",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28"
+          ],
+          "before": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798502400,
+            "et_7d_mm": 7.2,
+            "et_samples": 6
+          }
+        },
+        "reject-edge": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 6,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 12,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "four-day-lag": {
+          "hours": 744,
+          "requests": 96,
+          "attempts": 96,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-20",
+              "2026-12-31"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1800921600,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "candidate-final": {
+      "sha256": "cb23a370399ab702c3bee7aa69fa8f6b97af9b23234c11e250b7b0658ee487a8",
+      "report": {
+        "no-new-dates": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "late-gap": {
+          "hours": 1,
+          "requests": 6,
+          "attempts": 6,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-22",
+              "2026-12-29"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28",
+            "2026-12-28"
+          ],
+          "before": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798502400,
+            "et_7d_mm": 7.2,
+            "et_samples": 6
+          }
+        },
+        "reject-edge": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 6,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24",
+            "2026-12-24"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1798156800,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 49,
+          "requests": 12,
+          "attempts": 12,
+          "failures": 12,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "four-day-lag": {
+          "hours": 744,
+          "requests": 96,
+          "attempts": 96,
+          "failures": 0,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-20",
+              "2026-12-31"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25",
+            "2027-01-25"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1800921600,
+            "et_7d_mm": 14.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "edge-one": {
+      "sha256": "5234cd886734aaeee509204537d3e08edfae5f2854bd11f7f39cb1a82e4df862",
+      "report": {
+        "slow-edge": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-17",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "slow-empty": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-17",
+              "2026-12-31"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-17",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-17",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "edge-seven": {
+      "sha256": "4f095ba5475232f90c725a66fe9cb96343dacd61c2c552c21760d3e0c0161ff2",
+      "report": {
+        "slow-edge": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "slow-empty": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-31"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        }
+      }
+    },
+    "edge-final": {
+      "sha256": "8b92524270e21822b9a4cdbcdd4a99e8cb46f8d13ad3d0a47c30fe28c29efbd8",
+      "report": {
+        "slow-edge": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 12,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797724800,
+            "et_7d_mm": 9.8,
+            "et_samples": 6
+          }
+        },
+        "slow-empty": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 12,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19",
+            "2026-12-19"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797724800,
+            "et_7d_mm": 9.8,
+            "et_samples": 6
+          }
+        },
+        "outage": {
+          "hours": 97,
+          "requests": 18,
+          "attempts": 18,
+          "failures": 18,
+          "first_two_batches": [
+            [
+              "2026-12-11",
+              "2026-12-29"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-24"
+            ]
+          ],
+          "prior_day_rewrites": 0,
+          "newest_daily_dates": [
+            "2026-12-17",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "before": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          },
+          "after": {
+            "et_day_end": 1797465600,
+            "et_7d_mm": 7.0,
+            "et_samples": 6
+          }
+        }
+      }
+    }
+  },
+  "variant_diffs": {
+    "first": {
+      "python/fdmr_adapters/openet.py": [
+        "--- a/python/fdmr_adapters/openet.py",
+        "+++ b/python/fdmr_adapters/openet.py",
+        "@@ -21,10 +21,6 @@",
+        " KEY_FILE = Path.home() / \".config\" / \"fdmr\" / \"openet-api-key\"",
+        " DAY = 86_400",
+        " PARAMETER = \"evapotranspiration\"",
+        "-",
+        "-",
+        "-class NoReadings(ValueError):",
+        "-    \"\"\"A valid response without any usable daily measurements.\"\"\"",
+        " ",
+        " ",
+        " def _post(body: dict, key: str) -> list:",
+        "@@ -51,8 +47,7 @@",
+        "         if not isinstance(row, dict) or \"et\" not in row or not isinstance(row.get(\"time\"), str):",
+        "             raise ValueError(\"OpenET missing daily time or ET\")",
+        "         # Time is a UTC daily label. Only completed requested days are eligible.",
+        "-        t = iso_utc(row[\"time\"])",
+        "-        t -= t % DAY",
+        "+        t = iso_utc(row[\"time\"][:10])",
+        "         if not start <= t <= end or row[\"et\"] is None:",
+        "             continue",
+        "         value = float(row[\"et\"])",
+        "@@ -73,7 +68,7 @@",
+        "     def fetch(self, area: dict, start: int, end: int, *, repair_gaps: bool = False) -> int:",
+        "         \"\"\"Fill daily depths over inclusive dates. Return the number newly stored.",
+        " ",
+        "-        Scheduled refreshes include up to one held week before the first gap. That",
+        "+        Scheduled refreshes include one held day before the earliest gap. That",
+        "         gives a delayed source some known dates to return while the newest days",
+        "         are unavailable. Never overwrite those days or change their fetch time.",
+        "         \"\"\"",
+        "@@ -84,10 +79,10 @@",
+        "             return 0",
+        "         held = {v.t for v in self.store.values(SOURCE, site, PARAMETER, start, end + DAY, present=True)}",
+        "         if repair_gaps:",
+        "-            # A lagged fallback can consist entirely of held dates. Still ask",
+        "-            # for the last week so that a continuing outage stays visible.",
+        "-            missing = next((t for t in range(start, end + DAY, DAY) if t not in held), end + DAY)",
+        "-            first = max(start, missing - 7 * DAY)",
+        "+            missing = next((t for t in range(start, end + DAY, DAY) if t not in held), None)",
+        "+            if missing is None:",
+        "+                return 0",
+        "+            first = max(start, missing - DAY)",
+        "         else:",
+        "             first = max(held) + DAY if held else start",
+        "             if first > end:",
+        "@@ -97,6 +92,6 @@",
+        "                           \"units\": \"mm\", \"file_format\": \"JSON\"}, self.key)",
+        "         values = _read(rows, first, end)",
+        "         if repair_gaps and not values:",
+        "-            raise NoReadings(\"OpenET returned no usable daily records\")",
+        "+            raise ValueError(\"OpenET returned no usable daily records\")",
+        "         new = [Value(t, depth) for t, depth in values.items() if t not in held]",
+        "         return self.store.put_values(SOURCE, site, PARAMETER, \"mm\", new) if new else 0"
+      ],
+      "python/fdmr_runner/openet_poll.py": [
+        "--- a/python/fdmr_runner/openet_poll.py",
+        "+++ b/python/fdmr_runner/openet_poll.py",
+        "@@ -8,39 +8,20 @@",
+        " from __future__ import annotations",
+        " ",
+        " import json",
+        "-from collections.abc import Callable",
+        " from pathlib import Path",
+        "-from typing import Protocol",
+        "+from typing import TYPE_CHECKING",
+        " from urllib.error import HTTPError",
+        " ",
+        " from fdmr_adapters import openet",
+        "-from fdmr_store import Store",
+        " ",
+        " from . import soil",
+        "-from .region import Region",
+        "+",
+        "+if TYPE_CHECKING:",
+        "+    from .fetch import Run",
+        " ",
+        " DAY = 86_400",
+        " BUDGET = 96  # leave headroom under the entry tier's 100 calls per month",
+        "-# Avoid assuming a cause for a 404. Try older support, then return to the",
+        "-# recent cutoff. Both probes consume ordinary slots and can still fail.",
+        "-NEXT_LAG = {0: 7, 7: 14}",
+        "-",
+        "-",
+        "-class PollRun(Protocol):",
+        "-    \"\"\"The host queue and accounting operations used by the collector.\"\"\"",
+        "-",
+        "-    region: Region",
+        "-    store: Store",
+        "-    now: float",
+        "-    queues: dict[str, list[Callable[[], None]]]",
+        "-    openet_status: dict",
+        "-",
+        "-    @property",
+        "-    def beside_store(self) -> Path: ...",
+        "-",
+        "-    def ask(self, label: str, fn: Callable[[], int], host: str) -> None: ...",
+        "-",
+        "-    def fail(self, what: str, e: Exception, kept: int | None = None, counted: bool = True) -> None: ...",
+        "+EDGE_DAYS = 7  # one week back on a 404, beyond the usual 2-6 day processing lag",
+        " ",
+        " ",
+        " def _save(path: Path, state: dict) -> None:",
+        "@@ -49,41 +30,28 @@",
+        "     temp.replace(path)",
+        " ",
+        " ",
+        "-def _sample(run: PollRun, area: dict, start: int, end: int, status: dict) -> int:",
+        "+def _sample(run: Run, area: dict, start: int, end: int, status: dict) -> int:",
+        "     \"\"\"Record only date support and counts. HTTP failures still reach Run.ask.\"\"\"",
+        "     try:",
+        "         n = openet.OpenEtAdapter(run.store).fetch(area, start, end, repair_gaps=True)",
+        "-    except openet.NoReadings:",
+        "-        status[\"result\"] = \"empty\"",
+        "-        raise",
+        "     except HTTPError as exc:",
+        "         status[\"result\"] = f\"http-{exc.code}\"",
+        "         raise",
+        "     except Exception:",
+        "         status[\"result\"] = \"failed\"",
+        "         raise",
+        "-    latest = run.store.last_value(openet.SOURCE, area[\"site\"], openet.PARAMETER, start, int(run.now) // DAY * DAY)",
+        "-    status.update(result=\"updated\" if n else \"unchanged\", stored=n,",
+        "-                  latest_day=latest.t if latest else None)",
+        "+    status.update(result=\"updated\" if n else \"unchanged\", stored=n)",
+        "     return n",
+        " ",
+        " ",
+        "-def poll(run: PollRun, samples: list[dict], days: int) -> None:",
+        "+def poll(run: Run, samples: list[dict], days: int) -> None:",
+        "     \"\"\"Run once on the OpenET host queue, under the normal cycle lock.\"\"\"",
+        "-    path = run.beside_store / f\"{openet.SOURCE}-poll-{run.region.id}.json\"",
+        "-    previous = {}",
+        "+    path = run.beside_store / f\"openet-poll-{run.region.id}.json\"",
+        "+    previous = json.loads(path.read_bytes()) if path.exists() else {}",
+        "     now = int(run.now)",
+        "-    if path.exists():",
+        "-        previous = json.loads(path.read_bytes())",
+        "-        if not (isinstance(previous, dict) and type(previous.get(\"attempted\")) is int",
+        "-                and type(previous.get(\"next_attempt\")) is int and isinstance(previous.get(\"samples\"), dict)",
+        "-                and previous[\"attempted\"] < previous[\"next_attempt\"]):",
+        "-            raise ValueError(\"Invalid OpenET reservation\")",
+        "-        if now < previous[\"attempted\"]:",
+        "-            raise ValueError(\"OpenET reservation is later than this cycle\")",
+        "-        if now < previous[\"next_attempt\"]:",
+        "-            run.openet_status = previous",
+        "-            return",
+        "+    if now < previous.get(\"next_attempt\", 0):",
+        "+        run.openet_status = previous",
+        "+        return",
+        "     batches = BUDGET // len(samples)",
+        "     if not batches:",
+        "         raise ValueError(\"OpenET sampling plan exceeds monthly budget\")",
+        "@@ -94,34 +62,32 @@",
+        "     for s in samples:",
+        "         site = s[\"site\"]",
+        "         last = previous.get(\"samples\", {}).get(site, {})",
+        "-        delayed = last.get(\"result\") in (\"http-404\", \"empty\")",
+        "-        lag = NEXT_LAG.get(last.get(\"lag_days\"), 0) if delayed else 0",
+        "+        # A 404 has no documented unique cause. Try an earlier end on the next",
+        "+        # scheduled request only. Then return to normal, even if it fails.",
+        "+        lag = EDGE_DAYS if last.get(\"result\") == \"http-404\" and not last.get(\"lag_days\") else 0",
+        "         states[site] = dict(result=\"incomplete\", lag_days=lag, through=end - lag * DAY)",
+        "     run.openet_status = dict(attempted=now, next_attempt=now + spacing, samples=states)",
+        "     _save(path, run.openet_status)",
+        "     for sample in samples:",
+        "         status = states[sample[\"site\"]]",
+        "-        run.ask(f\"{openet.SOURCE} {sample['site']}\",",
+        "-                lambda s=sample, st=status: _sample(run, s, start, st[\"through\"], st), openet.SOURCE)",
+        "+        run.ask(f\"openet {sample['site']}\",",
+        "+                lambda s=sample, st=status: _sample(run, s, start, st[\"through\"], st), \"openet\")",
+        "     _save(path, run.openet_status)",
+        " ",
+        " ",
+        "-def plan(run: PollRun, areas: list[dict], days: int) -> None:",
+        "-    names = (run.region.soil_moisture or {}).get(openet.SOURCE, [])",
+        "-    if not names:",
+        "+def plan(run: Run, areas: list[dict], days: int) -> None:",
+        "+    names = (run.region.soil_moisture or {}).get(\"openet\", [])",
+        "+    if not names or not openet.KEY_FILE.is_file():",
+        "         return",
+        "-    if not openet.KEY_FILE.is_file():",
+        "-        run.openet_status = {\"result\": \"not-configured\"}",
+        "-        return",
+        "+    by_name = {a[\"site\"]: a for a in areas}",
+        "+    samples = [s for name in dict.fromkeys(names) for s in soil.openet_samples(by_name[f\"area:{name}\"])]",
+        " ",
+        "     def batch() -> None:",
+        "         try:",
+        "-            by_name = {a[\"site\"]: a for a in areas}",
+        "-            samples = [s for name in dict.fromkeys(names) for s in soil.openet_samples(by_name[f\"area:{name}\"])]",
+        "             poll(run, samples, days)",
+        "         except Exception as exc:",
+        "             # An unreadable quota record must neither bypass the limit nor",
+        "             # interrupt the other sources on the fetch cycle.",
+        "-            run.fail(f\"{openet.SOURCE} poll\", exc, counted=False)",
+        "+            run.fail(\"openet poll\", exc, counted=False)",
+        " ",
+        "-    run.queues.setdefault(openet.SOURCE, []).append(batch)",
+        "+    run.queues.setdefault(\"openet\", []).append(batch)"
+      ]
+    },
+    "seven": {
+      "python/fdmr_adapters/openet.py": [
+        "--- a/python/fdmr_adapters/openet.py",
+        "+++ b/python/fdmr_adapters/openet.py",
+        "@@ -84,9 +84,9 @@",
+        "             return 0",
+        "         held = {v.t for v in self.store.values(SOURCE, site, PARAMETER, start, end + DAY, present=True)}",
+        "         if repair_gaps:",
+        "-            # A lagged fallback can consist entirely of held dates. Still ask",
+        "-            # for the last week so that a continuing outage stays visible.",
+        "-            missing = next((t for t in range(start, end + DAY, DAY) if t not in held), end + DAY)",
+        "+            missing = next((t for t in range(start, end + DAY, DAY) if t not in held), None)",
+        "+            if missing is None:",
+        "+                return 0",
+        "             first = max(start, missing - 7 * DAY)",
+        "         else:",
+        "             first = max(held) + DAY if held else start"
+      ],
+      "python/fdmr_runner/openet_poll.py": [
+        "--- a/python/fdmr_runner/openet_poll.py",
+        "+++ b/python/fdmr_runner/openet_poll.py",
+        "@@ -8,39 +8,20 @@",
+        " from __future__ import annotations",
+        " ",
+        " import json",
+        "-from collections.abc import Callable",
+        " from pathlib import Path",
+        "-from typing import Protocol",
+        "+from typing import TYPE_CHECKING",
+        " from urllib.error import HTTPError",
+        " ",
+        " from fdmr_adapters import openet",
+        "-from fdmr_store import Store",
+        " ",
+        " from . import soil",
+        "-from .region import Region",
+        "+",
+        "+if TYPE_CHECKING:",
+        "+    from .fetch import Run",
+        " ",
+        " DAY = 86_400",
+        " BUDGET = 96  # leave headroom under the entry tier's 100 calls per month",
+        "-# Avoid assuming a cause for a 404. Try older support, then return to the",
+        "-# recent cutoff. Both probes consume ordinary slots and can still fail.",
+        "-NEXT_LAG = {0: 7, 7: 14}",
+        "-",
+        "-",
+        "-class PollRun(Protocol):",
+        "-    \"\"\"The host queue and accounting operations used by the collector.\"\"\"",
+        "-",
+        "-    region: Region",
+        "-    store: Store",
+        "-    now: float",
+        "-    queues: dict[str, list[Callable[[], None]]]",
+        "-    openet_status: dict",
+        "-",
+        "-    @property",
+        "-    def beside_store(self) -> Path: ...",
+        "-",
+        "-    def ask(self, label: str, fn: Callable[[], int], host: str) -> None: ...",
+        "-",
+        "-    def fail(self, what: str, e: Exception, kept: int | None = None, counted: bool = True) -> None: ...",
+        "+EDGE_DAYS = 7  # one week back on a 404, beyond the usual 2-6 day processing lag",
+        " ",
+        " ",
+        " def _save(path: Path, state: dict) -> None:",
+        "@@ -49,7 +30,7 @@",
+        "     temp.replace(path)",
+        " ",
+        " ",
+        "-def _sample(run: PollRun, area: dict, start: int, end: int, status: dict) -> int:",
+        "+def _sample(run: Run, area: dict, start: int, end: int, status: dict) -> int:",
+        "     \"\"\"Record only date support and counts. HTTP failures still reach Run.ask.\"\"\"",
+        "     try:",
+        "         n = openet.OpenEtAdapter(run.store).fetch(area, start, end, repair_gaps=True)",
+        "@@ -62,28 +43,18 @@",
+        "     except Exception:",
+        "         status[\"result\"] = \"failed\"",
+        "         raise",
+        "-    latest = run.store.last_value(openet.SOURCE, area[\"site\"], openet.PARAMETER, start, int(run.now) // DAY * DAY)",
+        "-    status.update(result=\"updated\" if n else \"unchanged\", stored=n,",
+        "-                  latest_day=latest.t if latest else None)",
+        "+    status.update(result=\"updated\" if n else \"unchanged\", stored=n)",
+        "     return n",
+        " ",
+        " ",
+        "-def poll(run: PollRun, samples: list[dict], days: int) -> None:",
+        "+def poll(run: Run, samples: list[dict], days: int) -> None:",
+        "     \"\"\"Run once on the OpenET host queue, under the normal cycle lock.\"\"\"",
+        "-    path = run.beside_store / f\"{openet.SOURCE}-poll-{run.region.id}.json\"",
+        "-    previous = {}",
+        "+    path = run.beside_store / f\"openet-poll-{run.region.id}.json\"",
+        "+    previous = json.loads(path.read_bytes()) if path.exists() else {}",
+        "     now = int(run.now)",
+        "-    if path.exists():",
+        "-        previous = json.loads(path.read_bytes())",
+        "-        if not (isinstance(previous, dict) and type(previous.get(\"attempted\")) is int",
+        "-                and type(previous.get(\"next_attempt\")) is int and isinstance(previous.get(\"samples\"), dict)",
+        "-                and previous[\"attempted\"] < previous[\"next_attempt\"]):",
+        "-            raise ValueError(\"Invalid OpenET reservation\")",
+        "-        if now < previous[\"attempted\"]:",
+        "-            raise ValueError(\"OpenET reservation is later than this cycle\")",
+        "-        if now < previous[\"next_attempt\"]:",
+        "-            run.openet_status = previous",
+        "-            return",
+        "+    if now < previous.get(\"next_attempt\", 0):",
+        "+        run.openet_status = previous",
+        "+        return",
+        "     batches = BUDGET // len(samples)",
+        "     if not batches:",
+        "         raise ValueError(\"OpenET sampling plan exceeds monthly budget\")",
+        "@@ -94,34 +65,32 @@",
+        "     for s in samples:",
+        "         site = s[\"site\"]",
+        "         last = previous.get(\"samples\", {}).get(site, {})",
+        "-        delayed = last.get(\"result\") in (\"http-404\", \"empty\")",
+        "-        lag = NEXT_LAG.get(last.get(\"lag_days\"), 0) if delayed else 0",
+        "+        # A 404 has no documented unique cause. Try an earlier end on the next",
+        "+        # scheduled request only. Then return to normal, even if it fails.",
+        "+        lag = EDGE_DAYS if last.get(\"result\") == \"http-404\" and not last.get(\"lag_days\") else 0",
+        "         states[site] = dict(result=\"incomplete\", lag_days=lag, through=end - lag * DAY)",
+        "     run.openet_status = dict(attempted=now, next_attempt=now + spacing, samples=states)",
+        "     _save(path, run.openet_status)",
+        "     for sample in samples:",
+        "         status = states[sample[\"site\"]]",
+        "-        run.ask(f\"{openet.SOURCE} {sample['site']}\",",
+        "-                lambda s=sample, st=status: _sample(run, s, start, st[\"through\"], st), openet.SOURCE)",
+        "+        run.ask(f\"openet {sample['site']}\",",
+        "+                lambda s=sample, st=status: _sample(run, s, start, st[\"through\"], st), \"openet\")",
+        "     _save(path, run.openet_status)",
+        " ",
+        " ",
+        "-def plan(run: PollRun, areas: list[dict], days: int) -> None:",
+        "-    names = (run.region.soil_moisture or {}).get(openet.SOURCE, [])",
+        "-    if not names:",
+        "+def plan(run: Run, areas: list[dict], days: int) -> None:",
+        "+    names = (run.region.soil_moisture or {}).get(\"openet\", [])",
+        "+    if not names or not openet.KEY_FILE.is_file():",
+        "         return",
+        "-    if not openet.KEY_FILE.is_file():",
+        "-        run.openet_status = {\"result\": \"not-configured\"}",
+        "-        return",
+        "+    by_name = {a[\"site\"]: a for a in areas}",
+        "+    samples = [s for name in dict.fromkeys(names) for s in soil.openet_samples(by_name[f\"area:{name}\"])]",
+        " ",
+        "     def batch() -> None:",
+        "         try:",
+        "-            by_name = {a[\"site\"]: a for a in areas}",
+        "-            samples = [s for name in dict.fromkeys(names) for s in soil.openet_samples(by_name[f\"area:{name}\"])]",
+        "             poll(run, samples, days)",
+        "         except Exception as exc:",
+        "             # An unreadable quota record must neither bypass the limit nor",
+        "             # interrupt the other sources on the fetch cycle.",
+        "-            run.fail(f\"{openet.SOURCE} poll\", exc, counted=False)",
+        "+            run.fail(\"openet poll\", exc, counted=False)",
+        " ",
+        "-    run.queues.setdefault(openet.SOURCE, []).append(batch)",
+        "+    run.queues.setdefault(\"openet\", []).append(batch)"
+      ]
+    },
+    "unaccelerated": {
+      "tools/validation/openet_refresh_20261230/replay.py": [
+        "--- a/tools/validation/openet_refresh_20261230/replay.py",
+        "+++ b/tools/validation/openet_refresh_20261230/replay.py",
+        "@@ -7,7 +7,6 @@",
+        " from datetime import date",
+        " from io import StringIO",
+        " import json",
+        "-import sys",
+        " from pathlib import Path",
+        " from tempfile import TemporaryDirectory",
+        " from types import SimpleNamespace",
+        "@@ -57,11 +56,8 @@",
+        "             start, end = map(iso_utc, body[\"date_range\"])",
+        "             requests.append((dates(start), dates(end)))",
+        "             # Two hypothetical 404 mechanisms, plus a true outage.",
+        "-            lag = 13 if mode in (\"slow-edge\", \"slow-empty\") else 4",
+        "-            latest = fixed_publication if mode == \"no-new-dates\" else clock - clock % DAY - lag * DAY",
+        "-            if mode == \"slow-empty\" and end > latest:",
+        "-                return []",
+        "-            if (mode in (\"reject-edge\", \"slow-edge\") and end > latest) or mode == \"outage\" or start > latest:",
+        "+            latest = fixed_publication if mode == \"no-new-dates\" else clock - clock % DAY - 4 * DAY",
+        "+            if mode == \"reject-edge\" and end > latest or mode == \"outage\" or start > latest:",
+        "                 raise HTTPError(url, 404, \"scripted\", {}, None)",
+        "             # A repeat is deliberately different. The refresh must not revise stored days.",
+        "             return [{\"time\": dates(t), \"et\": 2.} for t in range(start, min(end, latest) + DAY, DAY)]",
+        "@@ -70,10 +66,8 @@",
+        "         assert \"--forecast-only\" not in fetch_args(\"hourly\")",
+        "         region = load_region(REGION)",
+        "         before = soil.water_in(store, AREA[\"site\"], NOW)",
+        "-        with (patch.object(openet, \"KEY_FILE\", fake_key), patch.object(fetch, \"OPENET_KEY\", fake_key, create=True),",
+        "-              patch.object(openet.http, \"post_json\", post), redirect_stdout(StringIO()),",
+        "-              patch.object(soil, \"areas\", return_value=[AREA]), patch.object(soil, \"load\", return_value=region.soil_moisture),",
+        "-              patch.object(fetch.virtual, \"areas\", return_value=[])):",
+        "+        with patch.object(openet, \"KEY_FILE\", fake_key), patch.object(fetch, \"OPENET_KEY\", fake_key, create=True), \\",
+        "+                patch.object(openet.http, \"post_json\", post), redirect_stdout(StringIO()):",
+        "             for hour in range(hours):",
+        "                 clock = NOW + hour * 3600",
+        "                 run = fetch.Run(args, region, store, clock, clock - 16 * DAY)",
+        "@@ -93,9 +87,6 @@",
+        " ",
+        " ",
+        " if __name__ == \"__main__\":",
+        "-    cases = [",
+        "+    print(json.dumps({k: replay(k, h) for k, h in [",
+        "         (\"no-new-dates\", 1), (\"late-gap\", 1), (\"reject-edge\", 49),",
+        "-        (\"outage\", 49), (\"four-day-lag\", 24 * 31)]",
+        "-    if \"--edge\" in sys.argv:",
+        "-        cases = [(\"slow-edge\", 97), (\"slow-empty\", 97), (\"outage\", 97)]",
+        "-    print(json.dumps({k: replay(k, h) for k, h in cases}, indent=2))",
+        "+        (\"outage\", 49), (\"four-day-lag\", 24 * 31)]}, indent=2))"
+      ]
+    }
+  }
+}

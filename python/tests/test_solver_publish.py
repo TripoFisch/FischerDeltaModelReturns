@@ -100,6 +100,49 @@ def test_publish_uses_the_solver_and_reference_overlap_on_utc_quarters(tmp_path)
         solver_publish.window(base, result)
 
 
+@pytest.mark.parametrize("wanted", [("temperature",), ("ssc",), ("temperature", "ssc")])
+def test_operated_layers(tmp_path, wanted):
+    native = pytest.importorskip("fdmr_py")
+    from fdmr_plugins.dsm2.operated_quality import Layer, LAYERS
+    from fdmr_runner import solver_publish
+
+    _, folder, _, solver, result, rivers, ground = example(tmp_path)
+    args = {"reach": "delta"}, tmp_path, tmp_path / "run", folder, result, solver, rivers, ground, tmp_path / "ours"
+    control = solver_publish.publish(*args)
+    result.quality = {
+        name: Layer(np.arange(10).reshape(5, 2) + j * 10., np.arange(15).reshape(5, 3) + j * 20., LAYERS[name][1])
+        for j, name in enumerate(wanted)
+    }
+    pub = solver_publish.publish(*args)
+    entry = json.loads((pub / "reach.json").read_text())
+    assert entry["quality_fields"] == ["ec", "salinity", *wanted]
+    assert ("sediment" in entry["maths_chosen"]) == ("ssc" in wanted)
+    assert ("temperature" in entry["maths_chosen"]) == ("temperature" in wanted)
+    assert "sediment" not in entry
+
+    def read(root, day, kind):
+        *_, m, _, count, _, _, fields = native.read_field_file(str(root / "delta" / f"{day}.{kind}.fdf"))
+        return {k: (unit, np.reshape(v, (count, m))) for k, unit, v in fields}
+
+    for day, rows in [("1970-01-01", [1]), ("1970-01-02", [2, 3])]:
+        for kind in ("quality", "nodes"):
+            fields = read(pub, day, kind)
+            for name, (_, values) in read(control, day, kind).items():
+                np.testing.assert_array_equal(fields[name][1], values)
+            for name, layer in result.quality.items():
+                unit, got = fields[name]
+                assert unit == layer.unit
+                if kind == "nodes":
+                    assert np.isnan(got[:, :4]).all()
+                    np.testing.assert_allclose(got[:, 4:], layer.pools[rows], atol=.002)
+                else:
+                    np.testing.assert_allclose(got, layer.channels[rows], atol=.002)
+    result.quality[wanted[0]].channels[0, 0] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        solver_publish.publish(*args)
+    assert (tmp_path / "ours/latest").resolve() == pub
+
+
 def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):
     native = pytest.importorskip("fdmr_py")
     from fdmr_runner import solver_publish

@@ -130,7 +130,7 @@ def _ec_fields(ec):
 
 
 def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports=None, step: int | None = None,
-          reach: str = "delta", *, records=None, quality=None, level=None, write_geometry: bool = True) -> Layout:
+          reach: str = "delta", *, records=None, quality=None, tracers=None, level=None, write_geometry: bool = True) -> Layout:
     """The reach's day files for every UTC day the water covers, every
     `step` s (its own records' step by default), into `out_dir`, with a
     `geometry.json` of its parts; returns its layout. `qext_at`,
@@ -139,6 +139,7 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
     of what is taken being withdrawals. `records` may select a regularly
     spaced subset of the water. `quality` is (sample indices at those records,
     channel EC, pool EC, list of basin EC arrays), each array time first.
+    Optional `tracers` share EC's sample indices. Pool columns include basin cells.
     Optional `level` holds solver water elevations in m, one row per selected
     record and one column per channel, on the same clock as the flow.
     A publisher supplying map geometry can omit the logical geometry file."""
@@ -158,6 +159,12 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
         raise ValueError("water records must cover a regular interval at the published step")
     if level is not None and (level.shape != (len(records), lay.channels) or not np.isfinite(level).all()):
         raise ValueError("channel levels must be finite and aligned to selected records")
+    for name, layer in (tracers or {}).items():
+        if (quality is None or name in ("ec", "salinity")
+                or layer.channels.shape != quality[1].shape
+                or layer.pools.shape != (quality[1].shape[0], lay.pools)
+                or not np.isfinite(layer.channels).all() or not np.isfinite(layer.pools).all()):
+            raise ValueError(f"{name} must be finite and aligned with EC")
     times = water.t0 + water.dt * records
     for d0 in range(int(times[0]) // DAY * DAY, int(times[-1]) + 1, DAY):
         rows = np.flatnonzero((times >= d0) & (times < d0 + DAY))
@@ -172,12 +179,19 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
         if quality is not None:
             sample, channel_ec, pool_ec, basin_ec = quality
             qr = sample[rows]
+            fields = _ec_fields(channel_ec[qr])
+            for key, layer in (tracers or {}).items():
+                fields.append((key, layer.unit, True, layer.channels[qr].ravel().tolist()))
             fdmr_py.write_field_file(str(out_dir / f"{name}.quality.fdf"), f"{reach}:quality", 1, lay.channels, 1, n,
-                                     t0, step, _ec_fields(channel_ec[qr]))
+                                     t0, step, fields)
             pools = np.concatenate([pool_ec[qr], *(ec[qr] for ec in basin_ec)], axis=1)
             junction_ec = np.full((n, lay.nodes + lay.pools), np.nan)
             junction_ec[:, lay.nodes:] = pools
             jn.extend(_ec_fields(junction_ec))
+            for key, layer in (tracers or {}).items():
+                junction = np.full(junction_ec.shape, np.nan)
+                junction[:, lay.nodes:] = layer.pools[qr]
+                jn.append((key, layer.unit, True, junction.ravel().tolist()))
         fdmr_py.write_field_file(str(out_dir / f"{name}.nodes.fdf"), f"{reach}:nodes", 1, lay.nodes + lay.pools, 1, n,
                                  t0, step, jn)
         if lay.link_pool:
