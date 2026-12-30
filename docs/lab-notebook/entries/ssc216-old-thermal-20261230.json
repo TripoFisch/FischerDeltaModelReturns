@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-old-thermal-20261230",
+  "title": "Did the water change along with the Old River optical spikes?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Old River water temperature continued reporting during every high reading that lacked flow. This rules out a complete loss of all local observations at those times.",
+  "question": "Is a temperature transition also visible when the optical record is high and flow is intermittently missing?",
+  "method": [
+    "Compare hour-long changes at event onsets with the same solar or tide clock on neighbouring days and at the nearby stations."
+  ],
+  "measured": [
+    "Report support and discharge status by event category and the number of sustained pulses with repeatable thermal change."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "A sediment pulse can occur without a thermal change. A shared site code does not establish the same instrument or depth. Separate agencies can relay the measurements."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:41 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:59 UTC. Do not infer a different water mass or sensor failure. Preserve the discharge gaps and evaluate the implied load separately from what the thermometer could establish."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_old_river_20261230/thermal.md"
+    },
+    {
+      "label": "Thermometer coverage and solar and tidal control clocks",
+      "path": "tools/validation/ssc216_old_river_20261230/ambient.py"
+    },
+    {
+      "label": "Complete neighborhoods and gap checks",
+      "path": "tools/validation/ssc216_old_river_20261230/check_ambient.py"
+    },
+    {
+      "label": "Temperature coverage and same-window source status",
+      "path": "tools/validation/ssc216_old_river_20261230/thermal.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_old_river_20261230/README.md"
+    }
+  ],
+  "physics": "All 44 missing discharge records during the last period's optical highs were explicit missing values. They were not absent rows. Temperature was present on all 70 high quarters, as well as all 159 in the preceding comparison.",
+  "prediction": "Neither November start had a repeated thermal shift strong enough to support the proposed explanation. No later thermometer reading entered a forecast.",
+  "decision": "Do not infer a different water mass or sensor failure. Preserve the discharge gaps and evaluate the implied load separately from what the thermometer could establish.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "On 2 November, 3 of 13 supported sustained onsets showed an hourly temperature change more than twice both clock-matched medians. On 19 November, only one of two did, below the support rule.",
+    "All 13 and both of the later supported onsets kept complete temperature coverage for the next hour.",
+    "The 18 October window was missing both optical and temperature observations at Old River. Flow was still available at 1,307 of the 1,344 later quarters."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

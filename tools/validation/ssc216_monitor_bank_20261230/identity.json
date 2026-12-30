@@ -1,0 +1,170 @@
+{
+  "receipts": {
+    "sites.json": {
+      "sha256": "8f59329a7f8e6939f940b8baade958a6a00c6a0d74142a80d8e887931c9d1baa",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?bbox=-121.65,37.87,-121.35,38.08&f=json&limit=1000",
+      "at": "2026-12-30T07:21:17.781330+00:00"
+    },
+    "trn.htm": {
+      "sha256": "a18fe2aa15f30681c7023cd2bec58c0859374dac6f2a2bc58e83aba5a7a249cd",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TRN",
+      "at": "2026-12-30T07:21:17.630088+00:00"
+    }
+  },
+  "sites": {
+    "OH4": {
+      "listing": {
+        "id": "USGS-11313315",
+        "monitoring_location_name": "OLD RIVER NEAR BYRON CA",
+        "horizontal_positional_accuracy": "Accurate to + or - 1 sec.",
+        "original_horizontal_datum": "NAD27",
+        "construction_date": null,
+        "time_zone_abbreviation": "PST",
+        "revision_created": null,
+        "vertical_datum": "NAVD88"
+      },
+      "agency": [
+        -121.570228,
+        37.891036
+      ],
+      "overlay": [
+        -121.569168,
+        37.891109
+      ],
+      "overlay_separation_m": 93.57214515558142,
+      "installation_linked": false,
+      "move_supported": false,
+      "original_mask": true,
+      "USGS_csv_separation_m": 0.0,
+      "sampling_metadata_counts_by_year": {
+        "2015": 8,
+        "2020": 10,
+        "2021": 12,
+        "2022": 16,
+        "2023": 13,
+        "2024": 16
+      },
+      "history": null
+    },
+    "HOL": {
+      "listing": {
+        "id": "USGS-11313431",
+        "monitoring_location_name": "HOLLAND CUT NR BETHEL ISLAND CA",
+        "horizontal_positional_accuracy": "Accurate to + or - .5 sec (PLGR/PPS GPS).",
+        "original_horizontal_datum": "NAD83",
+        "construction_date": null,
+        "time_zone_abbreviation": "PST",
+        "revision_created": null,
+        "vertical_datum": null
+      },
+      "agency": [
+        -121.581944444444,
+        38.0163888888889
+      ],
+      "overlay": [
+        -121.5819,
+        38.0164
+      ],
+      "overlay_separation_m": 4.092166898824695,
+      "installation_linked": false,
+      "move_supported": false,
+      "original_mask": true,
+      "USGS_csv_separation_m": 0.0,
+      "sampling_metadata_counts_by_year": {
+        "2020": 10,
+        "2021": 17,
+        "2022": 16,
+        "2023": 16,
+        "2024": 16
+      },
+      "history": null
+    },
+    "TRN": {
+      "listing": {
+        "id": "USGS-11311300",
+        "monitoring_location_name": "TURNER CUT NR HOLT CA",
+        "horizontal_positional_accuracy": "Accurate to + or - .5 sec (PLGR/PPS GPS).",
+        "original_horizontal_datum": "NAD83",
+        "construction_date": null,
+        "time_zone_abbreviation": "PST",
+        "revision_created": null,
+        "vertical_datum": null
+      },
+      "agency": [
+        -121.453888888889,
+        37.9925
+      ],
+      "overlay": [
+        -121.4542,
+        37.9928
+      ],
+      "overlay_separation_m": 43.06988647704143,
+      "installation_linked": false,
+      "move_supported": false,
+      "original_mask": false,
+      "USGS_csv_separation_m": 0.0,
+      "sampling_metadata_counts_by_year": {
+        "2020": 10,
+        "2021": 7,
+        "2022": 23,
+        "2023": 24,
+        "2024": 12
+      },
+      "CDEC_position": [
+        -121.4542,
+        37.9928
+      ],
+      "CDEC_overlay_m": 0.0,
+      "history": {
+        "station": "TRN",
+        "operator": "USBR/DWR",
+        "water_quality_code": "B9561600",
+        "turbidity": {
+          "sensor": 221,
+          "unit": "FNU",
+          "listed_from": "2009-12-02",
+          "provider": "DWR NCRO"
+        },
+        "temperature": {
+          "sensor": 25,
+          "unit": "degF",
+          "listed_from": "2006-02-15",
+          "provider": "DWR NCRO"
+        },
+        "discharge": {
+          "sensor": 20,
+          "unit": "CFS",
+          "listed_from": "2006-02-15",
+          "provider": "FLOWWEST",
+          "USBR_transition": "2025-12-09"
+        },
+        "USGS_equipment_mentioned": true,
+        "links_site_number": false
+      }
+    },
+    "RRI": {
+      "listing": {
+        "id": "USGS-375747121215401",
+        "monitoring_location_name": "SAN JOAQUIN R A ROUGH AND READY ISLAND NR STOCKTON",
+        "horizontal_positional_accuracy": "Accurate to + or - 1 min.",
+        "original_horizontal_datum": "NAD83",
+        "construction_date": null,
+        "time_zone_abbreviation": "PST",
+        "revision_created": null,
+        "vertical_datum": "NAVD88"
+      },
+      "agency": [
+        -121.365,
+        37.963055555555556
+      ],
+      "overlay": [
+        -121.365,
+        37.963
+      ],
+      "overlay_separation_m": 6.1655321833021315,
+      "installation_linked": false,
+      "move_supported": false,
+      "role": "Stockton landmark only"
+    }
+  }
+}

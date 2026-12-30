@@ -1,0 +1,1330 @@
+{
+  "verification_hash": "5fe13ba5f3590d169d702021c0195232bdf259c5934d1cb12b9cd2489c0c11da",
+  "details": {
+    "10-18": {
+      "OH4": {
+        "support": {
+          "kept": 0,
+          "missing_or_rejected": 1444
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 1344,
+            "flow": {
+              "usable": 1307,
+              "missing_value": 28,
+              "absent": 9
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      },
+      "TRN": {
+        "support": {
+          "kept": 1440,
+          "missing_or_rejected": 4
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1333,
+            "flow": {
+              "usable": 1328,
+              "missing_value": 5
+            },
+            "temperature": 1333
+          },
+          "high": {
+            "n": 7,
+            "flow": {
+              "usable": 7
+            },
+            "temperature": 7
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 4,
+            "flow": {
+              "usable": 3,
+              "absent": 1
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      },
+      "HOL": {
+        "support": {
+          "kept": 1436,
+          "missing_or_rejected": 8
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1329,
+            "flow": {
+              "usable": 1329
+            },
+            "temperature": 1329
+          },
+          "high": {
+            "n": 7,
+            "flow": {
+              "usable": 7
+            },
+            "temperature": 7
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 8,
+            "flow": {
+              "usable": 7,
+              "absent": 1
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      }
+    },
+    "11-02": {
+      "OH4": {
+        "support": {
+          "kept": 617,
+          "missing_or_rejected": 827
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 458,
+            "flow": {
+              "usable": 454,
+              "missing_value": 4
+            },
+            "temperature": 458
+          },
+          "high": {
+            "n": 159,
+            "flow": {
+              "usable": 159
+            },
+            "temperature": 159
+          },
+          "sustained": {
+            "n": 92,
+            "flow": {
+              "usable": 92
+            },
+            "temperature": 92
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 727,
+            "flow": {
+              "usable": 723,
+              "missing_value": 4
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 13,
+        "documented_start": 13,
+        "joint_summary": {
+          "matched": 13,
+          "both_clocks": 3,
+          "maintained": 13,
+          "passes": false
+        },
+        "episodes": [
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 3,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": true
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 6,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 4,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 4,
+                "reference_abs_C": 0.027777777777778567,
+                "strong": true
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 4,
+                "reference_abs_C": 0.027777777777778567,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.33333333333333215,
+                "controls": 6,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.33333333333333215,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": true
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 5,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.11111111111111072,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.11111111111111072,
+                "controls": 6,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 6,
+                "reference_abs_C": 0.02777777777777768,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 6,
+                "reference_abs_C": 0.08333333333333393,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 6,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 6,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 5,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555358,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.05555555555555358,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.055555555555556246,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.02777777777777679,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.05555555555555536,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555536,
+                "controls": 3,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.05555555555555536,
+                "controls": 3,
+                "reference_abs_C": 0.05555555555555358,
+                "strong": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.055555555555557135,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            }
+          }
+        ]
+      },
+      "TRN": {
+        "support": {
+          "kept": 1438,
+          "missing_or_rejected": 6
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1343,
+            "flow": {
+              "usable": 1301,
+              "missing_value": 31,
+              "absent": 11
+            },
+            "temperature": 1342
+          },
+          "high": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 1,
+            "flow": {
+              "usable": 1
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      },
+      "HOL": {
+        "support": {
+          "kept": 1433,
+          "missing_or_rejected": 11
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1333,
+            "flow": {
+              "usable": 1333
+            },
+            "temperature": 1333
+          },
+          "high": {
+            "n": 5,
+            "flow": {
+              "usable": 5
+            },
+            "temperature": 5
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 6,
+            "flow": {
+              "usable": 6
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      }
+    },
+    "11-19": {
+      "OH4": {
+        "support": {
+          "kept": 1313,
+          "missing_or_rejected": 115
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1236,
+            "flow": {
+              "usable": 1206,
+              "missing_value": 26,
+              "absent": 4
+            },
+            "temperature": 1143
+          },
+          "high": {
+            "n": 70,
+            "flow": {
+              "missing_value": 44,
+              "usable": 26
+            },
+            "temperature": 70
+          },
+          "sustained": {
+            "n": 63,
+            "flow": {
+              "missing_value": 43,
+              "usable": 20
+            },
+            "temperature": 63
+          },
+          "high_no_flow": {
+            "n": 44,
+            "flow": {
+              "missing_value": 44
+            },
+            "temperature": 44
+          },
+          "optical_missing": {
+            "n": 22,
+            "flow": {
+              "usable": 20,
+              "missing_value": 2
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 3,
+        "documented_start": 3,
+        "joint_summary": {
+          "matched": 2,
+          "both_clocks": 1,
+          "maintained": 2,
+          "passes": false
+        },
+        "episodes": [
+          {
+            "OH4": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": -0.055555555555557135,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            }
+          },
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 4,
+                "reference_abs_C": 0.0,
+                "strong": false
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.0,
+                "controls": 5,
+                "reference_abs_C": 0.0,
+                "strong": false
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": false
+              },
+              "tidal": {
+                "observed": false
+              }
+            }
+          }
+        ]
+      },
+      "TRN": {
+        "support": {
+          "kept": 1321,
+          "missing_or_rejected": 107
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1216,
+            "flow": {
+              "usable": 1215,
+              "missing_value": 1
+            },
+            "temperature": 1216
+          },
+          "high": {
+            "n": 5,
+            "flow": {
+              "usable": 5
+            },
+            "temperature": 5
+          },
+          "sustained": {
+            "n": 4,
+            "flow": {
+              "usable": 4
+            },
+            "temperature": 4
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 107,
+            "flow": {
+              "usable": 107
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 1,
+        "documented_start": 1,
+        "joint_summary": {
+          "matched": 1,
+          "both_clocks": 1,
+          "maintained": 1,
+          "passes": false
+        },
+        "episodes": [
+          {
+            "OH4": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            },
+            "TRN": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 3,
+                "reference_abs_C": 0.055555555555551805,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.11111111111111072,
+                "controls": 3,
+                "reference_abs_C": 0.055555555555551805,
+                "strong": true
+              }
+            },
+            "HOL": {
+              "solar": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": true
+              },
+              "tidal": {
+                "observed": true,
+                "next_complete": true,
+                "delta_C": 0.055555555555557135,
+                "controls": 3,
+                "reference_abs_C": 0.0,
+                "strong": true
+              }
+            }
+          }
+        ]
+      },
+      "HOL": {
+        "support": {
+          "kept": 1317,
+          "missing_or_rejected": 111
+        },
+        "coverage": {
+          "ordinary": {
+            "n": 1213,
+            "flow": {
+              "usable": 1213
+            },
+            "temperature": 1213
+          },
+          "high": {
+            "n": 5,
+            "flow": {
+              "usable": 5
+            },
+            "temperature": 5
+          },
+          "sustained": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "high_no_flow": {
+            "n": 0,
+            "flow": {},
+            "temperature": 0
+          },
+          "optical_missing": {
+            "n": 110,
+            "flow": {
+              "usable": 110
+            },
+            "temperature": 0
+          }
+        },
+        "sustained": 0,
+        "documented_start": 0,
+        "joint_summary": {
+          "matched": 0,
+          "both_clocks": 0,
+          "maintained": 0,
+          "passes": false
+        },
+        "episodes": []
+      }
+    }
+  },
+  "recurrent": {
+    "OH4": false,
+    "TRN": false,
+    "HOL": false
+  }
+}
