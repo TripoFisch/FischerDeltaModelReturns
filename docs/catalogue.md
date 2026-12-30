@@ -3706,6 +3706,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_early_water_20261230/cdec-replay.md`](../tools/validation/delta_early_water_20261230/cdec-replay.md)
 - [`tools/validation/delta_early_water_20261230/plan.md`](../tools/validation/delta_early_water_20261230/plan.md)
 
+## Validation archive / delta_flood_boundary_20261230
+
+- [`tools/validation/delta_flood_boundary_20261230/README.md`](../tools/validation/delta_flood_boundary_20261230/README.md)
+- [`tools/validation/delta_flood_boundary_20261230/benches.md`](../tools/validation/delta_flood_boundary_20261230/benches.md)
+- [`tools/validation/delta_flood_boundary_20261230/boundary.md`](../tools/validation/delta_flood_boundary_20261230/boundary.md)
+- [`tools/validation/delta_flood_boundary_20261230/earlier.md`](../tools/validation/delta_flood_boundary_20261230/earlier.md)
+- [`tools/validation/delta_flood_boundary_20261230/hydroperiod.md`](../tools/validation/delta_flood_boundary_20261230/hydroperiod.md)
+- [`tools/validation/delta_flood_boundary_20261230/ramps.md`](../tools/validation/delta_flood_boundary_20261230/ramps.md)
+- [`tools/validation/delta_flood_boundary_20261230/section.md`](../tools/validation/delta_flood_boundary_20261230/section.md)
+
 ## Validation archive / delta_flood_clock_20261230
 
 - [`tools/validation/delta_flood_clock_20261230/README.md`](../tools/validation/delta_flood_clock_20261230/README.md)
@@ -3790,6 +3800,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_franks_arms_20261230/README.md`](../tools/validation/delta_franks_arms_20261230/README.md)
 - [`tools/validation/delta_franks_arms_20261230/plan.md`](../tools/validation/delta_franks_arms_20261230/plan.md)
 
+## Validation archive / delta_franks_channels_20261230
+
+- [`tools/validation/delta_franks_channels_20261230/README.md`](../tools/validation/delta_franks_channels_20261230/README.md)
+- [`tools/validation/delta_franks_channels_20261230/plan.md`](../tools/validation/delta_franks_channels_20261230/plan.md)
+
 ## Validation archive / delta_franks_edge_20261230
 
 - [`tools/validation/delta_franks_edge_20261230/README.md`](../tools/validation/delta_franks_edge_20261230/README.md)
@@ -3848,6 +3863,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
 - [`tools/validation/delta_heat_mud_20261230/start.md`](../tools/validation/delta_heat_mud_20261230/start.md)
+
+## Validation archive / delta_heat_pulses_20261230
+
+- [`tools/validation/delta_heat_pulses_20261230/README.md`](../tools/validation/delta_heat_pulses_20261230/README.md)
+- [`tools/validation/delta_heat_pulses_20261230/attribution.md`](../tools/validation/delta_heat_pulses_20261230/attribution.md)
+- [`tools/validation/delta_heat_pulses_20261230/plan.md`](../tools/validation/delta_heat_pulses_20261230/plan.md)
+- [`tools/validation/delta_heat_pulses_20261230/river.md`](../tools/validation/delta_heat_pulses_20261230/river.md)
 
 ## Validation archive / delta_heat_regions_20261230
 
@@ -3942,6 +3964,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_quality_paths_20261230/delta-thermal-transfer.md`](../tools/validation/delta_quality_paths_20261230/delta-thermal-transfer.md)
 - [`tools/validation/delta_quality_paths_20261230/plan.md`](../tools/validation/delta_quality_paths_20261230/plan.md)
 - [`tools/validation/delta_quality_paths_20261230/replay.md`](../tools/validation/delta_quality_paths_20261230/replay.md)
+
+## Validation archive / delta_series_samples_20261230
+
+- [`tools/validation/delta_series_samples_20261230/README.md`](../tools/validation/delta_series_samples_20261230/README.md)
+- [`tools/validation/delta_series_samples_20261230/forks.md`](../tools/validation/delta_series_samples_20261230/forks.md)
+- [`tools/validation/delta_series_samples_20261230/protocol.md`](../tools/validation/delta_series_samples_20261230/protocol.md)
+- [`tools/validation/delta_series_samples_20261230/unaligned.md`](../tools/validation/delta_series_samples_20261230/unaligned.md)
 
 ## Validation archive / delta_sky_extra_20261230
 

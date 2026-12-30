@@ -1,0 +1,88 @@
+{
+  "id": "delta-heat-headwater-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Can changes in heat entering at Freeport improve downstream forecasts?",
+  "question": "Will one-day upstream heat forecasts travel far enough to improve temperatures and rapid changes in the Delta?",
+  "summary": "The new river forecast improved on the existing constant temperature at Freeport but lost to simply holding the last measurement. Taking the forecast downstream also made the Delta estimate slightly worse.",
+  "method": [
+    "For each start use the earlier seven days at Freeport to estimate average daily temperature change and average surface heating. Estimate the upstream depth from water volume divided by surface area. Each forecast day separately adds one day of change to the constant inflow temperature, adjusted for the difference between forecast and earlier heating. Fall back to the existing constant if fewer than five days have adequate coverage or the latest reading is more than four hours old.",
+    "Run the full solver with only the named Sacramento source altered. Compare the resulting change to the response from shifting and adding one-day pulses. Apply the change to the previous combined station estimate with its 25-hour handoff. Test the slope and weather separately by the same approximation."
+  ],
+  "measured": [
+    "Freeport errors are weighted by entering water volume over 6,547 measured positive-flow intervals. The seven starts contribute equally. Across six downstream sites the same 50,345 matched pairs support errors at each station and start. Evaluate changes exactly 24 hours apart separately from levels.",
+    "Require five wins against both upstream alternatives. Require downstream gains after dropping any start, on at least four sites and in both regions. Guard against harm above five percent by site, forecast period and at Rio Vista on September 18. Apply the earlier event and level checks to corrected station forecasts."
+  ],
+  "results": [
+    "At Freeport the new estimate missed by 0.919°C on average, compared with 0.946°C for the constant and 0.862°C for holding the last measurement. It beat those alternatives on three and two starts, respectively. Trend alone missed by 0.883°C and weather alone by 0.992°C. October 3 and 18 lacked five usable earlier days and retained the constant.",
+    "The full downstream solver error rose from 0.8156 to 0.8177°C, winning two dates and no sites overall. September 18 Rio Vista worsened by 8.3 percent. Holding the last reading across the station tests gave 0.8469°C.",
+    "Adding the routed change to the combined station estimate took its error from 0.5418 to 0.5430°C. The 24-hour change error barely improved from 0.25123 to 0.25113°C. The slope-only approximation reached 0.5411°C on levels but missed the safeguards.",
+    "On five active dates at Rio Vista the shifted-pulse approximation differed from the full route by 0.008 to 0.028°C root mean square. Agreement on the two unchanged starts is automatic."
+  ],
+  "limitations": [
+    "None of 3,246 earlier Freeport measurements had a verified retrieval by issue. All precede or coincide with the issue by observation time. The weather forecast was archived. These comparisons are retrospective development tests.",
+    "The local depth and surface forcing approximate the upstream heat history. They cannot represent the timing of water releases from farther upstream. Differences this small cannot establish a field improvement."
+  ],
+  "reproduction": [
+    "Run review_scores.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Daily local heating and a recent trend do not adequately describe the heat carried into the model by the Sacramento River.",
+  "prediction": "The forecast failed the incoming-water comparisons and the independent downstream safeguards. Marginally better changes in a day do not resolve the level errors.",
+  "decision": "Keep the existing inflow treatment. Check whether actual changes in the incoming river could explain the timing of errors downstream before investing in a more detailed upstream forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered source predictions, exact transport and convolution checks before running them."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed seven full replays. No tested source forecast passed the comparison requirements."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Source and transport comparison rules",
+      "path": "tools/validation/delta_heat_pulses_20261230/river.md"
+    },
+    {
+      "label": "Earlier verified flow and measurement support",
+      "path": "tools/validation/delta_heat_flux_20261230/imports.json"
+    },
+    {
+      "label": "Freeport forecasts, coverage safeguards and exact transport",
+      "path": "tools/validation/delta_heat_pulses_20261230/freeport.py"
+    },
+    {
+      "label": "Shifted pulse approximation and downstream comparisons",
+      "path": "tools/validation/delta_heat_pulses_20261230/report.py"
+    },
+    {
+      "label": "Incoming and downstream level tests",
+      "path": "tools/validation/delta_heat_pulses_20261230/forecast.json"
+    },
+    {
+      "label": "Matched changes and strongest events",
+      "path": "tools/validation/delta_heat_pulses_20261230/events.json"
+    },
+    {
+      "label": "Source and downstream decisions",
+      "path": "tools/validation/delta_heat_pulses_20261230/decisions.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_pulses_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of exposure, timing and coverage rules",
+      "path": "tools/validation/delta_heat_pulses_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_pulses_20261230/review_scores.py"
+    }
+  ]
+}

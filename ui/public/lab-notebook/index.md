@@ -84,6 +84,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can measured starting water, stored heat and real weather forecasts work together?](https://tripofisch.com/sturgeon/lab-notebook/delta-sky-combined-20261230.html) · 2026-12-30 · completed
 - [Why does the single-run cloud cover differ from a six-hour NOAA mean?](https://tripofisch.com/sturgeon/lab-notebook/delta-sky-cloud-20261230.html) · 2026-12-30 · completed
 - [Were archived forecasts actually online before each Delta issue?](https://tripofisch.com/sturgeon/lab-notebook/delta-sky-availability-20261230.html) · 2026-12-30 · completed
+- [Can a missing future reading hide a valid temperature or sediment value now?](https://tripofisch.com/sturgeon/lab-notebook/delta-series-samples-20261230.html) · 2026-12-30 · completed
+- [What happens to a flood pulse when a parcel starts halfway through a minute?](https://tripofisch.com/sturgeon/lab-notebook/delta-series-offsets-20261230.html) · 2026-12-30 · completed
+- [If the right amount of water passes a fork, will a release take the right branch?](https://tripofisch.com/sturgeon/lab-notebook/delta-series-forks-20261230.html) · 2026-12-30 · completed
 - [How can the next Delta run preserve a fair point comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-sensor-pairs-20261230.html) · 2026-12-30 · completed
 - [What reaches a temperature or mud sensor inside a long channel?](https://tripofisch.com/sturgeon/lab-notebook/delta-quality-paths-20261230.html) · 2026-12-30 · completed
 - [Can we distinguish a late satellite update from a broken OpenET feed?](https://tripofisch.com/sturgeon/lab-notebook/delta-openet-refresh-20261230.html) · 2026-12-30 · completed
@@ -109,12 +112,14 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can local wind exposure explain the split in Delta water temperature errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-regions-20261230.html) · 2026-12-30 · completed
 - [What if we first test the ranges on a whole missing fortnight?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-recalibration-20261230.html) · 2026-12-30 · completed
 - [How often does the day's water temperature fall inside each fishing range?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ranges-20261230.html) · 2026-12-30 · completed
+- [How long does a Sacramento River heat pulse take to reach Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-pulse-20261230.html) · 2026-12-30 · completed
 - [What if the weather changes after the temperature forecast begins?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-projection-20261230.html) · 2026-12-30 · completed
 - [Can the Delta retain a more realistic starting temperature?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-prestart-20261230.html) · 2026-12-30 · completed
 - [Which thermometer errors should inform tomorrow's temperature range?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-pooling-20261230.html) · 2026-12-30 · completed
 - [Can Sturgeon carry heat and fine sediment through its own tidal channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-mud-20261230.html) · 2026-12-30 · completed
 - [How much influence should each water thermometer have?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-influence-20261230.html) · 2026-12-30 · completed
 - [Check the incoming heat where water actually enters](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-imports-20261230.html) · 2026-12-30 · completed
+- [Can changes in heat entering at Freeport improve downstream forecasts?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-headwater-20261230.html) · 2026-12-30 · completed
 - [Which way should a measured temperature difference travel?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-flux-20261230.html) · 2026-12-30 · completed
 - [How accurately did we predict the strongest warming and cooling events?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-events-20261230.html) · 2026-12-30 · completed
 - [How do we avoid carrying a storm through the next two weeks?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ensemble-20261230.html) · 2026-12-30 · completed
@@ -125,6 +130,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Should the local heat estimate change as the forecast unfolds?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-column-20261230.html) · 2026-12-30 · completed
 - [Can the past week of heating or cooling guide a forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-change-20261230.html) · 2026-12-30 · completed
 - [Does the air above the water help explain the large error at Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-buoyancy-20261230.html) · 2026-12-30 · completed
+- [How much of Rio Vista's error could the incoming river explain?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-attribution-20261230.html) · 2026-12-30 · completed
 - [Start the incoming temperature cycle near the latest measurement](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-anchor-20261230.html) · 2026-12-30 · completed
 - [Can a forecast recognize a day when it may miss a cooling event?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-analogs-20261230.html) · 2026-12-30 · completed
 - [How much could a thermometer change the apparent forecast ranking?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-sensitivity-20261230.html) · 2026-12-30 · completed
@@ -133,6 +139,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does keeping sediment plumes separate at Franks Tract help Holland Cut?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-routes-20261230.html) · 2026-12-30 · completed
 - [Which incoming current has a straighter path into channel 264?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-momentum-20261230.html) · 2026-12-30 · completed
 - [How much shallow ground can hold sediment along Franks Tract?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-edge-20261230.html) · 2026-12-30 · completed
+- [Where does channel 264 meet channels 265 and 268?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-channels-20261230.html) · 2026-12-30 · completed
 - [Can two currents around the island explain the mud at Holland Cut?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-arms-20261230.html) · 2026-12-30 · completed
 - [Can forecast sunlight replace the Delta cloud proxy?](https://tripofisch.com/sturgeon/lab-notebook/delta-forecast-light-20261230.html) · 2026-12-30 · completed
 - [Can floodwater retention transfer across three Yolo Bypass winters?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-years-20261230.html) · 2026-12-30 · completed
@@ -140,8 +147,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can old photographs fill the floodway without isolated water pixels?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-topology-20261230.html) · 2026-12-30 · completed
 - [Can a conservative drainage model use the other winters' map?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-storage-20261230.html) · 2026-12-30 · completed
 - [Do narrow levees explain the missing Yolo flood boundary?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-spill-20261230.html) · 2026-12-30 · completed
+- [Did the Woodland gauge measure actual wetted cross sections?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-section-20261230.html) · 2026-12-30 · completed
 - [Could rain or changing river head explain the late-March New Hope water loss?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-scenes-20261230.html) · 2026-12-30 · completed
 - [Does the river receive water a drying floodplain cannot give?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-return-20261230.html) · 2026-12-30 · completed
+- [Can a sloping bank replace the abrupt jump in channel width?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-ramps-20261230.html) · 2026-12-30 · completed
 - [Do apparent islands of water need connecting?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-pockets-20261230.html) · 2026-12-30 · completed
 - [Did the parcel release miss the open bank?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-phases-20261230.html) · 2026-12-30 · completed
 - [Does transport see every step used to solve a flood?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-parts-20261230.html) · 2026-12-30 · completed
@@ -151,15 +160,19 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does floodwater outlast the river pulse in Yolo Bypass?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-lift-20261230.html) · 2026-12-30 · completed
 - [Does storing fewer flows change which parcels flood a bank?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-intervals-20261230.html) · 2026-12-30 · completed
 - [Can a few well-timed river records preserve the flooding front?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-impulse-20261230.html) · 2026-12-30 · completed
+- [Can mapped flood duration explain recurring water without seeing historical photos?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-hydroperiod-20261230.html) · 2026-12-30 · completed
 - [Does an independent ground survey recover the flattened Yolo floodway?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-groundsurvey-20261230.html) · 2026-12-30 · completed
 - [Can two earlier satellite views predict the next flood edge at New Hope?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-front-20261230.html) · 2026-12-30 · completed
 - [Does a dry floodplain accept all the water the river sends?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-flux-20261230.html) · 2026-12-30 · completed
 - [Can historical water patterns resolve a flattened floodplain?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-flats-20261230.html) · 2026-12-30 · completed
 - [Does a moving flood front require momentum beyond a shared water level?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-field-20261230.html) · 2026-12-30 · completed
+- [Can the Woodland measurements predict an earlier winter?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-earlier-20261230.html) · 2026-12-30 · completed
 - [Does the Yolo flood pattern transfer to Landsat 7?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-drainage-20261230.html) · 2026-12-30 · completed
 - [Can smooth-wall drag, gate motion and kinetic head improve flood peaks over a sill?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-crest-20261230.html) · 2026-12-30 · completed
 - [Does saving records at flow reversals beat saving the same number at even intervals?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-clock-budget-20261230.html) · 2026-12-30 · completed
 - [Does a river pulse move a parcel the right distance?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-clock-20261230.html) · 2026-12-30 · completed
+- [Could mapped channels explain the apparent isolated floodwater?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-boundary-20261230.html) · 2026-12-30 · completed
+- [Can one channel and a higher floodplain carry the measured flow?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-benches-20261230.html) · 2026-12-30 · completed
 - [Do better water temperatures improve the daily sturgeon temperature flags?](https://tripofisch.com/sturgeon/lab-notebook/delta-fish-days-20261230.html) · 2026-12-30 · completed
 - [Can a forecast of temperature change better flag days outside the observed ranges?](https://tripofisch.com/sturgeon/lab-notebook/delta-fish-change-20261230.html) · 2026-12-30 · completed
 - [Does resolving mud exchange within each hydraulic step improve the Delta replay?](https://tripofisch.com/sturgeon/lab-notebook/delta-finite-bed-20261230.html) · 2026-12-30 · completed

@@ -1,0 +1,81 @@
+{
+  "id": "delta-series-samples-20261230",
+  "title": "Can a missing future reading hide a valid temperature or sediment value now?",
+  "question": "Can a missing future reading hide a valid temperature or sediment value now?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A gap in the next record hid thousands of valid values in a controlled test. All three reading paths now keep the exact value.",
+  "method": [
+    "Use controlled series with missing values and changes in which fields are available from one day to the next."
+  ],
+  "measured": [
+    "Compare exact readings, interpolated values and missingness through all three native read paths."
+  ],
+  "limitations": [
+    "The experiment deliberately creates missing values and field changes. Its loss rate cannot be applied to real stations.",
+    "These synthetic tests do not measure forecast accuracy or live map rendering."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before testing the read paths."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the exact-time reader fix in the shared native and browser source. Preserve the time grid, gap rules and physical calculations."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered tests and decision rule",
+      "path": "tools/validation/delta_series_samples_20261230/protocol.md"
+    },
+    {
+      "label": "Shared reader and regression tests",
+      "path": "crates/fdmr-compute/src/series.rs"
+    },
+    {
+      "label": "Findings and how to reproduce them",
+      "path": "tools/validation/delta_series_samples_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_series_samples_20261230/checks.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_series_samples_20261230/summary.txt"
+    },
+    {
+      "label": "before.txt",
+      "path": "tools/validation/delta_series_samples_20261230/before.txt"
+    },
+    {
+      "label": "after.txt",
+      "path": "tools/validation/delta_series_samples_20261230/after.txt"
+    },
+    {
+      "label": "survey.rs",
+      "path": "tools/validation/delta_series_samples_20261230/survey.rs"
+    },
+    {
+      "label": "reproduce.py",
+      "path": "tools/validation/delta_series_samples_20261230/reproduce.py"
+    }
+  ],
+  "physics": "A later dropout cannot change the water measured or modeled earlier.",
+  "prediction": "No improvement in forecast skill is inferred.",
+  "decision": "Retain the exact-time reader fix in the shared native and browser source. Preserve the time grid, gap rules and physical calculations.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "Each path lost the same 3,879 of 37,702 present values before the change. The earlier reader lost 1,291 temperatures, 1,292 suspended sediment values and 1,296 conductivity values.",
+    "After the change all present samples matched. The reader also distinguished all 3,770 missing numbers from 13,824 missing fields. All 55,152 values between records retained the expected behavior.",
+    "Four new tests failed before correction and all five passed afterward. The four files from the earlier flood timing tests reproduced exactly."
+  ],
+  "reproduction": [
+    "Follow the guide to rerun both versions or verify the saved cases."
+  ]
+}

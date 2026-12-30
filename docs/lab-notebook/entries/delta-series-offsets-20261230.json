@@ -1,0 +1,69 @@
+{
+  "id": "delta-series-offsets-20261230",
+  "title": "What happens to a flood pulse when a parcel starts halfway through a minute?",
+  "question": "What happens to a flood pulse when a parcel starts halfway through a minute?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A correct minute average still moved some releases the wrong distance when their start time fell between records.",
+  "method": [
+    "Compare the stored series with interval-aware steps and an integrated water curve on the same time grid."
+  ],
+  "measured": [
+    "Measure displacement against the known integrated current, saved interval totals and mass balance."
+  ],
+  "limitations": [
+    "The release lasts one instant. All motion is in a constant-area channel and the prototype knows each move length.",
+    "These synthetic tests do not measure forecast accuracy or live map rendering."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before testing the read paths."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the two integration approaches for further tests. Check whether a correct volume also gives the right branch at a fork."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered directions and decision rule",
+      "path": "tools/validation/delta_series_samples_20261230/unaligned.md"
+    },
+    {
+      "label": "Findings and how to reproduce them",
+      "path": "tools/validation/delta_series_samples_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_series_samples_20261230/checks.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_series_samples_20261230/summary.txt"
+    },
+    {
+      "label": "offsets.py",
+      "path": "tools/validation/delta_series_samples_20261230/offsets.py"
+    },
+    {
+      "label": "offsets.json",
+      "path": "tools/validation/delta_series_samples_20261230/offsets.json"
+    }
+  ],
+  "physics": "Water travels throughout an interval. A release or a reversal may occur inside a single tracer step.",
+  "prediction": "No improvement in forecast skill is inferred.",
+  "decision": "Keep the two integration approaches for further tests. Check whether a correct volume also gives the right branch at a fork.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With minute data, ordinary sampling missed 344 of 576 positions by over ten centimetres. Holding each mean in the earlier midpoint probe missed 280. Limited slopes missed 272.",
+    "Splitting the move at the change and using cumulative water passed each missed zero, forward and backward. Every path retained its unit mass.",
+    "With quarter-hour records each of the two methods reproduced the represented mean but missed 284 of 576 true positions. The largest discrepancy from the minute solution was 153.36 metres."
+  ],
+  "reproduction": [
+    "Follow the guide to rerun both versions or verify the saved cases."
+  ]
+}

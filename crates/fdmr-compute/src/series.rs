@@ -285,14 +285,28 @@ impl Series {
         self.days.first().is_some_and(|d| d.field(name).is_some())
     }
 
+    /// At a stored time only the current row is needed. A missing field or
+    /// NaN in a later row must not hide that sample, even at zero weight.
+    /// The legacy clock also returns a zero fraction when holding the last
+    /// value in a gap. Keep both lookups there to preserve its coverage rules.
+    fn field_position(&self, t: f64) -> Option<(usize, usize, Option<f64>)> {
+        let (d, i, f) = self.locate(t)?;
+        let day = &self.days[d];
+        // Only the stored timestamp qualifies. Near it we need both rows.
+        #[allow(clippy::float_cmp)]
+        let exact = f == 0.0 && t == day.t0 as f64 + i as f64 * f64::from(day.step_s);
+        Some((d, i, (!exact).then_some(f)))
+    }
+
     /// One element's value of a field at `t`, as `at` gives it.
     pub(crate) fn value(&self, t: f64, name: &str, e: usize) -> Option<f64> {
-        let (d, i, f) = self.locate(t)?;
-        let (a, b) = (
-            self.row(d, i, name)?.get(e)?,
-            self.row(d, i + 1, name)?.get(e)?,
-        );
-        Some(f64::from(*a) * (1.0 - f) + f64::from(*b) * f)
+        let (d, i, fraction) = self.field_position(t)?;
+        let a = f64::from(*self.row(d, i, name)?.get(e)?);
+        let Some(f) = fraction else {
+            return Some(a);
+        };
+        let b = f64::from(*self.row(d, i + 1, name)?.get(e)?);
+        Some(a * (1.0 - f) + b * f)
     }
 
     /// Several fields at a triangle's nodes, with one time lookup and one row
@@ -303,13 +317,21 @@ impl Series {
         names: [&str; F],
         nodes: [usize; 3],
     ) -> Option<[[f64; 3]; F]> {
-        let (d, i, f) = self.locate(t)?;
+        let (d, i, fraction) = self.field_position(t)?;
         let mut values = [[0.0; 3]; F];
         for (field, name) in names.into_iter().enumerate() {
-            let (a, b) = (self.row(d, i, name)?, self.row(d, i + 1, name)?);
+            let a = self.row(d, i, name)?;
+            let next = if let Some(f) = fraction {
+                Some((self.row(d, i + 1, name)?, f))
+            } else {
+                None
+            };
             for (j, node) in nodes.into_iter().enumerate() {
-                values[field][j] =
-                    f64::from(*a.get(node)?) * (1.0 - f) + f64::from(*b.get(node)?) * f;
+                let x = f64::from(*a.get(node)?);
+                values[field][j] = match next {
+                    Some((b, f)) => x * (1.0 - f) + f64::from(*b.get(node)?) * f,
+                    None => x,
+                };
             }
         }
         Some(values)
@@ -354,13 +376,15 @@ impl Series {
             })
     }
 
-    /// A field at `t` for every element, linear between steps; `None` before the
-    /// first day, or where the days hold no field of this name (a layer asking
-    /// for a field this reach does not publish). A value missing at either
-    /// step (NaN) stays missing.
+    /// At an exact knot use the stored row alone. Between knots, a missing
+    /// value at either endpoint stays missing. Absent fields return `None`.
     pub(crate) fn at(&self, t: f64, name: &str) -> Option<Vec<f64>> {
-        let (d, i, f) = self.locate(t)?;
-        let (a, b) = (self.row(d, i, name)?, self.row(d, i + 1, name)?);
+        let (d, i, fraction) = self.field_position(t)?;
+        let a = self.row(d, i, name)?;
+        let Some(f) = fraction else {
+            return Some(a.iter().copied().map(f64::from).collect());
+        };
+        let b = self.row(d, i + 1, name)?;
         Some(
             a.iter()
                 .zip(b)
@@ -651,5 +675,106 @@ mod tests {
         );
         assert_eq!(s.field_at(7200.0, "level", false).unwrap(), vec![3.0, 10.0]);
         assert!(s.field_at(7200.0, "ssc", true).is_none());
+    }
+
+    fn sample_days() -> Series {
+        let mut s = Series::default();
+        for (t0, name, data) in [
+            (0, "temperature", vec![8.0, 2.0, 4.0, f32::NAN, 4.0, 6.0]),
+            (120, "ssc", vec![7.0, 10.0, f32::NAN, 3.0, 16.0, 8.0]),
+            (240, "ec", vec![200.0; 6]),
+            (480, "ssc", vec![4.0; 6]),
+        ] {
+            let f = FieldFile {
+                reach: "sample".into(),
+                dims: 1,
+                elements: 3,
+                layers: 1,
+                steps: 2,
+                t0,
+                step_s: 60,
+                fields: vec![
+                    Field {
+                        name: name.into(),
+                        unit: "test".into(),
+                        encoding: Encoding::F32,
+                        values: data,
+                    },
+                    Field {
+                        name: "area".into(),
+                        unit: "m2".into(),
+                        encoding: Encoding::F32,
+                        values: if t0 == 0 { vec![1.0; 6] } else { vec![3.0; 6] },
+                    },
+                ],
+            };
+            let mut bytes = Vec::new();
+            f.write_to(&mut bytes).unwrap();
+            s.load_day(&bytes, &[], 3).unwrap();
+        }
+        s
+    }
+
+    #[test]
+    fn exact_sample_single_element() {
+        let s = sample_days();
+        assert_eq!(s.value(0.0, "temperature", 0), Some(8.0));
+        assert_eq!(s.value(180.0, "ssc", 1), Some(16.0));
+        assert_eq!(s.value(300.0, "ec", 1), Some(200.0));
+    }
+
+    #[test]
+    fn exact_sample_whole_field() {
+        let s = sample_days();
+        assert_eq!(s.at(0.0, "temperature").unwrap(), [8.0, 2.0, 4.0]);
+        assert_eq!(
+            s.field_at(0.0, "temperature", true).unwrap(),
+            [0.0, -1.0, -1.0]
+        );
+        assert_eq!(s.at(180.0, "ssc").unwrap(), [3.0, 16.0, 8.0]);
+    }
+
+    #[test]
+    fn exact_sample_triangle() {
+        let s = sample_days();
+        assert_eq!(
+            s.values_at_nodes(0.0, ["area", "temperature"], [2, 1, 0]),
+            Some([[1.0; 3], [4.0, 2.0, 8.0]])
+        );
+        assert_eq!(
+            s.values_at_nodes(180.0, ["ssc"], [0, 1, 2]),
+            Some([[3.0, 16.0, 8.0]])
+        );
+    }
+
+    #[test]
+    fn exact_sample_missing_field_at_midnight() {
+        let s = sample_days();
+        assert_eq!(s.at(180.0, "ssc"), Some(vec![3.0, 16.0, 8.0]));
+        assert_eq!(s.at(300.0, "ec"), Some(vec![200.0; 3]));
+        assert!(s.at(60.0, "temperature").unwrap()[0].is_nan());
+    }
+
+    #[test]
+    fn exact_sample_controls_keep_missing_values_and_interpolation() {
+        let s = sample_days();
+        assert!(s.value(120.0, "ssc", 2).unwrap().is_nan());
+        for t in [1.0e-8, 30.0, 59.999_999] {
+            assert!(s.at(t, "temperature").unwrap()[0].is_nan());
+            assert!(s.value(t, "temperature", 0).unwrap().is_nan());
+            assert!(s.values_at_nodes(t, ["temperature"], [1, 2, 0]).unwrap()[0][2].is_nan());
+        }
+        assert_eq!(s.value(30.0, "temperature", 1), Some(3.0));
+        assert_eq!(s.at(90.0, "area").unwrap(), [2.0; 3]);
+        assert_eq!(
+            s.values_at_nodes(90.0, ["area"], [0, 1, 2]),
+            Some([[2.0; 3]])
+        );
+        assert!(s.at(180.000_001, "ssc").is_none());
+        assert!(s.at(360.0, "ec").is_none());
+        assert!(!s.covered(360.0));
+        assert!(s.at(-1.0, "temperature").is_none());
+        assert!(s.value(0.0, "temperature", 3).is_none());
+        assert!(s.values_at_nodes(0.0, ["temperature"], [0, 1, 3]).is_none());
     }
 }

@@ -1,0 +1,156 @@
+{
+  "id": "delta-flood-earlier-20261230",
+  "title": "Can the Woodland measurements predict an earlier winter?",
+  "question": "With all ten recent field sections fixed, which measured geometry and hydraulic rules still transfer to the 1986 flood season?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The USGS archive returned no Woodland field visits or measured sections for the first five months of 1986.",
+  "method": [
+    "Use January through May 1986 public channel observations. Fit each earlier recipe on all ten later field measurements without revision. Compare simultaneous width, area and velocity diagnostics at known discharge."
+  ],
+  "measured": [
+    "Record coverage, condition codes, measurement closure, extrapolation, rank reversals and all misses. Do not promote a model using a historical test."
+  ],
+  "results": [
+    "Both bounded public queries completed successfully. Neither channel records nor station field readings were returned for this station and interval.",
+    "The minimum of three visits was not met. No older winter error or ranking was computed."
+  ],
+  "limitations": [
+    "Public API absence does not establish that no field measurements were taken. Historical records could remain undigitized or appear under a different station identifier.",
+    "The broader 1986 flood season has already been used for regional development. The current channel benchmark holdout was not queried."
+  ],
+  "physics": "There was no section record to test the transfer.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Preserve this coverage gap. Do not treat the earlier event as independent verification.",
+  "physics_verdict": "withheld",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_boundary_20261230. Fetch the station and image windows, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all eight result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before obtaining Woodland 1986 visit data. The regional flood period is already open in New Hope studies. The two-year channel validation holdout is untouched."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 1,080 position, 216 flow and 36 bank checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_boundary_20261230/earlier.md"
+    },
+    {
+      "label": "Methods, public sources and reproduction",
+      "path": "tools/validation/delta_flood_boundary_20261230/README.md"
+    },
+    {
+      "label": "basis.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/basis.py"
+    },
+    {
+      "label": "benches.md",
+      "path": "tools/validation/delta_flood_boundary_20261230/benches.md"
+    },
+    {
+      "label": "benches.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/benches.py"
+    },
+    {
+      "label": "boundary.md",
+      "path": "tools/validation/delta_flood_boundary_20261230/boundary.md"
+    },
+    {
+      "label": "catalogue.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/catalogue.py"
+    },
+    {
+      "label": "Wetland regime and cell coverage",
+      "path": "tools/validation/delta_flood_boundary_20261230/duration.json"
+    },
+    {
+      "label": "Earlier station data availability",
+      "path": "tools/validation/delta_flood_boundary_20261230/earlier.json"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/earlier.py"
+    },
+    {
+      "label": "early.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/early.py"
+    },
+    {
+      "label": "Map entrance controls",
+      "path": "tools/validation/delta_flood_boundary_20261230/entrances.json"
+    },
+    {
+      "label": "Measured and divided sections",
+      "path": "tools/validation/delta_flood_boundary_20261230/geometry.json"
+    },
+    {
+      "label": "hydroperiod.md",
+      "path": "tools/validation/delta_flood_boundary_20261230/hydroperiod.md"
+    },
+    {
+      "label": "layers.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/layers.py"
+    },
+    {
+      "label": "mapped.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/mapped.py"
+    },
+    {
+      "label": "Mapped support for isolated water",
+      "path": "tools/validation/delta_flood_boundary_20261230/overlap.json"
+    },
+    {
+      "label": "ramp.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/ramp.py"
+    },
+    {
+      "label": "Graded geometry alternatives",
+      "path": "tools/validation/delta_flood_boundary_20261230/ramps.json"
+    },
+    {
+      "label": "ramps.md",
+      "path": "tools/validation/delta_flood_boundary_20261230/ramps.md"
+    },
+    {
+      "label": "regime.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/regime.py"
+    },
+    {
+      "label": "section.md",
+      "path": "tools/validation/delta_flood_boundary_20261230/section.md"
+    },
+    {
+      "label": "Matched USGS field measurements",
+      "path": "tools/validation/delta_flood_boundary_20261230/sections.json"
+    },
+    {
+      "label": "sections.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/sections.py"
+    },
+    {
+      "label": "Map and catalog receipts",
+      "path": "tools/validation/delta_flood_boundary_20261230/sources.json"
+    },
+    {
+      "label": "Source and output checksums",
+      "path": "tools/validation/delta_flood_boundary_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/verify.py"
+    },
+    {
+      "label": "visits.py",
+      "path": "tools/validation/delta_flood_boundary_20261230/visits.py"
+    }
+  ]
+}
