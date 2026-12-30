@@ -9,7 +9,7 @@ export function isGroundCell(pool: Pool | undefined): boolean {
   if (!pool) return false;
   return pool.floodplain_cell ?? (
     /^[^:]+:[0-9]+$/.test(pool.id) && Number.isFinite(pool.bottom_m)
-    && pool.points?.length === 1 && !pool.outline?.length
+    && pool.points?.length === 1 && !pool.outline?.length && !pool.polygons?.length
     && pool.lon === pool.points[0][0] && pool.lat === pool.points[0][1]
   );
 }

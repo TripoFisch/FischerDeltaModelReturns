@@ -3,6 +3,7 @@
 // descriptor (blocks.json) where a value holds for every part of the block,
 // and the region's handoffs. A value nothing publishes is listed as such.
 
+import { poolShape } from "../poolShape";
 import type { Block, Blocks } from "./model";
 import { crossing, humanize, isLine, isNetwork, type Iface, type PartRef, type Reach } from "./parts";
 
@@ -106,7 +107,7 @@ export function describe(p: PartRef, reaches: Reach[], ifaces: Iface[], blocks: 
       if (ex.length) rows.push({ label: t("editor_part_exports"), value: ex.map((x) => x.label ?? x.name).join("; ") });
       const gates = g.gates?.filter((x) => x.pool === pool.id) ?? [];
       if (gates.length) rows.push({ label: t("editor_part_gates"), value: gates.map((x) => t("editor_part_gate_at", { name: humanize(x.name), node: x.node })).join("; ") });
-      if (!pool.outline) rows.push({ label: t("editor_part_outline"), value: t("editor_part_no_outline") });
+      if (!poolShape(pool)) rows.push({ label: t("editor_part_outline"), value: t("editor_part_no_outline") });
       return { title: humanize(pool.id), sub, rows, block: blk?.id };
     }
   }

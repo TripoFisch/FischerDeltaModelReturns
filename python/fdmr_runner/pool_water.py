@@ -14,9 +14,10 @@ lie on a regular grid over the outline (inside: an odd number of edge
 crossings), about one per POINT_SPACING_M, at most MAX_POINTS, thinned
 evenly. Pools with no mapped outline of their own keep the disc.
 
-The outline itself is kept too, simplified to OUTLINE_TOLERANCE_M
-(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
-water where its basemap shows land (a flooded island the basemap predates).
+Water polygons retain separate shores and islands. Assemble them from
+unsimplified edges with the optional 'shorelines' dependencies. The old
+Douglas and Peucker simplifier (ref:douglas1973) remains available to
+verify historical files but cannot establish polygon topology.
 
 Run once, and again when a source changes:
     python -m fdmr_runner.pool_water ../regions/sf-bay-delta
@@ -26,6 +27,8 @@ It writes regions/<id>/pool_water.json, which the Delta's publish reads.
 from __future__ import annotations
 
 import argparse
+import hashlib
+from collections import Counter
 import json
 import math
 import sys
@@ -172,6 +175,65 @@ def cells_of(region_dir: Path, src: dict) -> tuple[list, float, int, str]:
                                  + (f" at or below {below:g} m NAVD88" if below < math.inf else ""))
 
 
+def polygons(edges: list) -> list:
+    """Make GeoJSON MultiPolygon coordinates from the *same* edges as points.
+
+    Member ways can run in either direction. Node their intersections, then
+    keep only bounded faces whose interior passes the particle parity test.
+    This handles shared banks, holes and separate basins without bridging
+    unmatched ends. Shapely is only needed at offline preparation time.
+    """
+    import shapely as sh
+    from shapely.geometry.polygon import orient
+
+    if not edges or any(len(line) < 2 for line in edges):
+        raise ValueError("incomplete pool shoreline")
+    ends = Counter(tuple(p) for line in edges for p in (line[0], line[-1]))
+    if any(n % 2 for n in ends.values()):
+        raise ValueError("incomplete pool shoreline")
+    lines = sh.node(sh.MultiLineString(edges))
+    faces, cuts, dangles, bad = sh.polygonize_full(sh.get_parts(lines))
+    if any(not part.is_empty for part in (cuts, dangles, bad)):
+        raise ValueError("incomplete pool shoreline")
+    water = []
+    for face in faces.geoms:
+        point = face.representative_point()
+        if inside(point.x, point.y, edges):
+            water.append(face)
+    geom = sh.union_all(water).simplify(0, preserve_topology=True)
+    if geom.is_empty or not geom.is_valid:
+        raise ValueError("invalid pool shoreline")
+    result = []
+    for part in sh.get_parts(geom.normalize()):
+        poly = orient(part, sign=1.0)
+        result.append([[[x, y] for x, y in ring.coords] for ring in (poly.exterior, *poly.interiors)])
+    return result
+
+
+def mapped_pools(region_dir: Path) -> dict:
+    """Read current shapes, or a frozen supplement for an exact legacy file.
+
+    Historical studies pin pool_water.json byte for byte. The supplement
+    preserves that file. Never apply a stale geometry to a different pool.
+    """
+    path = region_dir / "pool_water.json"
+    if not path.exists():
+        return {}
+    pools = json.loads(path.read_bytes())["pools"]
+    supplement = region_dir / "pool_polygons.json"
+    if supplement.exists():
+        for key, record in json.loads(supplement.read_bytes()).items():
+            data = pools.get(key)
+            if data and "polygons" not in data and pool_digest(data) == record["source_sha256"]:
+                data["polygons"] = record["polygons"]
+    return pools
+
+
+def pool_digest(data: dict) -> str:
+    """Stable across JSON indentation, key order and checkout line endings."""
+    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def build(region_dir: Path, osm_get=osm.query, nhd_get=nhd.get_json, only: list[str] | None = None) -> dict:
     """Every pool's mapped water, or with `only` those pools', the rest kept
     from the region's pool_water.json as it is."""
@@ -196,9 +258,9 @@ def build(region_dir: Path, osm_get=osm.query, nhd_get=nhd.get_json, only: list[
             edges = cells_outline(centres, size, close=close)
         else:
             raise ValueError(f"[pool_water] {pool}: give osm, nhd_at or cells")
+        shapes = polygons(edges)
         pts, area = points(edges)
-        outline = [r for r in (simplify(list(e)) for e in edges) if len(r) >= 3]
-        out["pools"][pool] = {"source": source, "area_m2": round(area), "points": pts, "outline": outline,
+        out["pools"][pool] = {"source": source, "area_m2": round(area), "points": pts, "polygons": shapes,
                               **({"built": datetime.now(timezone.utc).strftime("%Y-%m-%d")} if only else {})}
     return out
 

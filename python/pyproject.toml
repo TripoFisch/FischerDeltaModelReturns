@@ -7,6 +7,7 @@ license = { text = "GPL-3.0-or-later" }
 dependencies = ["numpy", "h5py>=3.12", "pypdf>=5", "pyshp>=2.3", "scipy>=1.11", "tifffile>=2024.1"]  # DSM2 and NOAA output (HDF5), Reclamation's Delta Outflow Computation (PDF), DSM2 grid (shapefiles), mesh coarsening, satellite tiles (GeoTIFF)
 
 [project.optional-dependencies]
+shorelines = ["shapely>=2.0,<3"]  # offline pool preparation only
 radar = ["eccodes>=2.50.1"]  # opt-in MRMS GRIB2 collection and ablation
 weather = ["eccodes>=2.50.1"]  # opt-in GEFS collection on compute; compact consumers do not need it
 # pandas, pyreadr and openpyxl: the fish importers' tests (tools/validation/fish_history, #183), which read

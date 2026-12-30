@@ -435,13 +435,15 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
     extras = grid.read_extras(tidefile)
     exports = cfg.get("exports", {})
     # Points over each pool's mapped water (fdmr_runner.pool_water), where the region has them.
-    pw = region_dir / "pool_water.json"
-    mapped = json.loads(pw.read_text(encoding="utf-8"))["pools"] if pw.exists() else {}
+    from .pool_water import mapped_pools
+
+    mapped = mapped_pools(region_dir)
     water = {k: v["points"] for k, v in mapped.items()} or None
-    outlines = {k: v["outline"] for k, v in mapped.items() if v.get("outline")}
+    polygons = {k: v["polygons"] for k, v in mapped.items() if v.get("polygons")}
+    outlines = {k: v["outline"] for k, v in mapped.items() if k not in polygons and v.get("outline")}
     params = with_banks(grid.read_params(tidefile), channels, region_dir)
     geo = grid.add_extras(grid.geometry(reach, channels, nodes, widths=grid.read_widths(tidefile), params=params), extras, nodes, exports,
-                          centres=cfg.get("pool_centres"), water=water, outlines=outlines)
+                          centres=cfg.get("pool_centres"), water=water, outlines=outlines, polygons=polygons)
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     start = (now - 14 * DAY) // DAY * DAY
     qual_file, temp_file, sed_file = (out_files[k] for k in ("ec", "temperature", "sediment"))

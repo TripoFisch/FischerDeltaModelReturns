@@ -278,7 +278,9 @@ export interface NetworkGeometry {
     lon?: number;
     lat?: number;
     points?: [number, number][];
-    /** Its mapped water's outline, rings of (lon, lat), where the map should draw it as water. */
+    /** GeoJSON MultiPolygon coordinates. Each exterior is followed by its islands. */
+    polygons?: [number, number][][][];
+    /** Legacy outlines may be open member ways. */
     outline?: [number, number][][];
   }[];
   links?: { pool: string; node: number }[];

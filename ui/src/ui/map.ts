@@ -2,6 +2,7 @@
 // The self-hosted basemap, the river, flow particles and pollutant particles,
 // the pollutant's colour faded toward neutral as certainty falls.
 
+import { poolShape } from "./poolShape";
 import {
   AttributionControl,
   Map,
@@ -274,8 +275,11 @@ export function addMesh(map: Map, id: string, g: MeshGeometry): void {
  * under the particles: a flooded island the basemap predates shows as land
  * there, and the particles that drift over its water would seem to be on it. */
 export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
-  const rings = (g.pools ?? []).filter((p) => p.outline?.length);
-  if (!rings.length) return;
+  const features = (g.pools ?? []).flatMap((p) => {
+    const geometry = poolShape(p);
+    return geometry ? [{ type: "Feature" as const, properties: { id: p.id }, geometry }] : [];
+  });
+  if (!features.length) return;
   const add = () => {
     const src = `pools-${id}`;
     if (map.getSource(src)) return;
@@ -283,13 +287,7 @@ export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
       type: "geojson",
       data: {
         type: "FeatureCollection",
-        features: rings.map((p) => ({
-          type: "Feature",
-          properties: { id: p.id },
-          // Outlines are rings of a pool's water; even-odd filling of several rings is not
-          // needed here, since each source outline is drawn as its own polygon.
-          geometry: { type: "MultiPolygon", coordinates: p.outline!.map((r) => [[...r, r[0]]]) },
-        })),
+        features,
       },
     });
     map.addLayer(

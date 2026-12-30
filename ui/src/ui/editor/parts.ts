@@ -5,6 +5,7 @@
 // the values its reach's published geometry carries. Editing a part, and
 // carving one out as its own block, is #178.
 
+import { poolShape } from "../poolShape";
 import type { LineGeometry, MeshGeometry, NetworkGeometry } from "../../compute-interface/format";
 import type { Block, PortRow } from "./model";
 
@@ -354,7 +355,8 @@ export function partBounds(p: PartRef, reaches: Reach[], ifaces: Iface[]): [numb
     } else if (p.type === "pool" && isNetwork(g)) {
       const pool = g.pools?.find((x) => x.id === p.id);
       const at = pool ? poolAt(g, pool) : null;
-      if (pool?.outline) pts.push(...(pool.outline.flat() as LonLat[]));
+      const water = poolShape(pool);
+      if (water) pts.push(...(water.coordinates.flat(2) as LonLat[]));
       if (at) pts.push(at);
     }
   }
@@ -380,7 +382,8 @@ export function partShape(p: PartRef, reaches: Reach[], ifaces: Iface[]): GeoJSO
   }
   if (p.type === "pool" && isNetwork(g)) {
     const pool = g.pools?.find((x) => x.id === p.id);
-    if (pool?.outline?.length) return { type: "MultiPolygon", coordinates: pool.outline.map((ring) => [[...ring, ring[0]]]) };
+    const water = poolShape(pool);
+    if (water) return water;
     const at = pool ? poolAt(g, pool) : null;
     return at ? { type: "Point", coordinates: at } : null;
   }

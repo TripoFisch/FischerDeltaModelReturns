@@ -353,7 +353,8 @@ A network may also have pools: well-mixed bodies of water, such as flooded islan
 ```
 
 - A pool may carry `lon` and `lat`, where it lies, for drawing; without them a reader places it among the junctions it joins.
-- A pool may carry `points`, places spread evenly over its mapped water, and `outline`, that water's outline (rings of longitude and latitude, simplified to within 15 m), so a reader draws what is in the pool on its water, and the water itself where a basemap shows land (a flooded island the basemap predates).
+- A pool may carry `points` spread over mapped water for drawing particles. The optional `polygons` field uses GeoJSON MultiPolygon coordinates in longitude and latitude. Each polygon starts with a closed exterior ring followed by its closed islands. Separate polygons represent separate water surfaces. These fixed shores do not set storage or the current extent of flooding.
+- Older `outline` lists may contain unjoined paths. Draw a legacy fill only for a single closed ring. Keep particle points and the editor marker available when the boundary is ambiguous.
 - `links` lists every pool's connections to junctions. Their order is the order of the link field file below.
 - `exports` names the external flows that are exports: water pumped out of the network. Each sits at a `node` or in a `pool`.
 - `gates` (optional, issue #177) lists the network's gates, for the model editor to show: each with its `name`, the junction it stands at (`node`), and the `channel` end or `pool` it closes, where it closes one. A network with `gates` and none listed has no gates.

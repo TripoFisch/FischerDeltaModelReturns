@@ -6,6 +6,7 @@
 // specification (docs/format.md, "Model edits") for the runner to run on
 // request once it can (#130).
 
+import { poolShape } from "../poolShape";
 import type { LineGeometry, MeshGeometry, NetworkGeometry } from "../../compute-interface/format";
 import type { ModelVersion } from "../site";
 import { partsKey, type CarveEdit, type PartEdit } from "./carve";
@@ -101,7 +102,8 @@ export function features(block: string, reach: string, kind: string, g: LineGeom
     });
     for (const n of g.nodes) out.push(f({ type: "Point", coordinates: [n.lon, n.lat] }, "node", `node:${reach}:${n.id}`));
     for (const p of g.pools ?? []) {
-      if (p.outline?.length) out.push(f({ type: "MultiPolygon", coordinates: p.outline.map((r) => [[...r, r[0]]]) }, "pool", `pool:${reach}:${p.id}`, p.id));
+      const water = poolShape(p);
+      if (water) out.push(f(water, "pool", `pool:${reach}:${p.id}`, p.id));
       // Every pool also as a point where it lies, outlined or not, so each can be seen and picked.
       const at = p.lon !== undefined && p.lat !== undefined ? [p.lon, p.lat]
         : (() => {
