@@ -478,7 +478,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:161`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
 - `python/fdmr_plugins/transport/__init__.py:67`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
-- `python/fdmr_plugins/transport/__init__.py:327`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+- `python/fdmr_plugins/transport/__init__.py:334`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
@@ -5475,7 +5475,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:162`: "Schlichting et al. 2023 (ref:schlichting2023)",
 - `python/fdmr_plugins/transport/__init__.py:68`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
-- `python/fdmr_plugins/transport/__init__.py:328`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+- `python/fdmr_plugins/transport/__init__.py:335`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
@@ -5725,7 +5725,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2774)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2781)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6562,7 +6562,7 @@ Used in:
 - `docs/design/salt-wedge.md:676`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:22`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
-- `python/fdmr_plugins/transport/__init__.py:241`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+- `python/fdmr_plugins/transport/__init__.py:248`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
 
 ## vanmazijk1996
 
@@ -6847,7 +6847,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2774)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2781)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

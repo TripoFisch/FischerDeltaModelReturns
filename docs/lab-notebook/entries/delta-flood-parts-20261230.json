@@ -1,0 +1,89 @@
+{
+  "id": "delta-flood-parts-20261230",
+  "title": "Does transport see every step used to solve a flood?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The floodplain driver missed intermediate channel flows when the river solver split a step. Keeping every accepted interval closed the artificial water and salt discrepancy.",
+  "question": "Does transport see every step used to solve a flood?",
+  "method": [
+    "Force native river subdivisions with flooded ground and compare the channel and bank transfers with the accepted hydraulic steps."
+  ],
+  "measured": [
+    "Check interval duration, volume change and uniform tracer against unsplit and endpoint-only controls."
+  ],
+  "limitations": [
+    "The test forces subdivision with a limit on each change in water level during the numerical solve. It cannot measure how often these subdivisions occur in issued forecasts. Older bindings without interval records retain the earlier limitation."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before scoring."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the interval history in the local stepped floodplain driver and reject incomplete histories. Retain the existing river and transport time weights."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol and decision rules",
+      "path": "tools/validation/delta_flood_tracer_20261230/adaptive.md"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/README.md",
+      "label": "Paired findings and limits"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/study.py",
+      "label": "River, grid, dissolved marker and particle tests"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/reproduce.py",
+      "label": "Rebuild paired tests"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/sources.json",
+      "label": "Control and candidate source hashes"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/checks.py",
+      "label": "Review budgets and controls"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/old-steps.json",
+      "label": "Endpoint-only results"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/new-steps.json",
+      "label": "Recorded intervals and failure cases"
+    },
+    {
+      "path": "python/fdmr_plugins/tidal_network/__init__.py",
+      "label": "tidal_network/__init__.py"
+    },
+    {
+      "path": "python/fdmr_plugins/transport/state.py",
+      "label": "transport/state.py"
+    },
+    {
+      "label": "Regression tests",
+      "path": "python/tests/test_transport_shoreline.py"
+    }
+  ],
+  "physics": "A mean discharge must account for each accepted part of the step. Changes of direction inside the step need not appear at its endpoints.",
+  "prediction": "No field accuracy claim. All tests used synthetic water and no protected dates.",
+  "decision": "Keep the interval history in the local stepped floodplain driver and reject incomplete histories. Retain the existing river and transport time weights.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "Six simulations divided a total of 44 river steps. In one shallow basin the endpoint calculation missed 8,148 m³ in a single channel step. With a uniform concentration of one the tracer ranged from 0.972 to 1.025.",
+    "The largest channel discrepancy across the six simulations fell below a billionth of a cubic metre. The uniform tracer stayed at one to rounding precision. Undivided runs were identical when changing only the interval rule.",
+    "Two additional simulations hit the iteration limit at the tightest, 1 mm setting. They failed under both versions.",
+    "All 544 tests passed in the broader run, including eight new shoreline and flow-history checks."
+  ],
+  "reproduction": [
+    "Run the committed checks or rebuild with the current native solver and the historical Python controls as described in the guide."
+  ]
+}

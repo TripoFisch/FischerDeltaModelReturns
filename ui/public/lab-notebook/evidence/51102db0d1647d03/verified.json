@@ -1,0 +1,74 @@
+{
+  "forward_budgets": 144,
+  "max_volume_error_m3": 1.0207295417785645e-06,
+  "sha256": {
+    "checks.json": "ec28282a03a5ad1b7ca72f9b73bde38a46a9859375566e0e81f7fb43f60d7c61",
+    "lift.json": "5e0b7c426a96404f44a8e5761bc8606cd9fe7febd831432240370c58f231fb1b",
+    "point.md": "fa00f6bdfb4af1322caf0420c78f1aa478f05920f00317315bae69bd3fc52e12",
+    "point.py": "d06b5fdf637e30b7e9d512c48969e3c6ebfc47fc1f050cc9309a764063b15f4e",
+    "pressure.json": "3d79ad5b0556cdeb6c754863706b702f354152b4f033dfe960f743f355630cd8",
+    "thermal.json": "39c651ed755f42e6d34a97b7f29800d6d41b4f2fccd9576b095a09eed4466cb1",
+    "verify.py": "135c8cb3eb80551a542c47e8a5001c56d826c8771da69061b92b2731ce0082f4"
+  },
+  "weather": {
+    "citation": "How to cite: Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129",
+    "sha256": "f6472f0f6afd42262605822b66b5a43bc59e45d4deec93e9a95ab844e5d0dcd8",
+    "tests": {
+      "-1": {
+        "contribution_m3_s": [
+          1.5250853844844976,
+          0.07838848453503892,
+          0.6700047759914486
+        ],
+        "mm": [
+          30.66,
+          3.6,
+          30.77
+        ],
+        "refill_mm": 3.6,
+        "refill_whole_m3": 108362.67622544942,
+        "remaining_change_m3_s": [
+          7.225310360449353,
+          4.607779117165737
+        ]
+      },
+      "0": {
+        "contribution_m3_s": [
+          1.046568704812584,
+          0.33685273771029217,
+          0.4115401451491187
+        ],
+        "mm": [
+          21.04,
+          15.469999999999999,
+          18.9
+        ],
+        "refill_mm": 15.469999999999999,
+        "refill_whole_m3": 465658.50033547287,
+        "remaining_change_m3_s": [
+          7.962291293296522,
+          5.344760050012904
+        ]
+      },
+      "1": {
+        "contribution_m3_s": [
+          0.12534948365626006,
+          0.6599874906269526,
+          0.08840492006906993
+        ],
+        "mm": [
+          2.52,
+          30.31,
+          4.0600000000000005
+        ],
+        "refill_mm": 30.31,
+        "refill_whole_m3": 912353.5323314922,
+        "remaining_change_m3_s": [
+          9.206645267369508,
+          6.58911402408589
+        ]
+      }
+    },
+    "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.23&lon=-121.48&vars=prcp&years=1986"
+  }
+}

@@ -468,8 +468,15 @@ def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
         blocks.append(b)
         counts.append(np.array(count))
     zs, qs, es = [], [], []
+    flow_parts = {}
     for i in range(n):
-        sv.step([], [])
+        parts = sv.step([], [])
+        # The grid integrates every accepted interval. Channel transfers
+        # must cover those same intervals, including unequal subdivisions.
+        if parts > 1 and hasattr(sv, "flow_parts"):
+            flow_parts[i + 1] = sv.flow_parts()
+            if len(flow_parts[i + 1]) != parts:
+                raise ValueError("incomplete flow history for divided step")
         zs.append(sv.node_levels())
         qs.append(sv.end_flows())
         es.append(sv.elements())
@@ -481,6 +488,7 @@ def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
             counts[k] = now
     pts = points_from(flat, net.channels)
     pts.blocks = blocks
+    pts.flow_parts = flow_parts
     return np.array(zs), np.array(qs).reshape(n, -1, 2), np.array(es), pts
 
 

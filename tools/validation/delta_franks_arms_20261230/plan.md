@@ -1,0 +1,27 @@
+# Parallel passages at the lower edge of Franks Tract
+
+Registered on 30 December 2026. The [prior geometric study](../delta_franks_width_20261230/README.md) found dry parts of the line on channel 264 and a nearby wet route. A single connected axis still recovered too little channel area. Inspect the actual split around the island between the sixth and tenth section and the approaches to the dry node 216. Use only the same three open 2026 replays beginning October 18, November 2 and November 19. No change to hydraulic lengths, solved flow, pool or defaults.
+
+## Physical support
+
+Use the DWR 10 m terrain and the archived lines, with and without the mapped shoreline at 0 m NAVD88. Take the deep path already identified along 264. Seek a second contiguous path through the wet margin near the archived eighth midpoint north of the island. Accept only a loop with distinct connected paths and dry ground between them. Measure their lengths, water depths, and available width in cross sections. Inspect both approaches to the join. Check whether the local wet arms 264, 265 and 268 form one connected junction after excluding very shallow pixels, and measure the controlling depth where supported. Preserve a clear distinction between real terrain, inferred paths and hydraulic quantities.
+
+In the split, attribute wet pixels once to their nearest route, excluding neighboring waterways. Use the same twelve longitudinal cells and compare sampled area and volume with hydraulic sections. Use no more than the channel's area at each cell, and reserve the surveyed pool volume footprint separately. Do this with channels taking priority, then reserve the pool first. Use the same survey-derived storage area and physical mean depth as the earlier width test. Test narrow water support under both masks. Require spatial coverage of 90 percent of modeled area and within ten percent volume at zero, including the surrounding pool. No local storage added to the solver. Keep original beds where no pair is supported.
+
+## Physics and controls
+
+Give the two passages separate deposits. For the ordinary case divide the current by local area and depth to the power 5/3. Also test uniform speed and a higher-risk alternative. Apply the same surface slope to both, keeping inertia and resisting velocity quadratically using the existing Manning roughness. Constrain the two flows to sum to the solved total, allowing opposite directions through a reversal. Test sensitivity to pool ownership. Compare changes only in 264 with the earlier treatment in 121 combined with the 264 passage split, so Holland gains can be distinguished from neighboring effects. Recheck sediment and water conservation, path direction, mass transfer and the still-water limit. Keep uncertainty in route assignment and the lack of direct load measurements explicit.
+
+## Scoring
+
+Use the corrected native library, the frozen hydraulic and operational inputs and the five optical checks from the last study. Keep sparse and extreme data and the same eligible 25-hour blocks. Require the exact control archive, a relative sediment imbalance below 1e-7 and nonnegative concentrations and stocks. Require lower absolute and root mean square errors and lower centered squared error at Holland on all three starts. Both equal-site errors should decrease overall and in both weeks. No full-period station loss over one percent. In light of the previous regressions also require both errors to improve across the other four gauges without Holland. Include the last-reading comparison. The tests cannot establish field skill or justify a release.
+
+## Additional substep check at the connecting arms
+
+The two wet routes rejoin before the junction on channel 264. Before inspecting donor flows at 216, register a second observation on every transport substep of the unaltered solver and the split with inertia. Account separately for 264, 265, 268, the Franks Tract opening and any external term. Report measured signs of simulated water and sediment, the direct contributions into 264 from each arm and the reverse contributions, using actual face and mixed concentrations. Check the native channel arrays, issue, stocks and ledgers byte for byte against the corresponding replays with the earlier observation at 102. These are simulated gross transactions. They can count the same parcel more than once and cannot separate a persistent water source from repeated tidal exchange.
+
+For the independent junction depth check, keep the previous zero-level nearest wet points at 100 and 200 m. Also inspect the deepest wet pixel within half a nominal width nearest that arm's sample among all three, where available. Report the maximum immersion threshold connecting the three probes and every pair within 300 m and 1 km. These are bounds affected by probe choice. No external field velocity is inferred.
+
+## Local or distant connection
+
+The first depth test joined the deeper probes on 264 and the other two arms at 1 km but not 300 m. Before locating the connection, check all endpoint distances from 216 and find the smallest radius that can accommodate each three-arm route at zero and one metre minimum depth. Test both terrain masks. Find the shortest connecting wet path from the first deep 264 point to 265 at one metre, and compare it with a straight chord. Repeat for 265 to 268 as a reference. Avoid diagonal jumps across corners. A route through nearby open water cannot establish an actual channel connection or discharge.

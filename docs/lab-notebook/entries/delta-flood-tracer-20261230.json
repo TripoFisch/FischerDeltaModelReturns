@@ -1,0 +1,105 @@
+{
+  "id": "delta-flood-tracer-20261230",
+  "title": "Does salt appear or disappear at a drying shoreline?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A dry cell receiving one cubic metre of tracer initially lost half its mass. Removing the fictitious water and solving short bank withdrawals together closed all 85 controlled cases.",
+  "question": "Does salt appear or disappear at a drying shoreline?",
+  "method": [
+    "Track real dissolved gradients through small wetting and draining cells and native river replays. Test a smaller volume floor and a conservative coupled bank solve."
+  ],
+  "measured": [
+    "Check inventory, extreme concentrations, uniform tracers and particle crossings separately."
+  ],
+  "limitations": [
+    "The pulse and tracer were synthetic. This establishes a budget, not the timing of a real salt pulse. The particle test used a particular release location, clock and three seeds. The new implicit calculation can change the timing of an exchange. Some replays reached 400 transport substeps."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before scoring."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the conservative flooded-cell and junction update in the local candidate. Reject a smaller artificial volume as a substitute."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol and decision rules",
+      "path": "tools/validation/delta_flood_tracer_20261230/protocol.md"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/README.md",
+      "label": "Paired findings and limits"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/study.py",
+      "label": "River, grid, dissolved marker and particle tests"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/reproduce.py",
+      "label": "Rebuild paired tests"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/sources.json",
+      "label": "Control and candidate source hashes"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/checks.py",
+      "label": "Review budgets and controls"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/old-cells.json",
+      "label": "Original cells"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/new-cells.json",
+      "label": "Corrected cells"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/smaller.json",
+      "label": "Smaller volume floor"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/old-river.json",
+      "label": "River controls"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/new-river.json",
+      "label": "River tests after repair"
+    },
+    {
+      "path": "tools/validation/delta_flood_tracer_20261230/parcels.json",
+      "label": "All 48 particle releases"
+    },
+    {
+      "path": "python/fdmr_plugins/transport/__init__.py",
+      "label": "transport/__init__.py"
+    },
+    {
+      "path": "python/fdmr_plugins/transport/basin.py",
+      "label": "transport/basin.py"
+    },
+    {
+      "label": "Regression tests",
+      "path": "python/tests/test_transport_shoreline.py"
+    }
+  ],
+  "physics": "The starting water sets the available inventory. If a bank returns more than a cell initially holds, incoming water must contribute to both the outgoing concentration and the receiving junction mixture.",
+  "prediction": "No field accuracy claim. All tests used synthetic water and no protected dates.",
+  "decision": "Keep the conservative flooded-cell and junction update in the local candidate. Reject a smaller artificial volume as a substitute.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "The old method exceeded the mass tolerance in 36 of 85 small tests. Making the old cushion much smaller left seven failures and caused extreme concentration spikes. The new method closed all 85 to within two quadrillionths of a mass unit.",
+    "Ten of 16 double-precision river tests with a concentration gradient missed the relative tolerance. None did after the change. The largest relative error fell from 0.0000193 to below 0.000000000000014. Deep-water controls agreed within rounding.",
+    "In 48 separate releases the particle engine kept total mass intact. Particles entered the basin in 30 and the count later fell in 24. No banked case showed a crossing from this release.",
+    "All 544 tests passed in the broader run, including eight new shoreline and flow-history checks."
+  ],
+  "reproduction": [
+    "Run the committed checks or rebuild with the current native solver and the historical Python controls as described in the guide."
+  ]
+}

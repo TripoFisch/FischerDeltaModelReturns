@@ -3740,6 +3740,26 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_flood_return_20261230/protocol.md`](../tools/validation/delta_flood_return_20261230/protocol.md)
 - [`tools/validation/delta_flood_return_20261230/time.md`](../tools/validation/delta_flood_return_20261230/time.md)
 
+## Validation archive / delta_flood_scenes_20261230
+
+- [`tools/validation/delta_flood_scenes_20261230/README.md`](../tools/validation/delta_flood_scenes_20261230/README.md)
+- [`tools/validation/delta_flood_scenes_20261230/lift.md`](../tools/validation/delta_flood_scenes_20261230/lift.md)
+- [`tools/validation/delta_flood_scenes_20261230/plan.md`](../tools/validation/delta_flood_scenes_20261230/plan.md)
+- [`tools/validation/delta_flood_scenes_20261230/point.md`](../tools/validation/delta_flood_scenes_20261230/point.md)
+- [`tools/validation/delta_flood_scenes_20261230/pressure.md`](../tools/validation/delta_flood_scenes_20261230/pressure.md)
+- [`tools/validation/delta_flood_scenes_20261230/thermal.md`](../tools/validation/delta_flood_scenes_20261230/thermal.md)
+
+## Validation archive / delta_flood_tracer_20261230
+
+- [`tools/validation/delta_flood_tracer_20261230/README.md`](../tools/validation/delta_flood_tracer_20261230/README.md)
+- [`tools/validation/delta_flood_tracer_20261230/adaptive.md`](../tools/validation/delta_flood_tracer_20261230/adaptive.md)
+- [`tools/validation/delta_flood_tracer_20261230/protocol.md`](../tools/validation/delta_flood_tracer_20261230/protocol.md)
+
+## Validation archive / delta_franks_arms_20261230
+
+- [`tools/validation/delta_franks_arms_20261230/README.md`](../tools/validation/delta_franks_arms_20261230/README.md)
+- [`tools/validation/delta_franks_arms_20261230/plan.md`](../tools/validation/delta_franks_arms_20261230/plan.md)
+
 ## Validation archive / delta_franks_edge_20261230
 
 - [`tools/validation/delta_franks_edge_20261230/README.md`](../tools/validation/delta_franks_edge_20261230/README.md)
@@ -3787,6 +3807,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_heat_reliability_20261230/delta-heat-ranges.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-ranges.md)
 - [`tools/validation/delta_heat_reliability_20261230/delta-heat-recalibration.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-recalibration.md)
 - [`tools/validation/delta_heat_reliability_20261230/delta-heat-tails.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-tails.md)
+
+## Validation archive / delta_heat_renewal_20261230
+
+- [`tools/validation/delta_heat_renewal_20261230/README.md`](../tools/validation/delta_heat_renewal_20261230/README.md)
+- [`tools/validation/delta_heat_renewal_20261230/contrast.md`](../tools/validation/delta_heat_renewal_20261230/contrast.md)
+- [`tools/validation/delta_heat_renewal_20261230/plan.md`](../tools/validation/delta_heat_renewal_20261230/plan.md)
+- [`tools/validation/delta_heat_renewal_20261230/shares.md`](../tools/validation/delta_heat_renewal_20261230/shares.md)
 
 ## Validation archive / delta_heat_sources_20261230
 

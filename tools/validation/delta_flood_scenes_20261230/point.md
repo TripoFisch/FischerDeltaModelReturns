@@ -1,0 +1,3 @@
+# Local precipitation estimate
+
+The only fully supported rain series is 30.7 km away. Assess spatial representativeness separately using the public Daymet single-pixel precipitation service at the survey point 38.23 N, 121.48 W and 1986 only. Require the exact source scale in mm/day and unambiguous decimal values. Sum the same four date pairs as before including ±1 day offsets, without filling. This is a weather estimate built from spatial observations, not a second local instrument. It may share the same gauges. Compare the magnitude of the acceleration and local refill supply with the first rain result. No new fitted release or station selection. Report any retrieval or quality limitations.
