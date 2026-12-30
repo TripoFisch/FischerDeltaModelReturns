@@ -1,0 +1,229 @@
+{
+  "file_sha256": "649cac061228019b80a5b070765d5d3123c904d09eedf0bbaff5b65b8380e444",
+  "nominal_ft": [
+    71.0,
+    19.0
+  ],
+  "metadata_available": {
+    "ActivityLocation_Latitude": 0,
+    "ActivityLocation_Longitude": 0,
+    "ActivityLocation_LatitudeStandardized": 0,
+    "ActivityLocation_LongitudeStandardized": 0,
+    "Activity_BottomDepthSamplingComponent": 0,
+    "Activity_BottomDepthAltitudeReferencePoint": 0,
+    "Activity_ActivityRelativeDepth": 0,
+    "Activity_TopDepthMeasure": 0,
+    "Activity_BottomDepthMeasure": 0,
+    "ResultDepthHeight_Measure": 0,
+    "ResultDepthHeight_AltitudeReferencePoint": 0,
+    "ResultDepthHeight_SamplingPointPlaceInSeries": 0
+  },
+  "groups": {
+    "all": {
+      "pairs": 46,
+      "upper_ft": [
+        5.3,
+        7.825,
+        8.95,
+        9.975,
+        12.8
+      ],
+      "lower_ft": [
+        54.2,
+        58.5,
+        59.75,
+        60.875,
+        63.6
+      ],
+      "difference_ft": [
+        43.6,
+        50.9,
+        51.0,
+        51.175,
+        52.0
+      ],
+      "within_1ft": 31,
+      "if_surface_total_m_upper": [
+        23.256240000000002,
+        24.02586,
+        24.36876,
+        24.68118,
+        25.54224
+      ],
+      "if_surface_total_m_lower": [
+        22.31136,
+        23.622,
+        24.003,
+        24.3459,
+        25.176479999999998
+      ],
+      "if_surface_total_m_disagreement": [
+        0.0,
+        0.25146000000000196,
+        0.3048,
+        0.3352800000000016,
+        2.5603199999999977
+      ]
+    },
+    "warm": {
+      "pairs": 29,
+      "upper_ft": [
+        5.3,
+        8.0,
+        9.25,
+        10.0,
+        11.9
+      ],
+      "lower_ft": [
+        54.2,
+        58.6,
+        60.0,
+        60.9,
+        63.0
+      ],
+      "difference_ft": [
+        43.6,
+        50.900000000000006,
+        51.0,
+        51.1,
+        51.9
+      ],
+      "within_1ft": 20,
+      "if_surface_total_m_upper": [
+        23.256240000000002,
+        24.0792,
+        24.4602,
+        24.6888,
+        25.267920000000004
+      ],
+      "if_surface_total_m_lower": [
+        22.31136,
+        23.65248,
+        24.0792,
+        24.353520000000003,
+        24.9936
+      ],
+      "if_surface_total_m_disagreement": [
+        0.03047999999999827,
+        0.27432000000000173,
+        0.3048,
+        0.33528000000000263,
+        2.5603199999999977
+      ]
+    },
+    "cool": {
+      "pairs": 17,
+      "upper_ft": [
+        5.3,
+        7.2,
+        8.5,
+        9.6,
+        12.8
+      ],
+      "lower_ft": [
+        56.2,
+        58.4,
+        59.5,
+        60.5,
+        63.6
+      ],
+      "difference_ft": [
+        50.699999999999996,
+        50.9,
+        51.0,
+        51.199999999999996,
+        52.0
+      ],
+      "within_1ft": 11,
+      "if_surface_total_m_upper": [
+        23.256240000000002,
+        23.83536,
+        24.2316,
+        24.56688,
+        25.54224
+      ],
+      "if_surface_total_m_lower": [
+        22.92096,
+        23.591520000000003,
+        23.9268,
+        24.2316,
+        25.176479999999998
+      ],
+      "if_surface_total_m_disagreement": [
+        0.0,
+        0.24383999999999914,
+        0.3048,
+        0.3352799999999983,
+        0.39623999999999915
+      ]
+    }
+  },
+  "scenario_only": {
+    "0.0": {
+      "nearest": {
+        "max_terrain_depth_m": 19.979999542236328,
+        "pairs_both_within_maximum_if_surface": 0,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "25": {
+        "max_terrain_depth_m": 22.610000610351562,
+        "pairs_both_within_maximum_if_surface": 0,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "50": {
+        "max_terrain_depth_m": 24.079999923706055,
+        "pairs_both_within_maximum_if_surface": 14,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "100": {
+        "max_terrain_depth_m": 27.110000610351562,
+        "pairs_both_within_maximum_if_surface": 46,
+        "pairs_sample_separation_within_maximum": 46
+      }
+    },
+    "0.5": {
+      "nearest": {
+        "max_terrain_depth_m": 20.479999542236328,
+        "pairs_both_within_maximum_if_surface": 0,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "25": {
+        "max_terrain_depth_m": 23.110000610351562,
+        "pairs_both_within_maximum_if_surface": 0,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "50": {
+        "max_terrain_depth_m": 24.579999923706055,
+        "pairs_both_within_maximum_if_surface": 32,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "100": {
+        "max_terrain_depth_m": 27.610000610351562,
+        "pairs_both_within_maximum_if_surface": 46,
+        "pairs_sample_separation_within_maximum": 46
+      }
+    },
+    "1.0": {
+      "nearest": {
+        "max_terrain_depth_m": 20.979999542236328,
+        "pairs_both_within_maximum_if_surface": 0,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "25": {
+        "max_terrain_depth_m": 23.610000610351562,
+        "pairs_both_within_maximum_if_surface": 4,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "50": {
+        "max_terrain_depth_m": 25.079999923706055,
+        "pairs_both_within_maximum_if_surface": 41,
+        "pairs_sample_separation_within_maximum": 46
+      },
+      "100": {
+        "max_terrain_depth_m": 28.110000610351562,
+        "pairs_both_within_maximum_if_surface": 46,
+        "pairs_sample_separation_within_maximum": 46
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ssc216-vertical-20261230",
+  "title": "Is the muddier lower water also colder or saltier?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The deeper water usually carried more sediment. A cooler bottom was rare and a saltier bottom explained only part of the pattern.",
+  "question": "Do the Benicia sensors show a consistent link between sediment, temperature and conductivity at depth, and can that contrast be forecast?",
+  "method": [
+    "Keep the three supported open intervals. Match earlier histories and actual USGS sensor pairs without substituting one measured property for another."
+  ],
+  "measured": [
+    "Check direction, absolute and squared errors, paired seasonal bottle differences, sensor calibration and time alignment."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "Old sample pairs give independent direction evidence. They were collected on other days. Continuous sediment estimates are indirect and the hypothetical error margins are not instrument specifications."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:47 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:00 UTC. Keep the heights separate. Do not use a cold or saline reading as a substitute for measuring sediment or the water carrying it."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_watercolumn_20261230/vertical.md"
+    },
+    {
+      "label": "Paired estimates and independent sampling",
+      "path": "tools/validation/ssc216_watercolumn_20261230/vertical.py"
+    },
+    {
+      "label": "Support, measured differences and forecast errors",
+      "path": "tools/validation/ssc216_watercolumn_20261230/vertical.json"
+    },
+    {
+      "label": "Contrast and timing checks",
+      "path": "tools/validation/ssc216_watercolumn_20261230/check_column.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_watercolumn_20261230/README.md"
+    }
+  ],
+  "physics": "Among 2,405 complete quarter hours the lower reading exceeded the upper 2,155 times. That remained true 1,590 times when we reduced the lower reading by 10% and raised the upper one by 10%. Separate field samples confirmed the direction in both seasons.",
+  "prediction": "The tide-based estimate did not beat both simple ways of forecasting the difference between sensors at every start. At the final start sediment contrast error fell to 12.58 mg/L from 13.78 for the last pair and 14.03 for the recent mean, but the earlier two starts each missed a benchmark.",
+  "decision": "Keep the heights separate. Do not use a cold or saline reading as a substitute for measuring sediment or the water carrying it.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "The October start had no complete three-parameter verification. The two November starts supplied 1,077 and 1,328 quarters. Only 37 showed a bottom more than 0.2 °C colder. Of those, 33 also had a clear increase in conductivity.",
+    "On modeled incoming water the mean lower sediment excess was 6.78 and 15.92 mg/L. On modeled outgoing water it was 4.94 and 10.42. On the last start a 12.83 mg/L difference persisted even in the absence of either strong vertical temperature or conductivity contrast.",
+    "The lower value exceeded the upper in 28 of 29 warm-season and 15 of 17 cool-season laboratory pairs within 15 minutes. Both seasons had a median gap of 18 mg/L. The opposing 10% test left 24 and 11 pairs respectively.",
+    "Only the final start had sufficient earlier temperature and conductivity pairs by collection time. None had verified receipt of sufficient pairs by the issue deadline. The conductivity forecast lost to the last reading. The temperature forecast lost to the recent mean."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
