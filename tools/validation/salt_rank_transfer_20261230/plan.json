@@ -1,0 +1,20 @@
+{
+  "id": "salt-rank-transfer-20261230",
+  "question": "Do the salt contrasts that survive several tides give a safer five-day forecast than repeating the latest distribution?",
+  "method": [
+    "Revisit the same six permitted hydraulic replays without touching the observation archive during prediction. Recreate all rank and uniform controls and their earlier eligibility. Use a half-strength rank departure with the original 120-hour relaxation. Compare the centered mismatch between the opening modeled day and the observed distributions in each of the last three 25-hour days. Require 75 paired quarters in every day used. Keep the original uniform control when there are fewer than two valid days or the latest is missing.",
+    "Test three options. First, take the median of the latest two or three eligible shape departures by rank and center it. Second, apply only the part of the latest departure that agrees in sign and size across those days, the smallest common absolute departure with the same sign. Center again. Third, let the recent observed shape expand or contract with the subsequent modeled tide through a moving quantile match. Within a centered 25-hour window scale the median opening shape departure by the smaller of one and the local-to-opening model standard deviation ratio. Subtract the block average to isolate the shape. Treat ties fairly. Do not invent a pulse in flat water. Keep all controls and report changes in block crossings, negative clipping and total variation.",
+    "Repeat comparison with both station midpoint and hydraulic alone, day one, five days, day 14 and the full window. Score the previous paired DSM2 subset on both earlier horizons. Use identical dense observations, equal station-start weights, compare against uniform. Require both mean errors to fall, at least four improving starts per main horizon, no >5 percent RMSE regression on either five days or whole window and no reduction in QUAL wins. Report earlier and transfer date groups separately, omit-one-date and omit-one-station checks. Reused dates cannot authorize deployment."
+  ],
+  "measured": [
+    "Errors, deterioration counts, support, discontinuity and clipping, including ANH, SSI, HUN, SJG and SRH where rank adjustment failed."
+  ],
+  "limitations": [
+    "The historical comparison can depend on later hydraulic forcing. Agreement across earlier tides does not guarantee agreement after a flow change. No new observations are authorized."
+  ],
+  "reproduction": [
+    "Repeat original controls from salt-front-replay-20261230 and verify frozen receipts before independently grading observations."
+  ],
+  "registered_at": "2026-12-30T16:58:42.661533+00:00",
+  "baseline": "5b670523e28453cb9d4fe1e7eb264aa84cb6682a"
+}

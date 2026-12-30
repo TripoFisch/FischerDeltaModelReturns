@@ -1,0 +1,20 @@
+{
+  "id": "salt-level-transfer-20261230",
+  "question": "Can a moving salt front be distinguished from a persistent hydraulic level error without using later measurements?",
+  "method": [
+    "Use the six recent 43-site historical simulations and their preceding seven days only. Compare the same corrected hydraulic and station midpoint controls. Across all sites, contrast the mismatch between the previous observed and next modeled 25-hour means with the preceding observed trend and the initial modeled trend. At a moving front those means are separated by one day. A persistent offset and a real passage may be confounded.",
+    "First use the minimum same-direction change shared by the last two observed 25-hour means and first two modeled means. Add it to the historical offset only to the extent that it reduces the mismatch toward zero. Second, estimate intrinsic level variability as the median absolute change between successive 25-hour means over the last six days. Remove that much from the magnitude of the correction, never changing sign. Third, as a high-risk alternative treat a transition as two competing water masses. Derive a fractional correction from overlap of observed and simulated interdecile ranges. With high overlap keep the fraction of the offset outside the natural common range, defined as one minus intersection over union. Keep the original offset for disjoint distributions. Apply 120-hour relaxation with no site tuning, require 75 paired quarters and report clipping. No shape adjustment in these variants.",
+    "Quantify the five-day and full-period outcome, day one and 14, local losses above 5 percent, omitted starts and stations, and DSM2 QUAL margins on the known 21 and 15 matches. Separate the original three dates from the three transfer dates. Report Collinsville, Jersey Point and Port Chicago. Require both mean errors to improve, four dates to improve at five days and across the full period, no large individual regressions on those horizons and no loss of comparator wins."
+  ],
+  "measured": [
+    "Station RMSE and MAE in conductivity units, large losses, sign, magnitude and frequency of applied changes."
+  ],
+  "limitations": [
+    "A single station does not distinguish advection from wave asymmetry or local storage. All trials are conditional reconstructions using previously seen dates."
+  ],
+  "reproduction": [
+    "Use the repeated front controls and independent grader. Keep observations unavailable until all predictions are frozen."
+  ],
+  "registered_at": "2026-12-30T16:58:59.383947+00:00",
+  "baseline": "5b670523e28453cb9d4fe1e7eb264aa84cb6682a"
+}
