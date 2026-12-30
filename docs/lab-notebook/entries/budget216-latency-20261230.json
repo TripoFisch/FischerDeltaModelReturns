@@ -1,0 +1,67 @@
+{
+  "id": "budget216-latency-20261230",
+  "title": "How much useful lead remains after waiting for another reading?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "With uniform reporting, a future update reached three quarters of the one-hour targets. The surviving-clock alerts had no usable first-hour update.",
+  "question": "What happens to both forecast error and lead time if an alert is followed by a later revision?",
+  "method": [
+    "Use all ordinary relative alerts and independently scheduled tenfold, zero, half and 25%-high trials on the admission panel. Keep unsupported cases and alerts that did not fire.",
+    "Compare ignoring the alert, substituting an immediate prior, and responding to the first corroborating arrival up to 15, 30, 60 or 120 minutes later. Keep every target before a revision unchanged."
+  ],
+  "measured": [
+    "Report absolute and squared error, remaining target coverage, effective lead lost and latency. Preserve all measured targets and raw reference errors."
+  ],
+  "limitations": [
+    "A rolling update is a shorter-lead estimate, not a retrospective improvement to the original issue. Artificial perturbations are separate from the ordinary measured record.",
+    "A selected set of warning episodes and an overwritten archive clock do not establish the error of a historical issue."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:52 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:54 UTC. Keep the original score and distinguish any later revision. Reject automatic alarm-driven refresh across all sites."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_latency_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_latency_20261230/update_budget.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_latency_20261230/check_latency.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_latency_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_latency_20261230/README.md"
+    }
+  ],
+  "physics": "A new observation has less time left to guide a forecast. Already elapsed targets and all observations remain frozen, including the large Vernalis excursion.",
+  "prediction": "Under uniform 15-minute delay, the one-hour RMSE for 58 alerts fell from 70.79 to 35.69 m³/s when later revisions were allowed. Bypass error rose from 0.70 to 0.77.",
+  "decision": "Keep the original score and distinguish any later revision. Reject automatic alarm-driven refresh across all sites.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "A 15-minute wait reached 174 of 232 targets, leaving 30 minutes mean lead on those revised. It helped 43 decisions and hurt ten.",
+    "For 54 daily decisions under the uniform scenario, original RMSE was 73.54 m³/s. Later estimates reduced it to 12.20 when evaluated prospectively.",
+    "On the surviving clock two daily estimates improved from 8.11 to 5.08 after a mean 69.7-minute wait. Neither could revise even one first-hour target."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

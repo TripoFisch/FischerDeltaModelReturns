@@ -1,0 +1,71 @@
+{
+  "id": "budget216-innovation-20261230",
+  "title": "Does an expected flow change help identify a disturbance?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Requiring agreement between two ordinary flow checks and allowing for coherent tidal movement detected all 601 substantial imposed zeros on the development schedule.",
+  "question": "Can a strictly prior phase estimate and local rate context recover missed zeros without raising more alarms on other rivers?",
+  "method": [
+    "Repeat all real and controlled events from the injection and misses studies. No synthetic value is inserted in historical predictors.",
+    "Test three alternatives. Compare against expected change at coherent tide locations, use a guarded local trend elsewhere, then require a conflict with both prior flow and that prediction on ordinary rivers."
+  ],
+  "measured": [
+    "Check ordinary event burden, repeated triggers, missed controlled zeros, tenfold changes, moderate errors and warning availability per group."
+  ],
+  "limitations": [
+    "These are in-memory challenge cases. Timing gaps, scale errors and ordinary flow changes remain real risks. Reused disturbance dates are development cases.",
+    "The chosen schedule was already used in development and does not constitute a new set of natural events."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:54 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:56 UTC. Freeze the joint warning for a complementary schedule test. Do not change any measurement or operational rule."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_innovation_20261230/protocol.md"
+    },
+    {
+      "label": "Point warning using only past evidence",
+      "path": "tools/validation/budget216_innovation_20261230/innovation_rule.py"
+    },
+    {
+      "label": "Matched scoring and burden checks",
+      "path": "tools/validation/budget216_innovation_20261230/innovation_results.py"
+    },
+    {
+      "label": "Future, unknown-history and trend tests",
+      "path": "tools/validation/budget216_innovation_20261230/check_innovation.py"
+    },
+    {
+      "label": "All controls and challenge counts",
+      "path": "tools/validation/budget216_innovation_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_innovation_20261230/README.md"
+    }
+  ],
+  "physics": "A rising river and tide can move rapidly. A preceding change or earlier phase provides a second reference without using a later measurement.",
+  "prediction": "The joint warning passed the scheduled sensitivity and burden tests. Actual forecasting skill and instrument failure rates remain unmeasured by this test.",
+  "decision": "Freeze the joint warning for a complementary schedule test. Do not change any measurement or operational rule.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "On the uniform 15-minute clock the detector identified 790 of 790 substantial tenfold changes, 601 of 601 imposed zeros, 421 of 423 half readings and 348 of 355 quarter increases.",
+    "Ordinary alerts fell from 58 to 38. All the earlier abrupt-flow cases remained visible with uniform delay.",
+    "With surviving writes there were no natural numerical alerts under this rule. The earlier Vernalis measurement remained unavailable when that anomaly arrived."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
