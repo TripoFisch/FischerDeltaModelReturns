@@ -36,6 +36,8 @@ Both original branches have 1,344 targets at all 40 eligible points. In the 17 n
 
 Initial capture finished at 05:14:19 UTC and the issue was sealed at 05:17:40 UTC. Newly acquired observations cannot be credited to the earlier numerical issue. The first eligible target at 06:15 UTC had not occurred. Six fixtures and an exact rerun passed, with no scores on the initial ledger.
 
+Delta sites with at least one match increased from 15 to 38 of 40. All 22 sites with a separate transfer test had at least one match. That group overlaps the first. No complete station window was available.
+
 ## Physics
 
 Tidal flows can bring water from different directions over the day. Correlated source errors can follow a connected route even through reversing channels. A nearby meter across land or behind a different waterway can be misleading. The test compares directed hydrological travel with physical distance alone. A lag inferred from average through-flow represents possible connectivity and is not a parcel trajectory.
@@ -60,5 +62,6 @@ Use the frozen regional cycle and read-only prior store, with distinct append-on
 
 - 2026-12-31 · Registered the three cohorts, donor rules and clocks before acquiring previously missing CDEC observations and before the first eligible future target.
 - 2026-12-31 · Locked paired reference and model fields independently from the public-cycle ledger and the earlier pump trial. The scorer recorded no verification readings before the first target.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-cross-site-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/watershed-delta-cross-site-20261231.json)

@@ -17,7 +17,8 @@
   "results": [
     "The first reconstruction stopped on out-of-domain lead times before writing anything. The correction leaves every original value before source handoff in place. The primary archive was sealed at 05:22:52 UTC for 18 station series and reproduced byte for byte.",
     "Sixteen series qualified for the earlier-station fit. Only nine supplied the additional publication fit because a timestamp exactly at the cycle fails its strictly earlier guard.",
-    "The supplementary input at 05:23:45 UTC added seven independent publication fits. Both seals reproduced byte for byte. Three synthetic scoring tests passed. No future score is claimed."
+    "The supplementary input at 05:23:45 UTC added seven independent publication fits. Both seals reproduced byte for byte. Three synthetic scoring tests passed. No future score is claimed.",
+    "At the December 31 12:15 UTC check, 9 of the 18 main series had two exact matches each. The other nine had none. Seven additional starting estimates each had two matches. They reuse some instruments."
   ],
   "limitations": [
     "The 06 UTC start occurs after the public issue. Its first and last days are shorter. This prospective test is not a new public run.",
@@ -45,6 +46,10 @@
     {
       "date": "2026-12-31",
       "note": "Second receipt sealed before the test window. Verified both numerical archives and the scoring controls."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ],
   "evidence": [
@@ -75,6 +80,14 @@
     {
       "path": "tools/validation/bay_water_forward_20261231/test_water.py",
       "label": "Timing and coverage tests"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ]
 }

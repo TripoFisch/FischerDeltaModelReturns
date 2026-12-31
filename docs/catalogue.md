@@ -867,6 +867,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_finite_wave_20261227/sutter-wave-continuity-plan.md`](../tools/validation/bay_finite_wave_20261227/sutter-wave-continuity-plan.md)
 - [`tools/validation/bay_finite_wave_20261227/sutter-wave-duration-plan.md`](../tools/validation/bay_finite_wave_20261227/sutter-wave-duration-plan.md)
 
+## Validation archive / bay_first_day_support_20261231
+
+- [`tools/validation/bay_first_day_support_20261231/README.md`](../tools/validation/bay_first_day_support_20261231/README.md)
+- [`tools/validation/bay_first_day_support_20261231/plan.md`](../tools/validation/bay_first_day_support_20261231/plan.md)
+
 ## Validation archive / bay_fischer_lab_20261229
 
 - [`tools/validation/bay_fischer_lab_20261229/README.md`](../tools/validation/bay_fischer_lab_20261229/README.md)
@@ -2130,6 +2135,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_port_20261227/port-chicago-driver-plan.md`](../tools/validation/bay_port_20261227/port-chicago-driver-plan.md)
 - [`tools/validation/bay_port_20261227/port-chicago-match-plan.md`](../tools/validation/bay_port_20261227/port-chicago-match-plan.md)
 - [`tools/validation/bay_port_20261227/port-chicago-position-plan.md`](../tools/validation/bay_port_20261227/port-chicago-position-plan.md)
+
+## Validation archive / bay_pressure_diffusion_20261231
+
+- [`tools/validation/bay_pressure_diffusion_20261231/PLAN.md`](../tools/validation/bay_pressure_diffusion_20261231/PLAN.md)
+- [`tools/validation/bay_pressure_diffusion_20261231/README.md`](../tools/validation/bay_pressure_diffusion_20261231/README.md)
 
 ## Validation archive / bay_pressure_heat_20261231
 
@@ -6635,6 +6645,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/ryer_sections_20261231/README.md`](../tools/validation/ryer_sections_20261231/README.md)
 - [`tools/validation/ryer_sections_20261231/plan.md`](../tools/validation/ryer_sections_20261231/plan.md)
+
+## Validation archive / ryer_stage_reference_20261231
+
+- [`tools/validation/ryer_stage_reference_20261231/evidence.md`](../tools/validation/ryer_stage_reference_20261231/evidence.md)
+- [`tools/validation/ryer_stage_reference_20261231/plan.md`](../tools/validation/ryer_stage_reference_20261231/plan.md)
+- [`tools/validation/ryer_stage_reference_20261231/reproduction.md`](../tools/validation/ryer_stage_reference_20261231/reproduction.md)
 
 ## Validation archive / ryer_storage_20261231
 

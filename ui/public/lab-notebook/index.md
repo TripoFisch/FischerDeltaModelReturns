@@ -62,7 +62,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the Steamboat meter see the same water as the numerical reach?](https://tripofisch.com/sturgeon/lab-notebook/steamboat-mapping-20261231.html) · 2026-12-31 · completed
 - [Does a conservative San Pablo correction stay smooth where it meets the shallows?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-support-20261231.html) · 2026-12-31 · completed
 - [Can a wet channel share tidal momentum without a velocity jump at the shoal?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-shear-20261231.html) · 2026-12-31 · completed
-- [Can a new San Pablo surface current be checked where radar still has coverage?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html) · 2026-12-31 · running
+- [Can a new San Pablo surface current be checked where radar still has coverage?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html) · 2026-12-31 · completed
 - [Can a San Pablo channel correction stay inside the selected cells without creating water or salt?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-closure-20261231.html) · 2026-12-31 · completed
 - [Can San Pablo Bay’s deep channel and shoals carry the tide east?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-20261231.html) · 2026-12-31 · completed
 - [Can prior gauge archives resolve uncertainty at the nominal model start?](https://tripofisch.com/sturgeon/lab-notebook/salt-vintage-20261231.html) · 2026-12-31 · completed
@@ -72,6 +72,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How much of week two has Sacramento river or weather guidance?](https://tripofisch.com/sturgeon/lab-notebook/sacramento-coverage-20261231.html) · 2026-12-31 · completed
 - [How deep is the actual waterway above Shag Slough?](https://tripofisch.com/sturgeon/lab-notebook/ryer-terrain-20261231.html) · 2026-12-31 · completed
 - [Where does the Cache Slough system store the tide?](https://tripofisch.com/sturgeon/lab-notebook/ryer-storage-20261231.html) · 2026-12-31 · completed
+- [Which elevation does the Ryer Ferry gauge report?](https://tripofisch.com/sturgeon/lab-notebook/ryer-stage-reference-20261231.html) · 2026-12-31 · completed
 - [Does the storage benefit survive the surveyed channel resistance?](https://tripofisch.com/sturgeon/lab-notebook/ryer-sections-20261231.html) · 2026-12-31 · completed
 - [Does the missing northern waterway explain Shag Slough’s weak simulated tide?](https://tripofisch.com/sturgeon/lab-notebook/ryer-network-20261231.html) · 2026-12-31 · completed
 - [Is the large Ryer Ferry discrepancy a measurement mismatch?](https://tripofisch.com/sturgeon/lab-notebook/ryer-meter-20261231.html) · 2026-12-31 · completed
@@ -232,6 +233,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can wind and stratification direct heat to the right depth?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-penetration-20261231.html) · 2026-12-31 · completed
 - [Can a smaller water model carry salt and temperature through the next twelve hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-march-20261231.html) · 2026-12-31 · completed
 - [How much can surface heat explain in the shallows?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-heat-20261231.html) · 2026-12-31 · completed
+- [Can the deep channel retain its bottom temperature while heat enters through the surface?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-diffusion-20261231.html) · 2026-12-31 · completed
 - [Can an earlier tide tell us more than a neighboring sensor?](https://tripofisch.com/sturgeon/lab-notebook/bay-pier-salt-20261231.html) · 2026-12-31 · completed
 - [Why do the Bay and offshore winds disagree at the same place?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-axes-20261231.html) · 2026-12-31 · completed
 - [Can timely weather forecasts fill the missing Bay wind for floating objects?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-20261231.html) · 2026-12-31 · completed
@@ -245,6 +247,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [When does a salt front reach the shallow water?](https://tripofisch.com/sturgeon/lab-notebook/bay-front-transport-20261231.html) · 2026-12-31 · completed
 - [Does the incoming freshwater rule work on other dates?](https://tripofisch.com/sturgeon/lab-notebook/bay-front-holdout-20261231.html) · 2026-12-31 · completed
 - [What do we miss when we keep one forecast value every six hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-forecast-sampling-20261231.html) · 2026-12-31 · completed
+- [Which instruments can test the morning forecasts by the next collection?](https://tripofisch.com/sturgeon/lab-notebook/bay-first-day-support-20261231.html) · 2026-12-31 · completed
 - [Do the deep channel and shoals respond to the tide or to the slower flow?](https://tripofisch.com/sturgeon/lab-notebook/bay-fan-shear-20261231.html) · 2026-12-31 · completed
 - [Can water move across triangle edges without losing the channel current?](https://tripofisch.com/sturgeon/lab-notebook/bay-fan-exchange-20261231.html) · 2026-12-31 · completed
 - [Can a deep channel keep a shallow bay in step with the tide?](https://tripofisch.com/sturgeon/lab-notebook/bay-exchange-boxes-20261231.html) · 2026-12-31 · completed

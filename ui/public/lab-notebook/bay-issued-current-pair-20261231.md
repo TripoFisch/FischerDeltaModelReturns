@@ -28,6 +28,8 @@ The coastal cut retained 8,170 of 8,429 nodes. Every retained coordinate mapped 
 
 All four synthetic meter tests passed at even and odd hours. Before measurements were due the verifier returned zero pairs at all sites. The historical NOAA benchmark does not count as a prospective outcome.
 
+The December 31 check returned station descriptions at all four current meters but no eligible profiles. Keep those gaps open for later observations.
+
 ## Physics
 
 The additional velocity is depth-independent and retains the issued depth mean. The source comparison uses the corresponding uncorrected depth-averaged velocity on the same mesh nodes. Both are sampled at the same height with the original station geometry.
@@ -56,5 +58,6 @@ Run smoke.py LAYERS_CACHE LOCKED_FOLDER for the synthetic test. Supply PORTS dep
 
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · The initial collector failed on compressed receipt metadata and then on moving a directory made read-only too early. The geometry transfer initially rejected the distinct file types. Correcting the loader and allowing the two named mesh files preserved all original bytes. A missing isolated test import was fixed. No verification readings entered the forecast.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-issued-current-pair-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-issued-current-pair-20261231.json)

@@ -1,0 +1,17 @@
+# Reproducing the station check
+
+Run `python trace_ryer.py` from this directory with assertions enabled and Python 3.11 or newer. No web requests, database, downloaded time series or hydraulic solver are needed. The script checks the earlier source receipts, reproduces [the six windows](support.csv) and [the audit](audit.json), and rejects a substituted site, hourly data, changed operator, changed unit or unsupported datum claim. It checks the saved evidence. An external review of a newly supplied survey would require another registration.
+
+### Source path and quality checks
+
+The [downstream request receipts](../fork_downstream_20261231/signs.json) cover 3 September, 3 October and 2 November. The [transfer receipts](../prospect_transfer_20261231/sources.json) cover 19 August, 18 October and 19 November. Both sets contain RYF in requests for event sensors 1, 20 and 21. The [original station audit](../ryer_meter_20261231/meter.py) recorded the page hashes after verifying the station code, units, clock, missing values, flags and duplicate stamps. All six event hashes agree. The script checks the request parameters and the archived counts. No event request is reissued.
+
+The [observation builder](../prospect_reference_20261231/common_grade.py) pairs stage with flow and velocity at RYF. The [sensor parser](../sutter_meter_coverage_20261230/meter_audit.py) filters absent and flagged entries and uses the study's fixed Pacific standard clock, adding eight hours to obtain UTC. It multiplies stage in feet by 0.3048 for metres. That changes the units only. The flow field is discharge in cubic feet per second and the velocity field is feet per second. The separately advertised hourly tidal discharge, sensor 327, plays no role here.
+
+Compare the [instrument receipts](../ryer_meter_20261231/sources.json), [launch clocks](../cross_channel_risk_20261231/events.csv), [transition summaries](../freeport_transition_20261231/starts.csv) and [earlier offset study](../fork_stage_offsets_20261231/coverage.csv). The check starts one quarter-hour after each launch and includes the last quarter-hour. The first four blocks lack four slots each in week two. The last two are complete for their actual intervals. The final start has 332 hours. In total 8,032 of 8,048 slots are jointly supported. No replacement, interpolation, re-centering, fitted offset or model rerun is performed. The historical aggregate counts do not allow a fresh per-timestamp inspection.
+
+### Metadata verification
+
+The [extracted fields](metadata.json) contain the station and old federal inventory details checked on 31 December 2026. [Station evidence](evidence.md) gives the public documents and limitations. Only the USGS inventory of time-series metadata was newly retrieved for the private check. The CDEC HTML and USGS location file already existed in the earlier private study. With those three exact saved responses the additional command is `python trace_ryer.py NEW_DIRECTORY RYF_HTML USGS_LOCATION_JSON USGS_SERIES_METADATA_JSON`. It verifies their raw SHA-256 values before extracting the fields. The federal inventory embeds its generation time, so a later response can differ even if the gauge history does not.
+
+The numerical comparison stops at the registered eligibility test. A surveyed adjustment for the effective dates was not established. Zero eligible conversions means that no absolute water-surface score is issued here. It does not imply a zero correction.

@@ -27,7 +27,8 @@
     "Registered after reviewing archived station contracts, field clocks and the site list in the frozen snapshot. Eighteen of the 43 named channels lacked a series in that snapshot. No target observation had occurred.",
     "The original detached store supplied 25 sites. The DWR event feed supplied 17 more, including both sides of the Clifton Court approach. BDL has no event conductance sensor 100. PPT and CSE lie 1,332 and 585 m from their assigned waterways and were excluded. PCT and GZL are near the channel but far along it from the assigned positions.",
     "Both original branches have 1,344 targets at all 40 eligible points. In the 17 newly observed locations, a 25-hour directed path reached eight. Four of these choose the same donor as geographic proximity. Some additive variants yield invalid concentrations and lose support. This limits the registered comparison.",
-    "Initial capture finished at 05:14:19 UTC and the issue was sealed at 05:17:40 UTC. Newly acquired observations cannot be credited to the earlier numerical issue. The first eligible target at 06:15 UTC had not occurred. Six fixtures and an exact rerun passed, with no scores on the initial ledger."
+    "Initial capture finished at 05:14:19 UTC and the issue was sealed at 05:17:40 UTC. Newly acquired observations cannot be credited to the earlier numerical issue. The first eligible target at 06:15 UTC had not occurred. Six fixtures and an exact rerun passed, with no scores on the initial ledger.",
+    "Delta sites with at least one match increased from 15 to 38 of 40. All 22 sites with a separate transfer test had at least one match. That group overlaps the first. No complete station window was available."
   ],
   "limitations": [
     "CDEC positions and assigned channel distances can differ. Waterway averages differ from sensor readings. Acquisition by the new lock does not certify receipt by the previous source issue. Operational forcing and warmup differ between branches. Earlier measurements can have revisions."
@@ -59,6 +60,14 @@
     {
       "label": "Exact matching and score gates",
       "path": "tools/validation/delta_cross_site_20261231/evaluate.py"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ],
   "history": [
@@ -69,6 +78,10 @@
     {
       "date": "2026-12-31",
       "note": "Locked paired reference and model fields independently from the public-cycle ledger and the earlier pump trial. The scorer recorded no verification readings before the first target."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ]
 }

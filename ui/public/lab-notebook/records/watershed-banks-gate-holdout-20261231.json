@@ -24,7 +24,8 @@
   "results": [
     "Registered after the six historical exploratory replays and before acquiring the December CLC readings or observing the first eligible HBP target.",
     "All 25 pre-issue CLC readings passed the station and hour checks. Their mean was 545.76 µS/cm. The inferred correction was −49.04 µS/cm. The initial capture finished at 05:01:35 UTC and the predictions were sealed at 05:01:45 UTC. Rebuilding matched every saved value. The first eligible observation is at 07 UTC.",
-    "Verification on the empty real ledger returned no score. Synthetic 0, 1, 268, 269 and 336 reading tests and a deliberately impossible earlier vintage checked the coverage and timing guards."
+    "Verification on the empty real ledger returned no score. Synthetic 0, 1, 268, 269 and 336 reading tests and a deliberately impossible earlier vintage checked the coverage and timing guards.",
+    "Both channel positions now match six hourly observations at HBP. These are the same six readings, so they provide a location check at one gauge."
   ],
   "limitations": [
     "A point sensor at CLC may not represent the mixed water entering the forebay. A direct correction estimates conductance at a single facility. It does not produce mass-balanced replacement fields. No extension to other routes or quantities is justified by this design."
@@ -53,6 +54,14 @@
     {
       "label": "Verification and scope",
       "path": "tools/validation/canal_banks_holdout_20261231/README.md"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ],
   "history": [
@@ -63,6 +72,10 @@
     {
       "date": "2026-12-31",
       "note": "Sealed both private model branches before the first eligible target. The operational schedule and original station ledger remain intact."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ]
 }

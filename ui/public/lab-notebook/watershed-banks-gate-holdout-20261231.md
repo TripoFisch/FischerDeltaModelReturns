@@ -30,6 +30,8 @@ All 25 pre-issue CLC readings passed the station and hour checks. Their mean was
 
 Verification on the empty real ledger returned no score. Synthetic 0, 1, 268, 269 and 336 reading tests and a deliberately impossible earlier vintage checked the coverage and timing guards.
 
+Both channel positions now match six hourly observations at HBP. These are the same six readings, so they provide a location check at one gauge.
+
 ## Physics
 
 Estimates taken near the path supplying a pumping plant can detect salt supply errors before that water reaches the intake canal. Daily averaging reduces the effect of a sensor sampled at one point of a tidal cycle. The trial retains the model’s time dependence and adds one initial source discrepancy. It does not insert salt into the watershed or alter the flow solution.
@@ -56,5 +58,6 @@ Follow tools/validation/canal_banks_holdout_20261231/README.md for exact source 
 
 - 2026-12-31 · Registered a separate supplemental holdout. The original four-station trial remains sealed and unchanged.
 - 2026-12-31 · Sealed both private model branches before the first eligible target. The operational schedule and original station ledger remain intact.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/watershed-banks-gate-holdout-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/watershed-banks-gate-holdout-20261231.json)

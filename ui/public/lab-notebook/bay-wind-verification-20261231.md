@@ -38,6 +38,8 @@ The initial NOAA real-time inventory found 756 usable GPS fixes in its broad lat
 
 Seven offline checks passed, covering direction signs, wraparound, calm periods, issue timing, provisional records, data revisions, clock splits, missing values, interpolation and altered or late forecasts.
 
+The second collection matched five of six elapsed hours for both wind quantities at each buoy. The first modified hour is still in the future.
+
 ## Physics
 
 Wind direction is meaningful only at adequate speed. A single exposed buoy differs from a model grid point. The ocean and Bay providers report surface forcing while NDBC derives a ten metre speed from a lower instrument. Keep the raw speed as a sensitivity check.
@@ -66,5 +68,6 @@ Use the verification and offline reproduction commands in the handoff study. Con
 - 2026-12-31 · Before observation collection, reserved a separate analysis at instrument report times in case the derived and standard products do not align with hour boundaries.
 - 2026-12-31 · Before the 06 UTC issue, clarified that the 80 percent standard applies to both vector coverage and the common eligible direction count. A quiet period can postpone the directional verdict.
 - 2026-12-31 · The issue is frozen. All eligible future measurements remain separate from the forecast files. Aggregate assessment awaits 14 January at 06 UTC and subsequent gauge reporting.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-wind-verification-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-wind-verification-20261231.json)

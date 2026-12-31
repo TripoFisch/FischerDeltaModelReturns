@@ -3,15 +3,15 @@
   "title": "Can a new San Pablo surface current be checked where radar still has coverage?",
   "date": "2026-12-31",
   "phase": "Bay and coastal interfaces",
-  "status": "running",
-  "summary": "A single radar location near the southern limit of this experiment has prior measurements. Record the next actual reading separately from the numerical tests.",
+  "status": "completed",
+  "summary": "The next radar archive ended at 04 UTC. The first eligible surface forecast was at 05 UTC. No target could be measured in the registered archive.",
   "question": "At matching times, what vector difference separates the recorded surface currents from radar? How sensitive is that answer to spatial averaging?",
   "physics": "The footprint overlaps the patch edge. Radar can combine signals from both sides. A top-layer estimate lets us examine surface behaviour without claiming the vertical profile is observed.",
   "prediction": "Compare all five fields on identical measured vectors. Require a complete component pair and the correct observing site. Never infer skill at unmeasured shoals from one deep location.",
-  "decision": "Pending. A single location cannot promote a forecast.",
+  "decision": "Close this single-acquisition check without an accuracy result. A later radar file cannot stand in for the registered one. Require a separately specified acquisition window for any follow-up.",
   "physics_verdict": "diagnostic",
   "prediction_verdict": "not-evaluated",
-  "decision_verdict": "research",
+  "decision_verdict": "followup",
   "method": [
     "Independently record prospective surface predictions at the sole previously paired NDBC 2 km location in the patch, 37.909481 north and 122.447716 west. Add the correction equally through depth to the existing top two metre carrier. Retain the unmodified source outside the patch. Compare the unchanged, failed and three new fields. Treat every rejected field as a diagnostic only.",
     "Use an area-weighted wet footprint of three kilometres around that radar point as the primary observation proxy, using equal-area subtriangles within the actual mesh. Also keep the exact central-point calculation for sensitivity. The published search radius motivates this approximation. It is not a reconstruction of the radar inversion. Require full finite source coverage over the wet support. Report unsupported hours. Never extend the 20 surface hours.",
@@ -21,7 +21,8 @@
     "Primary metric is root mean square magnitude of the paired east and north velocity errors in m/s, on the wet area proxy. Report raw paired errors, number of hours, the centre-point sensitivity, quality fields and any missing data. Use the first unchanged NDBC snapshot made available after the 06:20 UTC cycle. Include no target less than one hour after the authoritative lock. The 04 UTC forecast therefore stays unscored."
   ],
   "results": [
-    "Pending the next acquisition. Testing the verifier on the previous issue found no shared target time, as expected."
+    "Surface estimates were fixed at 03:44:49 UTC. The new radar acquisition at 06:30:15 UTC still ended at 04 UTC.",
+    "The 04 UTC estimate was too close to its forecast receipt. All nineteen later times were missing in the next radar file. Zero paired current vectors were available."
   ],
   "limitations": [
     "A maximum of 19 later hours have forecast surface support and a one-hour guard. The first verification snapshot may contain only one of them. Successive hours are correlated. Radar averaging and instrument response are uncertain. Do not use this diagnostic for model selection."
@@ -45,6 +46,10 @@
     {
       "label": "Strict paired verifier",
       "path": "tools/validation/san_pablo_native_closure_20261231/score_radar.py"
+    },
+    {
+      "label": "First radar pairing and reasons for exclusion",
+      "path": "tools/validation/san_pablo_native_closure_20261231/first-acquisition.json"
     }
   ],
   "history": [
@@ -55,6 +60,10 @@
     {
       "date": "2026-12-31",
       "note": "The later identical forecast receipt at 03:44:49 UTC determines the one-hour timing guard. The earliest admitted time is 05 UTC."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reviewed the initial archive only. No substitutions were made and no velocity error was inferred."
     }
   ]
 }

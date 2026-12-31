@@ -28,7 +28,8 @@
     "Registered before acquiring current buoy values or inspecting location coverage. The first nominal scoreable offshore change is 2 January 04 UTC.",
     "Captured the initial observation files at 04:10 UTC and sealed the forecasts at 04:17:21 UTC on 31 December 2026. Both buoys last reported a complete vector at 03:40 UTC. Their nearest model nodes are 1.45 km and 1.33 km away, in station order. No future observation pair was eligible at issue.",
     "The initial NOAA real-time inventory found 756 usable GPS fixes in its broad latitude band and none in the regional longitude window. Scripps metadata stopped in April 2026. Neither sample can validate the new trajectory experiment.",
-    "Seven offline checks passed, covering direction signs, wraparound, calm periods, issue timing, provisional records, data revisions, clock splits, missing values, interpolation and altered or late forecasts."
+    "Seven offline checks passed, covering direction signs, wraparound, calm periods, issue timing, provisional records, data revisions, clock splits, missing values, interpolation and altered or late forecasts.",
+    "The second collection matched five of six elapsed hours for both wind quantities at each buoy. The first modified hour is still in the future."
   ],
   "limitations": [
     "The prescribed hydrodynamic files predate the correction. This experiment isolates the direct wind contribution, without changing the historical fit or producing a new hydrodynamic forecast."
@@ -57,6 +58,14 @@
     {
       "label": "Delayed matched-time verification",
       "path": "tools/validation/bay_wind_holdout_20261231/score.py"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ],
   "history": [
@@ -75,6 +84,10 @@
     {
       "date": "2026-12-31",
       "note": "The issue is frozen. All eligible future measurements remain separate from the forecast files. Aggregate assessment awaits 14 January at 06 UTC and subsequent gauge reporting."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ]
 }

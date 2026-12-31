@@ -28,6 +28,8 @@ Sixteen series qualified for the earlier-station fit. Only nine supplied the add
 
 The supplementary input at 05:23:45 UTC added seven independent publication fits. Both seals reproduced byte for byte. Three synthetic scoring tests passed. No future score is claimed.
 
+At the December 31 12:15 UTC check, 9 of the 18 main series had two exact matches each. The other nine had none. Seven additional starting estimates each had two matches. They reuse some instruments.
+
 ## Physics
 
 Diagnosis pending.
@@ -57,5 +59,6 @@ Run verify.py ROOT MONITOR_DB NEW_OUTPUT ASOF_UNIX_SECONDS. ROOT contains both s
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · Before the start of the forecast test, register a separate supplement for missing publication fits only. Remove the exact-cycle reading and use the unchanged equation. Preserve the earlier archive, report and score the supplement separately.
 - 2026-12-31 · Second receipt sealed before the test window. Verified both numerical archives and the scoring controls.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-water-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-water-forward-20261231.json)

@@ -24,7 +24,8 @@
   "results": [
     "Registered before collecting the new gauges, calculating the transport alternatives or sealing the new issue.",
     "Initial DWR observations were captured at 04:38:03 UTC and the predictions locked at 04:39:57 UTC. At issuance there were zero eligible forecast observations. Rebuilding verified the stored vectors, timestamps and sources. Five offline checks passed.",
-    "All four sites have 336 direct predictions per variable for both the DSM2-fed and Sturgeon-fed canal. The forebay at Banks and both delay estimates at Jones cover 336 hours. Neither simple feeder alternative at Barker Slough or Cordelia supplied eligible estimates. A recent persistence control was available only at Banks and Jones."
+    "All four sites have 336 direct predictions per variable for both the DSM2-fed and Sturgeon-fed canal. The forebay at Banks and both delay estimates at Jones cover 336 hours. Neither simple feeder alternative at Barker Slough or Cordelia supplied eligible estimates. A recent persistence control was available only at Banks and Jones.",
+    "Both variables had six matches at HBP and four at TRP. BKS and CPP had none. The two HBP locations test the same gauge."
   ],
   "limitations": [
     "This is an upstream-controlled forecast experiment. A comparison at a downstream station does not establish a whole-basin or whole-model ranking. Sensor position, timing, pumping schedules and residence times are uncertain."
@@ -53,6 +54,14 @@
     {
       "label": "Reproduction and limits",
       "path": "tools/validation/canal_pump_views_20261231/README.md"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ],
   "history": [
@@ -63,6 +72,10 @@
     {
       "date": "2026-12-31",
       "note": "Sealed future values, missing support, archived model sources, initial observations and code hashes before reading the parallel four-station historical scores."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ]
 }

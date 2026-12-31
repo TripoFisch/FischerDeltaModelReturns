@@ -16,7 +16,8 @@
   "results": [
     "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.",
     "The original files were indexed after publication. No later sensor data were inserted into the issue. The archive digest is 5a36526407536c442e55704966b0ece95996a92e7e19717fa0341c1d6f0dc2be.",
-    "Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive. Keep this study open."
+    "Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive. Keep this study open.",
+    "At 12:15 UTC three of nine stations had one or two eligible temperature readings. Only five pairs were available and no station qualified for the full test."
   ],
   "limitations": [
     "Measurements for this issue have not matured. The frozen proposal is separate from operational forecasts and may lack earlier station support."
@@ -47,6 +48,10 @@
     {
       "date": "2026-12-31",
       "note": "The evaluator reread the original receipt and predictions, rejected unconfirmed observations, and returned identical results twice. Four constructed tests passed. Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Recorded early observation coverage only. Retain all forecasts as originally sealed."
     }
   ],
   "evidence": [
@@ -69,6 +74,14 @@
     {
       "path": "tools/validation/sealed_forecast_pairs_20261231/test_sealed_pairs.py",
       "label": "Clock, quality, support and comparator checks"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/support.csv",
+      "label": "Initial verification coverage by collection"
+    },
+    {
+      "path": "tools/validation/bay_first_day_support_20261231/audit.json",
+      "label": "Checksums of elapsed observation reports"
     }
   ]
 }

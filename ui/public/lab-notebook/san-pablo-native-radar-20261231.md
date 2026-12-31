@@ -1,8 +1,8 @@
 # Can a new San Pablo surface current be checked where radar still has coverage?
 
-[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html) · Bay and coastal interfaces · 2026-12-31 · running
+[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html) · Bay and coastal interfaces · 2026-12-31 · completed
 
-A single radar location near the southern limit of this experiment has prior measurements. Record the next actual reading separately from the numerical tests.
+The next radar archive ended at 04 UTC. The first eligible surface forecast was at 05 UTC. No target could be measured in the registered archive.
 
 ## Question
 
@@ -22,7 +22,9 @@ Primary metric is root mean square magnitude of the paired east and north veloci
 
 ## Results
 
-Pending the next acquisition. Testing the verifier on the previous issue found no shared target time, as expected.
+Surface estimates were fixed at 03:44:49 UTC. The new radar acquisition at 06:30:15 UTC still ended at 04 UTC.
+
+The 04 UTC estimate was too close to its forecast receipt. All nineteen later times were missing in the next radar file. Zero paired current vectors were available.
 
 ## Physics
 
@@ -34,7 +36,7 @@ Compare all five fields on identical measured vectors. Require a complete compon
 
 ## Decision
 
-Pending. A single location cannot promote a forecast.
+Close this single-acquisition check without an accuracy result. A later radar file cannot stand in for the registered one. Require a separately specified acquisition window for any follow-up.
 
 ## Limitations
 
@@ -48,5 +50,6 @@ Run score_radar.py VERIFIED_PRIVATE_RUN NEXT_RADAR_SNAPSHOT NEW_RESULT. Reject a
 
 - 2026-12-31 · Transferred the prospective protocol from the shear trial before any eligible measurements. The original and face-only fields failed physical gates and stay in this report only as rejected comparisons.
 - 2026-12-31 · The later identical forecast receipt at 03:44:49 UTC determines the one-hour timing guard. The earliest admitted time is 05 UTC.
+- 2026-12-31 · Reviewed the initial archive only. No substitutions were made and no velocity error was inferred.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/san-pablo-native-radar-20261231.json)

@@ -30,6 +30,8 @@ Initial DWR observations were captured at 04:38:03 UTC and the predictions locke
 
 All four sites have 336 direct predictions per variable for both the DSM2-fed and Sturgeon-fed canal. The forebay at Banks and both delay estimates at Jones cover 336 hours. Neither simple feeder alternative at Barker Slough or Cordelia supplied eligible estimates. A recent persistence control was available only at Banks and Jones.
 
+Both variables had six matches at HBP and four at TRP. BKS and CPP had none. The two HBP locations test the same gauge.
+
 ## Physics
 
 The pumping point is an endpoint. A section averaged over a long feeder cannot simultaneously represent water arriving at its downstream end. The alternative estimates transport from the channel midpoint or from the previous junction, then carries the resulting concentration down the built canal. A separate forebay instead has an explicit modeled volume and concentration.
@@ -56,5 +58,6 @@ Use the archived 01:15 UTC regional cycle and station receipts. Follow the comma
 
 - 2026-12-31 · Registered the four 06 UTC prospective controls and local alternatives separately from historical reconstruction.
 - 2026-12-31 · Sealed future values, missing support, archived model sources, initial observations and code hashes before reading the parallel four-station historical scores.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/watershed-pump-holdout-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/watershed-pump-holdout-20261231.json)

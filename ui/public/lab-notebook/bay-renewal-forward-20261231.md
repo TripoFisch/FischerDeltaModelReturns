@@ -26,6 +26,8 @@ The original files were indexed after publication. No later sensor data were ins
 
 Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive. Keep this study open.
 
+At 12:15 UTC three of nine stations had one or two eligible temperature readings. Only five pairs were available and no station qualified for the full test.
+
 ## Physics
 
 Diagnosis pending.
@@ -54,5 +56,6 @@ Run sealed_forecast_pairs_20261231/sealed_pairs.py PRIVATE_STUDY_ROOT OBSERVATIO
 - 2026-12-31 · An earlier, unrelated issue exercised admission and all 14 lead days with no verification observations. The capture checksum, clock and unique-target guards are required on the new issue.
 - 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.
 - 2026-12-31 · The evaluator reread the original receipt and predictions, rejected unconfirmed observations, and returned identical results twice. Four constructed tests passed. Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive.
+- 2026-12-31 · Recorded early observation coverage only. Retain all forecasts as originally sealed.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-renewal-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-renewal-forward-20261231.json)
