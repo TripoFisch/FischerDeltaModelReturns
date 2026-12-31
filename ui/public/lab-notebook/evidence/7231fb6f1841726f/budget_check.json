@@ -1,0 +1,2894 @@
+{
+  "steps": 27,
+  "checks": {
+    "exact": {
+      "paired_edge": {
+        "PrimalInfeasible": 27
+      },
+      "paired_cell": {
+        "PrimalInfeasible": 27
+      },
+      "diagonal_edge": {
+        "PrimalInfeasible": 27
+      },
+      "diagonal_cell": {
+        "PrimalInfeasible": 27
+      }
+    },
+    "tests": {
+      "bounded": {
+        "status": {
+          "reference": 27
+        },
+        "operator_m3_s": 3.637978807091713e-12,
+        "vertex_m3_s": 4.547473508864641e-13,
+        "positive_m3_s": 9.094947017729282e-12,
+        "negative_m3_s": 1.3810230736766016e-11,
+        "halfedge_m3_s": 1.8189894035458565e-12,
+        "external_m3_s": 4.547473508864641e-13,
+        "max_sector_m3_s": 32876.40355291101,
+        "max_diagonal_m3_s": 0.0,
+        "max_diagonal_excess_m_s": 0.2336982116782938,
+        "diagonal_excess": 362,
+        "active": 0,
+        "sector_norm": 873365.3313294527,
+        "sub_norm": 0.0,
+        "max_sub_rate_m_h": 1141.4023520522462,
+        "max_sector_rate_m_h": 1141.4023520522462
+      },
+      "sector": {
+        "status": {
+          "Solved": 27
+        },
+        "operator_m3_s": 1.0913936421275139e-11,
+        "vertex_m3_s": 3.637978807091713e-12,
+        "positive_m3_s": 8.242295734817162e-12,
+        "negative_m3_s": 1.3810230736766016e-11,
+        "halfedge_m3_s": 4.553157850750722e-10,
+        "external_m3_s": 4.547473508864641e-13,
+        "max_sector_m3_s": 32876.4035529114,
+        "max_diagonal_m3_s": 0.0,
+        "max_diagonal_excess_m_s": 0.2336982116782908,
+        "diagonal_excess": 362,
+        "active": 0,
+        "sector_norm": 796766.7384135859,
+        "sub_norm": 0.0,
+        "max_sub_rate_m_h": 1141.4023520522462,
+        "max_sector_rate_m_h": 1141.4023520522462
+      },
+      "retained": {
+        "status": {
+          "Solved": 27
+        },
+        "operator_m3_s": 7.275957614183426e-12,
+        "vertex_m3_s": 7.275957614183426e-12,
+        "positive_m3_s": 1.0913936421275139e-11,
+        "negative_m3_s": 1.3810230736766016e-11,
+        "halfedge_m3_s": 1.0841745279321913e-09,
+        "external_m3_s": 4.547473508864641e-13,
+        "max_sector_m3_s": 32903.14216403956,
+        "max_diagonal_m3_s": 0.0,
+        "max_diagonal_excess_m_s": 0.233409796193951,
+        "diagonal_excess": 361,
+        "active": 0,
+        "sector_norm": 878057.2209806517,
+        "sub_norm": 0.0,
+        "max_sub_rate_m_h": 1141.4023520522467,
+        "max_sector_rate_m_h": 1141.4023520522467
+      },
+      "diagonal": {
+        "status": {
+          "AlmostSolved": 12,
+          "Solved": 15
+        },
+        "operator_m3_s": 7.275957614183426e-12,
+        "vertex_m3_s": 1.0913936421275139e-11,
+        "positive_m3_s": 1.0770493951389695e-11,
+        "negative_m3_s": 1.4187857157340792e-11,
+        "halfedge_m3_s": 0.0,
+        "external_m3_s": 4.547473508864641e-13,
+        "max_sector_m3_s": 32885.828817028356,
+        "max_diagonal_m3_s": 205.88120971559104,
+        "max_diagonal_excess_m_s": 0.23360347166073547,
+        "diagonal_excess": 347,
+        "active": 0,
+        "sector_norm": 878207.7635669545,
+        "sub_norm": 3059.8393383670827,
+        "max_sub_rate_m_h": 1374.2048543670096,
+        "max_sector_rate_m_h": 1141.4023595955537
+      }
+    }
+  },
+  "geography": {
+    "central": {
+      "water": {
+        "all": {
+          "linear": 0.16977983851627185,
+          "bounded": 0.33914929293348456,
+          "sector": 0.3504024671677197,
+          "retained": 0.32332799315531513,
+          "diagonal": 0.21611315492588123
+        },
+        "transition": {
+          "linear": 0.057835106093067634,
+          "bounded": 0.057835106093067634,
+          "sector": 0.057835106093067634,
+          "retained": 0.057835106093067634,
+          "diagonal": 0.057835106093067634
+        },
+        "channel": {
+          "linear": 0.17545197183139286,
+          "bounded": 0.35157477606470183,
+          "sector": 0.36326410547468097,
+          "retained": 0.3351388826607542,
+          "diagonal": 0.22368991917967673
+        },
+        "core": {
+          "linear": 0.19960842510117782,
+          "bounded": 0.4025387238989162,
+          "sector": 0.4147196425580101,
+          "retained": 0.3838283068089151,
+          "diagonal": 0.25542552554233955
+        },
+        "over_1_6": {
+          "linear": 0.16977983851627185,
+          "bounded": 0.33914929293348456,
+          "sector": 0.3504024671677197,
+          "retained": 0.32332799315531513,
+          "diagonal": 0.21611315492588123
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.006305630020728309,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.006146720470747826,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.006118374916619801,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.00613052141840129,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.006190458365682894,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 46,
+          "worse": 7
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 20,
+          "worse": 39
+        },
+        "retained": {
+          "improved": 33,
+          "worse": 29
+        },
+        "diagonal": {
+          "improved": 45,
+          "worse": 19
+        }
+      }
+    },
+    "san_pablo": {
+      "water": {
+        "all": {
+          "linear": 0.05074489823986981,
+          "bounded": 0.5384572652327926,
+          "sector": 0.47103107061077143,
+          "retained": 0.36860525274971034,
+          "diagonal": 0.3156065676165726
+        },
+        "shallow": {
+          "linear": 0.04446149980622714,
+          "bounded": 0.04446149980622714,
+          "sector": 0.04446149980622714,
+          "retained": 0.04446149980622714,
+          "diagonal": 0.04446149980622714
+        },
+        "transition": {
+          "linear": 0.019364437833576192,
+          "bounded": 0.019588386930486004,
+          "sector": 0.019549958855188194,
+          "retained": 0.019755026572268797,
+          "diagonal": 0.019676945720325415
+        },
+        "channel": {
+          "linear": 0.07398380987409847,
+          "bounded": 0.8332861023458108,
+          "sector": 0.7288279701777449,
+          "retained": 0.5700940918067557,
+          "diagonal": 0.48793237001369943
+        },
+        "core": {
+          "linear": 0.10703394108242986,
+          "bounded": 1.2682111018583713,
+          "sector": 1.1074252674673508,
+          "retained": 0.864871600886107,
+          "diagonal": 0.7450474308240442
+        },
+        "over_1_6": {
+          "linear": 0.051026706061858,
+          "bounded": 0.5511276300047575,
+          "sector": 0.48209176360602957,
+          "retained": 0.3772121048421678,
+          "diagonal": 0.3229367516972036
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.005633705344851174,
+          "material": 30
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.004876181815394456,
+          "material": 30
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.00478893834543831,
+          "material": 30
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.004913208388144264,
+          "material": 30
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.00495109411730124,
+          "material": 30
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 42,
+          "worse": 3
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 25,
+          "worse": 28
+        },
+        "retained": {
+          "improved": 28,
+          "worse": 25
+        },
+        "diagonal": {
+          "improved": 35,
+          "worse": 20
+        }
+      }
+    },
+    "west_carq": {
+      "water": {
+        "all": {
+          "linear": 0.2132622138725246,
+          "bounded": 0.21415858069958865,
+          "sector": 0.21415857915520367,
+          "retained": 0.21415858069952065,
+          "diagonal": 0.2136818331297139
+        },
+        "channel": {
+          "linear": 0.2132622138725246,
+          "bounded": 0.21415858069958865,
+          "sector": 0.21415857915520367,
+          "retained": 0.21415858069952065,
+          "diagonal": 0.2136818331297139
+        },
+        "core": {
+          "linear": 0.21755747633438238,
+          "bounded": 0.2184764361690456,
+          "sector": 0.2184764361690456,
+          "retained": 0.2184764361690456,
+          "diagonal": 0.21798767451062084
+        },
+        "over_1_6": {
+          "linear": 0.2132622138725246,
+          "bounded": 0.21415858069958865,
+          "sector": 0.21415857915520367,
+          "retained": 0.21415858069952065,
+          "diagonal": 0.2136818331297139
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.007428807572283097,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.007429534108431934,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.007429534149295506,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.007429534108435239,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.0074293241604920105,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 2,
+          "worse": 0
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 1,
+          "worse": 1
+        },
+        "retained": {
+          "improved": 0,
+          "worse": 0
+        },
+        "diagonal": {
+          "improved": 1,
+          "worse": 1
+        }
+      }
+    },
+    "east_carq": {
+      "water": {
+        "all": {
+          "linear": 0.17418332008021284,
+          "bounded": 0.35783315736384147,
+          "sector": 0.20101769542377507,
+          "retained": 0.19223728454421146,
+          "diagonal": 0.18250318974753518
+        },
+        "transition": {
+          "linear": 0.10314574048452804,
+          "bounded": 0.10314164315830518,
+          "sector": 0.10314573330382609,
+          "retained": 0.10314417838601553,
+          "diagonal": 0.10314529755504567
+        },
+        "channel": {
+          "linear": 0.1770855634090762,
+          "bounded": 0.36622406109807265,
+          "sector": 0.20481355181359395,
+          "retained": 0.19574725037279198,
+          "diagonal": 0.18568912757223796
+        },
+        "core": {
+          "linear": 0.1972511540179961,
+          "bounded": 0.41797904754850224,
+          "sector": 0.20595621607541595,
+          "retained": 0.1950905331285803,
+          "diagonal": 0.1957507136351201
+        },
+        "over_1_6": {
+          "linear": 0.17418332008021284,
+          "bounded": 0.35783315736384147,
+          "sector": 0.20101769542377507,
+          "retained": 0.19223728454421146,
+          "diagonal": 0.18250318974753518
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.007985469364633648,
+          "material": 7
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.007810759749583978,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.007794201209442351,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.007794712587602045,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.00780182949171551,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 8,
+          "worse": 2
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 8,
+          "worse": 8
+        },
+        "retained": {
+          "improved": 8,
+          "worse": 8
+        },
+        "diagonal": {
+          "improved": 9,
+          "worse": 7
+        }
+      }
+    },
+    "port_chicago": {
+      "water": {
+        "all": {
+          "linear": 0.044542084176092775,
+          "bounded": 0.10303298021588371,
+          "sector": 0.0964617011645488,
+          "retained": 0.09395000977652812,
+          "diagonal": 0.09303238123771025
+        },
+        "shallow": {
+          "linear": 0.01655335186709561,
+          "bounded": 0.01655335186709561,
+          "sector": 0.01655335186709561,
+          "retained": 0.01655335186709561,
+          "diagonal": 0.01655335186709561
+        },
+        "transition": {
+          "linear": 0.01997326189998614,
+          "bounded": 0.02199923830570096,
+          "sector": 0.026470038438911412,
+          "retained": 0.022087254542528422,
+          "diagonal": 0.01988892064325594
+        },
+        "channel": {
+          "linear": 0.05571845079373424,
+          "bounded": 0.13330402612952322,
+          "sector": 0.1240319140875054,
+          "retained": 0.12130646628153524,
+          "diagonal": 0.12035938897780296
+        },
+        "core": {
+          "linear": 0.07774391179951261,
+          "bounded": 0.07774391179951261,
+          "sector": 0.07774391179951261,
+          "retained": 0.07774391179951261,
+          "diagonal": 0.07774391179951261
+        },
+        "over_1_6": {
+          "linear": 0.04470450294568812,
+          "bounded": 0.10345753241406606,
+          "sector": 0.09685769539453187,
+          "retained": 0.0943350602392954,
+          "diagonal": 0.09341342915496814
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.00784134684758474,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.007766870300727477,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.007651029279288797,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.007688195383475546,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.007700202867757281,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 9,
+          "worse": 2
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 10,
+          "worse": 10
+        },
+        "retained": {
+          "improved": 11,
+          "worse": 9
+        },
+        "diagonal": {
+          "improved": 11,
+          "worse": 7
+        }
+      }
+    },
+    "su_islands": {
+      "water": {
+        "all": {
+          "linear": 0.05475106274598638,
+          "bounded": 0.09472024919164818,
+          "sector": 0.09440917899119866,
+          "retained": 0.08930822621516729,
+          "diagonal": 0.09343519292173233
+        },
+        "transition": {
+          "linear": 0.024582545276304133,
+          "bounded": 0.024582545276304133,
+          "sector": 0.024582662935409016,
+          "retained": 0.02458254528145368,
+          "diagonal": 0.02458254527560044
+        },
+        "channel": {
+          "linear": 0.06078292046907226,
+          "bounded": 0.106809848475964,
+          "sector": 0.10645364780398615,
+          "retained": 0.10061003851304945,
+          "diagonal": 0.10533826853718462
+        },
+        "core": {
+          "linear": 0.08486261614678155,
+          "bounded": 0.13386866530447686,
+          "sector": 0.118557915242015,
+          "retained": 0.1281202074261543,
+          "diagonal": 0.12772711589860558
+        },
+        "over_1_6": {
+          "linear": 0.05475106274598638,
+          "bounded": 0.09472024919164818,
+          "sector": 0.09440917899119866,
+          "retained": 0.08930822621516729,
+          "diagonal": 0.09343519292173233
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.007583772376796067,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.007497002478357145,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.007467704166979549,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.007482754255945545,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.007478839343977133,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 12,
+          "worse": 1
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 7,
+          "worse": 9
+        },
+        "retained": {
+          "improved": 7,
+          "worse": 8
+        },
+        "diagonal": {
+          "improved": 6,
+          "worse": 7
+        }
+      }
+    },
+    "transfer": {
+      "water": {
+        "all": {
+          "linear": 0.10513723067747448,
+          "bounded": 0.17288488110632486,
+          "sector": 0.1322124438377944,
+          "retained": 0.1284283965626707,
+          "diagonal": 0.12715951923182428
+        },
+        "shallow": {
+          "linear": 0.01655335186709561,
+          "bounded": 0.01655335186709561,
+          "sector": 0.01655335186709561,
+          "retained": 0.01655335186709561,
+          "diagonal": 0.01655335186709561
+        },
+        "transition": {
+          "linear": 0.027145197797639898,
+          "bounded": 0.028158662084665432,
+          "sector": 0.03059119385085519,
+          "retained": 0.0282043055056179,
+          "diagonal": 0.027104288425732356
+        },
+        "channel": {
+          "linear": 0.1205998325496919,
+          "bounded": 0.19932277293896397,
+          "sector": 0.15191149880352156,
+          "retained": 0.14766230944407266,
+          "diagonal": 0.14625486763217405
+        },
+        "core": {
+          "linear": 0.18860206757708062,
+          "bounded": 0.2934244224806041,
+          "sector": 0.1952361558164744,
+          "retained": 0.19220488833074975,
+          "diagonal": 0.19216617633240635
+        },
+        "over_1_6": {
+          "linear": 0.10531241248589693,
+          "bounded": 0.17317755587557773,
+          "sector": 0.13243479583537437,
+          "retained": 0.12864417912305548,
+          "diagonal": 0.12737309752099948
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.007661054652832342,
+          "material": 7
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.0075807583730870855,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.007538016748971235,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.007552286357098807,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.007555842047454836,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 31,
+          "worse": 5
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 26,
+          "worse": 28
+        },
+        "retained": {
+          "improved": 26,
+          "worse": 25
+        },
+        "diagonal": {
+          "improved": 27,
+          "worse": 22
+        }
+      }
+    },
+    "basin_central": {
+      "water": {
+        "all": {
+          "linear": 0.16015852510655706,
+          "bounded": 0.3283085212632798,
+          "sector": 0.3666375776199602,
+          "retained": 0.2790163372295394,
+          "diagonal": 0.20364888491510788
+        },
+        "shallow": {
+          "linear": 0.1693422466291737,
+          "bounded": 0.1693422466291737,
+          "sector": 0.1693422466291737,
+          "retained": 0.1693422466291737,
+          "diagonal": 0.1693422466291737
+        },
+        "transition": {
+          "linear": 0.09350455700604718,
+          "bounded": 0.09349055123436542,
+          "sector": 0.0934937758387047,
+          "retained": 0.09349963259325673,
+          "diagonal": 0.093502736449147
+        },
+        "channel": {
+          "linear": 0.18103819305743662,
+          "bounded": 0.39330362874064506,
+          "sector": 0.44070794510648453,
+          "retained": 0.3320441100887615,
+          "diagonal": 0.2371904312488398
+        },
+        "core": {
+          "linear": 0.21701647998364673,
+          "bounded": 0.47709509817286005,
+          "sector": 0.5345104724612935,
+          "retained": 0.4024174431810547,
+          "diagonal": 0.28611429639747615
+        },
+        "over_1_6": {
+          "linear": 0.15980579014413476,
+          "bounded": 0.3327717627117692,
+          "sector": 0.3719773418918963,
+          "retained": 0.2822837898701967,
+          "diagonal": 0.2048172954832968
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.006217187685819419,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.00605680147269288,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.006015995591229634,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.006056026599761064,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.006109584787745985,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 55,
+          "worse": 13
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 28,
+          "worse": 52
+        },
+        "retained": {
+          "improved": 44,
+          "worse": 38
+        },
+        "diagonal": {
+          "improved": 55,
+          "worse": 29
+        }
+      }
+    },
+    "basin_south": {
+      "water": {
+        "all": {
+          "linear": 0.0993399843464574,
+          "bounded": 0.10737956893762529,
+          "sector": 0.11705131315446228,
+          "retained": 0.10322902755580404,
+          "diagonal": 0.10282344399254631
+        },
+        "shallow": {
+          "linear": 0.24927441640185646,
+          "bounded": 0.2584482205728441,
+          "sector": 0.25349543788086637,
+          "retained": 0.25349468780077944,
+          "diagonal": 0.25349467357483163
+        },
+        "transition": {
+          "linear": 0.061795588431296455,
+          "bounded": 0.060240637810507904,
+          "sector": 0.05745855760711663,
+          "retained": 0.05736240366911712,
+          "diagonal": 0.057344795861514315
+        },
+        "channel": {
+          "linear": 0.0387604685026171,
+          "bounded": 0.06264349166793248,
+          "sector": 0.09671586112393753,
+          "retained": 0.055075549347055046,
+          "diagonal": 0.05349059137485194
+        },
+        "core": {
+          "linear": 0.04548444140172802,
+          "bounded": 0.09278867252856417,
+          "sector": 0.15699687818549266,
+          "retained": 0.0750343148496675,
+          "diagonal": 0.0723402797171416
+        },
+        "over_1_6": {
+          "linear": 0.05048228583855324,
+          "bounded": 0.06156993789113472,
+          "sector": 0.08136685665065671,
+          "retained": 0.05611986968710177,
+          "diagonal": 0.05526450624864811
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.0030443926670369976,
+          "material": 24
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.003000427266936728,
+          "material": 13
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.002993247919314645,
+          "material": 13
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.002998115523052772,
+          "material": 13
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.003001582180374032,
+          "material": 13
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 38,
+          "worse": 5
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 19,
+          "worse": 34
+        },
+        "retained": {
+          "improved": 31,
+          "worse": 20
+        },
+        "diagonal": {
+          "improved": 30,
+          "worse": 22
+        }
+      }
+    },
+    "basin_pablo": {
+      "water": {
+        "all": {
+          "linear": 0.046028192775183475,
+          "bounded": 0.4575359904353832,
+          "sector": 0.39547488368320477,
+          "retained": 0.31083368536654987,
+          "diagonal": 0.2648196791517845
+        },
+        "shallow": {
+          "linear": 0.031143554237539416,
+          "bounded": 0.03145331534275309,
+          "sector": 0.03144646573242267,
+          "retained": 0.03139004529046981,
+          "diagonal": 0.031122555311492772
+        },
+        "transition": {
+          "linear": 0.02280309439938804,
+          "bounded": 0.02305253854037723,
+          "sector": 0.02313241945925779,
+          "retained": 0.02316072400801417,
+          "diagonal": 0.02303190780036668
+        },
+        "channel": {
+          "linear": 0.07413282398440474,
+          "bounded": 0.8291629534698026,
+          "sector": 0.7164233130196005,
+          "retained": 0.5625771534627733,
+          "diagonal": 0.47888456167113747
+        },
+        "core": {
+          "linear": 0.11227048012995623,
+          "bounded": 1.326836465956495,
+          "sector": 1.1441262562856558,
+          "retained": 0.8970032018162937,
+          "diagonal": 0.7687324163837882
+        },
+        "over_1_6": {
+          "linear": 0.048923504567325464,
+          "bounded": 0.5091208616189925,
+          "sector": 0.43999475855127856,
+          "retained": 0.3456956350724453,
+          "diagonal": 0.2944178876879974
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.005351288457523617,
+          "material": 30
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.004671311772849258,
+          "material": 30
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.004617115392057405,
+          "material": 30
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.004713638152562962,
+          "material": 30
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.004743719006821398,
+          "material": 30
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 43,
+          "worse": 2
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 25,
+          "worse": 29
+        },
+        "retained": {
+          "improved": 27,
+          "worse": 25
+        },
+        "diagonal": {
+          "improved": 38,
+          "worse": 16
+        }
+      }
+    },
+    "basin_suisun": {
+      "water": {
+        "all": {
+          "linear": 1.0165776114134468,
+          "bounded": 0.9606376612131056,
+          "sector": 0.9630566256485971,
+          "retained": 0.976837629326825,
+          "diagonal": 1.0082944888132528
+        },
+        "shallow": {
+          "linear": 0.012616654058590426,
+          "bounded": 0.012616654058590426,
+          "sector": 0.012616654058590426,
+          "retained": 0.012616654058590426,
+          "diagonal": 0.012616654058590426
+        },
+        "transition": {
+          "linear": 0.02073744700684913,
+          "bounded": 0.02110564792187959,
+          "sector": 0.022091180283646206,
+          "retained": 0.021123738198827343,
+          "diagonal": 0.020689361666600427
+        },
+        "channel": {
+          "linear": 1.2923921902715292,
+          "bounded": 1.2212603433540279,
+          "sector": 1.2243264009612396,
+          "retained": 1.2418587521328368,
+          "diagonal": 1.2818605726077337
+        },
+        "core": {
+          "linear": 1.4944600424452745,
+          "bounded": 1.6758432438311213,
+          "sector": 1.6545283900885535,
+          "retained": 1.493122699353828,
+          "diagonal": 1.4414018616141964
+        },
+        "over_1_6": {
+          "linear": 1.0353636780165245,
+          "bounded": 0.9783896485565449,
+          "sector": 0.9808533292170907,
+          "retained": 0.9948890835277608,
+          "diagonal": 1.0269274387282634
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 3,
+          "rms_m_s": 0.010520090360434735,
+          "material": 47
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.00997491197049954,
+          "material": 28
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.009954490662194355,
+          "material": 28
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.009995731628343272,
+          "material": 28
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.010089684805252587,
+          "material": 28
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 48,
+          "worse": 22
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 39,
+          "worse": 50
+        },
+        "retained": {
+          "improved": 43,
+          "worse": 44
+        },
+        "diagonal": {
+          "improved": 42,
+          "worse": 45
+        }
+      }
+    },
+    "unassigned": {
+      "water": {
+        "all": {
+          "linear": 0.3746715960947106,
+          "bounded": 0.3746715960947106,
+          "sector": 0.3746715960947106,
+          "retained": 0.3746715960947106,
+          "diagonal": 0.3746715960947106
+        },
+        "shallow": {
+          "linear": 0.5923263205159998,
+          "bounded": 0.5923263205159998,
+          "sector": 0.5923263205159998,
+          "retained": 0.5923263205159998,
+          "diagonal": 0.5923263205159998
+        },
+        "transition": {
+          "linear": 0.04157620589628736,
+          "bounded": 0.04157620589628736,
+          "sector": 0.04157620589628736,
+          "retained": 0.04157620589628736,
+          "diagonal": 0.04157620589628736
+        },
+        "over_1_6": {
+          "linear": 0.04157620589628736,
+          "bounded": 0.04157620589628736,
+          "sector": 0.04157620589628736,
+          "retained": 0.04157620589628736,
+          "diagonal": 0.04157620589628736
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.005757922850574272,
+          "material": 0
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.005757922850574272,
+          "material": 0
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.005757922850574272,
+          "material": 0
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.005757922850574272,
+          "material": 0
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.005757922850574272,
+          "material": 0
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 0,
+          "worse": 0
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 0,
+          "worse": 0
+        },
+        "retained": {
+          "improved": 0,
+          "worse": 0
+        },
+        "diagonal": {
+          "improved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "pablo_other": {
+      "water": {
+        "all": {
+          "linear": 0.050438775419262914,
+          "bounded": 0.2991032419050211,
+          "sector": 0.3977407548356312,
+          "retained": 0.3380386824720173,
+          "diagonal": 0.28033333393984244
+        },
+        "shallow": {
+          "linear": 0.04446149980622714,
+          "bounded": 0.04446149980622714,
+          "sector": 0.04446149980622714,
+          "retained": 0.04446149980622714,
+          "diagonal": 0.04446149980622714
+        },
+        "transition": {
+          "linear": 0.019364437833576192,
+          "bounded": 0.019588386930486004,
+          "sector": 0.019549958855188194,
+          "retained": 0.019755026572268797,
+          "diagonal": 0.019676945720325415
+        },
+        "channel": {
+          "linear": 0.07348074100991225,
+          "bounded": 0.462347431980753,
+          "sector": 0.6152648113128026,
+          "retained": 0.5227135289670696,
+          "diagonal": 0.43322840630132176
+        },
+        "core": {
+          "linear": 0.10622160398663798,
+          "bounded": 0.6955821916376179,
+          "sector": 0.9323432561883039,
+          "retained": 0.7917515805752277,
+          "diagonal": 0.6612124385027376
+        },
+        "over_1_6": {
+          "linear": 0.05070764640947209,
+          "bounded": 0.30603443042223505,
+          "sector": 0.40704714735222586,
+          "retained": 0.34591012027053186,
+          "diagonal": 0.28680947771072635
+        }
+      },
+      "velocity": {
+        "linear": {
+          "active": 0,
+          "rms_m_s": 0.00467203407913169,
+          "material": 7
+        },
+        "bounded": {
+          "active": 0,
+          "rms_m_s": 0.004491057132148773,
+          "material": 7
+        },
+        "sector": {
+          "active": 0,
+          "rms_m_s": 0.00438607883488164,
+          "material": 7
+        },
+        "retained": {
+          "active": 0,
+          "rms_m_s": 0.00451062952307346,
+          "material": 7
+        },
+        "diagonal": {
+          "active": 0,
+          "rms_m_s": 0.004551815847696117,
+          "material": 7
+        }
+      },
+      "cell_changes": {
+        "linear": {
+          "improved": 41,
+          "worse": 3
+        },
+        "bounded": {
+          "improved": 0,
+          "worse": 0
+        },
+        "sector": {
+          "improved": 24,
+          "worse": 28
+        },
+        "retained": {
+          "improved": 27,
+          "worse": 25
+        },
+        "diagonal": {
+          "improved": 34,
+          "worse": 20
+        }
+      }
+    }
+  },
+  "focus": {
+    "cell": 12448,
+    "retained_area_m2": 2518.03125,
+    "wet_area_m2": 2518.03125,
+    "complete": true,
+    "peak_storage_m3_s": 0.27723512943213185,
+    "peak_change_m3_s": 148.41262126083782,
+    "rates": {
+      "linear": 1.7168411097719498,
+      "bounded": 138.0603614071447,
+      "sector": 77.80748183694021,
+      "retained": 45.31847437516112,
+      "diagonal": 44.70662997046179
+    },
+    "samples": [
+      {
+        "increment_m3_s": 73.94323292171447,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 660.4356103413579,
+            "source_m_s": 0.41369393217220785,
+            "speeds": {
+              "linear": 0.6879909461922191,
+              "bounded": 0.566987016904447,
+              "sector": 0.5669870169021348,
+              "retained": 0.5669870169000908,
+              "diagonal": 0.5669870169024179
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 706.532043013514,
+            "source_m_s": 0.32747092448042453,
+            "speeds": {
+              "linear": 0.3556945189783146,
+              "bounded": 0.3472418648769017,
+              "sector": 0.317581379858288,
+              "retained": 0.32062934424506234,
+              "diagonal": 0.3206293442460531
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 758.5217881395703,
+            "source_m_s": -0.26957831491313405,
+            "speeds": {
+              "linear": -0.26820005053621926,
+              "bounded": -0.26820005053621926,
+              "sector": -0.2517083257265104,
+              "retained": -0.23051321390485296,
+              "diagonal": -0.2305132139053062
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -5.972070971157848,
+            "weight": 1.0,
+            "area_m2": 293.256728875077,
+            "initial_m_s": 0.5189536303717384,
+            "trace_a_m_s": 0.28483652189531594,
+            "trace_b_m_s": 0.37010532706553323,
+            "guarded_m_s": 0.49858897925506485
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 24.12815143535815,
+            "weight": 1.0,
+            "area_m2": 339.49867675180246,
+            "initial_m_s": -0.6380569594038032,
+            "trace_a_m_s": -0.4004453860444098,
+            "trace_b_m_s": -0.4269424783000059,
+            "guarded_m_s": -0.566987016904447
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 55.78715245751417,
+            "weight": -1.0,
+            "area_m2": 320.93693358955545,
+            "initial_m_s": 0.7408129204349521,
+            "trace_a_m_s": 0.42694247830000603,
+            "trace_b_m_s": 0.4004453860444099,
+            "guarded_m_s": 0.566987016904447
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 26.304726071002534,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 663.1980422589228,
+            "source_m_s": 0.26682822497009145,
+            "speeds": {
+              "linear": 0.44222632487220004,
+              "bounded": 0.402562869320664,
+              "sector": 0.40256286926301266,
+              "retained": 0.40256286930227175,
+              "diagonal": 0.40256286931305535
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 708.7887983895124,
+            "source_m_s": 0.20904822253176383,
+            "speeds": {
+              "linear": 0.22783532898754386,
+              "bounded": 0.22783532898754386,
+              "sector": 0.21138666668189085,
+              "retained": 0.21633011407328526,
+              "diagonal": 0.2163301140768151
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 761.0268987809569,
+            "source_m_s": -0.17491274830940454,
+            "speeds": {
+              "linear": -0.17340637336925582,
+              "bounded": -0.17340637336925582,
+              "sector": -0.1719406501048134,
+              "retained": -0.16104230234222183,
+              "diagonal": -0.16104230234541286
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 2.1515028911757383,
+            "weight": 1.0,
+            "area_m2": 340.93614903387976,
+            "initial_m_s": -0.4088734435946813,
+            "trace_a_m_s": -0.2567706451327989,
+            "trace_b_m_s": -0.27688580480738406,
+            "guarded_m_s": -0.402562869320664
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 24.153223179826796,
+            "weight": -1.0,
+            "area_m2": 322.26189322504297,
+            "initial_m_s": 0.47751192065935283,
+            "trace_a_m_s": 0.2768858048073841,
+            "trace_b_m_s": 0.25677064513279896,
+            "guarded_m_s": 0.402562869320664
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "increment_m3_s": -29.195818144688587,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 686.2240778717194,
+            "source_m_s": -0.3908145995330798,
+            "speeds": {
+              "linear": -0.6245539102022544,
+              "bounded": -0.582008305805455,
+              "sector": -0.5790611449444554,
+              "retained": -0.5820083057636513,
+              "diagonal": -0.5820083057977644
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 726.5622405317284,
+            "source_m_s": -0.3056564597355194,
+            "speeds": {
+              "linear": -0.29423530089778516,
+              "bounded": -0.29423530089778516,
+              "sector": -0.28073693946167766,
+              "retained": -0.28875972649381526,
+              "diagonal": -0.29005567615719063
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 779.4971089189972,
+            "source_m_s": 0.2540196025060453,
+            "speeds": {
+              "linear": 0.2770201342393313,
+              "bounded": 0.2770201342393313,
+              "sector": 0.2697698886697465,
+              "retained": 0.2501389437523183,
+              "diagonal": 0.2476364271856181
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -10.900589029544449,
+            "weight": 1.0,
+            "area_m2": 352.4850241252223,
+            "initial_m_s": 0.6129332764665404,
+            "trace_a_m_s": 0.4487170954431546,
+            "trace_b_m_s": 0.33291210362300505,
+            "guarded_m_s": 0.582008305805455
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -18.29522911514414,
+            "weight": -1.0,
+            "area_m2": 333.7390537464971,
+            "initial_m_s": -0.6368272696329276,
+            "trace_a_m_s": -0.33291210362300505,
+            "trace_b_m_s": -0.4487170954431545,
+            "guarded_m_s": -0.582008305805455
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -60.51517330916795,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 700.9223553993687,
+            "source_m_s": -0.5358839500297429,
+            "speeds": {
+              "linear": -0.8459955255240966,
+              "bounded": -0.7596590392599541,
+              "sector": -0.759659039221345,
+              "retained": -0.7596590392554623,
+              "diagonal": -0.7596590392581579
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 737.8640572306886,
+            "source_m_s": -0.4452725667219581,
+            "speeds": {
+              "linear": -0.432147835356279,
+              "bounded": -0.432147835356279,
+              "sector": -0.40791373678597237,
+              "retained": -0.4175311485927102,
+              "diagonal": -0.4186857238199405
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 791.0585731103911,
+            "source_m_s": 0.31800698684964285,
+            "speeds": {
+              "linear": 0.348560088005947,
+              "bounded": 0.348560088005947,
+              "sector": 0.33317762854698507,
+              "retained": 0.30030727253463274,
+              "diagonal": 0.29807610199845186
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -23.470416385436465,
+            "weight": 1.0,
+            "area_m2": 359.7976511385203,
+            "initial_m_s": 0.8248913060942935,
+            "trace_a_m_s": 0.6138691658377841,
+            "trace_b_m_s": 0.4578987342217016,
+            "guarded_m_s": 0.7596590392599543
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -37.044756923731484,
+            "weight": -1.0,
+            "area_m2": 341.12470426084843,
+            "initial_m_s": -0.8682549763498825,
+            "trace_a_m_s": -0.4578987342217016,
+            "trace_b_m_s": -0.6138691658377841,
+            "guarded_m_s": -0.7596590392599541
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -91.22082950153458,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 715.6206329270179,
+            "source_m_s": -0.6809533005264059,
+            "speeds": {
+              "linear": -1.0647807053626988,
+              "bounded": -0.9373097727144535,
+              "sector": -0.9373097727074912,
+              "retained": -0.9373097727134428,
+              "diagonal": -0.9373097727140509
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 749.1658739296486,
+            "source_m_s": -0.5848886737083967,
+            "speeds": {
+              "linear": -0.5696772358449235,
+              "bounded": -0.5696772358449235,
+              "sector": -0.5339207570382374,
+              "retained": -0.5462208236268289,
+              "diagonal": -0.5471932219914517
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 802.620037301785,
+            "source_m_s": 0.3819943711932404,
+            "speeds": {
+              "linear": 0.42009977744185817,
+              "bounded": 0.42009977744185817,
+              "sector": 0.39702150409957904,
+              "retained": 0.3518031809571466,
+              "diagonal": 0.3499228727067209
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -35.72662936484363,
+            "weight": 1.0,
+            "area_m2": 367.11027815181825,
+            "initial_m_s": 1.0346282938539484,
+            "trace_a_m_s": 0.7790212362324135,
+            "trace_b_m_s": 0.5828853648203983,
+            "guarded_m_s": 0.9373097727144534
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -55.49420013669095,
+            "weight": -1.0,
+            "area_m2": 348.51035477519974,
+            "initial_m_s": -1.0965423446490419,
+            "trace_a_m_s": -0.5828853648203983,
+            "trace_b_m_s": -0.7790212362324136,
+            "guarded_m_s": -0.9373097727144534
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -105.4296134376172,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 731.4249824305539,
+            "source_m_s": -0.7474264463661722,
+            "speeds": {
+              "linear": -1.1615467573364333,
+              "bounded": -1.017404000430222,
+              "sector": -1.0174040004167901,
+              "retained": -1.0174040004238345,
+              "diagonal": -1.0174040004288067
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 761.1740125625727,
+            "source_m_s": -0.6453206672397184,
+            "speeds": {
+              "linear": -0.6297597964237251,
+              "bounded": -0.6297597964237251,
+              "sector": -0.5888195028230355,
+              "retained": -0.6028680113459217,
+              "diagonal": -0.6037265105519731
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 814.9676597773737,
+            "source_m_s": 0.416036772739046,
+            "speeds": {
+              "linear": 0.4569100989914685,
+              "bounded": 0.4569100989914685,
+              "sector": 0.4309088492877917,
+              "retained": 0.3795779180422741,
+              "diagonal": 0.37791675920337303
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -40.87112017760552,
+            "weight": 1.0,
+            "area_m2": 374.99422930638724,
+            "initial_m_s": 1.1263953314520443,
+            "trace_a_m_s": 0.8532430123966529,
+            "trace_b_m_s": 0.6416098803356919,
+            "guarded_m_s": 1.017404000430222
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -64.55849326001169,
+            "weight": -1.0,
+            "area_m2": 356.4307531241666,
+            "initial_m_s": -1.198528924960856,
+            "trace_a_m_s": -0.6416098803356918,
+            "trace_b_m_s": -0.8532430123966528,
+            "guarded_m_s": -1.017404000430222
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -119.41331152127503,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 747.2293319340897,
+            "source_m_s": -0.8138995922059385,
+            "speeds": {
+              "linear": -1.257306343831428,
+              "bounded": -1.0974982281459906,
+              "sector": -1.0974982281325234,
+              "retained": -1.097498228144248,
+              "diagonal": -1.0974982281447825
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 773.1821511954968,
+            "source_m_s": -0.7057526607710403,
+            "speeds": {
+              "linear": -0.6897043632092252,
+              "bounded": -0.6897043632092252,
+              "sector": -0.6437927262787857,
+              "retained": -0.6594822582001104,
+              "diagonal": -0.6602487347137351
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 827.3152822529622,
+            "source_m_s": 0.45007917428485156,
+            "speeds": {
+              "linear": 0.49371315262787563,
+              "bounded": 0.49371315262787563,
+              "sector": 0.464965170544063,
+              "retained": 0.4078893700968168,
+              "diagonal": 0.40640535595485494
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -45.873363229339304,
+            "weight": 1.0,
+            "area_m2": 382.8781804609563,
+            "initial_m_s": 1.2173101306527128,
+            "trace_a_m_s": 0.9274647885608921,
+            "trace_b_m_s": 0.7003343958509851,
+            "guarded_m_s": 1.0974982281459906
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -73.53994829193573,
+            "weight": -1.0,
+            "area_m2": 364.35115147313337,
+            "initial_m_s": -1.2993363395245365,
+            "trace_a_m_s": -0.7003343958509852,
+            "trace_b_m_s": -0.9274647885608922,
+            "guarded_m_s": -1.0974982281459909
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -121.52906556439757,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 761.0037308569072,
+            "source_m_s": -0.829183487717923,
+            "speeds": {
+              "linear": -1.2749515469044885,
+              "bounded": -1.1152557916319707,
+              "sector": -1.1152557916215624,
+              "retained": -1.115255791478108,
+              "diagonal": -1.1152557916294876
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 783.5340013870012,
+            "source_m_s": -0.7192296633369802,
+            "speeds": {
+              "linear": -0.7031196511974298,
+              "bounded": -0.7031196511974298,
+              "sector": -0.6567634549347564,
+              "retained": -0.6725680769986513,
+              "diagonal": -0.6733395330216536
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 837.9971978837627,
+            "source_m_s": 0.4590052193457875,
+            "speeds": {
+              "linear": 0.5030738181090633,
+              "bounded": 0.5030738181090633,
+              "sector": 0.4744406300240054,
+              "retained": 0.41723514267128,
+              "diagonal": 0.4157406769142861
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -46.28110318886229,
+            "weight": 1.0,
+            "area_m2": 389.7617665250876,
+            "initial_m_s": 1.233997821158059,
+            "trace_a_m_s": 0.9437989934315401,
+            "trace_b_m_s": 0.7145679820043062,
+            "guarded_m_s": 1.1152557916319707
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -75.24796237553528,
+            "weight": -1.0,
+            "area_m2": 371.2419643318196,
+            "initial_m_s": -1.3179482930332345,
+            "trace_a_m_s": -0.714567982004306,
+            "trace_b_m_s": -0.9437989934315401,
+            "guarded_m_s": -1.1152557916319707
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -123.63049652952458,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 774.7781297797246,
+            "source_m_s": -0.8444673832299074,
+            "speeds": {
+              "linear": -1.292582258495068,
+              "bounded": -1.1330133551179506,
+              "sector": -1.1330133551100496,
+              "retained": -1.133013355115728,
+              "diagonal": -1.13301335511795
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 793.8858515785057,
+            "source_m_s": -0.7327066659029199,
+            "speeds": {
+              "linear": -0.7165214902347493,
+              "bounded": -0.7165214902347493,
+              "sector": -0.6697273237037044,
+              "retained": -0.6856578359757861,
+              "diagonal": -0.6864323396794862
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 848.6791135145633,
+            "source_m_s": 0.46793126440672356,
+            "speeds": {
+              "linear": 0.5124331863553556,
+              "bounded": 0.5124331863553556,
+              "sector": 0.4839222024559271,
+              "retained": 0.4265712529134088,
+              "diagonal": 0.4250703068288466
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -46.66996738224077,
+            "weight": 1.0,
+            "area_m2": 396.6453525892189,
+            "initial_m_s": 1.2506750573857042,
+            "trace_a_m_s": 0.9601331983021879,
+            "trace_b_m_s": 0.7288015681576265,
+            "guarded_m_s": 1.1330133551179506
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -76.96052914728381,
+            "weight": -1.0,
+            "area_m2": 378.13277719050575,
+            "initial_m_s": -1.3365411469139805,
+            "trace_a_m_s": -0.7288015681576266,
+            "trace_b_m_s": -0.9601331983021879,
+            "guarded_m_s": -1.1330133551179506
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -113.97666993242001,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 785.4971729355156,
+            "source_m_s": -0.8098210245438674,
+            "speeds": {
+              "linear": -1.2347040672600582,
+              "bounded": -1.0896027558110648,
+              "sector": -1.0896027557983348,
+              "retained": -1.089602755806076,
+              "diagonal": -1.089602755808708
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 801.7916435443846,
+            "source_m_s": -0.703295512601277,
+            "speeds": {
+              "linear": -0.6876114236792734,
+              "bounded": -0.6876114236792734,
+              "sector": -0.644593528762208,
+              "retained": -0.6592990902146512,
+              "diagonal": -0.6601669926275718
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 856.8833922824202,
+            "source_m_s": 0.4481683366160473,
+            "speeds": {
+              "linear": 0.49091000891726216,
+              "bounded": 0.49091000891726216,
+              "sector": 0.4651819521929763,
+              "retained": 0.41278143621259145,
+              "diagonal": 0.4110989762820945
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -42.52189160570725,
+            "weight": 1.0,
+            "area_m2": 402.0171236816575,
+            "initial_m_s": 1.1953741001167337,
+            "trace_a_m_s": 0.9195983898914348,
+            "trace_b_m_s": 0.7000436591963,
+            "guarded_m_s": 1.0896027558110648
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -71.45477832671276,
+            "weight": -1.0,
+            "area_m2": 383.480049253858,
+            "initial_m_s": -1.2759352090005938,
+            "trace_a_m_s": -0.7000436591963,
+            "trace_b_m_s": -0.9195983898914348,
+            "guarded_m_s": -1.0896027558110648
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -104.44260829278369,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 796.2162160913065,
+            "source_m_s": -0.7751746658578276,
+            "speeds": {
+              "linear": -1.1773658329277783,
+              "bounded": -1.046192156504179,
+              "sector": -1.046192156497762,
+              "retained": -1.0461921564986258,
+              "diagonal": -1.0461921565023238
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 809.6974355102634,
+            "source_m_s": -0.6738843592996341,
+            "speeds": {
+              "linear": -0.6587418817137868,
+              "bounded": -0.6587418817137868,
+              "sector": -0.6193955232003753,
+              "retained": -0.6329110014327305,
+              "diagonal": -0.633878531778783
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 865.0876710502771,
+            "source_m_s": 0.428405408825371,
+            "speeds": {
+              "linear": 0.4693931963678863,
+              "bounded": 0.4693931963678863,
+              "sector": 0.44635551380677585,
+              "retained": 0.398753865134133,
+              "diagonal": 0.396877626957788
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -38.44065253216252,
+            "weight": 1.0,
+            "area_m2": 407.3888947740962,
+            "initial_m_s": 1.140550773111729,
+            "trace_a_m_s": 0.8790635814806816,
+            "trace_b_m_s": 0.6712857502349734,
+            "guarded_m_s": 1.046192156504179
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -66.00195576062117,
+            "weight": -1.0,
+            "area_m2": 388.8273213172103,
+            "initial_m_s": -1.2159383449588117,
+            "trace_a_m_s": -0.6712857502349734,
+            "trace_b_m_s": -0.8790635814806816,
+            "guarded_m_s": -1.046192156504179
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -79.16197318286595,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 801.316743543354,
+            "source_m_s": -0.6708696447721534,
+            "speeds": {
+              "linear": -1.0171914329170544,
+              "bounded": -0.9184015675851277,
+              "sector": -0.9184015675818336,
+              "retained": -0.9184015675781513,
+              "diagonal": -0.9184015675802415
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 813.22697317115,
+            "source_m_s": -0.5845755357460485,
+            "speeds": {
+              "linear": -0.572126924969879,
+              "bounded": -0.572126924969879,
+              "sector": -0.5411506531623123,
+              "retained": -0.552612622085189,
+              "diagonal": -0.5537916435032307
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 868.8372418404444,
+            "source_m_s": 0.36963212616291824,
+            "speeds": {
+              "linear": 0.40457566150196317,
+              "bounded": 0.40457566150196317,
+              "sector": 0.38847920173619294,
+              "retained": 0.35130484221406255,
+              "diagonal": 0.34901850861828704
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -26.974649532689796,
+            "weight": 1.0,
+            "area_m2": 409.97268822889606,
+            "initial_m_s": 0.984197778667436,
+            "trace_a_m_s": 0.7602529318118855,
+            "trace_b_m_s": 0.5814863577324215,
+            "guarded_m_s": 0.9184015675851277
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -52.187323650176154,
+            "weight": -1.0,
+            "area_m2": 391.344055314458,
+            "initial_m_s": -1.0517556404053774,
+            "trace_a_m_s": -0.5814863577324214,
+            "trace_b_m_s": -0.7602529318118854,
+            "guarded_m_s": -0.9184015675851275
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -54.04772715371297,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 806.4172709954016,
+            "source_m_s": -0.5665646236864795,
+            "speeds": {
+              "linear": -0.8576330144007513,
+              "bounded": -0.7906109786660763,
+              "sector": -0.7906109786524367,
+              "retained": -0.7906109786552068,
+              "diagonal": -0.7906109786585577
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 816.7565108320366,
+            "source_m_s": -0.4952667121924629,
+            "speeds": {
+              "linear": -0.48554448160599356,
+              "bounded": -0.48554448160599356,
+              "sector": -0.46281819467522545,
+              "retained": -0.47228046953191694,
+              "diagonal": -0.4736657206022316
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 872.5868126306119,
+            "source_m_s": 0.3108588435004655,
+            "speeds": {
+              "linear": 0.3397592121177189,
+              "bounded": 0.3397592121177189,
+              "sector": 0.3304940373688661,
+              "retained": 0.3035410343747608,
+              "diagonal": 0.30085476529603244
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": -15.59362327203155,
+            "weight": 1.0,
+            "area_m2": 412.556481683696,
+            "initial_m_s": 0.8284085263094728,
+            "trace_a_m_s": 0.6414422821430893,
+            "trace_b_m_s": 0.49168696522986965,
+            "guarded_m_s": 0.7906109786660762
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -38.45410388168142,
+            "weight": -1.0,
+            "area_m2": 393.8607893117056,
+            "initial_m_s": -0.8882447236978733,
+            "trace_a_m_s": -0.49168696522986977,
+            "trace_b_m_s": -0.6414422821430893,
+            "guarded_m_s": -0.7906109786660762
+          }
+        ]
+      },
+      {
+        "increment_m3_s": -17.856255921080816,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 804.4956839223283,
+            "source_m_s": -0.3974171605365589,
+            "speeds": {
+              "linear": -0.6031874793675343,
+              "bounded": -0.5809918899095246,
+              "sector": -0.5809918899082188,
+              "retained": -0.5809918899049992,
+              "diagonal": -0.5809918899092652
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 815.042990150916,
+            "source_m_s": -0.3514505123061999,
+            "speeds": {
+              "linear": -0.34702266571228324,
+              "bounded": -0.34702266571228324,
+              "sector": -0.3364474397068911,
+              "retained": -0.3364477489779849,
+              "diagonal": -0.33644774898014346
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 870.9113054649863,
+            "source_m_s": 0.21503811544765095,
+            "speeds": {
+              "linear": 0.23353651842340556,
+              "bounded": 0.23353651842340556,
+              "sector": 0.23353651842340556,
+              "retained": 0.23353651842340556,
+              "diagonal": 0.23353651842340556
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": -17.856255921080816,
+            "weight": -1.0,
+            "area_m2": 392.86943693777636,
+            "initial_m_s": -0.6295637141648126,
+            "trace_a_m_s": -0.3452460804077461,
+            "trace_b_m_s": -0.4495882406653718,
+            "guarded_m_s": -0.5841128487061463
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "increment_m3_s": 45.79869892529646,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 778.8433092667552,
+            "source_m_s": 0.3094384206201441,
+            "speeds": {
+              "linear": 0.5051686103221043,
+              "bounded": 0.44636512779823967,
+              "sector": 0.4463651277972636,
+              "retained": 0.44636512779653886,
+              "diagonal": 0.44636512779773346
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 795.2883438178748,
+            "source_m_s": 0.2786969961732658,
+            "speeds": {
+              "linear": 0.29575228677612453,
+              "bounded": 0.29575228677612453,
+              "sector": 0.2761140739044991,
+              "retained": 0.2778984173290817,
+              "diagonal": 0.2778984173295273
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 850.3267336059326,
+            "source_m_s": -0.18368787465870465,
+            "speeds": {
+              "linear": -0.1868082058031738,
+              "bounded": -0.1868082058031738,
+              "sector": -0.17861122742894286,
+              "retained": -0.16754109010780585,
+              "diagonal": -0.1675410901081538
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 13.44368872821093,
+            "weight": 1.0,
+            "area_m2": 398.7422613629736,
+            "initial_m_s": -0.4800803620005486,
+            "trace_a_m_s": -0.30279079271338727,
+            "trace_b_m_s": -0.31608604852690086,
+            "guarded_m_s": -0.44636512779823967
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 32.355010197085534,
+            "weight": -1.0,
+            "area_m2": 380.1010479037817,
+            "initial_m_s": 0.531487256178364,
+            "trace_a_m_s": 0.31608604852690086,
+            "trace_b_m_s": 0.30279079271338727,
+            "guarded_m_s": 0.4463651277982396
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 94.01489673645,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 760.6887842449605,
+            "source_m_s": 0.46167387487989175,
+            "speeds": {
+              "linear": 0.750150849820862,
+              "bounded": 0.6170524963269379,
+              "sector": 0.6170524963248888,
+              "retained": 0.6170524963259583,
+              "diagonal": 0.6170524963269325
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 781.3801595338725,
+            "source_m_s": 0.3957969385810692,
+            "speeds": {
+              "linear": 0.4217811087707888,
+              "bounded": 0.41252629486284037,
+              "sector": 0.380973060237513,
+              "retained": 0.38160942804480574,
+              "diagonal": 0.3816094280451309
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 835.6452904123305,
+            "source_m_s": -0.2863423580366674,
+            "speeds": {
+              "linear": -0.28932871216450823,
+              "bounded": -0.28932871216450823,
+              "sector": -0.2674963016090588,
+              "retained": -0.24598699396070184,
+              "diagonal": -0.24598699396097834
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -7.2315279678490185,
+            "weight": 1.0,
+            "area_m2": 330.7728990849092,
+            "initial_m_s": 0.5985414937608022,
+            "trace_a_m_s": 0.3499054443477586,
+            "trace_b_m_s": 0.44168843281437986,
+            "guarded_m_s": 0.5766789772491557
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 35.18868116634542,
+            "weight": 1.0,
+            "area_m2": 389.56320252288083,
+            "initial_m_s": -0.7073810513302268,
+            "trace_a_m_s": -0.45143917048093946,
+            "trace_b_m_s": -0.47190857927884394,
+            "guarded_m_s": -0.6170524963269378
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 66.0577435379536,
+            "weight": -1.0,
+            "area_m2": 371.12558172207974,
+            "initial_m_s": 0.7950454636439187,
+            "trace_a_m_s": 0.47190857927884394,
+            "trace_b_m_s": 0.4514391704809395,
+            "guarded_m_s": 0.6170524963269379
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 136.32591236278748,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 742.5342592231658,
+            "source_m_s": 0.6139093291396394,
+            "speeds": {
+              "linear": 0.9988355279614962,
+              "bounded": 0.7877398648556362,
+              "sector": 0.7877398648540187,
+              "retained": 0.7877398648549132,
+              "diagonal": 0.7877398648556341
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 767.4719752498702,
+            "source_m_s": 0.5128968809888726,
+            "speeds": {
+              "linear": 0.5482730412371248,
+              "bounded": 0.5216664026558306,
+              "sector": 0.4855991378928713,
+              "retained": 0.4849537393748542,
+              "diagonal": 0.4849537393749546
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 820.9638472187282,
+            "source_m_s": -0.3889968414146303,
+            "speeds": {
+              "linear": -0.39198465803841753,
+              "bounded": -0.39198465803841753,
+              "sector": -0.3559249224447754,
+              "retained": -0.3236847192477533,
+              "diagonal": -0.32368471924780273
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -20.419849466745262,
+            "weight": 1.0,
+            "area_m2": 323.97526824839963,
+            "initial_m_s": 0.7826737269942878,
+            "trace_a_m_s": 0.4512767476676778,
+            "trace_b_m_s": 0.5745170143100674,
+            "guarded_m_s": 0.7196446890768352
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 57.09864883424541,
+            "weight": 1.0,
+            "area_m2": 380.3841436827881,
+            "initial_m_s": -0.9378477223531385,
+            "trace_a_m_s": -0.6000875482484916,
+            "trace_b_m_s": -0.627731110030787,
+            "guarded_m_s": -0.7877398648556361
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 99.64711299528733,
+            "weight": -1.0,
+            "area_m2": 362.1501155403778,
+            "initial_m_s": 1.0628940308196595,
+            "trace_a_m_s": 0.6277311100307871,
+            "trace_b_m_s": 0.6000875482484916,
+            "guarded_m_s": 0.7877398648556362
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 144.76914126505028,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 724.1188837921906,
+            "source_m_s": 0.6461754791662775,
+            "speeds": {
+              "linear": 1.0579685133195245,
+              "bounded": 0.8248625305741023,
+              "sector": 0.8248625305731242,
+              "retained": 0.8248625305737435,
+              "diagonal": 0.8248625305736356
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 753.5781258128167,
+            "source_m_s": 0.535036541170414,
+            "speeds": {
+              "linear": 0.5745428604087216,
+              "bounded": 0.5426585713843683,
+              "sector": 0.5057142174731655,
+              "retained": 0.5050984428369213,
+              "diagonal": 0.5050984428363348
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 806.5216998714019,
+            "source_m_s": -0.4126748994144889,
+            "speeds": {
+              "linear": -0.4141470057292837,
+              "bounded": -0.4141470057292837,
+              "sector": -0.37471199142009753,
+              "retained": -0.3392791569827183,
+              "diagonal": -0.33927915698272326
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -24.027302765846343,
+            "weight": 1.0,
+            "area_m2": 317.0780840271127,
+            "initial_m_s": 0.8240780678016647,
+            "trace_a_m_s": 0.4686358408080183,
+            "trace_b_m_s": 0.6014372415328099,
+            "guarded_m_s": 0.7483008256136117
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 61.34476922594189,
+            "weight": 1.0,
+            "area_m2": 371.14725477279677,
+            "initial_m_s": -0.9901467093928167,
+            "trace_a_m_s": -0.6305426975093918,
+            "trace_b_m_s": -0.6618082608231631,
+            "guarded_m_s": -0.8248625305741023
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 107.45167480495473,
+            "weight": -1.0,
+            "area_m2": 352.97162901939384,
+            "initial_m_s": 1.129282676474981,
+            "trace_a_m_s": 0.6618082608231631,
+            "trace_b_m_s": 0.6305426975093917,
+            "guarded_m_s": 0.8248625305741023
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 153.26664677407834,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 705.7035083612153,
+            "source_m_s": 0.6784416291929157,
+            "speeds": {
+              "linear": 1.1183536416718436,
+              "bounded": 0.8619851962925685,
+              "sector": 0.8619851962922269,
+              "retained": 0.8619851962893998,
+              "diagonal": 0.8619851962925675
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 739.6842763757631,
+            "source_m_s": 0.5571762013519556,
+            "speeds": {
+              "linear": 0.6009442606788264,
+              "bounded": 0.5635587633167889,
+              "sector": 0.5281574919636038,
+              "retained": 0.4969142647448516,
+              "diagonal": 0.4969142647457535
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 792.0795525240757,
+            "source_m_s": -0.43635295741434776,
+            "speeds": {
+              "linear": -0.43633000438369113,
+              "bounded": -0.43633000438369113,
+              "sector": -0.39536719765689354,
+              "retained": -0.3692466410963912,
+              "diagonal": -0.3692466410972913
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -27.653464563186702,
+            "weight": 1.0,
+            "area_m2": 310.1808998058258,
+            "initial_m_s": 0.8661096616895855,
+            "trace_a_m_s": 0.485994933948359,
+            "trace_b_m_s": 0.6283574687555521,
+            "guarded_m_s": 0.776956962150388
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 65.6853244940923,
+            "weight": 1.0,
+            "area_m2": 361.9103658628054,
+            "initial_m_s": -1.0434813088382715,
+            "trace_a_m_s": -0.6609978467702923,
+            "trace_b_m_s": -0.6958854116155394,
+            "guarded_m_s": -0.8619851962925685
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 115.23478684317274,
+            "weight": -1.0,
+            "area_m2": 343.79314249840985,
+            "initial_m_s": 1.1971715993887435,
+            "trace_a_m_s": 0.6958854116155393,
+            "trace_b_m_s": 0.6609978467702923,
+            "guarded_m_s": 0.8619851962925685
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 148.40015481307626,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 692.600140891739,
+            "source_m_s": 0.6665924429243899,
+            "speeds": {
+              "linear": 1.1028554490242284,
+              "bounded": 0.8494688061035112,
+              "sector": 0.8494688061022392,
+              "retained": 0.8494688061031421,
+              "diagonal": 0.8494688061035108
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 729.9211081841885,
+            "source_m_s": 0.5439209798113235,
+            "speeds": {
+              "linear": 0.588386794725209,
+              "bounded": 0.5512657011301735,
+              "sector": 0.5185260443642417,
+              "retained": 0.5185260443580011,
+              "diagonal": 0.513855452139087
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 782.0370093799688,
+            "source_m_s": -0.42973649412328746,
+            "speeds": {
+              "linear": -0.42860893470948647,
+              "bounded": -0.42860893470948647,
+              "sector": -0.38674567693332146,
+              "retained": -0.34606832987072955,
+              "diagonal": -0.34832847560674823
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -27.095469773897264,
+            "weight": 1.0,
+            "area_m2": 305.2781492451718,
+            "initial_m_s": 0.850108230137147,
+            "trace_a_m_s": 0.4738782137274818,
+            "trace_b_m_s": 0.6139637458951653,
+            "guarded_m_s": 0.7613515672679134
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 63.14519016615071,
+            "weight": 1.0,
+            "area_m2": 355.37241251612204,
+            "initial_m_s": -1.027156178398585,
+            "trace_a_m_s": -0.6485734219391873,
+            "trace_b_m_s": -0.6846114639095925,
+            "guarded_m_s": -0.8494688061035113
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 112.35043442082281,
+            "weight": -1.0,
+            "area_m2": 337.22772837561695,
+            "initial_m_s": 1.1826277517275872,
+            "trace_a_m_s": 0.6846114639095925,
+            "trace_b_m_s": 0.6485734219391873,
+            "guarded_m_s": 0.8494688061035112
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 143.60846153864347,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 679.4967734222627,
+            "source_m_s": 0.654743256655864,
+            "speeds": {
+              "linear": 1.087336121540692,
+              "bounded": 0.8369524159144538,
+              "sector": 0.8369524159092702,
+              "retained": 0.8369524159140037,
+              "diagonal": 0.8369524159144031
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 720.1579399926137,
+            "source_m_s": 0.5306657582706915,
+            "speeds": {
+              "linear": 0.5758118836340712,
+              "bounded": 0.5389776600855992,
+              "sector": 0.5066943275389572,
+              "retained": 0.5066943275144259,
+              "diagonal": 0.5025769293829517
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 771.9944662358621,
+            "source_m_s": -0.42312003083222705,
+            "speeds": {
+              "linear": -0.42088674751971034,
+              "bounded": -0.42088674751971034,
+              "sector": -0.38015749867738075,
+              "retained": -0.3400553748367535,
+              "diagonal": -0.34204673900758364
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -26.526458551894876,
+            "weight": 1.0,
+            "area_m2": 300.3753986845178,
+            "initial_m_s": 0.8340571947530047,
+            "trace_a_m_s": 0.4617614935066046,
+            "trace_b_m_s": 0.5995700230347786,
+            "guarded_m_s": 0.745746172385439
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 60.645848098584224,
+            "weight": 1.0,
+            "area_m2": 348.8344591694387,
+            "initial_m_s": -1.0108052177362108,
+            "trace_a_m_s": -0.6361489971080821,
+            "trace_b_m_s": -0.6733375162036456,
+            "guarded_m_s": -0.8369524159144537
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 109.48907199195412,
+            "weight": -1.0,
+            "area_m2": 330.66231425282405,
+            "initial_m_s": 1.1680729194389012,
+            "trace_a_m_s": 0.6733375162036457,
+            "trace_b_m_s": 0.6361489971080821,
+            "guarded_m_s": 0.8369524159144539
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 130.17879504096106,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 671.1325359737743,
+            "source_m_s": 0.6096942139741328,
+            "speeds": {
+              "linear": 1.0149029304298913,
+              "bounded": 0.7868083656426821,
+              "sector": 0.7868083656390926,
+              "retained": 0.7868083656403774,
+              "diagonal": 0.7868083656413755
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 714.0355970330094,
+            "source_m_s": 0.4915609519998888,
+            "speeds": {
+              "linear": 0.5344149672890715,
+              "bounded": 0.5023396915441645,
+              "sector": 0.467174791429919,
+              "retained": 0.4679510020734799,
+              "diagonal": 0.4679510020726676
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 765.800995692548,
+            "source_m_s": -0.39476527765913016,
+            "speeds": {
+              "linear": -0.3920282814921679,
+              "bounded": -0.3920282814921679,
+              "sector": -0.35572972077525006,
+              "retained": -0.32052285166375255,
+              "diagonal": -0.3205228516641433
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -22.902888666513093,
+            "weight": 1.0,
+            "area_m2": 297.2482072002063,
+            "initial_m_s": 0.775504877277451,
+            "trace_a_m_s": 0.4274074871299206,
+            "trace_b_m_s": 0.5557144168698573,
+            "guarded_m_s": 0.6984551655828494
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 53.615849210374904,
+            "weight": 1.0,
+            "area_m2": 344.6946029617478,
+            "initial_m_s": -0.9423543148675524,
+            "trace_a_m_s": -0.5917556247839818,
+            "trace_b_m_s": -0.6276328031642838,
+            "guarded_m_s": -0.786808365642682
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 99.46583449709925,
+            "weight": -1.0,
+            "area_m2": 326.4379330120266,
+            "initial_m_s": 1.0915089670076428,
+            "trace_a_m_s": 0.6276328031642838,
+            "trace_b_m_s": 0.5917556247839818,
+            "guarded_m_s": 0.786808365642682
+          }
+        ]
+      },
+      {
+        "increment_m3_s": 116.77710956816094,
+        "edges": [
+          {
+            "face": 156,
+            "area_m2": 662.768298525286,
+            "source_m_s": 0.564645171292402,
+            "speeds": {
+              "linear": 0.9419185513456952,
+              "bounded": 0.7366643153709106,
+              "sector": 0.7366643153650266,
+              "retained": 0.7366643153663163,
+              "diagonal": 0.736664315369635
+            }
+          },
+          {
+            "face": 157,
+            "area_m2": 707.9132540734049,
+            "source_m_s": 0.45245614572908627,
+            "speeds": {
+              "linear": 0.49295132450965146,
+              "bounded": 0.46574616757391507,
+              "sector": 0.4319555781146871,
+              "retained": 0.4333772974467672,
+              "diagonal": 0.4333772974462112
+            }
+          },
+          {
+            "face": 160,
+            "area_m2": 759.6075251492339,
+            "source_m_s": -0.36641052448603323,
+            "speeds": {
+              "linear": -0.3631718777330745,
+              "bounded": -0.3631718777330745,
+              "sector": -0.33137885956649654,
+              "retained": -0.2991104439049001,
+              "diagonal": -0.2991104439051295
+            }
+          }
+        ],
+        "causes": [
+          {
+            "vertex": 21573,
+            "half": 124737,
+            "m3_s": -19.25889117395471,
+            "weight": 1.0,
+            "area_m2": 294.1210157158948,
+            "initial_m_s": 0.7166436388068,
+            "trace_a_m_s": 0.39305348075323643,
+            "trace_b_m_s": 0.511858810704936,
+            "guarded_m_s": 0.6511641587802596
+          },
+          {
+            "vertex": 21574,
+            "half": 124739,
+            "m3_s": 46.58099070513728,
+            "weight": 1.0,
+            "area_m2": 340.55474675405696,
+            "initial_m_s": -0.8734440582730916,
+            "trace_a_m_s": -0.5473622524598815,
+            "trace_b_m_s": -0.5819280901249224,
+            "guarded_m_s": -0.7366643153709105
+          },
+          {
+            "vertex": 21573,
+            "half": 125316,
+            "m3_s": 89.45501003697836,
+            "weight": -1.0,
+            "area_m2": 322.2135517712291,
+            "initial_m_s": 1.0142907824926013,
+            "trace_a_m_s": 0.5819280901249224,
+            "trace_b_m_s": 0.5473622524598815,
+            "guarded_m_s": 0.7366643153709105
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -221,10 +221,12 @@ def _bridge(s: Sequence[float | None]) -> list[float]:
 
 
 # What a hindcast's inputs are, said once (#74), for index.json and the nightly log.
-HINDCAST_NOTE = ("measured inputs as they stand in the store now (a value fetched or revised after the "
-                 "hindcast's time is used as revised: the store keeps the latest version of each); river "
-                 "forecasts the River Forecast Center's issue in force at the time where it was kept (kept "
-                 "from 26 Nov 2026), otherwise held; release rules and weather forecasts held")
+HINDCAST_NOTE = (
+    "This reconstruction uses measured inputs as revised, including later corrections. "
+    "For river flows it uses the River Forecast Center issue in force at the time. "
+    "Where a receipt exists, the file must have arrived by then. Older files have only an issue label. "
+    "Missing river forecasts, release rules and weather forecasts are held at their last values."
+)
 
 
 @functools.lru_cache(maxsize=None)

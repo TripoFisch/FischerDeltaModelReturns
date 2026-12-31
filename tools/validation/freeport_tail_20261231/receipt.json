@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "freeport_forcing_20261231/receipt.json": "e183ece16220a07a9b2d59b5d0a716fb09b5ec5ac1a07b40a26b37ddb7a1b240",
+    "cross_channel_risk_20261231/receipt.json": "c888795f5cd03f60a1144de74bd62d835b95b1740e6ff038bbba1f13ae9e0681",
+    "freeport_routing_20261231/receipt.json": "1c991281f7dbfa7df0708e583659c81a9f839958a57673983731a69556c2f9fb",
+    "freeport_origin_20261231/tail.json": "f0b0dd62951e91885d85c539f711a2a819656e53c850cd941c167f56ab2f3711"
+  },
+  "cut": {
+    "nominal": [
+      252.5,
+      0
+    ],
+    "transport": [
+      252.75,
+      0
+    ],
+    "early": [
+      251.5,
+      0
+    ],
+    "late": [
+      253.5,
+      0
+    ],
+    "trim": [
+      252.5,
+      4
+    ]
+  },
+  "models": [
+    "average",
+    "base",
+    "dsm",
+    "hold",
+    "repeat"
+  ],
+  "rows": 3000
+}

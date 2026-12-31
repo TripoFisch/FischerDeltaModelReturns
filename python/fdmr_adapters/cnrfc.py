@@ -18,12 +18,17 @@ References: ref:cnrfc (references.toml).
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
+import os
 import re
+import time
 import zipfile
 from calendar import timegm
 from collections.abc import Iterable
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import strptime
 
 from fdmr_store import Store, Value
@@ -55,10 +60,10 @@ def latest_file(group: str, index_html: str) -> str | None:
 def parse(zip_bytes: bytes, points: Iterable[str]) -> tuple[str, dict[str, list[Value]]]:
     """Flows for the wanted forecast points, from one zipped CSV.
     Returns (issue, {point: values in m3/s})."""
-    z = zipfile.ZipFile(io.BytesIO(zip_bytes))
-    name = z.namelist()[0]
-    issue = name.split("_", 1)[0]
-    rows = list(csv.reader(io.StringIO(z.read(name).decode("utf-8", "replace"))))
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
+        name = z.namelist()[0]
+        issue = name.split("_", 1)[0]
+        rows = list(csv.reader(io.StringIO(z.read(name).decode("utf-8", "replace"))))
     head, kind = rows[0], rows[1]
     want = set(points)
     cols = {h: i for i, (h, k) in enumerate(zip(head, kind)) if h in want and k == "QINE"}
@@ -73,15 +78,83 @@ def parse(zip_bytes: bytes, points: Iterable[str]) -> tuple[str, dict[str, list[
     return issue, out
 
 
-def archived_issue(archive: Path, group: str, at: int) -> bytes | None:
-    """The group's issue in force at time `at`: the latest archived issue
-    issued at or before it (`archive/<group>/<issue>.zip`), or None."""
-    d = Path(archive) / group
-    best = None
-    for f in d.glob("*.zip") if d.exists() else []:
-        if issue_time(f.stem) <= at and (best is None or f.stem > best.stem):
-            best = f
-    return best.read_bytes() if best else None
+def _issued(stamp: str) -> int | None:
+    if not re.fullmatch("[0-9]{10}", stamp):
+        return None
+    try:
+        return issue_time(stamp)
+    except ValueError:
+        return None
+
+
+def _replace(path: Path, content: bytes) -> None:
+    pending = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+            pending = Path(tmp.name)
+            tmp.write(content)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        pending.replace(path)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+
+
+def _receipt(path: Path, data: bytes) -> int | None:
+    """Return the receipt for these exact bytes. A broken receipt is never legacy."""
+    try:
+        raw = json.loads(path.with_suffix(".receipt.json").read_bytes())
+    except FileNotFoundError:
+        return None
+    if (not isinstance(raw, dict) or raw.get("group") != path.parent.name
+            or raw.get("issue") != path.stem or raw.get("sha256") != hashlib.sha256(data).hexdigest()
+            or type(raw.get("received")) is not int or raw["received"] <= 0):
+        raise ValueError("CNRFC archive receipt mismatch")
+    return raw["received"]
+
+
+def _preserve(path: Path, data: bytes, received: int) -> None:
+    """Write the receipt first. A partial update cannot certify stale bytes."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_bytes() == data:
+        try:
+            earlier = _receipt(path, data)
+        except ValueError:
+            earlier = None
+        if earlier is not None and earlier <= received:
+            return
+    receipt = {"issue": path.stem, "group": path.parent.name, "received": received,
+               "sha256": hashlib.sha256(data).hexdigest()}
+    _replace(path.with_suffix(".receipt.json"), (json.dumps(receipt, sort_keys=True) + "\n").encode())
+    _replace(path, data)
+
+
+def _archives(archive: Path, group: str, at: int, require_receipt: bool):
+    for path in sorted((Path(archive) / group).glob("*.zip"), reverse=True):
+        stamp = _issued(path.stem)
+        if stamp is None or stamp > at:
+            continue
+        try:
+            data = path.read_bytes()
+            received = _receipt(path, data)
+        except (FileNotFoundError, ValueError):
+            continue
+        if received is None:
+            if require_receipt:
+                continue
+        elif received > at:
+            continue
+        yield path.stem, data
+
+
+def archived_issue(archive: Path, group: str, at: int, *, require_receipt: bool = False) -> bytes | None:
+    """Read the newest eligible raw archive. Use river_forecast to validate its CSV.
+
+    Older archives prove only their issue label. Set require_receipt to exclude
+    them when testing what had actually been received at the requested time.
+    """
+    return next((data for _, data in _archives(archive, group, at, require_receipt)), None)
 
 
 class CnrfcAdapter:
@@ -112,16 +185,18 @@ class CnrfcAdapter:
         if self.held(name.split("_", 1)[0], points):
             return name.split("_", 1)[0], 0
         data = self.get(f"{BASE}/csv/{name}")
-        if self.archive is not None:
-            import time as _time
-
-            d = Path(self.archive) / group
-            d.mkdir(parents=True, exist_ok=True)
-            (d / f"{name.split('_', 1)[0]}.zip").write_bytes(data)
-            for old in d.glob("*.zip"):
-                if issue_time(old.stem) < _time.time() - self.keep_days * 86_400:
-                    old.unlink()
+        received = int(time.time())
         issue, flows = parse(data, points)
+        if issue != name.split("_", 1)[0] or _issued(issue) is None:
+            raise ValueError("CNRFC advertised issue differs from CSV")
+        if self.archive is not None:
+            d = Path(self.archive) / group
+            _preserve(d / f"{issue}.zip", data, received)
+            for old in d.glob("*.zip"):
+                stamp = _issued(old.stem)
+                if stamp is not None and stamp < received - self.keep_days * 86_400:
+                    old.unlink()
+                    old.with_suffix(".receipt.json").unlink(missing_ok=True)
         n = sum(self.store.put_values(SOURCE, p, "discharge", "m3/s", vs) for p, vs in flows.items())
         return issue, n
 
@@ -131,43 +206,52 @@ class CnrfcAdapter:
 FORECAST_WHO = "River Forecast Center {point}"
 
 
-def live_series(store: Store, point: str, now: int, end: int) -> list[Value]:
+def live_series(store: Store, point: str, now: int, end: int, *, available_by: int | None = None) -> list[Value]:
     """Use one issue throughout. Pointwise upserts can leave older hours in gaps.
 
     Each native file labels its samples with the issue in sortable UTC order.
-    Untagged stores remain readable only when no issued values are present.
+    Untagged stores remain readable only without an explicit receipt deadline
+    and when no issued values are present. A receipt check can withhold a
+    revised reading, but cannot recover older bytes overwritten by the store.
     """
-    rows = store.values(SOURCE, point, "discharge", now - 86_400, end)
+    if available_by is None:
+        rows = store.values(SOURCE, point, "discharge", now - 86_400, end)
+    else:
+        # Explicit receipt deadline for evidence checks. The live run normally
+        # fetches after the nominal origin and publishes after collection.
+        rows = [Value(t, value, tag) for t, value, tag, _ in
+                store.snapshot_values(SOURCE, point, "discharge", now - 86_400, end, available_by)]
     tags = {v.qualifier for v in rows if v.qualifier}
     if not tags:
-        return rows
+        return rows if available_by is None else []
     for tag in sorted(tags, reverse=True):
-        if not re.fullmatch(r"[0-9]{10}", tag):
-            continue
-        try:
-            issued = issue_time(tag)
-        except ValueError:
-            continue
-        if issued <= now:
+        issued = _issued(tag)
+        if issued is not None and issued <= now and (available_by is None or issued <= available_by):
             return [v for v in rows if v.qualifier == tag]
     return []
 
 
-def river_forecast(store, spec: dict, site: str, now: int, end: int, hindcast: bool) -> list[tuple[int, float]] | None:
+def river_forecast(store, spec: dict, site: str, now: int, end: int, hindcast: bool,
+                   *, require_receipt: bool = False) -> list[tuple[int, float]] | None:
     """A River Forecast Center forecast at `spec["point"]`: live, the latest
     fetched, from a day before `now` to a day past `end`; in a hindcast, the
     issue that was in force at `now`, if it was archived beside the store
-    (`spec["group"]`, archived_issue). One rule for every reach (#74)."""
+    (`spec["group"]`, archived_issue). Set require_receipt when reconstructing
+    only what had arrived by the model origin. One rule for every reach (#74)."""
     if not hindcast:
-        fv = live_series(store, spec["point"], now, end + 86_400)
+        fv = live_series(store, spec["point"], now, end + 86_400, available_by=now if require_receipt else None)
         return [(v.t, v.value) for v in fv] or None
     if store.folder is None or not spec.get("group"):
         return None
-    zb = archived_issue(store.folder / "cnrfc-issues", spec["group"], now)
-    if not zb:
-        return None
-    _, got = parse(zb, [spec["point"]])
-    return [(v.t, v.value) for v in got.get(spec["point"], [])] or None
+    archive = store.folder / "cnrfc-issues"
+    for stamp, data in _archives(archive, spec["group"], now, require_receipt):
+        try:
+            issue, got = parse(data, [spec["point"]])
+        except (ValueError, IndexError, zipfile.BadZipFile, csv.Error, EOFError):
+            continue
+        if issue == stamp:
+            return [(v.t, v.value) for v in got.get(spec["point"], [])] or None
+    return None
 
 
 def forecast_issued(store, spec: dict, site: str, parameter: str, *, now: int | None = None) -> tuple[int, int] | None:

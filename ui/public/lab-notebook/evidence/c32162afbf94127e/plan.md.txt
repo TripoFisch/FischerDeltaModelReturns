@@ -1,0 +1,7 @@
+# Did the river forecast in the file match its advertised issue?
+
+Use the frozen California Nevada River Forecast Center files in the Bay archive through December 31 00 UTC. Verify every available ZIP filename, its internal forecast issue and whether an independent receipt for the same bytes exists. Count unsupported clocks separately. Do not infer publication or first arrival from file modification dates. Preserve the source files unchanged.
+
+Test whether the historical caller accepts a future internal forecast under an earlier archive name. Separately test live ingestion against an incorrect advertised label and verify whether the store and archive are altered. Exercise a genuine earlier file, a mislabeled later file, an issue received late, damaged bytes, an old archive with no receipt, and points with disjoint issue tags. Keep the actual forecast data and operational settings private.
+
+Accept a change only if it refuses inconsistent labels before storage, prevents later or damaged predictions from entering an earlier replay, distinguishes reconstructions with missing proof from receipt-backed inputs, and leaves the correct, available inputs unchanged. Current live jobs can and do collect forecasts after the nominal model origin. Preserve their actual issue semantics. When a historical cutoff is requested explicitly, enforce both issue and availability. Repeat existing adapter, hindcast and release tests and the larger integration suite.

@@ -1,0 +1,486 @@
+{
+  "base_hold": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": 3.984873826155102,
+        "phase": 1.1573510896872463
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 1.244675984009639,
+        "phase": -2.3102482989334376
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 30.6422055977542,
+        "phase": 5.371576484916382
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "later_discharge": [
+        "DLC",
+        "GES",
+        "GSS",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_sign": [
+        "DLC",
+        "GES",
+        "GSS",
+        "MIR",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GSS",
+        "SSS",
+        "SUT"
+      ]
+    }
+  },
+  "base_early": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": -4.553180832196375,
+        "phase": -4.411659903544532
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 1.4099109844952409,
+        "phase": 1.1573318595130004
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 59.71042874178514,
+        "phase": -25.998221074917566
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "prior_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ],
+      "prior_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "prior_sign": [
+        "GES",
+        "MIR",
+        "RYF",
+        "SGG",
+        "SSS"
+      ],
+      "later_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SSS"
+      ],
+      "later_sign": [
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "SDC",
+        "SGG",
+        "SSS"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS"
+      ],
+      "prior_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG"
+      ]
+    }
+  },
+  "base_later": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": -0.6992250154702191,
+        "phase": -3.5629310495866022
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 2.396049000208386,
+        "phase": -1.7245111449402017
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 47.70228875525653,
+        "phase": -19.09907966996766
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "prior_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ],
+      "later_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_sign": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "prior_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "prior_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "prior_sign": [
+        "GES",
+        "MIR",
+        "RYF",
+        "SGG",
+        "SSS"
+      ]
+    }
+  },
+  "coupled_hold": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": 3.2582856319046662,
+        "phase": 4.763086563069919
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 0.6649630918941369,
+        "phase": -2.22150373576099
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 22.35683616920754,
+        "phase": 4.744121634282692
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "later_discharge": [
+        "DLC",
+        "GES",
+        "GSS",
+        "MIR",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_sign": [
+        "DLC",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GSS",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ]
+    }
+  },
+  "coupled_early": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": -2.1470835333939498,
+        "phase": -12.79971560445778
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 1.3695222141556584,
+        "phase": -0.41592147849110006
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 45.147159980789965,
+        "phase": -22.801592134595467
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "prior_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ],
+      "prior_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "MIR",
+        "SDC",
+        "SGG",
+        "SUT"
+      ],
+      "prior_sign": [
+        "GES",
+        "RYF",
+        "SSS"
+      ],
+      "later_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SSS"
+      ],
+      "later_sign": [
+        "FPT",
+        "GES",
+        "RYF",
+        "SDC",
+        "SSS"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS"
+      ],
+      "prior_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "SDC",
+        "SGG"
+      ]
+    }
+  },
+  "coupled_later": {
+    "changes": {
+      "SUT": {
+        "n": 5266,
+        "dates": "10-03 10-18 11-02 11-19",
+        "change": 0.11036098494317059,
+        "phase": -6.6522502623071915
+      },
+      "SSS": {
+        "n": 2667,
+        "dates": "10-03 11-19",
+        "change": 1.813165205939427,
+        "phase": -2.9491710554057633
+      },
+      "DLC": {
+        "n": 1340,
+        "dates": "10-18",
+        "change": 34.879885395743756,
+        "phase": -20.5574614405313
+      }
+    },
+    "eligible": false,
+    "stopped": {
+      "prior_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ],
+      "prior_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_discharge": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "later_sign": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SSS",
+        "SUT"
+      ],
+      "later_phase": [
+        "DLC",
+        "SSS",
+        "SUT"
+      ],
+      "later_stage": [
+        "DLC",
+        "FPT",
+        "GES",
+        "GSS",
+        "MIR",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "prior_stage": [
+        "DLC",
+        "GES",
+        "GSS",
+        "RYF",
+        "SDC",
+        "SGG",
+        "SSS",
+        "SUT"
+      ],
+      "prior_sign": [
+        "GES",
+        "RYF",
+        "SSS"
+      ]
+    }
+  }
+}

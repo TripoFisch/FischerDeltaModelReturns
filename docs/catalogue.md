@@ -2687,6 +2687,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/bay_renewal_forward_20261231/plan.md`](../tools/validation/bay_renewal_forward_20261231/plan.md)
 
+## Validation archive / bay_resolved_corridors_20261231
+
+- [`tools/validation/bay_resolved_corridors_20261231/BOUNDARY.md`](../tools/validation/bay_resolved_corridors_20261231/BOUNDARY.md)
+- [`tools/validation/bay_resolved_corridors_20261231/BUDGET.md`](../tools/validation/bay_resolved_corridors_20261231/BUDGET.md)
+- [`tools/validation/bay_resolved_corridors_20261231/CONFLUENCE.md`](../tools/validation/bay_resolved_corridors_20261231/CONFLUENCE.md)
+- [`tools/validation/bay_resolved_corridors_20261231/EAST.md`](../tools/validation/bay_resolved_corridors_20261231/EAST.md)
+- [`tools/validation/bay_resolved_corridors_20261231/LAYERS.md`](../tools/validation/bay_resolved_corridors_20261231/LAYERS.md)
+- [`tools/validation/bay_resolved_corridors_20261231/LIFT.md`](../tools/validation/bay_resolved_corridors_20261231/LIFT.md)
+- [`tools/validation/bay_resolved_corridors_20261231/METHOD.md`](../tools/validation/bay_resolved_corridors_20261231/METHOD.md)
+- [`tools/validation/bay_resolved_corridors_20261231/PLAN.md`](../tools/validation/bay_resolved_corridors_20261231/PLAN.md)
+- [`tools/validation/bay_resolved_corridors_20261231/POCKETS.md`](../tools/validation/bay_resolved_corridors_20261231/POCKETS.md)
+- [`tools/validation/bay_resolved_corridors_20261231/POLYLINE.md`](../tools/validation/bay_resolved_corridors_20261231/POLYLINE.md)
+- [`tools/validation/bay_resolved_corridors_20261231/README.md`](../tools/validation/bay_resolved_corridors_20261231/README.md)
+- [`tools/validation/bay_resolved_corridors_20261231/REPRODUCE.md`](../tools/validation/bay_resolved_corridors_20261231/REPRODUCE.md)
+- [`tools/validation/bay_resolved_corridors_20261231/SENSITIVITY.md`](../tools/validation/bay_resolved_corridors_20261231/SENSITIVITY.md)
+- [`tools/validation/bay_resolved_corridors_20261231/STREAMS.md`](../tools/validation/bay_resolved_corridors_20261231/STREAMS.md)
+- [`tools/validation/bay_resolved_corridors_20261231/SUPPORT.md`](../tools/validation/bay_resolved_corridors_20261231/SUPPORT.md)
+- [`tools/validation/bay_resolved_corridors_20261231/VOLUMES.md`](../tools/validation/bay_resolved_corridors_20261231/VOLUMES.md)
+
 ## Validation archive / bay_riffle_control_20261229
 
 - [`tools/validation/bay_riffle_control_20261229/README.md`](../tools/validation/bay_riffle_control_20261229/README.md)
@@ -4233,6 +4252,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/cross_channel_origin_20261231/plan.md`](../tools/validation/cross_channel_origin_20261231/plan.md)
 - [`tools/validation/cross_channel_origin_20261231/reproduction.md`](../tools/validation/cross_channel_origin_20261231/reproduction.md)
 
+## Validation archive / cross_channel_risk_20261231
+
+- [`tools/validation/cross_channel_risk_20261231/plan.md`](../tools/validation/cross_channel_risk_20261231/plan.md)
+- [`tools/validation/cross_channel_risk_20261231/reproduction.md`](../tools/validation/cross_channel_risk_20261231/reproduction.md)
+
 ## Validation archive / delta_arrival_20261231
 
 - [`tools/validation/delta_arrival_20261231/README.md`](../tools/validation/delta_arrival_20261231/README.md)
@@ -4509,6 +4533,21 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_flood_visits_20261230/README.md`](../tools/validation/delta_flood_visits_20261230/README.md)
 - [`tools/validation/delta_flood_visits_20261230/visits.md`](../tools/validation/delta_flood_visits_20261230/visits.md)
+
+## Validation archive / delta_flow_event_20261231
+
+- [`tools/validation/delta_flow_event_20261231/README.md`](../tools/validation/delta_flow_event_20261231/README.md)
+- [`tools/validation/delta_flow_event_20261231/plan.md`](../tools/validation/delta_flow_event_20261231/plan.md)
+
+## Validation archive / delta_flow_memory_20261231
+
+- [`tools/validation/delta_flow_memory_20261231/README.md`](../tools/validation/delta_flow_memory_20261231/README.md)
+- [`tools/validation/delta_flow_memory_20261231/plan.md`](../tools/validation/delta_flow_memory_20261231/plan.md)
+
+## Validation archive / delta_flow_regime_20261231
+
+- [`tools/validation/delta_flow_regime_20261231/README.md`](../tools/validation/delta_flow_regime_20261231/README.md)
+- [`tools/validation/delta_flow_regime_20261231/plan.md`](../tools/validation/delta_flow_regime_20261231/plan.md)
 
 ## Validation archive / delta_franks_219_20261230
 
@@ -5125,6 +5164,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_turner_velocity_20261230/tides.md`](../tools/validation/delta_turner_velocity_20261230/tides.md)
 - [`tools/validation/delta_turner_velocity_20261230/velocity.md`](../tools/validation/delta_turner_velocity_20261230/velocity.md)
 
+## Validation archive / delta_two_lane_20261231
+
+- [`tools/validation/delta_two_lane_20261231/README.md`](../tools/validation/delta_two_lane_20261231/README.md)
+- [`tools/validation/delta_two_lane_20261231/handoff.md`](../tools/validation/delta_two_lane_20261231/handoff.md)
+- [`tools/validation/delta_two_lane_20261231/plan.md`](../tools/validation/delta_two_lane_20261231/plan.md)
+
 ## Validation archive / delta_water_tags_20261230
 
 - [`tools/validation/delta_water_tags_20261230/README.md`](../tools/validation/delta_water_tags_20261230/README.md)
@@ -5321,6 +5366,32 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / freeflowing_ice_backwater_stamukhi_c16_20261208
 
 - [`tools/validation/freeflowing_ice_backwater_stamukhi_c16_20261208/RESULTS.md`](../tools/validation/freeflowing_ice_backwater_stamukhi_c16_20261208/RESULTS.md)
+
+## Validation archive / freeport_forcing_20261231
+
+- [`tools/validation/freeport_forcing_20261231/plan.md`](../tools/validation/freeport_forcing_20261231/plan.md)
+- [`tools/validation/freeport_forcing_20261231/reproduction.md`](../tools/validation/freeport_forcing_20261231/reproduction.md)
+- [`tools/validation/freeport_forcing_20261231/terminal_check.md`](../tools/validation/freeport_forcing_20261231/terminal_check.md)
+
+## Validation archive / freeport_metadata_20261231
+
+- [`tools/validation/freeport_metadata_20261231/evidence.md`](../tools/validation/freeport_metadata_20261231/evidence.md)
+- [`tools/validation/freeport_metadata_20261231/plan.md`](../tools/validation/freeport_metadata_20261231/plan.md)
+
+## Validation archive / freeport_origin_20261231
+
+- [`tools/validation/freeport_origin_20261231/plan.md`](../tools/validation/freeport_origin_20261231/plan.md)
+- [`tools/validation/freeport_origin_20261231/reproduction.md`](../tools/validation/freeport_origin_20261231/reproduction.md)
+
+## Validation archive / freeport_routing_20261231
+
+- [`tools/validation/freeport_routing_20261231/plan.md`](../tools/validation/freeport_routing_20261231/plan.md)
+- [`tools/validation/freeport_routing_20261231/reproduction.md`](../tools/validation/freeport_routing_20261231/reproduction.md)
+
+## Validation archive / freeport_tail_20261231
+
+- [`tools/validation/freeport_tail_20261231/plan.md`](../tools/validation/freeport_tail_20261231/plan.md)
+- [`tools/validation/freeport_tail_20261231/reproduction.md`](../tools/validation/freeport_tail_20261231/reproduction.md)
 
 ## Validation archive / gate_acoustic_currents
 
@@ -6335,6 +6406,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/river_independent/RESULTS.md`](../tools/validation/river_independent/RESULTS.md)
 - [`tools/validation/river_independent/UPPER_SELECTION.md`](../tools/validation/river_independent/UPPER_SELECTION.md)
 
+## Validation archive / river_issue_identity_20261231
+
+- [`tools/validation/river_issue_identity_20261231/README.md`](../tools/validation/river_issue_identity_20261231/README.md)
+- [`tools/validation/river_issue_identity_20261231/plan.md`](../tools/validation/river_issue_identity_20261231/plan.md)
+
 ## Validation archive / river_loss_20261231
 
 - [`tools/validation/river_loss_20261231/plan.md`](../tools/validation/river_loss_20261231/plan.md)
@@ -6509,6 +6585,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / sacramento_connected_storage
 
 - [`tools/validation/sacramento_connected_storage/README.md`](../tools/validation/sacramento_connected_storage/README.md)
+
+## Validation archive / sacramento_coverage_20261231
+
+- [`tools/validation/sacramento_coverage_20261231/plan.md`](../tools/validation/sacramento_coverage_20261231/plan.md)
+- [`tools/validation/sacramento_coverage_20261231/reproduction.md`](../tools/validation/sacramento_coverage_20261231/reproduction.md)
 
 ## Validation archive / sacramento_storage_operations
 

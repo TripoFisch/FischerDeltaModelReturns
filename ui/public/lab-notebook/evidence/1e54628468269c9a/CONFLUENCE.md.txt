@@ -1,0 +1,15 @@
+# Do channels meeting at one junction require a shared pressure budget?
+
+The looser geometry screen recovers an outer arc across opening 51, but its endpoint 53,499 also belongs to crossing 300. The paired Delta mesh gives both downstream junction 46. Their hydraulic supplies belong to separate network branches, while the pressure grid shares a water volume at their boundary. The direct calculation for 51 alone effectively imposed the neighbor's source flux, an assumption to test independently.
+
+## Matched groups
+
+Use only the existing immutable 04:45 issue, frozen source and earlier geometry. Identify every crossing whose outside mesh arc has a single direction and monotone projection, whose endpoint order preserves wet support, whose original exterior lies within one local straight-edge length of the chord, and whose length is no more than 1.5 times the chord. This intentionally generous sensitivity includes a longer neighboring arc omitted by the strict screen. Keep all strict and loose results intact. Require every constituent edge and reject reused contacts. Do not move any geographic assignment. Identify linked groups by common network junction on the Bay side. Retain the detached section assigned to 300 separately as a diagnostic.
+
+Where the two exterior paths enclose an area, measure the exact original-only and retained-only wet footprint. Use the contemporaneous water surfaces on their own supported areas. A supply into the retained volume equals the supply into the original volume minus the storage change in original-only water plus that in retained-only water, under the diagnostic hypothesis that all other transfers agree. Compare both original and pressure-implied transfers to issued network flow with and without that term. Withhold any alternative with incomplete or overlapping support. Report aperture widths, horizontal distance from the declared crossing, support, paired pressure sharing and net input. Do not treat storage correction as a bridge over a missing connection.
+
+## Independent alternatives
+
+Test how much a single pressure correction could matter if the two branches shared only a common terminal budget. Trial a uniform normal velocity correction, proportional to each wetted area in discharge, and a long-wave response at a shared level, proportional to integrated square root of local water depth. Keep exact net signed water, current shape and component diagnostics. Compare independent branch corrections with a merged terminal correction. The latter can leave individual routes wrong, which is a failed route-preservation test even if the total closes. Retain the original 0.10 m/s plus 10% velocity criterion and protected directions. The test uses the imposed 04:45 network transfer, never an observed target. It cannot prove that the river or ocean model is correct.
+
+The storage-informed diagnostic can use the subsequent issued surface to describe each available interval. No measured, reserved or later data. The correction trials must use same-hour rates and geometry only. Keep sign, identity, coverage and direct reference comparisons and record every failure.

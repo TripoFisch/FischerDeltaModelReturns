@@ -1,0 +1,44 @@
+{
+  "CDEC": {
+    "ident": "FPT",
+    "position": [
+      -121.5003,
+      38.456112
+    ],
+    "datum": "unspecified",
+    "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=FPT",
+    "sha256": "e196ef203b450a784c69ad19659bc99ee326616c4e2bfab0a2a7a2901ef1d9ce",
+    "flow": "20 event / CFS / USGS API exchange"
+  },
+  "USGS": {
+    "ident": "11447650",
+    "position": [
+      -121.501616666667,
+      38.4556638888889
+    ],
+    "datum": "NAD83",
+    "url": "https://waterdata.usgs.gov/monitoring-location/USGS-11447650/statistics/",
+    "parameters": "https://waterdata.usgs.gov/nwis/uv?site_no=11447650",
+    "flow": "00060 discharge, 72137 tide-filtered discharge, both ft3/s"
+  },
+  "CNRFC": {
+    "ident": "FPOC1",
+    "position": [
+      -121.5,
+      38.46
+    ],
+    "datum": "unspecified, coordinates rounded to two decimals",
+    "url": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=FPOC1",
+    "usgs_link": "https://waterdata.usgs.gov/monitoring-location/11447650",
+    "flow": "CNRFC credits USGS raw streamflow. Its plotted location has unofficial forecast status."
+  },
+  "crosswalk": {
+    "reference": "https://pubs.usgs.gov/publication/ofr20231087/full",
+    "figure": "North Sacramento and San Joaquin Delta discharge comparison, panel B. FPT corresponds to USGS 11447650."
+  },
+  "historic": {
+    "reference": "https://pubs.usgs.gov/wdr/WDR-CA-00-4/pdf/WRD.CA.00.Vol4.pdf#page=398",
+    "station": "11447650",
+    "record": "Water year 2000. Stage and acoustic velocity. Sea level datum listed then, not used as a 2026 reference."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "geometry": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+  "config": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "catalog": "ce69c3caf9540a9626742c5a385ebd98e73b27aa46023ef18deb6209e7370b7d",
+  "upstream": [
+    -121.50844,
+    38.59572
+  ],
+  "crosswalk": {
+    "CDEC": {
+      "frame": 4326,
+      "reference_shift_m": 0.0,
+      "closest_of_five": 414,
+      "origin_direct_m": 15510.677780437783,
+      "lateral_m": 171.79141734103584,
+      "fraction_414": 0.4818213819895601,
+      "total_mapped_m": 22544.713846923696,
+      "total_model_m": 22474.573503517047,
+      "model_minus_midpoint_m": -133.96649648295352,
+      "model_minus_output_m": 10.508703517047252
+    },
+    "USGS": {
+      "frame": 4269,
+      "reference_shift_m": 0.0,
+      "closest_of_five": 414,
+      "origin_direct_m": 15555.543361028405,
+      "lateral_m": 48.471229940239766,
+      "fraction_414": 0.484757636411441,
+      "total_mapped_m": 22566.361511769104,
+      "total_model_m": 22496.212096585896,
+      "model_minus_midpoint_m": -112.3279034141051,
+      "model_minus_output_m": 32.147296585895674
+    },
+    "CNRFC": {
+      "frame": 4326,
+      "reference_shift_m": 0.0,
+      "closest_of_five": 414,
+      "origin_direct_m": 15080.889911149157,
+      "lateral_m": 279.86050577129913,
+      "fraction_414": 0.42229699618463123,
+      "total_mapped_m": 22105.8676950264,
+      "total_model_m": 22035.911256639614,
+      "model_minus_midpoint_m": -572.6287433603866,
+      "model_minus_output_m": -428.1535433603858
+    }
+  },
+  "sites_apart_m": 125.20579065612965,
+  "segments": {
+    "410": {
+      "map_m": 4304.683354415142,
+      "model_m": 4278.4776,
+      "start_gap_m": 0.0,
+      "end_gap_m": 0.0
+    },
+    "411": {
+      "map_m": 5771.860740359975,
+      "model_m": 5754.624000000001,
+      "start_gap_m": 0.0,
+      "end_gap_m": 0.0
+    },
+    "412": {
+      "map_m": 5296.5027512169745,
+      "model_m": 5285.5368,
+      "start_gap_m": 0.0,
+      "end_gap_m": 0.0
+    },
+    "413": {
+      "map_m": 3619.417674396819,
+      "model_m": 3605.1744000000003,
+      "start_gap_m": 0.0,
+      "end_gap_m": 0.0
+    },
+    "414": {
+      "map_m": 7372.543974421946,
+      "model_m": 7369.4544000000005,
+      "start_gap_m": 0.0,
+      "end_gap_m": 0.0
+    }
+  },
+  "midpoint_m": 22608.54,
+  "output_m": 22464.0648,
+  "source_rule": {
+    "path": "/FILL+CHAN/RSAC155/FLOW//15MIN/",
+    "units": "CFS",
+    "source": "usgs",
+    "site": "11447650",
+    "forecast": {
+      "source": "cnrfc",
+      "group": "LowerSacramento",
+      "point": "FPOC1"
+    },
+    "parameter": "discharge",
+    "average_h": 25
+  }
+}

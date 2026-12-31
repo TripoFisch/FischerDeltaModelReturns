@@ -1,0 +1,17 @@
+# Which vertical structure survives a smaller model?
+
+The section study found appreciable cancellation of opposed currents in the San Pablo shallows and very little gross cancellation in the fast core. A one-layer water discharge may still be the wrong representation for salt, heat and the speed of a particular depth. Test this independently of the local circulation study.
+
+## Frozen inputs and bounds
+
+Use the same complete 41 main-channel surveyed intersections on 14 original 20-layer hourly fields. Use only the four earlier matching property frames for temperature and practical salinity. Include the whole San Pablo corridor, its fixed depth bands, the four eastern transfer reaches and the Central Bay check. All selections are spatial and use static depth. No gauges, reserved forecasts, later observations or fitted station parameters. This compares numerical representations of one state.
+
+Compare pressure-consistent transport reconstructed jointly across depth against the untreated original layer values at that same hour. Use the existing half-edge limits, vertex conservation and nearest admissible depth sum. Withhold a frame on incompatible layer and bulk bounds. Verify that the reconstructed layer sum agrees with the admissible depth flux on every supported section piece to 1e-6 m³/s. Keep this distinct from any difference between the limited bulk and the joint depth target. No change to the published current.
+
+## Vertical alternatives
+
+Compress each intersected subsegment independently. Retain 1, 2, 4, 5, 10 and all 20 equal-count groups in the original order, using exact layer thicknesses to preserve area and signed discharge. For a portable high-risk alternative permit exactly two groups of unequal thickness. Choose the interface minimizing the area-weighted squared difference from the same-hour normal velocity profile, with no visual, salt, temperature or future information. Also try a different two-group boundary at the strongest jump between adjacent velocities. Tie-break deterministically. Preserve vertical order. The adaptive interfaces are local section representations only. Independently changing wet-cell layers would require additional conservative remapping.
+
+For each candidate compare lost absolute two-way flow before lateral aggregation, speed profile error, uppermost versus lowest layer contrast, active opposite directions, and the loss in section-integrated covariance of salt or temperature with current. On native affine subsegments include the depth–property covariance along the cut. On the reconstructed small triangles, normal transport is constant along each straight fragment, so evaluate the affine tracer at that midpoint. Compare to each field’s original 20 layers and also to the untreated source. Report scalar fluxes in psu·m³/s and °C·m³/s as numerical diagnostics, without treating them as measured salt mass or heat. Tracer transfer through the vertical structure is separate from horizontal geometry and the uncertainty of choosing where a station sits.
+
+Require exact signed water additivity for every compression. Recommend fewer layers for further work only where both profile and property losses decline relative to the single mean on San Pablo and the eastern transfers. Any method introducing new active reversals, unresolved tracer error or incompatible neighboring interfaces remains experimental. No accuracy or deployment claim.
