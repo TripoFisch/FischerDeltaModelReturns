@@ -4862,6 +4862,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_tidal_routes_20261230/protocol.md`](../tools/validation/delta_tidal_routes_20261230/protocol.md)
 - [`tools/validation/delta_tidal_routes_20261230/seeds.md`](../tools/validation/delta_tidal_routes_20261230/seeds.md)
 
+## Validation archive / delta_tide_bands_20261231
+
+- [`tools/validation/delta_tide_bands_20261231/README.md`](../tools/validation/delta_tide_bands_20261231/README.md)
+
+## Validation archive / delta_tide_clock_20261231
+
+- [`tools/validation/delta_tide_clock_20261231/README.md`](../tools/validation/delta_tide_clock_20261231/README.md)
+
 ## Validation archive / delta_travel_heat_20261230
 
 - [`tools/validation/delta_travel_heat_20261230/README.md`](../tools/validation/delta_travel_heat_20261230/README.md)
@@ -5629,6 +5637,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/lateral_runoff/README.md`](../tools/validation/lateral_runoff/README.md)
 
+## Validation archive / liberty_surface_20261231
+
+- [`tools/validation/liberty_surface_20261231/plan.md`](../tools/validation/liberty_surface_20261231/plan.md)
+
+## Validation archive / little_holland_20261231
+
+- [`tools/validation/little_holland_20261231/plan.md`](../tools/validation/little_holland_20261231/plan.md)
+- [`tools/validation/little_holland_20261231/sources.md`](../tools/validation/little_holland_20261231/sources.md)
+
 ## Validation archive / long_reruns
 
 - [`tools/validation/long_reruns/README.md`](../tools/validation/long_reruns/README.md)
@@ -5860,6 +5877,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/prospect_device_20261231/plan.md`](../tools/validation/prospect_device_20261231/plan.md)
 
+## Validation archive / prospect_device_network_20261231
+
+- [`tools/validation/prospect_device_network_20261231/README.md`](../tools/validation/prospect_device_network_20261231/README.md)
+- [`tools/validation/prospect_device_network_20261231/plan.md`](../tools/validation/prospect_device_network_20261231/plan.md)
+
 ## Validation archive / prospect_gate_check_20261231
 
 - [`tools/validation/prospect_gate_check_20261231/plan.md`](../tools/validation/prospect_gate_check_20261231/plan.md)
@@ -6058,6 +6080,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_passage_20261231/plan.md`](../tools/validation/river_passage_20261231/plan.md)
 
+## Validation archive / river_pulse_volume_20261231
+
+- [`tools/validation/river_pulse_volume_20261231/README.md`](../tools/validation/river_pulse_volume_20261231/README.md)
+- [`tools/validation/river_pulse_volume_20261231/plan.md`](../tools/validation/river_pulse_volume_20261231/plan.md)
+
 ## Validation archive / river_residual_20261231
 
 - [`tools/validation/river_residual_20261231/README.md`](../tools/validation/river_residual_20261231/README.md)
@@ -6071,6 +6098,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_route_20261231/README.md`](../tools/validation/river_route_20261231/README.md)
 - [`tools/validation/river_route_20261231/plan.md`](../tools/validation/river_route_20261231/plan.md)
+
+## Validation archive / river_seasons_20261231
+
+- [`tools/validation/river_seasons_20261231/README.md`](../tools/validation/river_seasons_20261231/README.md)
+- [`tools/validation/river_seasons_20261231/plan.md`](../tools/validation/river_seasons_20261231/plan.md)
 
 ## Validation archive / river_source_integrity_20261231
 
@@ -6089,6 +6121,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_travel_20261231/plan.md`](../tools/validation/river_travel_20261231/plan.md)
 - [`tools/validation/river_travel_20261231/reaches.md`](../tools/validation/river_travel_20261231/reaches.md)
+
+## Validation archive / river_wave_consensus_20261231
+
+- [`tools/validation/river_wave_consensus_20261231/README.md`](../tools/validation/river_wave_consensus_20261231/README.md)
+- [`tools/validation/river_wave_consensus_20261231/plan.md`](../tools/validation/river_wave_consensus_20261231/plan.md)
 
 ## Validation archive / rolling_14day_forecast_contest_c19_20261208
 
@@ -6135,10 +6172,24 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/ryer_meter_20261231/instrument.md`](../tools/validation/ryer_meter_20261231/instrument.md)
 - [`tools/validation/ryer_meter_20261231/plan.md`](../tools/validation/ryer_meter_20261231/plan.md)
 
+## Validation archive / ryer_network_20261231
+
+- [`tools/validation/ryer_network_20261231/README.md`](../tools/validation/ryer_network_20261231/README.md)
+- [`tools/validation/ryer_network_20261231/plan.md`](../tools/validation/ryer_network_20261231/plan.md)
+
+## Validation archive / ryer_sections_20261231
+
+- [`tools/validation/ryer_sections_20261231/README.md`](../tools/validation/ryer_sections_20261231/README.md)
+- [`tools/validation/ryer_sections_20261231/plan.md`](../tools/validation/ryer_sections_20261231/plan.md)
+
 ## Validation archive / ryer_storage_20261231
 
 - [`tools/validation/ryer_storage_20261231/plan.md`](../tools/validation/ryer_storage_20261231/plan.md)
 - [`tools/validation/ryer_storage_20261231/sources.md`](../tools/validation/ryer_storage_20261231/sources.md)
+
+## Validation archive / ryer_terrain_20261231
+
+- [`tools/validation/ryer_terrain_20261231/plan.md`](../tools/validation/ryer_terrain_20261231/plan.md)
 
 ## Validation archive / sacramento_boundary_attribution
 

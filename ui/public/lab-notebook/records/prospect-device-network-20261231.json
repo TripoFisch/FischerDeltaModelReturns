@@ -1,0 +1,114 @@
+{
+  "id": "prospect-device-network-20261231",
+  "title": "Can the full river solver safely close a shallow overflow?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "A local convergence test fixed the numerical overflow failure. Resolving it in the entire tidal network reveals a tradeoff between Sutter and Miner that rules out this geometry.",
+  "question": "Does the locally balanced discharge correction survive a coupled river and marsh calculation without changing the unmodified controls?",
+  "method": [
+    "Rebuild the unmodified private snapshot and a separate trial extension. Confirm exact agreement on 18 control replays, water receipts and both sides of the old opening before comparing the six previously open windows.",
+    "Keep the physical equation and global tolerance. Compare three ways to solve the device during each coupled step. Require the original budgets, new local residual limit and all original station checks. Preserve the shorter final run."
+  ],
+  "measured": [
+    "Local head and discharge residuals, sign, water conservation, maximum between-method discrepancies and processor times. Matched station error, timing, strong-current sign and errors during high water against observations and same-source DSM2."
+  ],
+  "results": [
+    "The old method failed numerical checks on four of six dates. All three alternatives passed every local check on every start, including a November 2 case with flow in both directions and 59 submerged five-minute intervals.",
+    "At high water, Sutter flow error fell from 47.21 to 44.52 m³/s across 345 pairs relative to the mapped wetland without overflow. Miner rose from 56.91 to 61.32 m³/s across 340 pairs.",
+    "The original, DSM2, mapped and guarded errors at Sutter were 48.02, 47.98, 34.65 and 34.31 m³/s in the later windows. All ten station levels improved from the original. Flow errors rose at five stations. Miner in the two earlier windows deteriorated from 24.55 to 126.22 m³/s with either wetland treatment."
+  ],
+  "limitations": [
+    "These are previously inspected development replays sharing an archival hydraulic source. Its inputs have not been certified as available in real time. No sealed period was opened.",
+    "Different subdivisions lead to instantaneous differences up to 5.36 m³/s along the network even with tight device tolerances. Sparse coverage at Steamboat and Delta Cross Channel limits transfer. The earlier periods deliberately test a potentially false opening date."
+  ],
+  "reproduction": [
+    "Run the three private no-change groups, three interventions and grade command in the accompanying README. Recheck the recorded receipts, numerical balance and high-water decisions with verify_coupled.py."
+  ],
+  "physics": "Requiring the actual rate as well as the head relation prevents a small squared residual from accepting flow with the wrong sign near a dry lip. That resolves the earlier numerical rejection without changing surveyed dimensions or forcing.",
+  "prediction": "All three approaches fail the same Miner, Steamboat and Shag tests. The major Sutter gain comes from the connection, with a much smaller effect from the crest.",
+  "decision": "Reject hydraulic adoption. Retain the isolated convergence checks for numerical development and require dated operations before another geometry trial.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reject hydraulic adoption. Retain the isolated convergence checks for numerical development and require dated operations before another geometry trial."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/prospect_device_network_20261231/README.md"
+    },
+    {
+      "label": "baseline.json",
+      "path": "tools/validation/prospect_device_network_20261231/baseline.json"
+    },
+    {
+      "label": "decision.json",
+      "path": "tools/validation/prospect_device_network_20261231/decision.json"
+    },
+    {
+      "label": "device run.py",
+      "path": "tools/validation/prospect_device_network_20261231/device_run.py"
+    },
+    {
+      "label": "diagnostic.json",
+      "path": "tools/validation/prospect_device_network_20261231/diagnostic.json"
+    },
+    {
+      "label": "grade coupled.py",
+      "path": "tools/validation/prospect_device_network_20261231/grade_coupled.py"
+    },
+    {
+      "label": "high.csv",
+      "path": "tools/validation/prospect_device_network_20261231/high.csv"
+    },
+    {
+      "label": "inject.py",
+      "path": "tools/validation/prospect_device_network_20261231/inject.py"
+    },
+    {
+      "label": "native.csv",
+      "path": "tools/validation/prospect_device_network_20261231/native.csv"
+    },
+    {
+      "label": "numerical.csv",
+      "path": "tools/validation/prospect_device_network_20261231/numerical.csv"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/prospect_device_network_20261231/plan.md"
+    },
+    {
+      "label": "pooled.csv",
+      "path": "tools/validation/prospect_device_network_20261231/pooled.csv"
+    },
+    {
+      "label": "private build.py",
+      "path": "tools/validation/prospect_device_network_20261231/private_build.py"
+    },
+    {
+      "label": "receipt.json",
+      "path": "tools/validation/prospect_device_network_20261231/receipt.json"
+    },
+    {
+      "label": "snapshot.json",
+      "path": "tools/validation/prospect_device_network_20261231/snapshot.json"
+    },
+    {
+      "label": "timing.csv",
+      "path": "tools/validation/prospect_device_network_20261231/timing.csv"
+    },
+    {
+      "label": "verify coupled.py",
+      "path": "tools/validation/prospect_device_network_20261231/verify_coupled.py"
+    }
+  ]
+}

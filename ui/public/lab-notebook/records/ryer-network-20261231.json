@@ -1,0 +1,106 @@
+{
+  "id": "ryer-network-20261231",
+  "title": "Does the missing northern waterway explain Shag Slough’s weak simulated tide?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "The mapped connection alone made Shag Slough worse. Dividing the island’s existing storage between two levels cut the flow error nearly in half. The combined wetlands also improved Ryer timing but missed other rivers.",
+  "question": "Does connecting the upper arms explain the tidal error, or does delayed wetland filling matter more?",
+  "method": [
+    "Run ten frozen hydraulic alternatives and six matching alternate-position controls. Keep the 553 original operated reaches, warmup and source histories, then alter just the prescribed connections and storage. Verify conservative fluxes, mapped reproductions and both gauge positions.",
+    "Compare complete development windows against measurements, Sturgeon’s unmodified and split controls and the same-file DSM2 trajectories. Preserve the shorter November 19 window, clock support, timing and adverse changes by site."
+  ],
+  "measured": [
+    "Discharge RMSE in m³/s, centered stage error in metres, unadjusted bias, strong direction errors, semidiurnal amplitude and timing, water conservation and station coverage."
+  ],
+  "results": [
+    "All 66 numerical trajectories passed the storage and reproduction checks. Across supported starts the connector alone increased Shag discharge RMSE from 94.11 to 97.69 m³/s. Redistributing the existing Liberty Island surface cut it to 46.89. Nine of ten discharge sites improved, while Miner worsened by 0.74 m³/s.",
+    "In the four later windows, combining all three storage interventions with the mapped Prospect geometry reduced Ryer error from 567.51 to 212.20 m³/s against DSM2’s 567.81. The main semidiurnal oscillation arrived four minutes early instead of 33 minutes early on average. Shag fell from 94.95 to 36.33 against DSM2’s 94.95. The alternate gauge placement also improved.",
+    "The same later comparison cut Sutter from 48.02 to 28.42 m³/s, Miner from 98.73 to 29.22 and Sutter strong sign misses from 955 to 211. Steamboat worsened from 41.55 to 44.39. Discharge improved at five of ten sites while centered stage improved at all ten. The largest discharge loss was 15.50 m³/s at Delta Cross Channel, where only one later start was supported."
+  ],
+  "limitations": [
+    "The linearized marsh surfaces, distributed areas, representative lengths and idealized clearance are scenario bounds. The first estimates use an adjacent profile, not surveyed channel sections. Control of station movement and actual commissioning dates is incomplete.",
+    "These windows were available during development. September 3 lacked sufficient Shag data. Only two later windows at Steamboat and one at Delta Cross Channel qualified. A pooled result can hide an important station loss."
+  ],
+  "reproduction": [
+    "Follow README.md for the exact source dependencies, six eligible clocks and ten modes. Run the numerical budget screen before station scoring and reproduce the aggregate decisions using verify_island.py."
+  ],
+  "physics": "Separating the northern tide from the southern tide matters even when the original area curve is preserved. Storage south of the meter can improve the downstream timing while worsening flow at the meter.",
+  "prediction": "Promising local replay results passed neither the full regional screen nor the requirements for live forecasting. Early application of the Prospect geometry also failed the Miner test.",
+  "decision": "Keep the official solver unchanged. Retain the partitioned Liberty and combined calculations as research leads. Check actual depth and path resistance, local water coverage and the other five discharge losses before an independent trial.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Keep the official solver unchanged. Retain the partitioned Liberty and combined calculations as research leads. Check actual depth and path resistance, local water coverage and the other five discharge losses before an independent trial."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/ryer_network_20261231/README.md"
+    },
+    {
+      "label": "decision.json",
+      "path": "tools/validation/ryer_network_20261231/decision.json"
+    },
+    {
+      "label": "island control.py",
+      "path": "tools/validation/ryer_network_20261231/island_control.py"
+    },
+    {
+      "label": "island grade.py",
+      "path": "tools/validation/ryer_network_20261231/island_grade.py"
+    },
+    {
+      "label": "island mesh.py",
+      "path": "tools/validation/ryer_network_20261231/island_mesh.py"
+    },
+    {
+      "label": "island run.py",
+      "path": "tools/validation/ryer_network_20261231/island_run.py"
+    },
+    {
+      "label": "margins.csv",
+      "path": "tools/validation/ryer_network_20261231/margins.csv"
+    },
+    {
+      "label": "network.csv",
+      "path": "tools/validation/ryer_network_20261231/network.csv"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/ryer_network_20261231/plan.md"
+    },
+    {
+      "label": "pooled.csv",
+      "path": "tools/validation/ryer_network_20261231/pooled.csv"
+    },
+    {
+      "label": "receipt.json",
+      "path": "tools/validation/ryer_network_20261231/receipt.json"
+    },
+    {
+      "label": "stations.csv",
+      "path": "tools/validation/ryer_network_20261231/stations.csv"
+    },
+    {
+      "label": "tides.csv",
+      "path": "tools/validation/ryer_network_20261231/tides.csv"
+    },
+    {
+      "label": "tradeoffs.py",
+      "path": "tools/validation/ryer_network_20261231/tradeoffs.py"
+    },
+    {
+      "label": "verify island.py",
+      "path": "tools/validation/ryer_network_20261231/verify_island.py"
+    }
+  ]
+}
