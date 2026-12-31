@@ -1,0 +1,13 @@
+# Second check after seeing the cross sections
+
+The first overlap diagnostic suggests that the two paths through Middle River share one corridor at the station. The map widths are week-mean hydraulic metadata. Their sum does not determine storage. I saw the median published channel areas, local transects and forecasts before adding this exploratory test. I have not calculated any two-dimensional volume. I also inspected the bounds of the public DWR 2 m Railroad Cut survey. It stops south of the Middle River bed-sampling center.
+
+## Volume test
+
+Use the same 24 hourly fields of the published 04:45 UTC forecast, in isolation. Each published channel area is transported volume divided by hydraulic length. Restore modeled volume by multiplying them. Compare to a terrain estimate from DWR’s archived 10 m DEM for the same rough water surface. Treat the published level as representative of each reach and use the length-weighted group mean for each group. Never infer a real measured water level from this comparison.
+
+Use channel sets 144, 145, both, the 144–145–146 loop, and an expanded set containing 143–148 plus Railroad Cut 258. Report 258 alone. For controls use 106 at Bacon Island, 213 at Grant Line and 90 in Old River. Report 229 at Victoria Canal and the adjacent 229–230 intake reach. Keep these sets separate. They overlap.
+
+* At each hour take finite terrain pixels with centers within 250 m of a path in the group, below the group stage, connected through shared pixel edges to a lower cell within 25 m of a group path. This is one candidate footprint. Inside that footprint allocate each cell to its nearest drawn path in the whole network once, with lower channel ID breaking ties. Report both the all-nearby and exclusive counts, water volumes and ratios. A cell near a branch may be assigned to a different path. The two footprints test this sensitivity. They are not formal bounds on the true volume.
+* Repeat at 150 and 400 m and at the 250 m radius with the plane shifted ±0.25 m. Report coverage. Flag a potential excess only if the median model volume exceeds the nearby terrain volume across these choices. Otherwise treat its sign as placement-sensitive. Compare the pair with its enclosing loop, then the wider group. Nearby marsh pools, leveed dry land, clipped branch continuations, changes in the bed, shared original survey sources and mixed water-surface datums can all confound this test.
+* Check the extent of fine coverage at Railroad Cut, including the alignment and connected wet width of channel 258 at 50 m intervals starting at node 121. Retain partial and missing coverage explicitly. Do not extend this product to the Middle River gauge. No cell, physics, forecast or score may change on this basis.

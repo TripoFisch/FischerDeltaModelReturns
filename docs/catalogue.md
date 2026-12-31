@@ -4596,6 +4596,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_gauge_element_20261231/README.md`](../tools/validation/delta_gauge_element_20261231/README.md)
 - [`tools/validation/delta_gauge_element_20261231/plan.md`](../tools/validation/delta_gauge_element_20261231/plan.md)
 
+## Validation archive / delta_gauge_siting_20261231
+
+- [`tools/validation/delta_gauge_siting_20261231/README.md`](../tools/validation/delta_gauge_siting_20261231/README.md)
+- [`tools/validation/delta_gauge_siting_20261231/lanes.md`](../tools/validation/delta_gauge_siting_20261231/lanes.md)
+- [`tools/validation/delta_gauge_siting_20261231/nodes.md`](../tools/validation/delta_gauge_siting_20261231/nodes.md)
+- [`tools/validation/delta_gauge_siting_20261231/plan.md`](../tools/validation/delta_gauge_siting_20261231/plan.md)
+- [`tools/validation/delta_gauge_siting_20261231/supplement.md`](../tools/validation/delta_gauge_siting_20261231/supplement.md)
+- [`tools/validation/delta_gauge_siting_20261231/volume.md`](../tools/validation/delta_gauge_siting_20261231/volume.md)
+- [`tools/validation/delta_gauge_siting_20261231/water-test.md`](../tools/validation/delta_gauge_siting_20261231/water-test.md)
+
 ## Validation archive / delta_halfday_20261231
 
 - [`tools/validation/delta_halfday_20261231/README.md`](../tools/validation/delta_halfday_20261231/README.md)
@@ -5045,6 +5055,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_tide_outlook_20261231/README.md`](../tools/validation/delta_tide_outlook_20261231/README.md)
 - [`tools/validation/delta_tide_outlook_20261231/plan.md`](../tools/validation/delta_tide_outlook_20261231/plan.md)
+
+## Validation archive / delta_tide_rehearsal_20261231
+
+- [`tools/validation/delta_tide_rehearsal_20261231/README.md`](../tools/validation/delta_tide_rehearsal_20261231/README.md)
+- [`tools/validation/delta_tide_rehearsal_20261231/plan.md`](../tools/validation/delta_tide_rehearsal_20261231/plan.md)
 
 ## Validation archive / delta_tide_tail_20261231
 

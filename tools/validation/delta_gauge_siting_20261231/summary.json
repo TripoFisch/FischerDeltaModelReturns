@@ -1,0 +1,310 @@
+{
+  "end_gaps_m_over_one": {
+    "903": 32.27
+  },
+  "issue": {
+    "both_144_and_145_away_hours": 13,
+    "both_away_and_258_toward_121_hours": 12,
+    "channel_flow_away_from_121_m3s": {
+      "143": [
+        -179.30136,
+        -31.98365,
+        405.27789
+      ],
+      "144": [
+        -286.26331,
+        10.6067,
+        99.95613
+      ],
+      "145": [
+        -168.76659,
+        33.61563,
+        105.7362
+      ],
+      "258": [
+        -32.05394,
+        -9.55042,
+        49.86698
+      ]
+    },
+    "cycle": "2026-12-31T04:45Z",
+    "from": "2026-12-31T07:00:00Z",
+    "local_setup": [
+      {
+        "how": "One local adjustment from 25 hours of readings at OH4, VCU, 381142122015801, ANH, EMM, DSJ, FAL, DLC, LIB, MSD, GZL (window ends 6 h before issue), SRH + SDC + GSS, TRN. The solver carries the salt forward after that.",
+        "input": "starting conductivity"
+      },
+      {
+        "how": "When both outlets draw, water from channel 258 preferentially enters channel 144. Total flow and salt are conserved.",
+        "input": "conductivity at the split"
+      }
+    ],
+    "model_version": {
+      "calibration": "49e141d8ca1e",
+      "code": "8cddc69ed847",
+      "region": "25128e7f2345"
+    },
+    "opposed_144_145_hours": 1,
+    "outlet_budget": {
+      "80": {
+        "channels": [
+          90,
+          91
+        ],
+        "net_in_m3s": [
+          -0.09967,
+          -0.09874,
+          -0.09872
+        ]
+      },
+      "191": {
+        "channels": [
+          229,
+          230
+        ],
+        "net_in_m3s": [
+          1.52724,
+          1.53725,
+          1.69026
+        ]
+      }
+    },
+    "published": "2026-12-31T06:37:35Z",
+    "release": "2.1.6",
+    "through": "2027-01-01T06:00:00Z",
+    "version": "ours"
+  },
+  "quartiles": {
+    "branch_m": {
+      "both_overlays_exposed": false,
+      "controls": 21,
+      "exposed": {
+        "MDM.overlay": true,
+        "MDM.usbr-water-quality": true,
+        "MDM.usgs-bed-center": true,
+        "MDM.usgs-station": true,
+        "VCU.dwr-ec": false,
+        "VCU.dwr-left-bank": false,
+        "VCU.overlay": false,
+        "VCU.usgs-bed-center": false,
+        "VCU.usgs-station": false
+      },
+      "quartile": 529.13
+    },
+    "turn_100_degrees": {
+      "both_overlays_exposed": false,
+      "controls": 20,
+      "exposed": {
+        "MDM.overlay": false,
+        "MDM.usbr-water-quality": false,
+        "MDM.usgs-bed-center": false,
+        "MDM.usgs-station": false,
+        "VCU.dwr-ec": false,
+        "VCU.dwr-left-bank": false,
+        "VCU.overlay": false,
+        "VCU.usgs-bed-center": false,
+        "VCU.usgs-station": false
+      },
+      "quartile": 6.9735
+    },
+    "turn_250_degrees": {
+      "both_overlays_exposed": false,
+      "controls": 20,
+      "exposed": {
+        "MDM.overlay": false,
+        "MDM.usbr-water-quality": false,
+        "MDM.usgs-bed-center": false,
+        "MDM.usgs-station": null,
+        "VCU.dwr-ec": false,
+        "VCU.dwr-left-bank": false,
+        "VCU.overlay": null,
+        "VCU.usgs-bed-center": false,
+        "VCU.usgs-station": false
+      },
+      "quartile": 13.4085
+    },
+    "turn_500_degrees": {
+      "both_overlays_exposed": false,
+      "controls": 14,
+      "exposed": {
+        "MDM.overlay": null,
+        "MDM.usbr-water-quality": null,
+        "MDM.usgs-bed-center": null,
+        "MDM.usgs-station": null,
+        "VCU.dwr-ec": null,
+        "VCU.dwr-left-bank": null,
+        "VCU.overlay": null,
+        "VCU.usgs-bed-center": null,
+        "VCU.usgs-station": null
+      },
+      "quartile": 18.6805
+    }
+  },
+  "separate_earlier_check": {
+    "created": "2026-12-31T02:23Z",
+    "cycle": "2026-12-31T01:15Z",
+    "nodes": {
+      "78": {
+        "channels": [
+          88,
+          89
+        ],
+        "export_hours": 0,
+        "export_m3s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inflow_m3s": [
+          0.08495,
+          0.08495,
+          0.08495
+        ],
+        "net_in_m3s": [
+          0.05159,
+          0.05273,
+          0.05273
+        ],
+        "unallocated_m3s": [
+          -3e-05,
+          -0.0,
+          1e-05
+        ],
+        "withdrawal_m3s": [
+          0.13654,
+          0.13768,
+          0.13768
+        ]
+      },
+      "79": {
+        "channels": [
+          89,
+          90
+        ],
+        "export_hours": 0,
+        "export_m3s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inflow_m3s": [
+          0.12218,
+          0.12218,
+          0.12218
+        ],
+        "net_in_m3s": [
+          0.05222,
+          0.05369,
+          0.05371
+        ],
+        "unallocated_m3s": [
+          -1e-05,
+          -0.0,
+          2e-05
+        ],
+        "withdrawal_m3s": [
+          0.17441,
+          0.17587,
+          0.17587
+        ]
+      },
+      "80": {
+        "channels": [
+          90,
+          91
+        ],
+        "export_hours": 0,
+        "export_m3s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inflow_m3s": [
+          0.1949,
+          0.1949,
+          0.1949
+        ],
+        "net_in_m3s": [
+          -0.09967,
+          -0.09874,
+          -0.09872
+        ],
+        "unallocated_m3s": [
+          -2e-05,
+          -0.0,
+          1e-05
+        ],
+        "withdrawal_m3s": [
+          0.09523,
+          0.09616,
+          0.09616
+        ]
+      },
+      "191": {
+        "channels": [
+          229,
+          230
+        ],
+        "export_hours": 24,
+        "export_m3s": [
+          1.4,
+          1.41,
+          1.564
+        ],
+        "inflow_m3s": [
+          0.08495,
+          0.08495,
+          0.08495
+        ],
+        "net_in_m3s": [
+          1.52724,
+          1.53725,
+          1.69026
+        ],
+        "unallocated_m3s": [
+          -1e-05,
+          -0.0,
+          1e-05
+        ],
+        "withdrawal_m3s": [
+          0.21121,
+          0.21219,
+          0.21219
+        ]
+      },
+      "192": {
+        "channels": [
+          225,
+          230,
+          231
+        ],
+        "export_hours": 0,
+        "export_m3s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "inflow_m3s": [
+          0.08495,
+          0.08495,
+          0.08495
+        ],
+        "net_in_m3s": [
+          0.16027,
+          0.16135,
+          0.16136
+        ],
+        "unallocated_m3s": [
+          -1e-05,
+          -0.0,
+          1e-05
+        ],
+        "withdrawal_m3s": [
+          0.24523,
+          0.2463,
+          0.2463
+        ]
+      }
+    }
+  }
+}

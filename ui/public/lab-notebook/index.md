@@ -141,6 +141,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the archived DSM2 flow already average two solver steps?](https://tripofisch.com/sturgeon/lab-notebook/endpoint-clock-20261231.html) · 2026-12-31 · completed
 - [Can channel geometry tell us where to delay the tide and where to spread it?](https://tripofisch.com/sturgeon/lab-notebook/delta-width-transfer-20261231.html) · 2026-12-31 · completed
 - [Can the last few tides tell us when to trust the salt forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-trust-20261231.html) · 2026-12-31 · completed
+- [Can earlier tides tell us which salt estimate to trust?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-rehearsal-20261231.html) · 2026-12-31 · completed
 - [Will salt estimates made from older readings help after noon?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-outlook-20261231.html) · 2026-12-31 · running
 - [What if the last salt reading is six hours and fifteen minutes old?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-age-20261231.html) · 2026-12-31 · completed
 - [Does a later or sharper tide help Grant Line Canal and Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-tidal-shape-20261231.html) · 2026-12-31 · completed
@@ -151,6 +152,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How much could one gauge change the Delta verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-margin-20261231.html) · 2026-12-31 · completed
 - [Which Sturgeon releases made the forecasts we compare with DSM2?](https://tripofisch.com/sturgeon/lab-notebook/delta-issue-editions-20261231.html) · 2026-12-31 · completed
 - [Does counting both daily Delta forecasts change the verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-halfday-20261231.html) · 2026-12-31 · completed
+- [Do the Middle River and Victoria Canal gauges sample the water their channels represent?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-siting-20261231.html) · 2026-12-31 · completed
 - [Which Delta channel supplied each gauge comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-element-20261231.html) · 2026-12-31 · completed
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed

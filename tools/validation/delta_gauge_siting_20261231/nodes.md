@@ -1,0 +1,5 @@
+# Check what the published intake fields actually contain
+
+The 04:45 UTC issue snapshot contains channel fields, without a separate node table. The registered channel contrasts stay on that issue. I located published node files for an earlier Sturgeon forecast with the 01:15 UTC nominal cycle, together with the full set of its own fields. I have seen their names and dimensions. I have not reviewed withdrawal rates or the forecast sensitivity.
+
+Add one structural check on that earlier snapshot alone. Inspect the total export, other withdrawal and inflow at the two declared CCWD junctions and at the ends of the adjacent channels nearest the 2014 intake coordinates. Sample 07:00 UTC 31 December 2026 through 06:00 UTC 1 January 2027, after the 02:23 UTC creation time. Retain all 24 exact hours including zeros. Verify slot order and compare each pair of neighboring channel-end flows to its own node fields in this snapshot only. This supplies a check of the location and magnitude of a modeled sink. It cannot establish what the pumps actually did or where they should be in the solver. The two snapshots have different times and must never be combined.
