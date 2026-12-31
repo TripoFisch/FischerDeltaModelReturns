@@ -1,0 +1,13 @@
+# Would Sturgeon’s shallow-water overflow law exchange a different volume?
+
+The Delta pool solver uses a submerged gate approximation. Sturgeon’s shallow-water grid already has a different weir operator. Compare the two as a direct, separately registered sensitivity on the exact same saved heads. This registration precedes the corrected primary and tolerance runs. No change to the river solve, triggered time, controls or grading. No new water data. Use only the six development intervals, their original time bounds and their corrected gate audit.
+
+## Equations
+
+As implemented in crates/fdmr-math/src/shallow2d.rs, weir_flow (Henderson 1966, ref:henderson1966), let H and h be the higher and lower depths above the crest, clipped at zero. The unit-width critical flow is sqrt(g) times (2H/3) raised to 3/2. When h exceeds 2H/3 the ideal drowned flow becomes h sqrt(2g(H−h)). Multiply by the horizontal crest width. Recover the sign from the two heads. Check continuity of the laws at the threshold, zero flow for equal heads, antisymmetry, dry states, and that the result lies between the Delta gate prediction and the upper free-flow index for each ordered pair. This compares only the algebraic constitutive laws. Exclude the explicit-grid limiter, approach velocity and any new geometry. See also the [Bureau of Reclamation Water Measurement Manual](https://www.usbr.gov/tsc/techreferences/mands/wmm/chap08_01.html) on critical versus submerged flow.
+
+Use the same river and basin levels at the end of each five-minute interval for both laws, after warmup. Sum positive and negative directions separately as rectangular endpoint transport indices. Retain the uncorrected crest-height geometry and node 307 only, at the original and two independently registered solver tolerances. Retain all failures. Keep paired rows for the first and last week and total over each supported date. Show explicitly where the gate audit disallows interpretation. The mean of endpoint rates is not the solver’s integrated transport. A real change to the law alters water levels and available supply.
+
+## Decision
+
+If an eligible trajectory has at least 1% change in total absolute swept volume over the late windows or 5% change during submerged intervals alone, a future fully coupled and reversible weir experiment is worth the effort. To make that decision require all six trajectories of one tolerance to clear the corrected gate checks. No numerical failure can be relabeled as success by the frozen-head index. Never substitute this comparison for a hydraulic score or field measurements.

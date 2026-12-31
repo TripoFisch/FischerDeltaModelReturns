@@ -214,3 +214,47 @@ def test_nightly_writes_matched_rows_even_if_hindcast_unavailable(
         restored = json.loads((val / "forecasts.json").read_bytes())
         assert not restored["rows"] and not restored["points"]
         assert "tidal_generated" not in restored
+
+
+@pytest.mark.parametrize(
+    "slug, independent, section, proxies",
+    [
+        ("columbia", 0, 4, 0),
+        ("ny-harbor", 2, 0, 0),
+        ("puget-sound", 3, 0, 0),
+        ("rhine-meuse", 19, 10, 0),
+        ("bosporus", 1, 0, 2),
+    ],
+)
+def test_calendar_roles_distinguish_sections_and_proxies(slug, independent, section, proxies):
+    region = ROOT / "regions" / slug
+    gauges = ts.gauges_for(region)
+    cell = {
+        "day": D,
+        "first_issue": 1,
+        "last_issue": 1,
+        "first_target": D + H,
+        "last_target": D + H,
+        "n": 1,
+        "bias": 0,
+        "rmse": 0,
+    }
+    report = {
+        "schema": 1,
+        "region": slug,
+        "generated": 2 * D,
+        "window_days": 30,
+        "stations": [dict(vars(g), issued_days=[cell]) for g in gauges],
+    }
+    matrix = ordinary(region, report["generated"])
+    assert tidal_history.extend(matrix, report, region) == len(gauges)
+    points = matrix["points"][1:]
+    roles = [p["role"] for p in points]
+    assert roles.count("independent") == independent
+    assert roles.count("section") == section
+    assert roles.count("regional") == proxies
+    for point, gauge in zip(points, gauges, strict=True):
+        assert point.get("section") == gauge.section
+        if point["role"] == "section":
+            assert "no independent holdout" in point["name"]
+            assert point["parameter"] == "water_level_cm"

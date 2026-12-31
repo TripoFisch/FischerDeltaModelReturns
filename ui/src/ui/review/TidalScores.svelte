@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { descriptions, gaugeGap, type Lead, type TidalReport } from "./tidal";
+  import { descriptions, gaugeGap, gaugeRole, type Lead, type TidalReport } from "./tidal";
   let { report }: { report: TidalReport | null } = $props();
   let selected = $state<Lead | null>(null);
   const choices: [Lead, string][] = [
@@ -20,12 +20,17 @@
 </script>
 
 <section class="tidal" aria-label="Published tidal forecasts">
-  <h2>How close were the forecasts?</h2>
+  <h2>How close were tidal forecasts in the first 48 hours?</h2>
+  <p>This view checks readings up to 48 hours after publication.
+    The <a href="/sturgeon/#section-bakeoff-release">full scorecard</a> follows forecasts for up to 14 days where readings and forecasts overlap.</p>
   {#if !report}
-    <p>The tidal forecast report is unavailable. The checks below use past conditions.</p>
+    <p>The tidal forecast report is unavailable. The replay and river scores are separate checks.</p>
   {:else}
     <p class="muted">Last {report.window_days} days · Updated {date(report.generated)} UTC · {descriptions[report.region].provider}</p>
     <p>{descriptions[report.region].text}</p>
+    {#if descriptions[report.region].sectionDatum}
+      <p>Each section forecast needs a publication receipt and a later reading at the forecast time.</p>
+    {/if}
     {#each report.stations as station}
       {@const gap = gaugeGap(station, report.generated)}
       {#if gap}<p class="notice">{gap}</p>{/if}
@@ -46,7 +51,7 @@
     {/if}
     {#if days.length}
       <details>
-        <summary>Daily errors by gauge · {new Set(days.map(d => d.day)).size} measured days</summary>
+        <summary>Daily errors by gauge · Days with readings {new Set(days.map(d => d.day)).size}</summary>
         <p>Each row groups readings by the day they were measured in UTC. Smaller errors are better. A positive bias means the forecast was too high. Partial days touch the edge of the scoring window. Missing hours never count as matches.</p>
         <div class="scroll">
           <table aria-label="Daily forecast errors">
@@ -55,7 +60,7 @@
               {#each days as d}
                 <tr>
                   <td>{day(d.day)}{d.partial ? " · partial" : ""}</td>
-                  <td>{d.station.name}<br/><span>{d.station.role === "regional" ? "regional comparison" : d.station.role}{d.station.measure === "change" ? " · hourly change" : ""}</span></td>
+                  <td>{d.station.name}<br/><span>{gaugeRole(d.station)}{d.station.measure === "change" ? " · hourly change" : ""}</span></td>
                   <td>{span(d.first_issue, d.last_issue)}</td><td>{span(d.first_target, d.last_target)}</td>
                   <td>{d.n}</td><td>{amount(d.rmse)}</td><td>{amount(d.bias)}</td>
                 </tr>
@@ -75,7 +80,7 @@
             {#each report.stations as station}
               {@const score = station.scores[lead]}
               <tr>
-                <th scope="row">{station.name}<span>{station.role === "regional" ? "Regional only" : station.role === "boundary" ? "Model boundary" : "Independent"}</span></th>
+                <th scope="row">{station.name}<span>{gaugeRole(station)}</span></th>
                 {#if score}
                   <td>{date(score.latest.published)}</td><td>{date(score.latest.target)}</td>
                   <td>{amount(score.latest.forecast)}</td><td>{amount(score.latest.reading)}</td>
@@ -99,7 +104,7 @@
               {#each report.stations as station}
                 {#each station.scores[lead]?.versions ?? [] as v}
                   <tr>
-                    <th scope="row">{station.name}</th>
+                    <th scope="row">{station.name}<span>{gaugeRole(station)}</span></th>
                     <td>{v.version.release ?? "Unknown"}<span>{[v.version.code,v.version.region,v.version.calibration].map(id=>id?.slice(0,7)).join(" / ")}</span></td>
                     <td>{date(v.first)}</td><td>{date(v.last)}</td><td>{v.n.toLocaleString("en-US")}</td><td>{amount(v.rmse)}</td>
                   </tr>
@@ -112,6 +117,10 @@
       </details>
     {:else}
       <p class="notice">N/A · {lead === "next_day" ? "No complete next-day comparison yet." : "No matching readings yet for this forecast range."} Results appear as readings arrive.</p>
+      <details>
+        <summary>Gauges awaiting matches · {report.stations.length}</summary>
+        <ul>{#each report.stations as station}<li>{station.name} · {gaugeRole(station)}</li>{/each}</ul>
+      </details>
     {/if}
     <details>
       <summary>How do we count a forecast?</summary>

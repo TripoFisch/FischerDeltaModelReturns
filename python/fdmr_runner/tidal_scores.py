@@ -445,6 +445,10 @@ def score(db, store, region, now, sites):
         }
         fields = json.loads(raw)
         for g in sites:
+            # A station section only has evidence from its original issue.
+            # Current-link sightings and recovered reach products are legacy.
+            if g.section is not None and proof != "receipt":
+                continue
             readings = obs[g.site]
             bucket = bands[g.site]
             for t, p, v in pairs(

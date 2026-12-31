@@ -24,6 +24,8 @@ The December 31 run was published at 06:37:35 UTC, but the nominal forecast cloc
 
 The original files were indexed after publication. No later sensor data were inserted into the issue. The archive digest is 5a36526407536c442e55704966b0ece95996a92e7e19717fa0341c1d6f0dc2be.
 
+Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive. Keep this study open.
+
 ## Physics
 
 Diagnosis pending.
@@ -44,10 +46,13 @@ Measurements for this issue have not matured. The frozen proposal is separate fr
 
 Run lock.py with the paired issue capture directory, the 01:15 native geometry root and a fresh output path before scoring. The historical check used an older ledger and did not write a seal.
 
+Run sealed_forecast_pairs_20261231/sealed_pairs.py PRIVATE_STUDY_ROOT OBSERVATION_FOLDER NEW_REPORT with the original locked predictions and a separately timestamped monitor export. Verify the stored seal against lock-receipt.json. Retain unmatched and provisional counts. The files under the private root never change.
+
 ## Record history
 
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · An earlier, unrelated issue exercised admission and all 14 lead days with no verification observations. The capture checksum, clock and unique-target guards are required on the new issue.
 - 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.
+- 2026-12-31 · The evaluator reread the original receipt and predictions, rejected unconfirmed observations, and returned identical results twice. Four constructed tests passed. Nine temperature sites, 855 forecast values. None of the exact target times had a subsequent measurement in the 07:15 UTC archive.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-renewal-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-renewal-forward-20261231.json)

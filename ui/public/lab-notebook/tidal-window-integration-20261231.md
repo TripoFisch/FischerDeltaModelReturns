@@ -1,6 +1,6 @@
 # Do long tidal forecasts survive the production path?
 
-[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html) · Forecast verification · 2026-12-31 · running
+[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html) · Forecast verification · 2026-12-31 · completed
 
 The extended runs preserved the tested fields through the station readers. Browser and release verification are still open.
 
@@ -28,21 +28,27 @@ The largest response was 28,782,323 bytes. Rhine–Meuse took 46.27 seconds loca
 
 Six detached worker tests passed, including timeout fallback, invalid clock and corrupt field rejection. The first isolated harness missed the transport dependency in a child process and was corrected before rerunning all six.
 
+The regional browser checks covered the eight tidal displays in Chrome and Edge with private fixtures. At the short boundary, one hour beyond the final supported interval was unavailable. A release or track after that boundary was refused. The supported day-file and placeholder checks passed.
+
+The linked section study added forecasts for 38 instruments across the four remaining regional models. The read-only replay of the December 31 midnight score retained every previously scored value and added only future coverage. The older regional summary retains its 48-hour limit. The separate full scorecard covers issued leads through 14 days where available.
+
 ## Physics
 
-Numerical agreement tests transfer and reading only. Astronomical continuation cannot predict unobserved atmospheric forcing.
+Every decoded numerical value was unchanged on the matched clocks. Late river boundaries are held where needed and forecast tide extensions cannot anticipate new storm surges.
 
 ## Prediction
 
-The extended forecast period has not yet been verified against future observations.
+The new limits retain available future samples and stop at actual field cutoffs. The new hours still require subsequent observations.
 
 ## Decision
 
-Leave all operating forecasts and scores unchanged.
+Keep the longer transmission and display limits with the existing boundary-specific exceptions. Monitor the first real issues for support and receipt timing.
 
 ## Limitations
 
 A transfer rehearsal is not a live publication. The new future days require later measured outcomes.
+
+The browser tests used offline main-river fixtures and actual regional tidal files. The 14-day support check is about available lead times. It cannot establish long-range accuracy.
 
 ## Reproduction
 
@@ -55,5 +61,6 @@ For a new measurement, use the tidal-endpoint-guard inputs and compare every dec
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · The private production candidate loaded the 15-day clocks for seven regions and the four-day source forecast for the Bosporus. The first harness selected the old installation and a later partial test copy lacked two prior validation fixtures. Verified the package path and restored the original network_salt_units and network_weather fixtures. All 161 targeted regression tests passed. Whole-run worker, archive and browser checks remain.
 - 2026-12-31 · All eight worker round trips and the isolated guard tests passed. Browser verification remains open.
+- 2026-12-31 · Completed the browser clock, score archive and all-region worker checks. The extended coverage remains staged for the planned release.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/tidal-window-integration-20261231.json)

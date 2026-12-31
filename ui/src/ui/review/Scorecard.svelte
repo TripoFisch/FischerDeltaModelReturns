@@ -5,7 +5,7 @@
   import RegionReport from "./RegionReport.svelte";
   import GaugeOutlook from "./GaugeOutlook.svelte";
   import TidalScores from "./TidalScores.svelte";
-  import { tidalRegions, type TidalReport } from "./tidal";
+  import { descriptions, tidalRegions, type TidalReport } from "./tidal";
   import type { Forecasts, Row } from "./data";
 
   interface Props {
@@ -127,7 +127,7 @@
   </section>
 {/if}
 
-{#if !tidalRegions.has(region) || days.length}
+{#if !tidalRegions.has(region) || descriptions[region]?.sectionDatum || days.length}
 <section class="recent">
   <h2>How did forecasts for the next day do?</h2>
   {#if !forecasts}
@@ -167,7 +167,7 @@
     <p><strong>N/A · No measured river flow.</strong> This archive estimates past flow from rainfall. Comparing forecasts with those estimates would not tell us how close they were to a gauge.</p>
   {:else if !rows.length}
     <p><strong>N/A · No daily forecast pairs.</strong> The {forecasts.window_days}-day archive ending {day(forecasts.generated)} UTC has no matching forecasts and station readings for this region. A missing comparison is neither a win nor a loss.</p>
-    {#if levels.length}<p>The tidal gauges above feed a separate seven-day check. The daily archive does not include those water levels.</p>{/if}
+    {#if levels.length}<p>The seven-day water level replay above is a separate check from the published forecasts.</p>{/if}
   {:else}
     <p>There are no completed next-day comparisons for the default live forecast. Other available periods and historical replays appear below.</p>
   {/if}

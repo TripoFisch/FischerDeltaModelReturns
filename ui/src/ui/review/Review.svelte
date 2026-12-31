@@ -50,10 +50,12 @@
   let issue = $state<string | null>(null);
 
   // A turbidity gauge scored as sediment is "ssc (from turbidity_ntu)": one quantity, ssc.
-  const quantityOf = (p: Point) => p.role === "regional" && p.parameter === "hourly_change_cm"
+  // Keep sections without a holdout out of independent station medians.
+  const quantityOf = (p: Point) => p.role === "section" && p.parameter === "water_level_cm"
+    ? "section_level_cm" : p.role === "regional" && p.parameter === "hourly_change_cm"
     ? "regional_change_cm" : p.parameter.replace(/ \(from .*\)$/, "");
-  const UNITS: Record<string, string> = { water_level_cm: "cm", hourly_change_cm: "cm", regional_change_cm: "cm", discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
-  const tidalNames: Record<string, string> = { water_level_cm: "Water level", hourly_change_cm: "Hourly water level change", regional_change_cm: "Hourly change outside the strait" };
+  const UNITS: Record<string, string> = { water_level_cm: "cm", section_level_cm: "cm", hourly_change_cm: "cm", regional_change_cm: "cm", discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
+  const tidalNames: Record<string, string> = { water_level_cm: "Water level", section_level_cm: "Water level · no independent holdout", hourly_change_cm: "Hourly water level change", regional_change_cm: "Hourly change outside the strait" };
   const qName = (q: string) => tidalNames[q] ?? (t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q);
 
   function scorecardFile() {
@@ -235,7 +237,7 @@
     <summary>Explore the daily scores by station and forecast date</summary>
     {#if kind === "tidal"}
       <p>Each square compares forecasts published on one UTC date with readings on another or the same date. For each reading we take the latest eligible forecast from that issue day, up to 48 hours ahead. A two-day date difference can be less than 48 hours. Blank squares have no matched readings.</p>
-      <p class="note">These gauges have no verified last-reading baseline in the tidal archive. Boundary gauges help drive the model. Regional gauges measure nearby water. Only independent gauges test the interior directly.</p>
+      <p class="note">These gauges have no verified last-reading baseline in the tidal archive. Boundary gauges help drive the model. Regional proxies measure nearby water. Gauge sections without an independent holdout appear separately from independent stations.</p>
     {:else}
       <p>{t("review_intro")}</p>
     {/if}

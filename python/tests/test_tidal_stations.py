@@ -96,3 +96,22 @@ def test_section_requires_a_receipt_even_when_current(tmp_path):
         assert db.execute("SELECT count(*) FROM issues").fetchone() == (0,)
     finally:
         db.close()
+
+
+@pytest.mark.parametrize("proof", ["current", "recovered", "receipt"])
+def test_regional_section_scores_require_original_publication(tmp_path, monkeypatch, proof):
+    (tmp_path / "store").mkdir()
+    db = scores.archive(tmp_path, "demo")
+    t = ORIGIN + 900
+    monkeypatch.setattr(scores, "observations", lambda *args: {t: 0.})
+    try:
+        with db:
+            db.execute("INSERT INTO issues VALUES(?,?,?,?,?,?,?)", (
+                "a", "release", ORIGIN, ORIGIN, proof, "{}", json.dumps({"g": [[t, .2]]})))
+        result = scores.score(db, None, "demo", t + 900, [GAUGE])["stations"][0]["scores"]
+        if proof == "receipt":
+            assert result["short"]["rmse"] == pytest.approx(20.)
+        else:
+            assert all(row is None for row in result.values())
+    finally:
+        db.close()

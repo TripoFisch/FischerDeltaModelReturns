@@ -1,0 +1,78 @@
+{
+  "id": "ryer-storage-20261231",
+  "title": "Where does the Cache Slough system store the tide?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "Shag Slough and Liberty Cut end separately in the river model. A 3.74 km waterway joins them on the map, upstream of both published locations for the same gauge.",
+  "question": "Does the native Ryer model connect the same upstream wetlands and branches as the physical channel network?",
+  "method": [
+    "Trace the native directed channels, pool contact and tidal storage area against CDFW’s 2016 orthophoto, the Liberty Island circulation study, USGS station records, Lower Yolo construction and Lookout levee records.",
+    "Project the two Shag gauge positions onto the same axis independently. Check station identity, the distance to each contact and the footprint of existing surfaces before proposing any new water area."
+  ],
+  "measured": [
+    "Projected source locations and widths in metres, native network adjacency, basin area and section area integrated along each centerline at fixed reference stages."
+  ],
+  "results": [
+    "One reservoir connection serves Liberty Island. Its stage-dependent surface at mean tide covers 17.90 km². Neither of the two northern channel endpoints has a second channel attached.",
+    "The 2016 orthophoto shows a stair-step waterway about 55 to 65 m wide, running from 11.1% along Shag Slough to the head of Liberty Cut. The public gauge positions are 1,164 m apart, at 15.8% and 30.2% along Shag. Both are downstream of that northern waterway.",
+    "Lower Yolo restored tidal habitat north of the waterway by 2020. Lookout opened another nine levee cuts farther south in 2024. Neither project has its own labeled reservoir here."
+  ],
+  "limitations": [
+    "Only static mapping and design information were used. Uncertain bathymetry, imagery alignment, growth of vegetation, construction and subsequent scour all affect exchange. Hydraulic data outside the six development periods remain sealed."
+  ],
+  "reproduction": [
+    "Read sources.md for the authority, date and scope of each geometric estimate. Use the same modules and archived geometry as prospect-reference and prospect-survey.",
+    "Run liberty_frame.py FRAMES and connections.py ARCHIVE_BASE EXTRACT_ZIP FRAMES NEW_OUTPUT with the private baseline. Check the three summaries with verify_connections.py."
+  ],
+  "physics": "Several dated pathways can fill and drain between Shag Slough, the northern wetlands and Liberty Cut. Existing stage curves must be accounted for before adding new plan area.",
+  "prediction": "No forecast or flow score was computed. A changed coordinate listing alone cannot establish when an instrument moved.",
+  "decision": "Test the missing path and northern filling on both published placements. Keep the old geometry and independently test a redistribution of existing storage. Keep all hydraulic changes private.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Test the missing path and northern filling on both published placements. Keep the old geometry and independently test a redistribution of existing storage. Keep all hydraulic changes private."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "connections.py",
+      "path": "tools/validation/ryer_storage_20261231/connections.py"
+    },
+    {
+      "label": "liberty frame.py",
+      "path": "tools/validation/ryer_storage_20261231/liberty_frame.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/ryer_storage_20261231/plan.md"
+    },
+    {
+      "label": "sites.csv",
+      "path": "tools/validation/ryer_storage_20261231/sites.csv"
+    },
+    {
+      "label": "sources.md",
+      "path": "tools/validation/ryer_storage_20261231/sources.md"
+    },
+    {
+      "label": "surfaces.csv",
+      "path": "tools/validation/ryer_storage_20261231/surfaces.csv"
+    },
+    {
+      "label": "survey.json",
+      "path": "tools/validation/ryer_storage_20261231/survey.json"
+    },
+    {
+      "label": "verify connections.py",
+      "path": "tools/validation/ryer_storage_20261231/verify_connections.py"
+    }
+  ]
+}

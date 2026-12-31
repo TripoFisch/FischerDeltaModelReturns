@@ -2,7 +2,7 @@
   "id": "tidal-window-integration-20261231",
   "date": "2026-12-31",
   "phase": "Forecast verification",
-  "status": "running",
+  "status": "completed",
   "title": "Do long tidal forecasts survive the production path?",
   "question": "Do the extended water fields reach the existing transfer protocol, archive and viewer while retaining a real short-horizon fallback?",
   "summary": "The extended runs preserved the tested fields through the station readers. Browser and release verification are still open.",
@@ -17,21 +17,24 @@
     "In an isolated worker round trip, all 4,367,008 decoded numerical values agreed exactly with the previously registered long runs. Fields included channel-end flows, water level, depth, area and salinity where modeled.",
     "Seven domains reached 15 days from the marine origin, allowing for issue lag. The Bosporus stopped at the supported four-day boundary. For the three longer dedicated station archives all 1,344 quarter-hour samples per gauge survived an off-grid publication. Each other general ledger reader reached its actual last field.",
     "The largest response was 28,782,323 bytes. Rhine–Meuse took 46.27 seconds locally through the worker protocol, below its 90-second limit. These times exclude network latency.",
-    "Six detached worker tests passed, including timeout fallback, invalid clock and corrupt field rejection. The first isolated harness missed the transport dependency in a child process and was corrected before rerunning all six."
+    "Six detached worker tests passed, including timeout fallback, invalid clock and corrupt field rejection. The first isolated harness missed the transport dependency in a child process and was corrected before rerunning all six.",
+    "The regional browser checks covered the eight tidal displays in Chrome and Edge with private fixtures. At the short boundary, one hour beyond the final supported interval was unavailable. A release or track after that boundary was refused. The supported day-file and placeholder checks passed.",
+    "The linked section study added forecasts for 38 instruments across the four remaining regional models. The read-only replay of the December 31 midnight score retained every previously scored value and added only future coverage. The older regional summary retains its 48-hour limit. The separate full scorecard covers issued leads through 14 days where available."
   ],
   "limitations": [
-    "A transfer rehearsal is not a live publication. The new future days require later measured outcomes."
+    "A transfer rehearsal is not a live publication. The new future days require later measured outcomes.",
+    "The browser tests used offline main-river fixtures and actual regional tidal files. The 14-day support check is about available lead times. It cannot establish long-range accuracy."
   ],
   "reproduction": [
     "Run python tools/validation/tidal_window_integration_20261231/checks.py for the saved endpoint, field and archive audit.",
     "For a new measurement, use the tidal-endpoint-guard inputs and compare every decoded day file against its extended control. Test the station archive with publication 3,667 seconds after the boundary origin. The private worker uses the same serialization with network communication replaced by a local invocation."
   ],
-  "physics": "Numerical agreement tests transfer and reading only. Astronomical continuation cannot predict unobserved atmospheric forcing.",
+  "physics": "Every decoded numerical value was unchanged on the matched clocks. Late river boundaries are held where needed and forecast tide extensions cannot anticipate new storm surges.",
   "physics_verdict": "diagnostic",
-  "prediction": "The extended forecast period has not yet been verified against future observations.",
+  "prediction": "The new limits retain available future samples and stop at actual field cutoffs. The new hours still require subsequent observations.",
   "prediction_verdict": "not-evaluated",
-  "decision": "Leave all operating forecasts and scores unchanged.",
-  "decision_verdict": "research",
+  "decision": "Keep the longer transmission and display limits with the existing boundary-specific exceptions. Monitor the first real issues for support and receipt timing.",
+  "decision_verdict": "retain",
   "history": [
     {
       "date": "2026-12-31",
@@ -44,6 +47,10 @@
     {
       "date": "2026-12-31",
       "note": "All eight worker round trips and the isolated guard tests passed. Browser verification remains open."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Completed the browser clock, score archive and all-region worker checks. The extended coverage remains staged for the planned release."
     }
   ],
   "evidence": [

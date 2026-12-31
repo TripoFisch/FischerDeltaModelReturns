@@ -144,6 +144,8 @@ def test_station_identity_and_cycle_order(tmp_path):
         "bosporus", "humboldt-bay", "mississippi-atchafalaya", "venice-lagoon",
         "ny-harbor", "columbia", "puget-sound", "rhine-meuse",
     }
+    viewer = json.loads((ROOT / "ui/src/ui/review/stations.json").read_bytes())["tidal"]
+    assert set(viewer) == {d.parent.name for d in dirs}
     for p in dirs:
         region = p.parent
         gauges = ts.gauges_for(region)
@@ -154,7 +156,7 @@ def test_station_identity_and_cycle_order(tmp_path):
             assert sum(c["id"] == g.channel for c in channels) == 1
             if g.section is not None:
                 locations = [s for s in cfg["stations"] if s["site"] == g.site]
-                assert locations and g.datum == net["datum"]
+                assert locations and g.datum == net["datum"] == viewer[region.name]["sectionDatum"]
                 assert (g.source, g.datum, g.qualifier) in {
                     ("rws", "NAP", None), ("noaa-tides", "NAVD88", "NAVD")}
                 for station in locations:

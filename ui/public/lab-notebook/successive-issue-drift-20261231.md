@@ -28,6 +28,8 @@ The December 31 run was published at 06:37:35 UTC, but the nominal forecast cloc
 
 The original files were indexed after publication. No later sensor data were inserted into the issue. The archive digest is 5a36526407536c442e55704966b0ece95996a92e7e19717fa0341c1d6f0dc2be.
 
+Forty-six points. The 07:15 UTC snapshot precedes the first target at 07:45 UTC. No measured comparison is due yet. Keep this study open.
+
 ## Physics
 
 Diagnosis pending.
@@ -50,9 +52,12 @@ These are successive model runs with uneven nominal origin spacing. Results cann
 
 Use the registered cutoffs and the retained, timestamped inputs.
 
+Run sealed_forecast_pairs_20261231/sealed_pairs.py PRIVATE_STUDY_ROOT OBSERVATION_FOLDER NEW_REPORT with the original locked predictions and a separately timestamped monitor export. Verify the stored seal against lock-receipt.json. Retain unmatched and provisional counts. The files under the private root never change.
+
 ## Record history
 
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The separate outage trial sealed 4,278 forecast pairs across 46 points at 06:45:33 UTC. These include 1,953 flow, 2,139 conductivity and 186 salinity targets. All start at or after 07:45 UTC. No observations were loaded.
+- 2026-12-31 · The evaluator reread the original receipt and predictions, rejected unconfirmed observations, and returned identical results twice. Four constructed tests passed. Forty-six points. The 07:15 UTC snapshot precedes the first target at 07:45 UTC. No measured comparison is due yet.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/successive-issue-drift-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/successive-issue-drift-20261231.json)

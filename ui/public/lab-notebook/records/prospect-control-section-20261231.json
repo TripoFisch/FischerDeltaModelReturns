@@ -1,0 +1,72 @@
+{
+  "id": "prospect-control-section-20261231",
+  "title": "How much does the choice of overflow law matter?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "Sturgeon’s shallow-water control section would pass more water under the saved heads. The numerical conditions for a coupled recommendation were not met.",
+  "question": "Would Sturgeon’s shallow-water crest formula exchange a different volume on the same river and basin levels?",
+  "method": [
+    "Compare the current pool-gate approximation, the shallow-water critical section and unsubmerged upper bound on identical five-minute head pairs. Check zero flow, sign and continuity at submergence.",
+    "Keep the exact gate-study acceptance rules. Report each available week and event, retaining failures."
+  ],
+  "measured": [
+    "Positive and negative endpoint volumes in m³ and total absolute volume while submerged under the same simulated heads."
+  ],
+  "results": [
+    "Seventeen of 18 crest runs produced complete head records, or 51 week and event summaries. No tolerance passed every hydraulic check.",
+    "At the middle tolerance, the four later windows gave absolute transport indices of 7.25 million m³ with the current approximation, 8.85 million m³ with the critical section and 9.35 million m³ without submergence. The change between the first two occurs only while both sides are wet above the crest."
+  ],
+  "limitations": [
+    "The endpoint sums are rectangular diagnostic integrals, not integrated flux from the operated time step. Missing or numerically inadmissible trajectories preclude the registered follow-up decision."
+  ],
+  "reproduction": [
+    "Use the paired_heads.py archive described in the prospect-gate-check entry. Run section.py PRECISION NEW_OUTPUT, test_section.py and verify_section.py."
+  ],
+  "physics": "Applying a different law to frozen heads can show when the two formulas differ. It cannot predict their coupled effect because head and available volume change with discharge.",
+  "prediction": "No score. The head-pair comparison is a constitutive sensitivity only. All three automated follow-up flags remain unset.",
+  "decision": "Withhold a recommendation. Keep the complete sensitivity and the failed attempts visible while seeking an independently valid solution of the wet-to-dry transition.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Withhold a recommendation. Keep the complete sensitivity and the failed attempts visible while seeking an independently valid solution of the wet-to-dry transition."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "paired heads.py",
+      "path": "tools/validation/prospect_control_section_20261231/paired_heads.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/prospect_control_section_20261231/plan.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/prospect_control_section_20261231/section.py"
+    },
+    {
+      "label": "signals.csv",
+      "path": "tools/validation/prospect_control_section_20261231/signals.csv"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/prospect_control_section_20261231/support.json"
+    },
+    {
+      "label": "test section.py",
+      "path": "tools/validation/prospect_control_section_20261231/test_section.py"
+    },
+    {
+      "label": "verify section.py",
+      "path": "tools/validation/prospect_control_section_20261231/verify_section.py"
+    }
+  ]
+}

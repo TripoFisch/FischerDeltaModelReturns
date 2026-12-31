@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gaugeGap, type TidalReport } from "./tidal.ts";
+import { descriptions, gaugeGap, gaugeRole, tidalRegions, validTidal, type TidalReport } from "./tidal.ts";
 import { cells, rows, type Forecasts } from "./data.ts";
 import { measuredRows, nextDay } from "./scorecard.ts";
 
@@ -30,4 +30,29 @@ test("the tidal matrix shows gauge error but cannot inflate river or baseline sc
   assert.equal(cell.value, 3.4);
   assert.equal(cell.baseline_rmse, null);
   assert.deepEqual(nextDay(report, matched), []);
+});
+
+test("all eight regional tidal reports are enabled, with distinct section and proxy labels", () => {
+  assert.equal(tidalRegions.size, 8);
+  assert.equal(Object.values(descriptions).filter(r => r.sectionDatum).length, 4);
+  const station: TidalReport["stations"][number] = {
+    name: "Gauge", site: "g", role: "regional", measure: "level", section: 0, datum: "NAP",
+    scores: { short: null, medium: null, long: null, next_day: null, recovered: null }
+  };
+  assert.match(gaugeRole(station), /no independent holdout/);
+  assert.match(gaugeRole({ ...station, role: "independent" }), /Independent gauge section/);
+  assert.equal(gaugeRole({ ...station, section: null, measure: "change" }), "Regional proxy");
+  assert.equal(gaugeRole({ ...station, section: null, role: "boundary" }), "Model boundary");
+  const report: TidalReport = {schema: 1, generated: 7200, region: "rhine-meuse", window_days: 30, stations: [station]};
+  assert.ok(validTidal(report, report.region));
+  assert.ok(!validTidal({...report, stations: [{...station, section: null}]}, report.region));
+  assert.ok(!validTidal({...report, stations: [{...station, datum: "NAVD88"}]}, report.region));
+  const latest = {target: 3600, published: 1, cycle: "example", forecast: 2, reading: 3, proof: "receipt" as const};
+  station.scores.short = { n: 1, days: 1, versions: [], rmse: 1, latest };
+  assert.ok(validTidal(report, report.region));
+  station.scores.short.latest = { ...latest, proof: "current" };
+  assert.ok(!validTidal(report, report.region));
+  station.scores.short = null;
+  station.scores.recovered = {n: 1, days: 1, versions: [], rmse: 1, latest: {...latest, proof: "recovered"}};
+  assert.ok(!validTidal(report, report.region));
 });

@@ -56,14 +56,19 @@ def extend(forecasts, report, region_dir):
         if not cells:
             continue
         point = len(forecasts["points"]) + len(points)
+        # A regional section is directly sampled but lacks a holdout.
+        # Keep it separate from both independent stations and nearby proxies.
+        role = "section" if g.section is not None and g.role == "regional" else g.role
+        label = "gauge section, no independent holdout" if role == "section" else role
         points.append(
             {
                 "reach": "tidal",
                 "source": g.source,
                 "site": g.site,
-                "role": g.role,
+                "role": role,
+                **({"section": g.section} if g.section is not None else {}),
                 "parameter": PARAMETER[g.measure],
-                "name": f"{g.name} ({g.role})",
+                "name": f"{g.name} ({label})",
             }
         )
         seen = set()

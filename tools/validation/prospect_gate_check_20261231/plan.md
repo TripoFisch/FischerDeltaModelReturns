@@ -1,0 +1,15 @@
+# Is the weir failure in the exchange, in the numerical solve or in its audit?
+
+The first overflow receipt had a connection residual almost exactly twice peak inward flow. Inspecting the native balance equation revealed a sign mistake in our diagnostic. In crates/fdmr-math/src/saint_venant/mod.rs, the opening flux is positive *into* the basin, while its devices pass positive flow *out*. The residual of their algebraic sum must be zero. The original diagnostic subtracted them. Keep the rejected calculation, with all six scheduled primary trajectories. Never use its device-residual column as physical error or as an acceptance test. No performance data were consulted for this correction.
+
+## Identical reruns first
+
+In a new study, copy the previous inspection logic, changing only this direction check to addition. Reproduce all six stored primary projections bit-for-bit before evaluating the corrected residuals. Use all earlier registered sensitivity placements, elevations and controls with the corrected diagnostic. Retain the previous head and flow thresholds even if small openings fail the check. Verify solver, initialization, model datum, structure dimensions and earlier control traces without adjustments. Every hydraulic mutation stays private. Never revise an old trajectory.
+
+## Two predeclared numerical alternatives
+
+If residuals persist, ask whether they are caused by terminating the nonlinear solve on water-level increments. Retain the six starts, paired data, operating history, wetland and mapped geometry unchanged. Set the internal solver tolerance to 0.000001 m and separately 0.00000001 m, compared with the original 0.0001 m. Run one matched no-crest mapped control for each precision. Preserving the original head and closure criteria is essential. New tolerances may introduce convergence failures, which are retained. No third tolerance chosen from results. Reproduce the mapped baseline at native precision before assessing any tolerance comparison. Solver tolerances are numerical sensitivities only, never new calibration settings.
+
+## Decision
+
+Restrict all analysis to the same six previously open windows only. Score only a scheme with all six complete balanced trajectories that also has a six-run balanced mapped control at matching tolerance. Otherwise withhold scoring and report why. Compare measured samples, matched DSM2, mapped control, unmodified and split-only references, the original high-water mask and earlier controls as predeclared in prospect_overflow_20261231. The tighter numerical controls cannot replace a failed operational precision. Retain the pressure-equivalent failure in metres at wet steps, the largest direct discharge difference and the integrated absolute residual relative to exchanged volume. Keep wet-head and submergence counts, both flow directions and the free-discharge upper sensitivity. If amplification of roundoff near a dry crest dominates this check, report it without changing the gate. The aim is to identify what evidence would justify a future integration. No live activation.
