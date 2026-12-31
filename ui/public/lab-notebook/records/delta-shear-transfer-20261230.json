@@ -21,6 +21,7 @@
     "Freeport, Delta Cross Channel and November at Steamboat lacked coverage. No matched stage records or provably timely holds were available. Separate Sturgeon controls differ by up to 183 m³/s across the sites. The DSM2 comparison does not isolate this change."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "All historical windows have been used elsewhere for development. The forcing and complete-window mean sections contain hindsight. These comparisons are replay diagnostics."
   ],
   "reproduction": [
@@ -40,6 +41,10 @@
     {
       "date": "2026-12-30",
       "note": "Repeated the three starts, checked clock and channel orientation, and kept unsupported comparisons visible."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

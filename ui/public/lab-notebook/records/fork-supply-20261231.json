@@ -21,6 +21,7 @@
     "The earlier archive had no complete four-station samples in September or October. Across 337 simultaneous November readings, the flow budget differed from measurements by 40.42 m³/s RMS for Sturgeon and 51.77 for DSM2. Over the 94 complete 25-hour windows the errors fell to 6.45 and 5.95."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "These are retrospective development starts on 3 September, 3 October and 2 November 2026. Their 15-minute samples and overlapping moving averages are dependent. No protected launch or operational forecast was opened.",
     "Only six October gauge values in the closed state survived in the gate-channel series. Local oscillations need not imply net passage. Reach storage, diversion and sensor error contribute to the four-station residual."
   ],
@@ -42,6 +43,10 @@
     {
       "date": "2026-12-31",
       "note": "Reject a closure-only adjustment. Restore the four-station comparison from public measurement pages before changing the incoming supply."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

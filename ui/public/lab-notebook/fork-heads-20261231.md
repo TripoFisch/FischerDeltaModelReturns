@@ -42,6 +42,8 @@ Reject the abrupt pressure changes and retain the existing forecast. Test a redi
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 These linear pressure responses use the existing three open development periods and share observed targets. The model provides endpoint flows but only one water volume per channel. Time-varying means approximate local section areas, as documented in the geometry amendment. The Steamboat November series has only 350 quarters and is excluded from pooling.
 
 The repeated quarter hours are dependent and the local static head adjustment has no extra storage of its own. Momentum changes within the original reaches are already present.
@@ -57,5 +59,6 @@ Run test_heads.py, check_step.py NEW_CONVERGENCE_FILE, generate_heads.py FORKS O
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · The archived volumes are per reach. Registered reach-average dynamic areas before any pressure test.
 - 2026-12-31 · Reject the abrupt pressure changes and retain the existing forecast. Test a redistribution of the same work that approaches zero continuously at slack.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/fork-heads-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/fork-heads-20261231.json)

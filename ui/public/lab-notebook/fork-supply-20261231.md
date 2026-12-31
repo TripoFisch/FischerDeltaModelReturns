@@ -44,6 +44,8 @@ Reject a closure-only adjustment. Restore the four-station comparison from publi
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 These are retrospective development starts on 3 September, 3 October and 2 November 2026. Their 15-minute samples and overlapping moving averages are dependent. No protected launch or operational forecast was opened.
 
 Only six October gauge values in the closed state survived in the gate-channel series. Local oscillations need not imply net passage. Reach storage, diversion and sensor error contribute to the four-station residual.
@@ -58,5 +60,6 @@ Run gate_check.py FORKS METER OUT. The protocol links the Reclamation log and sc
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Reject a closure-only adjustment. Restore the four-station comparison from public measurement pages before changing the incoming supply.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/fork-supply-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/fork-supply-20261231.json)

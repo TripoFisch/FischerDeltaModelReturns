@@ -44,6 +44,8 @@ Reject both replacements. Keep the broad gains as evidence for investigating exc
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 These are competing idealized physics for real flows that are not vertically resolved in these observations. Sections and forcing contain hindsight. No data outside open development windows.
 
 ## Reproduction
@@ -54,5 +56,6 @@ Use the repeat commands in tools/validation/delta_shear_transfer_20261230/README
 
 - 2026-12-30 · Recorded controls, acceptance criteria and exclusions before inspecting the new test results.
 - 2026-12-30 · Repeated all seven dates and checked both station groups before ruling out deployment.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/delta-shear-alternatives-20261230.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/delta-shear-alternatives-20261230.json)

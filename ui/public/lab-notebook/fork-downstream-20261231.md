@@ -42,6 +42,8 @@ Retain these three station checks. Investigate the independently documented rest
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 The three replays are conditional development checks. The earlier Sturgeon variant retained only 18 channels and lacks the three new stations. This cannot establish a 14-day live forecast improvement.
 
 Short windows imperfectly separate closely spaced frequencies. Positions and the linear interpolation of endpoint measurements have uncertainty. The sign test uses measured pressure differences along paths with side branches. Neither an independently surveyed meter orientation nor an independent second flow measurement is available.
@@ -57,5 +59,6 @@ Run get_downstream.py SOURCE, down_project.py SOURCE GEOMETRY_ZIP TIDEFILE OUT, 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Before scoring, identified exact mapped arms and registered a check on sign using observed pressure differences.
 - 2026-12-31 · Retain these three station checks. Investigate the independently documented restoration at Prospect Island before changing pressure losses at the inlet.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/fork-downstream-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/fork-downstream-20261231.json)

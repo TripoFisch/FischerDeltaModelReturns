@@ -42,6 +42,8 @@ Keep operating gauge assignments unchanged. Report uncertainty at the bank and p
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 A published map pin is not a measurement of the sensor mounting or its velocity correction. An interval bound is not a forecast.
 
 ## Reproduction
@@ -52,5 +54,6 @@ Run the commands in tools/validation/sutter_meter_location_20261230/README.md wi
 
 - 2026-12-30 · Recorded controls, acceptance criteria and exclusions before inspecting the new test results.
 - 2026-12-30 · Repeated the projections and 18 model midpoints against the archived series. No coordinates were updated.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/sutter-meter-location-20261230.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/sutter-meter-location-20261230.json)

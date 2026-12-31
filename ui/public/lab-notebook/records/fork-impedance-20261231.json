@@ -19,6 +19,7 @@
     "The equal-third control preserved the trajectory. The largest node residual was below 2.3 trillionths of a cubic metre per second and the largest relative path energy imbalance was below 7 parts in a quadrillion. Two synthetic steady and reversing checks passed."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "The study uses linearized changes to a model with representative coefficients computed from its complete simulated trajectory. It has no new issuance record. The prior snapshots carry the unmodified Sturgeon and DSM2 controls.",
     "Freeport and the Delta Cross Channel had insufficient measurements for a pooled comparison. Steamboat in November also had sparse data. The three channels with bank subdivisions share a static terrain survey, assessed only where navigable water has sufficient support. No protected dates were opened."
   ],
@@ -40,6 +41,10 @@
     {
       "date": "2026-12-31",
       "note": "Reject a change at Sutter. Test the same mechanisms in surveyed channels elsewhere in the Delta with the original controls."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

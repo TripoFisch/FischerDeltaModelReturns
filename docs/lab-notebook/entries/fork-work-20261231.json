@@ -20,6 +20,7 @@
     "Separating current groups scored 36.744 at Sutter and 22.610 at Steamboat. Incoming-only exchange reached 36.922 and 22.221. Reversible turning scored 36.939 and 22.125 but raised Sacramento error above the gate from 35.100 to 35.930. Sutter's error stayed above DSM2 in every case."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "These linear pressure responses use the existing three open development periods and share observed targets. The model provides endpoint flows but only one water volume per channel. Time-varying means approximate local section areas, as documented in the geometry amendment. The Steamboat November series has only 350 quarters and is excluded from pooling.",
     "The selected geometries describe only three junctions. The proof bounds energy transfer at a junction and cannot verify that a particular grouping of velocity vectors is present in nature."
   ],
@@ -41,6 +42,10 @@
     {
       "date": "2026-12-31",
       "note": "Reject the new junction closures for operational use. Preserve the recovered upstream measurements and seek direct observations of the downstream pathway before selecting an exchange rule."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

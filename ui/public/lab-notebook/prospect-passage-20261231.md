@@ -44,6 +44,8 @@ Do not promote. Test the independently documented interior channel sections and 
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 Only three development replays were used. October may straddle commissioning. The Steamboat pooling check for the two later starts includes October alone because of November's sparse observations. A comparison with DSM2 using these later geometry assumptions is conditional on the historical forcing. It is not like-for-like forecast skill with advance knowledge of the openings.
 
 Preconstruction surveyed classes and proposed opening sections do not provide as-built bathymetry. The representative travel distance is a geometric scale. Local wetting, plants and additional waterways remain unresolved.
@@ -58,5 +60,6 @@ Add prospect_passage_20261231 to PYTHONPATH. Run test_passage.py, passage.py FOR
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Do not promote. Test the independently documented interior channel sections and identify any remaining branch tradeoffs before changing the network.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/prospect-passage-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/prospect-passage-20261231.json)

@@ -1,0 +1,948 @@
+{
+  "library_quality_counts": {
+    "StreamFlow": {
+      "1": 4519,
+      "25": 1045,
+      "151": 465
+    },
+    "Velocity": {
+      "1": 5632,
+      "25": 1175,
+      "151": 3394
+    },
+    "WaterSurfaceElevationNAVD88": {
+      "1": 10200,
+      "2": 1
+    }
+  },
+  "starts": {
+    "aug19": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1367,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1367,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 1,
+          "paired": 1342,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 691,
+            "excluded": {
+              "invalid": 519
+            },
+            "flags": {},
+            "records": 1210
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 691,
+            "excluded": {
+              "invalid": 519
+            },
+            "flags": {},
+            "records": 1210
+          },
+          "longest_gap_quarters": 42,
+          "paired": 677,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 691,
+            "excluded": {
+              "invalid": 519
+            },
+            "flags": {},
+            "records": 1210
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 691,
+            "excluded": {
+              "invalid": 519
+            },
+            "flags": {},
+            "records": 1210
+          },
+          "longest_gap_quarters": 42,
+          "paired": 677,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1367,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1367,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 1,
+          "paired": 1342,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 166.25,
+            "stage_mean_ft": 4.401142857142857
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 169.25,
+            "stage_mean_ft": 4.751949778434269
+          },
+          "flow_velocity": 677,
+          "opposite": 0,
+          "sign_test": 635
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 205.25,
+            "stage_mean_ft": 4.373361753958587
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 130.75,
+            "stage_mean_ft": 4.776462715105163
+          },
+          "flow_velocity": 523,
+          "opposite": 0,
+          "sign_test": 499
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.08999999999999986,
+            "n": 1338
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1342
+          },
+          "60": {
+            "median_ft": 0.14000000000000057,
+            "n": 1338
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    },
+    "nov02": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1340,
+            "excluded": {
+              "invalid": 24
+            },
+            "flags": {},
+            "records": 1364
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1340,
+            "excluded": {
+              "invalid": 24
+            },
+            "flags": {},
+            "records": 1364
+          },
+          "longest_gap_quarters": 3,
+          "paired": 1316,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1340,
+            "excluded": {
+              "invalid": 24
+            },
+            "flags": {},
+            "records": 1364
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1340,
+            "excluded": {
+              "invalid": 24
+            },
+            "flags": {},
+            "records": 1364
+          },
+          "longest_gap_quarters": 3,
+          "paired": 1316,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 7.0,
+            "stage_mean_ft": 6.026071428571428
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 329.0,
+            "stage_mean_ft": 5.355425531914894
+          },
+          "flow_velocity": 1316,
+          "opposite": 0,
+          "sign_test": 1304
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 35.0,
+            "stage_mean_ft": 5.712071428571429
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 301.0,
+            "stage_mean_ft": 5.276586378737542
+          },
+          "flow_velocity": 1204,
+          "opposite": 0,
+          "sign_test": 1200
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.3100000000000005,
+            "n": 1340
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1344
+          },
+          "60": {
+            "median_ft": 0.35999999999999943,
+            "n": 1340
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    },
+    "nov19": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1247,
+            "excluded": {
+              "invalid": 106
+            },
+            "flags": {},
+            "records": 1353
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1247,
+            "excluded": {
+              "invalid": 106
+            },
+            "flags": {},
+            "records": 1353
+          },
+          "longest_gap_quarters": 97,
+          "paired": 1222,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1098,
+            "excluded": {
+              "invalid": 231
+            },
+            "flags": {},
+            "records": 1329
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1098,
+            "excluded": {
+              "invalid": 231
+            },
+            "flags": {},
+            "records": 1329
+          },
+          "longest_gap_quarters": 97,
+          "paired": 1076,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1098,
+            "excluded": {
+              "invalid": 231
+            },
+            "flags": {},
+            "records": 1329
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1098,
+            "excluded": {
+              "invalid": 231
+            },
+            "flags": {},
+            "records": 1329
+          },
+          "longest_gap_quarters": 97,
+          "paired": 1076,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1247,
+            "excluded": {
+              "invalid": 106
+            },
+            "flags": {},
+            "records": 1353
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1247,
+            "excluded": {
+              "invalid": 106
+            },
+            "flags": {},
+            "records": 1353
+          },
+          "longest_gap_quarters": 97,
+          "paired": 1222,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 36.5,
+            "stage_mean_ft": 4.642191780821918
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 269.0,
+            "stage_mean_ft": 4.753661710037175
+          },
+          "flow_velocity": 1076,
+          "opposite": 0,
+          "sign_test": 1070
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 332.0,
+            "stage_mean_ft": 4.7126957831325305
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 0.0,
+            "stage_mean_ft": null
+          },
+          "flow_velocity": 0,
+          "opposite": 0,
+          "sign_test": 0
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.29000000000000004,
+            "n": 1218
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1222
+          },
+          "60": {
+            "median_ft": 0.33000000000000007,
+            "n": 1218
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    },
+    "oct03": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 892,
+            "excluded": {
+              "invalid": 401
+            },
+            "flags": {},
+            "records": 1293
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 892,
+            "excluded": {
+              "invalid": 401
+            },
+            "flags": {},
+            "records": 1293
+          },
+          "longest_gap_quarters": 34,
+          "paired": 877,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 892,
+            "excluded": {
+              "invalid": 401
+            },
+            "flags": {},
+            "records": 1293
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 892,
+            "excluded": {
+              "invalid": 401
+            },
+            "flags": {},
+            "records": 1293
+          },
+          "longest_gap_quarters": 34,
+          "paired": 877,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 116.75,
+            "stage_mean_ft": 5.109036402569593
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 219.25,
+            "stage_mean_ft": 5.40309007981756
+          },
+          "flow_velocity": 877,
+          "opposite": 0,
+          "sign_test": 859
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 182.5,
+            "stage_mean_ft": 5.139657534246575
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 153.5,
+            "stage_mean_ft": 5.388241042345277
+          },
+          "flow_velocity": 614,
+          "opposite": 0,
+          "sign_test": 613
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.1200000000000001,
+            "n": 1340
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1344
+          },
+          "60": {
+            "median_ft": 0.1800000000000006,
+            "n": 1340
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    },
+    "oct18": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1366,
+            "excluded": {
+              "ambiguous": 1,
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1367,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 1,
+          "paired": 1341,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1200,
+            "excluded": {
+              "ambiguous": 1,
+              "invalid": 123
+            },
+            "flags": {},
+            "records": 1324
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1201,
+            "excluded": {
+              "invalid": 123
+            },
+            "flags": {},
+            "records": 1324
+          },
+          "longest_gap_quarters": 13,
+          "paired": 1180,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1200,
+            "excluded": {
+              "ambiguous": 1,
+              "invalid": 123
+            },
+            "flags": {},
+            "records": 1324
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1201,
+            "excluded": {
+              "invalid": 123
+            },
+            "flags": {},
+            "records": 1324
+          },
+          "longest_gap_quarters": 13,
+          "paired": 1180,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1365,
+            "excluded": {
+              "ambiguous": 1,
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1368
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1366,
+            "excluded": {
+              "invalid": 2
+            },
+            "flags": {},
+            "records": 1368
+          },
+          "longest_gap_quarters": 1,
+          "paired": 1340,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 40.25,
+            "stage_mean_ft": 5.832732919254658
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 295.0,
+            "stage_mean_ft": 5.740118644067797
+          },
+          "flow_velocity": 1180,
+          "opposite": 0,
+          "sign_test": 1166
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 77.75,
+            "stage_mean_ft": 5.80427652733119
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 258.25,
+            "stage_mean_ft": 5.675517909002903
+          },
+          "flow_velocity": 1033,
+          "opposite": 0,
+          "sign_test": 1030
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.13999999999999968,
+            "n": 1337
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1341
+          },
+          "60": {
+            "median_ft": 0.1999999999999993,
+            "n": 1338
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    },
+    "sep03": {
+      "cdec": {
+        "1": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "20": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 418,
+            "excluded": {
+              "invalid": 834
+            },
+            "flags": {},
+            "records": 1252
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 418,
+            "excluded": {
+              "invalid": 834
+            },
+            "flags": {},
+            "records": 1252
+          },
+          "longest_gap_quarters": 61,
+          "paired": 402,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "21": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 418,
+            "excluded": {
+              "invalid": 834
+            },
+            "flags": {},
+            "records": 1252
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 418,
+            "excluded": {
+              "invalid": 834
+            },
+            "flags": {},
+            "records": 1252
+          },
+          "longest_gap_quarters": 61,
+          "paired": 402,
+          "unsupported": 0,
+          "withheld": []
+        },
+        "100": {
+          "absent_days": [],
+          "baseline": true,
+          "csv": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "disagreement": 0,
+          "json": {
+            "accepted": 1369,
+            "excluded": {},
+            "flags": {},
+            "records": 1369
+          },
+          "longest_gap_quarters": 0,
+          "paired": 1344,
+          "unsupported": 0,
+          "withheld": []
+        }
+      },
+      "support": {
+        "cdec": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 235.5,
+            "stage_mean_ft": 4.598025477707006
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 100.5,
+            "stage_mean_ft": 4.914676616915423
+          },
+          "flow_velocity": 402,
+          "opposite": 0,
+          "sign_test": 397
+        },
+        "wdl": {
+          "flow_missing": {
+            "below_2ft": 0,
+            "hours": 260.75,
+            "stage_mean_ft": 4.559443911792905
+          },
+          "flow_reported": {
+            "below_2ft": 0,
+            "hours": 75.25,
+            "stage_mean_ft": 4.9434219269102995
+          },
+          "flow_velocity": 301,
+          "opposite": 0,
+          "sign_test": 301
+        }
+      },
+      "wdl_clock": {
+        "offsets_minutes": {
+          "-60": {
+            "median_ft": 0.08999999999999986,
+            "n": 1340
+          },
+          "0": {
+            "median_ft": 0.04999999999999982,
+            "n": 1344
+          },
+          "60": {
+            "median_ft": 0.14999999999999947,
+            "n": 1340
+          }
+        },
+        "verified": true
+      },
+      "wdl_flat": {
+        "1": [],
+        "20": [],
+        "21": []
+      }
+    }
+  }
+}

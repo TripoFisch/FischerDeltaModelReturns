@@ -14,7 +14,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [A prospective fourteen-day test of canal water at four measured locations](https://tripofisch.com/sturgeon/lab-notebook/watershed-pump-holdout-20261231.html) · 2026-12-31 · running
 - [Can every reach use the same Sturgeon field interface without changing the water?](https://tripofisch.com/sturgeon/lab-notebook/watershed-native-fields-20261231.html) · 2026-12-31 · completed
 - [Do transport time and storage explain chemistry at four aqueduct stations?](https://tripofisch.com/sturgeon/lab-notebook/watershed-intake-alternatives-20261231.html) · 2026-12-31 · completed
+- [Where does the water reaching the Tom Paine pump sensor come from?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-terminal-sources-20261231.html) · 2026-12-31 · completed
 - [Do the riverbank at Sherman Island and the pump at Tom Paine sample a whole waterway?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-survey-sections-20261231.html) · 2026-12-31 · completed
+- [Does water actually move the way the model says at the entrance to Sugar Cut?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-sugar-cut-20261231.html) · 2026-12-31 · completed
 - [Recover measured conductance without changing the Delta solution](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-monitor-coverage-20261231.html) · 2026-12-31 · completed
 - [Can nearby stations help at Delta locations without a recent local record?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-cross-site-20261231.html) · 2026-12-31 · running
 - [Does a point meter see the salt in the whole channel?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-channel-sampling-20261231.html) · 2026-12-31 · completed
@@ -31,6 +33,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the measured Vernalis response hold on an unseen start?](https://tripofisch.com/sturgeon/lab-notebook/vernalis-forward-20261231.html) · 2026-12-31 · running
 - [Do the two Vernalis guidance columns represent the same flow?](https://tripofisch.com/sturgeon/lab-notebook/vernalis-columns-20261231.html) · 2026-12-31 · completed
 - [How far into day 14 did the last measured comparison reach?](https://tripofisch.com/sturgeon/lab-notebook/verified-horizon-20261231.html) · 2026-12-31 · completed
+- [Do long tidal forecasts survive the production path?](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html) · 2026-12-31 · running
+- [Can the network solver keep the same first two days and keep running?](https://tripofisch.com/sturgeon/lab-notebook/tidal-network-fortnight-20261231.html) · 2026-12-31 · completed
+- [Do longer tide files change the physics or the rounding?](https://tripofisch.com/sturgeon/lab-notebook/tidal-field-precision-20261231.html) · 2026-12-31 · completed
+- [Can each tidal boundary keep its original endpoint before starting the extended tide?](https://tripofisch.com/sturgeon/lab-notebook/tidal-endpoint-guard-20261231.html) · 2026-12-31 · completed
+- [Can all eight tidal networks carry water levels beyond day two?](https://tripofisch.com/sturgeon/lab-notebook/tidal-boundary-fortnight-20261231.html) · 2026-12-31 · completed
+- [Can the two ends of a strait move together without inventing a tide?](https://tripofisch.com/sturgeon/lab-notebook/strait-pressure-memory-20261231.html) · 2026-12-31 · completed
 - [Does a conservative San Pablo correction stay smooth where it meets the shallows?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-support-20261231.html) · 2026-12-31 · completed
 - [Can a wet channel share tidal momentum without a velocity jump at the shoal?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-shear-20261231.html) · 2026-12-31 · completed
 - [Can a new San Pablo surface current be checked where radar still has coverage?](https://tripofisch.com/sturgeon/lab-notebook/san-pablo-native-radar-20261231.html) · 2026-12-31 · running
@@ -50,7 +58,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a rise in measured river flow improve a forecast without mistiming its recession?](https://tripofisch.com/sturgeon/lab-notebook/river-memory-20261231.html) · 2026-12-31 · completed
 - [Which river misses come from the wrong level, the wrong swing or a late pulse?](https://tripofisch.com/sturgeon/lab-notebook/river-loss-20261231.html) · 2026-12-31 · completed
 - [What does Sturgeon add to the river forecast it receives?](https://tripofisch.com/sturgeon/lab-notebook/river-guidance-20261231.html) · 2026-12-31 · completed
+- [Does the Prospect Island result survive two more later river conditions?](https://tripofisch.com/sturgeon/lab-notebook/prospect-transfer-20261231.html) · 2026-12-31 · completed
+- [Can the narrower interior waterways explain the flow split through Prospect Island?](https://tripofisch.com/sturgeon/lab-notebook/prospect-taper-20261231.html) · 2026-12-31 · completed
 - [Can the restored tidal basin correct both ends of Miner Slough?](https://tripofisch.com/sturgeon/lab-notebook/prospect-storage-20261231.html) · 2026-12-31 · completed
+- [Did the Delta replay and its DSM2 comparison start from the same water?](https://tripofisch.com/sturgeon/lab-notebook/prospect-reference-20261231.html) · 2026-12-31 · completed
 - [How much water can enter and leave the two parts of Prospect Island?](https://tripofisch.com/sturgeon/lab-notebook/prospect-passage-20261231.html) · 2026-12-31 · completed
 - [When did Miner Slough’s current grow relative to the tide?](https://tripofisch.com/sturgeon/lab-notebook/prospect-clock-20261231.html) · 2026-12-31 · completed
 - [Do Delta branches reverse at different times around junction 121?](https://tripofisch.com/sturgeon/lab-notebook/junction-exchange-20261231.html) · 2026-12-31 · completed
@@ -112,6 +123,8 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do neighboring forecasts carry the same useful signal as measured water?](https://tripofisch.com/sturgeon/lab-notebook/bay-issued-memory-20261231.html) · 2026-12-31 · completed
 - [How much does the sampling hour affect errors on days three through fourteen?](https://tripofisch.com/sturgeon/lab-notebook/bay-hourly-verification-20261231.html) · 2026-12-31 · running
 - [Can we keep every forecast hour without changing the existing scores?](https://tripofisch.com/sturgeon/lab-notebook/bay-hourly-archive-20261231.html) · 2026-12-31 · completed
+- [When does a salt front reach the shallow water?](https://tripofisch.com/sturgeon/lab-notebook/bay-front-transport-20261231.html) · 2026-12-31 · completed
+- [Does the incoming freshwater rule work on other dates?](https://tripofisch.com/sturgeon/lab-notebook/bay-front-holdout-20261231.html) · 2026-12-31 · completed
 - [What do we miss when we keep one forecast value every six hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-forecast-sampling-20261231.html) · 2026-12-31 · completed
 - [Can a deep channel keep a shallow bay in step with the tide?](https://tripofisch.com/sturgeon/lab-notebook/bay-exchange-boxes-20261231.html) · 2026-12-31 · completed
 - [Does the historical Bay current field carry the Delta’s freshwater to sea?](https://tripofisch.com/sturgeon/lab-notebook/bay-exchange-20261231.html) · 2026-12-31 · completed

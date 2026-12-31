@@ -20,6 +20,7 @@
     "Using only the local level left Sutter errors of 11.64, 27.42 and 31.71 m³/s. The difference between the two inland levels was a poor proxy for the local pressure drop."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "These hypothetical tide substitutions require future measurements. The two sloughs are not a straight connecting reach and their mean water level is only a shared signal proxy."
   ],
   "reproduction": [
@@ -39,6 +40,10 @@
     {
       "date": "2026-12-30",
       "note": "Tested common, local and differential head, two product orders, weekly stability and head uncertainty. No simulation changed."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

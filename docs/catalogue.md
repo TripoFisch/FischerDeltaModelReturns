@@ -979,6 +979,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_front_cadence_20261229/front-cadence-spacing-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-spacing-plan.md)
 - [`tools/validation/bay_front_cadence_20261229/reproduce.md`](../tools/validation/bay_front_cadence_20261229/reproduce.md)
 
+## Validation archive / bay_front_holdout_20261231
+
+- [`tools/validation/bay_front_holdout_20261231/DELAY.md`](../tools/validation/bay_front_holdout_20261231/DELAY.md)
+- [`tools/validation/bay_front_holdout_20261231/PLAN.md`](../tools/validation/bay_front_holdout_20261231/PLAN.md)
+- [`tools/validation/bay_front_holdout_20261231/README.md`](../tools/validation/bay_front_holdout_20261231/README.md)
+- [`tools/validation/bay_front_holdout_20261231/STATIONS.md`](../tools/validation/bay_front_holdout_20261231/STATIONS.md)
+
+## Validation archive / bay_front_transport_20261231
+
+- [`tools/validation/bay_front_transport_20261231/CLOCKS.md`](../tools/validation/bay_front_transport_20261231/CLOCKS.md)
+- [`tools/validation/bay_front_transport_20261231/PLAN.md`](../tools/validation/bay_front_transport_20261231/PLAN.md)
+- [`tools/validation/bay_front_transport_20261231/README.md`](../tools/validation/bay_front_transport_20261231/README.md)
+- [`tools/validation/bay_front_transport_20261231/RECOVERY.md`](../tools/validation/bay_front_transport_20261231/RECOVERY.md)
+- [`tools/validation/bay_front_transport_20261231/SEAM.md`](../tools/validation/bay_front_transport_20261231/SEAM.md)
+- [`tools/validation/bay_front_transport_20261231/STATIONS.md`](../tools/validation/bay_front_transport_20261231/STATIONS.md)
+
 ## Validation archive / bay_fvcom_20261229
 
 - [`tools/validation/bay_fvcom_20261229/README.md`](../tools/validation/bay_fvcom_20261229/README.md)
@@ -4729,6 +4745,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_ssc_field_20261230/sites.md`](../tools/validation/delta_ssc_field_20261230/sites.md)
 - [`tools/validation/delta_ssc_field_20261230/transfer.md`](../tools/validation/delta_ssc_field_20261230/transfer.md)
 
+## Validation archive / delta_sugar_cut_20261231
+
+- [`tools/validation/delta_sugar_cut_20261231/README.md`](../tools/validation/delta_sugar_cut_20261231/README.md)
+
 ## Validation archive / delta_survey_sections_20261231
 
 - [`tools/validation/delta_survey_sections_20261231/README.md`](../tools/validation/delta_survey_sections_20261231/README.md)
@@ -4762,6 +4782,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_temp_transfer_20261230/delta-transfer-join.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-join.md)
 - [`tools/validation/delta_temp_transfer_20261230/delta-transfer-need.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-need.md)
 - [`tools/validation/delta_temp_transfer_20261230/delta-transfer-space.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-space.md)
+
+## Validation archive / delta_terminal_sources_20261231
+
+- [`tools/validation/delta_terminal_sources_20261231/README.md`](../tools/validation/delta_terminal_sources_20261231/README.md)
 
 ## Validation archive / delta_thermal_20261227
 
@@ -5776,9 +5800,24 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/prospect_passage_20261231/plan.md`](../tools/validation/prospect_passage_20261231/plan.md)
 
+## Validation archive / prospect_reference_20261231
+
+- [`tools/validation/prospect_reference_20261231/affected.md`](../tools/validation/prospect_reference_20261231/affected.md)
+- [`tools/validation/prospect_reference_20261231/appendix.md`](../tools/validation/prospect_reference_20261231/appendix.md)
+- [`tools/validation/prospect_reference_20261231/clifton.md`](../tools/validation/prospect_reference_20261231/clifton.md)
+- [`tools/validation/prospect_reference_20261231/plan.md`](../tools/validation/prospect_reference_20261231/plan.md)
+
 ## Validation archive / prospect_storage_20261231
 
 - [`tools/validation/prospect_storage_20261231/plan.md`](../tools/validation/prospect_storage_20261231/plan.md)
+
+## Validation archive / prospect_taper_20261231
+
+- [`tools/validation/prospect_taper_20261231/plan.md`](../tools/validation/prospect_taper_20261231/plan.md)
+
+## Validation archive / prospect_transfer_20261231
+
+- [`tools/validation/prospect_transfer_20261231/plan.md`](../tools/validation/prospect_transfer_20261231/plan.md)
 
 ## Validation archive / python_pipeline_audit
 
@@ -6581,6 +6620,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/PRE_REGISTRATION.md`](../tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/RESULTS.md`](../tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/RESULTS.md)
 
+## Validation archive / strait_pressure_memory_20261231
+
+- [`tools/validation/strait_pressure_memory_20261231/plan.md`](../tools/validation/strait_pressure_memory_20261231/plan.md)
+
 ## Validation archive / strait_velocity_dip_multitime_backtrace_c35_20261208
 
 - [`tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/PRE_REGISTRATION.md`](../tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/PRE_REGISTRATION.md)
@@ -6627,6 +6670,26 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / threebar_directional_surfacejet_waves_c14_20261208
 
 - [`tools/validation/threebar_directional_surfacejet_waves_c14_20261208/RESULTS.md`](../tools/validation/threebar_directional_surfacejet_waves_c14_20261208/RESULTS.md)
+
+## Validation archive / tidal_boundary_fortnight_20261231
+
+- [`tools/validation/tidal_boundary_fortnight_20261231/plan.md`](../tools/validation/tidal_boundary_fortnight_20261231/plan.md)
+
+## Validation archive / tidal_endpoint_guard_20261231
+
+- [`tools/validation/tidal_endpoint_guard_20261231/plan.md`](../tools/validation/tidal_endpoint_guard_20261231/plan.md)
+
+## Validation archive / tidal_field_precision_20261231
+
+- [`tools/validation/tidal_field_precision_20261231/plan.md`](../tools/validation/tidal_field_precision_20261231/plan.md)
+
+## Validation archive / tidal_network_fortnight_20261231
+
+- [`tools/validation/tidal_network_fortnight_20261231/plan.md`](../tools/validation/tidal_network_fortnight_20261231/plan.md)
+
+## Validation archive / tidal_window_integration_20261231
+
+- [`tools/validation/tidal_window_integration_20261231/plan.md`](../tools/validation/tidal_window_integration_20261231/plan.md)
 
 ## Validation archive / torture_suite_365day_c12_20261208
 

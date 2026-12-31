@@ -44,6 +44,8 @@ Reject all four new hydraulic variants. Test the flow split independently of the
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 These are retrospective development starts on 3 September, 3 October and 2 November 2026. Their 15-minute samples and overlapping moving averages are dependent. No protected launch or operational forecast was opened.
 
 The older measurement set has only 350 November quarters at Steamboat and no measured stage at Sacramento below Georgiana. Its unavailable stage check remains null and cannot pass. This is a linearized response test with equal layer areas and no measured density profile.
@@ -58,5 +60,6 @@ Run test_layers.py, generate_layers.py FORKS OUT and grade_layers.py OUT METER. 
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Reject all four new hydraulic variants. Test the flow split independently of the total incoming river supply.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/fork-network-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/fork-network-20261231.json)

@@ -20,6 +20,7 @@
     "Sutter's loss persisted under ±5% scale stress and omitting each issue. Georgiana's small gain turned into a 0.02% loss without November. The two control archives differ at Freeport by 6.56, 10.63 and 12.12 m³/s RMS."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "The original archives were generated for different research questions. Energy at one frequency is not causal attribution. Measurement stresses are hypothetical, not estimated confidence intervals."
   ],
   "reproduction": [
@@ -39,6 +40,10 @@
     {
       "date": "2026-12-30",
       "note": "Verified energy conservation, crossings across gaps and reproducibility on the same three starts."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

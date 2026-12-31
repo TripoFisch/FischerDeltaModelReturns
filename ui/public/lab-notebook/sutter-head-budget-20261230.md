@@ -42,6 +42,8 @@ Reject a shared elevation correction. Test actual pathways, branch storage and l
 
 ## Limitations
 
+Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.
+
 These hypothetical tide substitutions require future measurements. The two sloughs are not a straight connecting reach and their mean water level is only a shared signal proxy.
 
 ## Reproduction
@@ -52,5 +54,6 @@ Follow tools/validation/sutter_meter_coverage_20261230/README.md. Check the inpu
 
 - 2026-12-30 · Recorded controls, acceptance criteria and exclusions before inspecting the new test results.
 - 2026-12-30 · Tested common, local and differential head, two product orders, weekly stability and head uncertainty. No simulation changed.
+- 2026-12-31 · Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/sutter-head-budget-20261230.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/sutter-head-budget-20261230.json)

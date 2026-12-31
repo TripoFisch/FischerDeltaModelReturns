@@ -20,6 +20,7 @@
     "The half-responsive pair lowered Sutter to 35.13 and Miner to 64.18 m³/s but raised Steamboat's centered stage error from 10.59 to 11.14 cm. The lower-only and wider-spaced cases overshot Miner. Before the observed change in September the immediate full pair raised Miner error from 22.15 to 183.44 m³/s."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "Only three development replays were used. October may straddle commissioning. The Steamboat pooling check for the two later starts includes October alone because of November's sparse observations. A comparison with DSM2 using these later geometry assumptions is conditional on the historical forcing. It is not like-for-like forecast skill with advance knowledge of the openings.",
     "Restoration acreage is not the same as active hydraulic storage, and exact opening positions and activation times are uncertain. Immediate level response through a coarse point is an upper limit."
   ],
@@ -41,6 +42,10 @@
     {
       "date": "2026-12-31",
       "note": "Reject immediate equal storage and the one-opening shortcuts. Check the independently proposed northern and southern areas and the finite hydraulic passages before considering a solver change."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

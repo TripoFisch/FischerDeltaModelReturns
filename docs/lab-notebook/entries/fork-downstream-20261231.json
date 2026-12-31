@@ -20,6 +20,7 @@
     "At Cache Slough above Ryer Island Ferry the paired discharge error was 490.40 m³/s for Sturgeon and 471.48 for DSM2 across 4,024 readings. Sturgeon was about half an hour early in October and November. At Shag Slough both models predicted an October amplitude near 9.4 m³/s against 122.0. Its 639 September quarters were excluded."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "The three replays are conditional development checks. The earlier Sturgeon variant retained only 18 channels and lacks the three new stations. This cannot establish a 14-day live forecast improvement.",
     "Short windows imperfectly separate closely spaced frequencies. Positions and the linear interpolation of endpoint measurements have uncertainty. The sign test uses measured pressure differences along paths with side branches. Neither an independently surveyed meter orientation nor an independent second flow measurement is available."
   ],
@@ -45,6 +46,10 @@
     {
       "date": "2026-12-31",
       "note": "Retain these three station checks. Investigate the independently documented restoration at Prospect Island before changing pressure losses at the inlet."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

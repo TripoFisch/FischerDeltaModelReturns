@@ -1,0 +1,5 @@
+# Can each tidal boundary keep its original endpoint before starting the extended tide?
+
+Freeze the original two-day cutoff at the primary station. If a tidal provider ends earlier at a secondary station, reproduce the original constant endpoint through the original cutoff. Refuse to bridge more than the existing six-hour allowance. If the provider covers the original cutoff, preserve its complete series. Use the same fitted tide, with its one-tidal-day residual computed from the actual handover. No shift of a measurement. Use the same stored control and the precision study. Compare native and decoded prefix values, hashes and barrier counts.
+
+Use the same 15-day candidate and check all eight regions. This second handover rule changes only a previously held interval in a fitted extension. Show that all other study clocks produce identical forcing and output. Require zero changed native channel values in the shared interval and zero failed finite, nonnegative and decoded checks before further testing.

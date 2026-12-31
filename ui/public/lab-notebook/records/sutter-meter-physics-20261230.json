@@ -20,6 +20,7 @@
     "At Sutter the base gave 0, 200 and 345 strong directional conflicts in chronological order. Flow per metre of twice-daily level oscillation measured about 170, 102 and 99 m²/s. The base gave 170, 222 and 274 m²/s."
   ],
   "limitations": [
+    "Reference correction, 31 December 2026. Where this study compares the 553-channel Sturgeon replay with older DSM2 channel values, the September 3, October 3 and November 2 starts use different input archives. Sturgeon used nov19-frozen and the older reference used frozen-20261204. The station times match, but those comparisons cannot establish which solver wins on common inputs. Within-Sturgeon changes and direct comparisons to gauges are unaffected.",
     "A later publication cannot establish operational accuracy or validate a rating curve independently. Gauge locations do not coincide with channel midpoints."
   ],
   "reproduction": [
@@ -39,6 +40,10 @@
     {
       "date": "2026-12-30",
       "note": "Replaced the unsupported stage comparison with a separate, explicitly paired replay. Kept all original fork benchmarks intact."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audited the input provenance in fork_project.py and qualified the inherited historical DSM2 reference. Original measurements and decisions are preserved."
     }
   ],
   "evidence": [

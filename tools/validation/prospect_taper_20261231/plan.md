@@ -1,0 +1,16 @@
+# Does the excavated channel network restrict exchange behind the two levees?
+
+Registered 31 December 2026. The finite-passage response improves when the two areas exchange less freely, but the engineered design explicitly contains an internal connection. [Reclamation's design assessment, sections 2.2.5 and 2.2.6](https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=55070#page=23) specifies an internal 395-foot invert, a side slope of 2.5 horizontal to 1 vertical, interior watercourses 45 to 90 feet wide at their inverts and invert elevations −3 to −4 ft NAVD88. It describes linear narrowing from the openings to the channels and blocking obsolete agricultural ditches.
+
+Keep the three development starts, the timing caveat, all station screens, strict decision and pressure equations of prospect_passage_20261231. No new observations, attempts to date commissioning, tuning of shape parameters or changes to the old simulations. Use the design-era areas, not the equal-area shortcut. Test only the geometry of how water gets from one part to another. This is a physically bounded sensitivity to taper, not an as-built design.
+
+## Mechanical limits
+
+Use 16-point Gauss quadrature for equivalent series inertance and Manning resistance. At each fractional position along the path interpolate opening and interior-bottom widths, bed levels and side slopes linearly. When distributed, the internal path narrows in each direction away from the internal opening. Its two halves have the same shape after rescaling distance. For exit velocity losses consider both release through the narrow channel and a gradual return to the broad opening area. These bracket energy lost on the two sides of the passage. Compute the momentum loss with the inherited roughness and depths at the reference level. Preserve the exact prior solver, area and storage rule. No adjustment of a hydraulic coefficient to match measurements.
+
+- Wide, narrow and center taper each link over its full travel. Pair the 90-foot width with the deeper elevation and 45 feet with the shallower. Center uses the arithmetic midpoint of both documented bounds. Use the narrow outlet section for its exit velocity.
+- Recovery uses the center geometry but the broad section for its exit velocity. The main candidate is center.
+- Internal tapers only the internal passage and open tapers only the two outer passages. Keep finite transfer through every connection.
+- Parallel uses two identical center channels at the inner end of each taper. Each has one half of the broad invert width at the wide end. Divide the inertance by two and signed quadratic coefficient by four at fixed total flow. This is an alternative routing limit and does not assert the exact number of parallel flow paths.
+
+Require 16-point and 32-point quadrature coefficients to agree within a part per million, positive resistance, zero steady response, odd tidal response under sign reversal, and the exact pre-existing passage conservation tests. Reuse all later pooled decision criteria, preserving the negative control, the strong current counts and original public branch comparison. Report differences across cases and all station losses. The selected cases cannot justify an operational change by themselves.

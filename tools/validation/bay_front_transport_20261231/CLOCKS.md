@@ -1,0 +1,15 @@
+# How long should an older freshwater measurement influence the background?
+
+Register after the joined calculation. On 26 and 28 December, all upstream records are seven or eight hours old. The six-hour limit discards every one, leaving a constrained Bay graph with no eastern fresh water. Also, both independent salt gauges fall into the shallower compartment of their respective two-box patches. They do better in absolute error with a source residual, yet the regional residual timing is poor. These are exploratory follow-ups on the same episode.
+
+## Two clocks
+
+Keep the original joined midpoint comparison unchanged. In a separate arm allow up to one 12-hour update interval only for the slow background at upstream sites. Keep all Bay donors and the full tidal signal on the original six-hour rule. Retain the 70% rule and all clock and history integrity checks. If an upstream measurement missed the six-hour test, require at least 12 exact hourly readings spanning at least 16 hours in the previous 25 hours and a latest reading within 12 hours. Fit the same harmonics to remove the tide from those readings. Use only the fitted background, with no new wave contribution. Record any difference in supply, including total squared error contributed by each restart at withheld Antioch. The aim is to detect an artificial jump from excluding the background when the downstream tide is still resolvable.
+
+## Retention on the shallow side
+
+For the 12-hour background variant, keep all tidal phases and amplitudes from the Bay pressure-wave approach. Compare three ways of adding a time-invariant local salinity anomaly. Form the difference between the source's mean at the target and the spatially weighted mean of the source at the Bay donors over the previous lunar day. Use a piecewise linear integral on the 26 available hourly samples. This subtracts a common source bias, and retains a difference between shallow banks and the channel.
+
+Use this adjustment only on the shallower side of a usable two-compartment patch, according to the prior geometry split. First apply the full difference. Second reduce it by the surviving fraction of initial water at each lead using the prior one-day exchange time and exponential dilution. Third test a steady renewal of this anomaly over a lunar day competing with dilution, yielding a factor of residence time divided by residence time plus the lunar day. Use zero adjustment when residence time is missing in the last two alternatives. Use the same earlier donor envelope. Show whether a benefit at the two independent sites comes at the expense of the other shallow sites. Do not tune any parameters against results.
+
+Preserve all scoring and eligibility rules. Give the extra 12-hour candidate and its variants their own predictions and digest before scoring. Repeat control verification and substitution of both an extreme value and a missing observation at the withheld target. Report the original gate outcomes and leave all operational models unchanged.
