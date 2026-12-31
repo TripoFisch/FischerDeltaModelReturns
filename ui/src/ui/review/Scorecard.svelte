@@ -34,8 +34,28 @@
   const seriesName = (p: string) => known[p]?.[0] ?? p.replaceAll("_"," ");
 </script>
 
+<section class="result" aria-label="Forecast comparisons">
+  <h2>How close were the forecasts to measurements?</h2>
+  {#if region === "sf-bay-delta"}
+    <p><a href="/sturgeon/#model-comparisons"><strong>Compare Sturgeon with DSM2 in the Delta</strong></a>
+      · Both forecasts face the same readings at the same times.
+      <a href="/sturgeon/#days-delta">See all 14 days by Delta gauge</a>.</p>
+    <p><a href="/sturgeon/#days-bay-delta"><strong>Check the whole watershed against measurements</strong></a>
+      · See the rivers, Delta, Bay and ocean. DSM2 covers only the Delta comparison.</p>
+  {:else if card}
+    <p><a href={"/sturgeon/#days-"+card.slug}><strong>See this region’s errors by day and gauge</strong></a>
+      · Follow published forecasts from day 1 through day 14 wherever readings are available.</p>
+  {:else}
+    <p><a href="/sturgeon/#forecast-regions">See measurements and forecast errors for all nine regions</a>.</p>
+  {/if}
+  <p class="muted">Each forecast belongs to the model in use when it was issued.
+    The viewer version can be newer. Smaller errors are better. N/A means there is no matching test.</p>
+</section>
+
 {#if card}
-  <section class="result" aria-label="Release scorecard">
+  <details>
+    <summary>Earlier checks from the Sturgeon {release} release</summary>
+    <p class="muted">These dated tests cover earlier forecasts and replays. The links above go to the latest scored periods.</p>
     {#if card.report}
       <RegionReport report={card.report} />
     {:else}
@@ -53,25 +73,7 @@
     </div>
     {/if}
     <ForecastDays {region} slug={card.slug} />
-    <p class="muted">Sturgeon {release} · Smaller errors are better. N/A means we lack a fair comparison. The dated report and the rolling results below may cover different periods.</p>
-  </section>
-{:else}
-  <p class="muted">The release summary is unavailable here. <a href="/sturgeon/#section-bakeoff-release">See all nine model scorecards</a>.</p>
-{/if}
-
-{#if region === "sf-bay-delta"}
-  <section>
-    <h2>Delta salt and flow at the gauges</h2>
-    <p>On ten historical starts at 6–119 hours, Sturgeon had lower salt error than DSM2
-      in 30 of 31 records. Eighteen differences exceeded 5%. Away from the starting gauges
-      Sturgeon was closer in 13 of 14. DSM2 was closer at Port Chicago.</p>
-    <p>The last reading beat Sturgeon in 17 of 24 complete records. At Old River’s Highway 4
-      gauge our conductivity error was 78 µS/cm, compared with 15 for the last reading.
-      At Bacon Island those errors were 99 and 20 µS/cm.</p>
-    <p>At Sutter Slough, Sturgeon predicted 20 periods of upstream flow during December 15–25.
-      The gauge recorded none.
-      <a href="/sturgeon/#delta-salt-replay">Check all the Delta gauges</a>.</p>
-  </section>
+  </details>
 {/if}
 
 {#if region === "puget-sound"}
@@ -131,11 +133,11 @@
 <section class="recent">
   <h2>How did forecasts for the next day do?</h2>
   {#if !forecasts}
-    <p>The daily score file could not be loaded. The release checks above are separate.</p>
+    <p>The daily score file could not be loaded. The regional comparison is available above.</p>
   {:else if days.length}
     <p class="muted">{forecasts.window_days} days ending {day(forecasts.generated)} UTC · Archived forecasts from the versions in use at the time.</p>
     <p>We compare each station’s forecast for the next calendar day with its readings. The simple alternative assumes the last reading stays the same. This is a separate test from beating another model.</p>
-    {#if region === "sf-bay-delta"}<p>These are Sturgeon forecasts. Use the matched comparisons above to judge Sturgeon against DSM2 in the Delta.</p>{/if}
+    {#if region === "sf-bay-delta"}<p>This table covers Sturgeon’s Delta gauges only. The daily archive below also includes the shared rivers, Bay and coast. For DSM2, see the <a href="/sturgeon/#model-comparisons">matched Delta forecasts</a>.</p>{/if}
     <table class="forecast">
       <thead><tr><th>Measurement</th><th>Coverage</th><th>Median error</th><th>Better than no change</th></tr></thead>
       <tbody>

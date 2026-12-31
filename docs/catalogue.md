@@ -3753,6 +3753,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bonneville_returns_20261227/README.md`](../tools/validation/bonneville_returns_20261227/README.md)
 - [`tools/validation/bonneville_returns_20261227/protocol.md`](../tools/validation/bonneville_returns_20261227/protocol.md)
 
+## Validation archive / branch_dynamics_20261231
+
+- [`tools/validation/branch_dynamics_20261231/plan.md`](../tools/validation/branch_dynamics_20261231/plan.md)
+- [`tools/validation/branch_dynamics_20261231/reproduction.md`](../tools/validation/branch_dynamics_20261231/reproduction.md)
+
 ## Validation archive / branch_quadrature_20261231
 
 - [`tools/validation/branch_quadrature_20261231/plan.md`](../tools/validation/branch_quadrature_20261231/plan.md)
@@ -4545,6 +4550,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_gap_checks_20261230/fields.md`](../tools/validation/delta_gap_checks_20261230/fields.md)
 - [`tools/validation/delta_gap_checks_20261230/routing.md`](../tools/validation/delta_gap_checks_20261230/routing.md)
 
+## Validation archive / delta_gauge_element_20261231
+
+- [`tools/validation/delta_gauge_element_20261231/README.md`](../tools/validation/delta_gauge_element_20261231/README.md)
+- [`tools/validation/delta_gauge_element_20261231/plan.md`](../tools/validation/delta_gauge_element_20261231/plan.md)
+
 ## Validation archive / delta_halfday_20261231
 
 - [`tools/validation/delta_halfday_20261231/README.md`](../tools/validation/delta_halfday_20261231/README.md)
@@ -4698,6 +4708,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_issue_cutoff_20261230/plan.md`](../tools/validation/delta_issue_cutoff_20261230/plan.md)
 - [`tools/validation/delta_issue_cutoff_20261230/published-replay.md`](../tools/validation/delta_issue_cutoff_20261230/published-replay.md)
 - [`tools/validation/delta_issue_cutoff_20261230/replay.md`](../tools/validation/delta_issue_cutoff_20261230/replay.md)
+
+## Validation archive / delta_issue_editions_20261231
+
+- [`tools/validation/delta_issue_editions_20261231/README.md`](../tools/validation/delta_issue_editions_20261231/README.md)
+- [`tools/validation/delta_issue_editions_20261231/plan.md`](../tools/validation/delta_issue_editions_20261231/plan.md)
 
 ## Validation archive / delta_light_20261230
 
@@ -4988,6 +5003,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / delta_tide_tail_20261231
 
 - [`tools/validation/delta_tide_tail_20261231/README.md`](../tools/validation/delta_tide_tail_20261231/README.md)
+
+## Validation archive / delta_tide_trust_20261231
+
+- [`tools/validation/delta_tide_trust_20261231/README.md`](../tools/validation/delta_tide_trust_20261231/README.md)
+- [`tools/validation/delta_tide_trust_20261231/plan.md`](../tools/validation/delta_tide_trust_20261231/plan.md)
 
 ## Validation archive / delta_travel_heat_20261230
 

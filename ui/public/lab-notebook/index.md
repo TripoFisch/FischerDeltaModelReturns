@@ -138,6 +138,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can we time pulses already travelling toward Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-arrival-20261231.html) · 2026-12-31 · completed
 - [Does the archived DSM2 flow already average two solver steps?](https://tripofisch.com/sturgeon/lab-notebook/endpoint-clock-20261231.html) · 2026-12-31 · completed
 - [Can channel geometry tell us where to delay the tide and where to spread it?](https://tripofisch.com/sturgeon/lab-notebook/delta-width-transfer-20261231.html) · 2026-12-31 · completed
+- [Can the last few tides tell us when to trust the salt forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-trust-20261231.html) · 2026-12-31 · completed
 - [What if the last salt reading is six hours and fifteen minutes old?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-age-20261231.html) · 2026-12-31 · completed
 - [Does a later or sharper tide help Grant Line Canal and Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-tidal-shape-20261231.html) · 2026-12-31 · completed
 - [Can six-hour forecasts recover the timing of a tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-sparse-tide-20261231.html) · 2026-12-31 · completed
@@ -145,7 +146,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Will the simulated trend help as a new Delta forecast ages?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · 2026-12-31 · blocked
 - [How long should an observed conductivity departure persist?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-20261231.html) · 2026-12-31 · completed
 - [How much could one gauge change the Delta verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-margin-20261231.html) · 2026-12-31 · completed
+- [Which Sturgeon releases made the forecasts we compare with DSM2?](https://tripofisch.com/sturgeon/lab-notebook/delta-issue-editions-20261231.html) · 2026-12-31 · completed
 - [Does counting both daily Delta forecasts change the verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-halfday-20261231.html) · 2026-12-31 · completed
+- [Which Delta channel supplied each gauge comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-element-20261231.html) · 2026-12-31 · completed
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed
 - [Can the connected channels explain where the Delta salt forecast drifts?](https://tripofisch.com/sturgeon/lab-notebook/delta-dispersion-20261231.html) · 2026-12-31 · completed
@@ -175,6 +178,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can channel storage explain the flow mismatch inside Steamboat Slough?](https://tripofisch.com/sturgeon/lab-notebook/branch-storage-20261231.html) · 2026-12-31 · completed
 - [How much slough resistance survives an exactly conserved change of grid?](https://tripofisch.com/sturgeon/lab-notebook/branch-sections-20261231.html) · 2026-12-31 · completed
 - [Which channel shapes conserve the water used by the hydraulic solver?](https://tripofisch.com/sturgeon/lab-notebook/branch-quadrature-20261231.html) · 2026-12-31 · completed
+- [Do measured contractions improve local current direction or timing?](https://tripofisch.com/sturgeon/lab-notebook/branch-dynamics-20261231.html) · 2026-12-31 · completed
 - [Which forecast follows observed offshore wind direction after the native forecast ends?](https://tripofisch.com/sturgeon/lab-notebook/bay-wind-verification-20261231.html) · 2026-12-31 · running
 - [Can one weather field continue the Bay and coastal wind across the join?](https://tripofisch.com/sturgeon/lab-notebook/bay-wind-handoff-20261231.html) · 2026-12-31 · completed
 - [How often do issued Bay forecasts miss the water conditions used in the green sturgeon screen?](https://tripofisch.com/sturgeon/lab-notebook/bay-water-windows-20261231.html) · 2026-12-31 · completed

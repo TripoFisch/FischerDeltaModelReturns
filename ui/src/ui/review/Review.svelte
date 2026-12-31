@@ -87,7 +87,8 @@
     regions = Object.entries(blocks?.regions ?? {}).map(([id, r]) => [id, r.name]);
     // Show published forecasts first. A longer replay archive is a separate test.
     const daysOf = (k: string) => new Set(all.filter((r) => r.kind === k).map((r) => r.issue_day)).size;
-    kind = solverOnly(selected) ? forecastKind(selected) : daysOf("live") ? "live" : daysOf("tidal") ? "tidal" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
+    const preferred = forecastKind(selected);
+    kind = daysOf(preferred) ? preferred : daysOf("live") ? "live" : daysOf("tidal") ? "tidal" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
     const qs = quantities(kind);
     quantity = qs[0]?.[0] ?? null;
     loaded = true;
@@ -150,7 +151,7 @@
   /** A kind of forecast as the buttons name it: a model version's live forecasts by its name, where the region publishes several (#172). */
   function kindLabel(k: string): string {
     if (k === "tidal") return "Published tidal forecasts";
-    if (solverOnly(selected) && (k === "live" || k === "live:ours")) return k === "live" ? "DSM2 comparison" : "Sturgeon";
+    if (solverOnly(selected) && (k === "live" || k === "live:ours")) return k === "live" ? "Shared reaches + DSM2 Delta" : "Sturgeon Delta";
     const v = index?.versions && index.versions.list.length > 1 ? kindVersion(index.versions, k) : null;
     if (v) return t("review_kind_version", { name: v.name });
     return k.startsWith("live:") ? t("review_kind_version", { name: k.slice(5) }) : t(`review_kind_${k}`);
@@ -224,8 +225,8 @@
     <p class="note">{t("review_loading")}</p>
   {:else}
     <header class="lede">
-      <div class="score-links"><span>Sturgeon {release} · Model scorecard</span>
-        <a href="/sturgeon/#section-bakeoff-release">Compare all nine models →</a>
+      <div class="score-links"><span>Forecast results · Viewer {release}</span>
+        <a href="/sturgeon/#section-bakeoff-release">Compare all nine regions →</a>
       </div>
       <h1>{card?.name ?? regions.find(([id]) => id === selected)?.[1] ?? selected}</h1>
     </header>
@@ -241,7 +242,11 @@
     {:else}
       <p>{t("review_intro")}</p>
     {/if}
-    {#if index?.versions && index.versions.list.length > 1}
+    {#if solverOnly(selected)}
+      <p class="note">Sturgeon Delta shows only the Delta gauges. Choose “Shared reaches + DSM2 Delta” for the rivers,
+        Bay and coast, which both runs share. Only its Delta values come from DSM2.
+        Use the <a href="/sturgeon/#model-comparisons">paired comparison</a> to see which Delta forecast was closer.</p>
+    {:else if index?.versions && index.versions.list.length > 1}
       <p class="note">{t("review_versions_note", { own: [...new Set(index.versions.list.flatMap((v) => v.own))].map((r) => regionWord(region, `reach_${r}`) ?? r).join(", ") })}</p>
     {/if}
     <section class="controls" aria-label={t("review_controls")}>
