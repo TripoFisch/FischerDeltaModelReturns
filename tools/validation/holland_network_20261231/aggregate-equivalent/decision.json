@@ -1,0 +1,126 @@
+{
+  "stair": {
+    "shag": {
+      "cdec_four_windows": false,
+      "usgs_four_windows": false,
+      "amplitude": true,
+      "prior_cdec_plain": false,
+      "prior_cdec_base": false,
+      "prior_cdec_dsm": false,
+      "prior_usgs_plain": false,
+      "prior_usgs_base": false,
+      "prior_usgs_dsm": false,
+      "later_cdec_plain": false,
+      "later_cdec_base": false,
+      "later_cdec_dsm": false,
+      "later_usgs_plain": false,
+      "later_usgs_base": false,
+      "later_usgs_dsm": false
+    },
+    "ryer": {
+      "prior_Ryer": true,
+      "prior_phase": true,
+      "later_Ryer": true,
+      "later_phase": true
+    },
+    "guard": {
+      "prior_cdec_level": true,
+      "prior_usgs_level": true,
+      "prior_RYF_stage": true,
+      "prior_SUT_discharge": true,
+      "prior_SUT_sign": true,
+      "prior_SSS_discharge": true,
+      "prior_SSS_sign": true,
+      "prior_MIR_discharge": true,
+      "later_cdec_level": true,
+      "later_usgs_level": true,
+      "later_RYF_stage": true,
+      "later_SUT_discharge": true,
+      "later_SUT_sign": true,
+      "later_SSS_discharge": true,
+      "later_SSS_sign": true,
+      "later_MIR_discharge": false
+    },
+    "local": false,
+    "joint": false,
+    "protected": false
+  },
+  "combined": {
+    "shag": {
+      "cdec_four_windows": true,
+      "usgs_four_windows": true,
+      "amplitude": true,
+      "prior_cdec_plain": true,
+      "prior_cdec_base": true,
+      "prior_cdec_dsm": true,
+      "prior_usgs_plain": true,
+      "prior_usgs_base": true,
+      "prior_usgs_dsm": true,
+      "later_cdec_plain": true,
+      "later_cdec_base": true,
+      "later_cdec_dsm": true,
+      "later_usgs_plain": true,
+      "later_usgs_base": true,
+      "later_usgs_dsm": true
+    },
+    "ryer": {
+      "prior_Ryer": true,
+      "prior_phase": true,
+      "later_Ryer": true,
+      "later_phase": true
+    },
+    "guard": {
+      "prior_cdec_level": true,
+      "prior_usgs_level": true,
+      "prior_RYF_stage": false,
+      "prior_SUT_discharge": true,
+      "prior_SUT_sign": true,
+      "prior_SSS_discharge": false,
+      "prior_SSS_sign": false,
+      "prior_MIR_discharge": false,
+      "later_cdec_level": true,
+      "later_usgs_level": true,
+      "later_RYF_stage": true,
+      "later_SUT_discharge": true,
+      "later_SUT_sign": true,
+      "later_SSS_discharge": false,
+      "later_SSS_sign": true,
+      "later_MIR_discharge": false
+    },
+    "local": true,
+    "joint": true,
+    "protected": false
+  },
+  "coupled": {
+    "shag": {
+      "cdec_four_windows": true,
+      "usgs_four_windows": true,
+      "amplitude": true,
+      "later_cdec_paired": true,
+      "later_cdec_base": true,
+      "later_cdec_dsm": true,
+      "later_cdec_mapped": true,
+      "later_usgs_paired": true,
+      "later_usgs_base": true,
+      "later_usgs_dsm": true,
+      "later_usgs_mapped": true
+    },
+    "ryer": {
+      "later_Ryer": true,
+      "later_phase": true
+    },
+    "guard": {
+      "later_cdec_level": true,
+      "later_usgs_level": true,
+      "later_RYF_stage": true,
+      "later_SUT_discharge": true,
+      "later_SUT_sign": true,
+      "later_SSS_discharge": false,
+      "later_SSS_sign": true,
+      "later_MIR_discharge": true
+    },
+    "local": true,
+    "joint": true,
+    "protected": false
+  }
+}

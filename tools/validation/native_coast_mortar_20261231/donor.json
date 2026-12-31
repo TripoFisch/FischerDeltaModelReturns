@@ -1,0 +1,1573 @@
+{
+  "first": {
+    "outgoing": {
+      "all": {
+        "hours": 336,
+        "failed": 10,
+        "solved": 326,
+        "first_failure": {
+          "step": 5,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4025.507437587561,
+            "lo": -3594.9915739955613,
+            "hi": 69496.09699702832,
+            "shortfall": 430.51586359199973
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 326,
+        "freeze_hours": 326,
+        "velocity_hours": 326,
+        "physical_hours": 326,
+        "cell_max": 9.750237950356677e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.6233806238451507e-08,
+        "join_max": 2.429806045256555e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.30641723258587983,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 19360864.518104695,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 259504.09591861287,
+        "rms_join_edit": 0.046225372274839076,
+        "bay_rms": 0.0030420291708464784,
+        "coastal_rms": 0.00272600566875571,
+        "rms_velocity_edit": 0.004750248525687984,
+        "supported_hours": 326,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 326,
+          "mean": 66421.66675574769,
+          "rms": 3492341.6041283673,
+          "max_abs": 7320279.109762764,
+          "low": -5732046.813160602,
+          "high": 7320279.109762764
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 326,
+          "mean": 30851.345277140827,
+          "rms": 1981285.1034280467,
+          "max_abs": 4144947.916113805,
+          "low": -3252367.7620577402,
+          "high": 4144947.916113805
+        },
+        "failures": {
+          "PrimalInfeasible": 8,
+          "closed component": 2
+        },
+        "certified": 10,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16956.541525961955,
+          "lo": -98321.52013224937,
+          "hi": 13575.411661185353,
+          "shortfall": 3381.1298647766016
+        },
+        "status": {
+          "Solved": 326
+        },
+        "trial_pass_total": 326,
+        "stopped_total": 528,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 3875422.7140784217
+      },
+      "native": {
+        "hours": 43,
+        "failed": 4,
+        "solved": 39,
+        "first_failure": {
+          "step": 5,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4025.507437587561,
+            "lo": -3594.9915739955613,
+            "hi": 69496.09699702832,
+            "shortfall": 430.51586359199973
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 39,
+        "freeze_hours": 39,
+        "velocity_hours": 39,
+        "physical_hours": 39,
+        "cell_max": 7.82995357440086e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 3.1903084618534194e-09,
+        "join_max": 7.380549504887313e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.30641723258587983,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 21385809.53633408,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 301144.5091670986,
+        "rms_join_edit": 0.05387867432085329,
+        "bay_rms": 0.0029759511126320206,
+        "coastal_rms": 0.00270162381830141,
+        "rms_velocity_edit": 0.005208315926795097,
+        "supported_hours": 39,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 39,
+          "mean": 131813.4681911669,
+          "rms": 3410717.445315946,
+          "max_abs": 5634694.011315406,
+          "low": -5418273.636275157,
+          "high": 5634694.011315406
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 39,
+          "mean": 49686.357921079274,
+          "rms": 1940161.9346447685,
+          "max_abs": 3176343.188650228,
+          "low": -3127230.7801805693,
+          "high": 3176343.188650228
+        },
+        "failures": {
+          "PrimalInfeasible": 4
+        },
+        "certified": 4,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            1262
+          ],
+          "edges": 3,
+          "required": -4025.507437587561,
+          "lo": -3594.9915739955613,
+          "hi": 69496.09699702832,
+          "shortfall": 430.51586359199973
+        },
+        "status": {
+          "Solved": 39
+        },
+        "trial_pass_total": 39,
+        "stopped_total": 73,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 514310.5106382731
+      },
+      "continued": {
+        "hours": 293,
+        "failed": 6,
+        "solved": 287,
+        "first_failure": {
+          "step": 47,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              14844
+            ],
+            "edges": 3,
+            "required": 17921.217382599483,
+            "lo": -70544.9485642995,
+            "hi": 17060.47436128541,
+            "shortfall": 860.7430213140724
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 287,
+        "freeze_hours": 287,
+        "velocity_hours": 287,
+        "physical_hours": 287,
+        "cell_max": 9.750237950356677e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.6233806238451507e-08,
+        "join_max": 2.429806045256555e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.2886472720665278,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 19085697.773467246,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 253845.64255035174,
+        "rms_join_edit": 0.04508522218076558,
+        "bay_rms": 0.0030508979687436373,
+        "coastal_rms": 0.0027293020718415096,
+        "rms_velocity_edit": 0.004684546864789005,
+        "supported_hours": 287,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 287,
+          "mean": 57535.67283246773,
+          "rms": 3503286.6174933147,
+          "max_abs": 7320279.109762764,
+          "low": -5732046.813160602,
+          "high": 7320279.109762764
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 287,
+          "mean": 28291.883628661388,
+          "rms": 1986807.5793248112,
+          "max_abs": 4144947.916113805,
+          "low": -3252367.7620577402,
+          "high": 4144947.916113805
+        },
+        "failures": {
+          "PrimalInfeasible": 4,
+          "closed component": 2
+        },
+        "certified": 6,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16956.541525961955,
+          "lo": -98321.52013224937,
+          "hi": 13575.411661185353,
+          "shortfall": 3381.1298647766016
+        },
+        "status": {
+          "Solved": 287
+        },
+        "trial_pass_total": 287,
+        "stopped_total": 455,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 3875422.7140784217
+      }
+    },
+    "contact": {
+      "all": {
+        "hours": 336,
+        "failed": 1,
+        "solved": 335,
+        "first_failure": {
+          "step": 49,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              14844
+            ],
+            "edges": 3,
+            "required": 16853.05194829499,
+            "lo": -129264.26379444537,
+            "hi": 16424.51159925937,
+            "shortfall": 428.5403490356184
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 335,
+        "freeze_hours": 335,
+        "velocity_hours": 335,
+        "physical_hours": 3,
+        "cell_max": 8.722054190002382e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 3.337518705848197e-09,
+        "join_max": 8.728875400265679e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.2915098937950944,
+        "unserved_max": 54752.174759550275,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 2214,
+        "energy_mean": 17015032.612384353,
+        "unserved_mean": 12964.802545850882,
+        "new_gross_mean": 273199.24753842806,
+        "rms_join_edit": 0.04648400106569827,
+        "bay_rms": 0.0028785010122245472,
+        "coastal_rms": 0.0023763859703412526,
+        "rms_velocity_edit": 0.004650966452273001,
+        "supported_hours": 3,
+        "failures": {
+          "PrimalInfeasible": 1
+        },
+        "certified": 1,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16853.05194829499,
+          "lo": -129264.26379444537,
+          "hi": 16424.51159925937,
+          "shortfall": 428.5403490356184
+        },
+        "status": {
+          "Solved": 335
+        },
+        "trial_pass_total": 335,
+        "stopped_total": 224,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 51853442.739308305,
+        "salt_contact_psu_m3_s": {
+          "n": 335,
+          "mean": 89804.12588051728,
+          "rms": 3495135.6252899095,
+          "max_abs": 7320173.838367131,
+          "low": -5731611.287067731,
+          "high": 7320173.838367131
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 335,
+          "mean": 44201.90908731522,
+          "rms": 1982759.8898049218,
+          "max_abs": 4144902.387539455,
+          "low": -3251358.635632154,
+          "high": 4144902.387539455
+        }
+      },
+      "native": {
+        "hours": 43,
+        "failed": 0,
+        "solved": 43,
+        "closure_hours": 43,
+        "freeze_hours": 43,
+        "velocity_hours": 43,
+        "physical_hours": 0,
+        "cell_max": 4.998582880944014e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 1.07775122160092e-10,
+        "join_max": 5.0063135859090835e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.2880695343142393,
+        "unserved_max": 28849.460297311052,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 232,
+        "energy_mean": 19078259.997685913,
+        "unserved_mean": 9369.74398870094,
+        "new_gross_mean": 315344.71568117844,
+        "rms_join_edit": 0.05269534381203791,
+        "bay_rms": 0.0028950607162401766,
+        "coastal_rms": 0.0024754780659739344,
+        "rms_velocity_edit": 0.0050732243782216834,
+        "supported_hours": 0,
+        "failures": {},
+        "certified": 0,
+        "status": {
+          "Solved": 43
+        },
+        "trial_pass_total": 43,
+        "stopped_total": 31,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 539520.692112569,
+        "salt_contact_psu_m3_s": {
+          "n": 43,
+          "mean": 425117.7626450965,
+          "rms": 3553281.3949992466,
+          "max_abs": 6000501.496793082,
+          "low": -5418178.320222637,
+          "high": 6000501.496793082
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 43,
+          "mean": 216298.2078297655,
+          "rms": 2019816.4862357178,
+          "max_abs": 3391543.1708252993,
+          "low": -3126672.2030938724,
+          "high": 3391543.1708252993
+        }
+      },
+      "continued": {
+        "hours": 293,
+        "failed": 1,
+        "solved": 292,
+        "first_failure": {
+          "step": 49,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              14844
+            ],
+            "edges": 3,
+            "required": 16853.05194829499,
+            "lo": -129264.26379444537,
+            "hi": 16424.51159925937,
+            "shortfall": 428.5403490356184
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 292,
+        "freeze_hours": 292,
+        "velocity_hours": 292,
+        "physical_hours": 3,
+        "cell_max": 8.722054190002382e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 3.337518705848197e-09,
+        "join_max": 8.728875400265679e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.2915098937950944,
+        "unserved_max": 54752.174759550275,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 1982,
+        "energy_mean": 16711201.182357065,
+        "unserved_mean": 13494.211853924331,
+        "new_gross_mean": 266992.8943530231,
+        "rms_join_edit": 0.045497742710575044,
+        "bay_rms": 0.0028760543714261887,
+        "coastal_rms": 0.0023614424157745286,
+        "rms_velocity_edit": 0.004585501180578713,
+        "supported_hours": 3,
+        "failures": {
+          "PrimalInfeasible": 1
+        },
+        "certified": 1,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16853.05194829499,
+          "lo": -129264.26379444537,
+          "hi": 16424.51159925937,
+          "shortfall": 428.5403490356184
+        },
+        "status": {
+          "Solved": 292
+        },
+        "trial_pass_total": 292,
+        "stopped_total": 193,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 51853442.739308305,
+        "salt_contact_psu_m3_s": {
+          "n": 292,
+          "mean": 40425.74786381553,
+          "rms": 3486491.1489331895,
+          "max_abs": 7320173.838367131,
+          "low": -5731611.287067731,
+          "high": 7320173.838367131
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 292,
+          "mean": 18858.960984831116,
+          "rms": 1977244.2598867135,
+          "max_abs": 4144902.387539455,
+          "low": -3251358.635632154,
+          "high": 4144902.387539455
+        }
+      }
+    },
+    "counterflow": {
+      "all": {
+        "hours": 336,
+        "failed": 10,
+        "solved": 326,
+        "first_failure": {
+          "step": 5,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4025.507437587561,
+            "lo": -3594.9915739955613,
+            "hi": 69496.09699702832,
+            "shortfall": 430.51586359199973
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 326,
+        "freeze_hours": 326,
+        "velocity_hours": 326,
+        "physical_hours": 326,
+        "cell_max": 9.750237950356677e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.6233806238451507e-08,
+        "join_max": 2.429806045256555e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.30641723258587983,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 19360864.518104695,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 317538.09857634007,
+        "rms_join_edit": 0.046225372274839076,
+        "bay_rms": 0.0030420291708464784,
+        "coastal_rms": 0.00272600566875571,
+        "rms_velocity_edit": 0.004750248525687984,
+        "supported_hours": 326,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 326,
+          "mean": 66323.97744622153,
+          "rms": 3492385.075033886,
+          "max_abs": 7320201.072957032,
+          "low": -5732370.526086329,
+          "high": 7320201.072957032
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 326,
+          "mean": 30804.464877400285,
+          "rms": 1981310.4317030718,
+          "max_abs": 4144924.4476400884,
+          "low": -3252683.2279823353,
+          "high": 4144924.4476400884
+        },
+        "failures": {
+          "PrimalInfeasible": 8,
+          "closed component": 2
+        },
+        "certified": 10,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16956.541525961955,
+          "lo": -98321.52013224937,
+          "hi": 13575.411661185353,
+          "shortfall": 3381.1298647766016
+        },
+        "status": {
+          "Solved": 326
+        },
+        "trial_pass_total": 326,
+        "stopped_total": 528,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 3905,
+        "gain_max": 3875422.7140784217
+      },
+      "native": {
+        "hours": 43,
+        "failed": 4,
+        "solved": 39,
+        "first_failure": {
+          "step": 5,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4025.507437587561,
+            "lo": -3594.9915739955613,
+            "hi": 69496.09699702832,
+            "shortfall": 430.51586359199973
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 39,
+        "freeze_hours": 39,
+        "velocity_hours": 39,
+        "physical_hours": 39,
+        "cell_max": 7.82995357440086e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 3.1903084618534194e-09,
+        "join_max": 7.380549504887313e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.30641723258587983,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 21385809.53633408,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 359144.7754028012,
+        "rms_join_edit": 0.05387867432085329,
+        "bay_rms": 0.0029759511126320206,
+        "coastal_rms": 0.00270162381830141,
+        "rms_velocity_edit": 0.005208315926795097,
+        "supported_hours": 39,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 39,
+          "mean": 131704.95437931555,
+          "rms": 3410738.339763899,
+          "max_abs": 5634707.242800801,
+          "low": -5418305.4421620695,
+          "high": 5634707.242800801
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 39,
+          "mean": 49368.05779645263,
+          "rms": 1940290.9390557446,
+          "max_abs": 3176534.9331019726,
+          "low": -3127440.665800621,
+          "high": 3176534.9331019726
+        },
+        "failures": {
+          "PrimalInfeasible": 4
+        },
+        "certified": 4,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            1262
+          ],
+          "edges": 3,
+          "required": -4025.507437587561,
+          "lo": -3594.9915739955613,
+          "hi": 69496.09699702832,
+          "shortfall": 430.51586359199973
+        },
+        "status": {
+          "Solved": 39
+        },
+        "trial_pass_total": 39,
+        "stopped_total": 73,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 464,
+        "gain_max": 514310.5106382731
+      },
+      "continued": {
+        "hours": 293,
+        "failed": 6,
+        "solved": 287,
+        "first_failure": {
+          "step": 47,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              14844
+            ],
+            "edges": 3,
+            "required": 17921.217382599483,
+            "lo": -70544.9485642995,
+            "hi": 17060.47436128541,
+            "shortfall": 860.7430213140724
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 287,
+        "freeze_hours": 287,
+        "velocity_hours": 287,
+        "physical_hours": 287,
+        "cell_max": 9.750237950356677e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.6233806238451507e-08,
+        "join_max": 2.429806045256555e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.2886472720665278,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 19085697.773467246,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 311884.229599922,
+        "rms_join_edit": 0.04508522218076558,
+        "bay_rms": 0.0030508979687436373,
+        "coastal_rms": 0.0027293020718415096,
+        "rms_velocity_edit": 0.004684546864789005,
+        "supported_hours": 287,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 287,
+          "mean": 57439.45444834464,
+          "rms": 3503333.077026655,
+          "max_abs": 7320201.072957032,
+          "low": -5732370.526086329,
+          "high": 7320201.072957032
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 287,
+          "mean": 28281.886048678865,
+          "rms": 1986819.1503859619,
+          "max_abs": 4144924.4476400884,
+          "low": -3252683.2279823353,
+          "high": 4144924.4476400884
+        },
+        "failures": {
+          "PrimalInfeasible": 4,
+          "closed component": 2
+        },
+        "certified": 6,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            14844
+          ],
+          "edges": 3,
+          "required": 16956.541525961955,
+          "lo": -98321.52013224937,
+          "hi": 13575.411661185353,
+          "shortfall": 3381.1298647766016
+        },
+        "status": {
+          "Solved": 287
+        },
+        "trial_pass_total": 287,
+        "stopped_total": 455,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 3441,
+        "gain_max": 3875422.7140784217
+      }
+    }
+  },
+  "second": {
+    "outgoing": {
+      "all": {
+        "hours": 336,
+        "failed": 20,
+        "solved": 316,
+        "first_failure": {
+          "step": 1,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4447.346705762426,
+            "lo": -3976.786238989819,
+            "hi": 92400.2432357649,
+            "shortfall": 470.56046677260656
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 316,
+        "freeze_hours": 316,
+        "velocity_hours": 316,
+        "physical_hours": 316,
+        "cell_max": 9.502400644123554e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.3387912051475723e-08,
+        "join_max": 2.2329913917928934e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.5686709501957518,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16692613.688426144,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 254485.17967622934,
+        "rms_join_edit": 0.0436235506689875,
+        "bay_rms": 0.0028217678226446666,
+        "coastal_rms": 0.002548004078837196,
+        "rms_velocity_edit": 0.004454713018568075,
+        "supported_hours": 316,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 316,
+          "mean": 21791.181985386105,
+          "rms": 3444551.1122911754,
+          "max_abs": 7209690.071457889,
+          "low": -5659394.652365645,
+          "high": 7209690.071457889
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 316,
+          "mean": -4618.029380933729,
+          "rms": 1979096.467819451,
+          "max_abs": 4108907.1689768285,
+          "low": -3250295.1486257194,
+          "high": 4108907.1689768285
+        },
+        "failures": {
+          "PrimalInfeasible": 17,
+          "closed component": 3
+        },
+        "certified": 20,
+        "largest_cut": {
+          "cells": 13,
+          "ids": [
+            19,
+            67,
+            68,
+            283,
+            284,
+            1292,
+            3787,
+            3788
+          ],
+          "edges": 15,
+          "required": -3835.3550297024794,
+          "lo": 878.4447876432794,
+          "hi": 878.4447876432794,
+          "shortfall": 4713.799817345759
+        },
+        "status": {
+          "Solved": 316
+        },
+        "trial_pass_total": 316,
+        "stopped_total": 388,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 2183719.2177433
+      },
+      "native": {
+        "hours": 45,
+        "failed": 2,
+        "solved": 43,
+        "first_failure": {
+          "step": 1,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4447.346705762426,
+            "lo": -3976.786238989819,
+            "hi": 92400.2432357649,
+            "shortfall": 470.56046677260656
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 43,
+        "freeze_hours": 43,
+        "velocity_hours": 43,
+        "physical_hours": 43,
+        "cell_max": 6.803929863963276e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 4.403190700941195e-09,
+        "join_max": 6.740947355865501e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.26732815265458937,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16390179.422438117,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 264835.77152635,
+        "rms_join_edit": 0.044806546421914666,
+        "bay_rms": 0.0027150635212572884,
+        "coastal_rms": 0.0023189036281569394,
+        "rms_velocity_edit": 0.0044550804042822936,
+        "supported_hours": 43,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 43,
+          "mean": -194812.79619082288,
+          "rms": 3417230.86387009,
+          "max_abs": 5913793.399492466,
+          "low": -5175772.97635725,
+          "high": 5913793.399492466
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 43,
+          "mean": -137892.30359876237,
+          "rms": 1982693.0362734343,
+          "max_abs": 3391507.3513578037,
+          "low": -3092661.9688725825,
+          "high": 3391507.3513578037
+        },
+        "failures": {
+          "PrimalInfeasible": 2
+        },
+        "certified": 2,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            15
+          ],
+          "edges": 3,
+          "required": -8925.496294029075,
+          "lo": -7010.987062487941,
+          "hi": 57214.61400581719,
+          "shortfall": 1914.5092315411339
+        },
+        "status": {
+          "Solved": 43
+        },
+        "trial_pass_total": 43,
+        "stopped_total": 37,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 10388.191230006896
+      },
+      "continued": {
+        "hours": 291,
+        "failed": 18,
+        "solved": 273,
+        "first_failure": {
+          "step": 46,
+          "error": "closed component",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              296
+            ],
+            "edges": 3,
+            "required": -5264.60545892353,
+            "lo": -4565.609112876258,
+            "hi": -4565.609112876258,
+            "shortfall": 698.9963460472718
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 273,
+        "freeze_hours": 273,
+        "velocity_hours": 273,
+        "physical_hours": 273,
+        "cell_max": 9.502400644123554e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.3387912051475723e-08,
+        "join_max": 2.2329913917928934e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.5686709501957518,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16740249.854863813,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 252854.86667419565,
+        "rms_join_edit": 0.04343428090077408,
+        "bay_rms": 0.002838209055227311,
+        "coastal_rms": 0.0025822372450017166,
+        "rms_velocity_edit": 0.0044546551491917025,
+        "supported_hours": 273,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 273,
+          "mean": 55908.292101052706,
+          "rms": 3448834.5730182133,
+          "max_abs": 7209690.071457889,
+          "low": -5659394.652365645,
+          "high": 7209690.071457889
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 273,
+          "mean": 16373.8892687609,
+          "rms": 1978529.3793686966,
+          "max_abs": 4108907.1689768285,
+          "low": -3250295.1486257194,
+          "high": 4108907.1689768285
+        },
+        "failures": {
+          "closed component": 3,
+          "PrimalInfeasible": 15
+        },
+        "certified": 18,
+        "largest_cut": {
+          "cells": 13,
+          "ids": [
+            19,
+            67,
+            68,
+            283,
+            284,
+            1292,
+            3787,
+            3788
+          ],
+          "edges": 15,
+          "required": -3835.3550297024794,
+          "lo": 878.4447876432794,
+          "hi": 878.4447876432794,
+          "shortfall": 4713.799817345759
+        },
+        "status": {
+          "Solved": 273
+        },
+        "trial_pass_total": 273,
+        "stopped_total": 351,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 2183719.2177433
+      }
+    },
+    "contact": {
+      "all": {
+        "hours": 336,
+        "failed": 3,
+        "solved": 333,
+        "first_failure": {
+          "step": 20,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              15
+            ],
+            "edges": 3,
+            "required": -8925.496294029075,
+            "lo": -7010.987062487941,
+            "hi": 57214.61400581719,
+            "shortfall": 1914.5092315411339
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 333,
+        "freeze_hours": 333,
+        "velocity_hours": 333,
+        "physical_hours": 3,
+        "cell_max": 7.328708306886256e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 1.4953233318237835e-08,
+        "join_max": 1.4528268366120756e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.47837049322314656,
+        "unserved_max": 51416.488364476696,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 2145,
+        "energy_mean": 15696165.410661254,
+        "unserved_mean": 11398.334254690302,
+        "new_gross_mean": 279153.78319066856,
+        "rms_join_edit": 0.046146084533262556,
+        "bay_rms": 0.0028458172513396796,
+        "coastal_rms": 0.002381378225255545,
+        "rms_velocity_edit": 0.0046129409994184935,
+        "supported_hours": 3,
+        "failures": {
+          "PrimalInfeasible": 3
+        },
+        "certified": 3,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            15
+          ],
+          "edges": 3,
+          "required": -8925.496294029075,
+          "lo": -7010.987062487941,
+          "hi": 57214.61400581719,
+          "shortfall": 1914.5092315411339
+        },
+        "status": {
+          "Solved": 333
+        },
+        "trial_pass_total": 333,
+        "stopped_total": 167,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 1625883.6309638028,
+        "salt_contact_psu_m3_s": {
+          "n": 333,
+          "mean": 48680.138342075836,
+          "rms": 3444676.543115406,
+          "max_abs": 7209664.442537673,
+          "low": -5659005.922012993,
+          "high": 7209664.442537673
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 333,
+          "mean": 9383.636756338828,
+          "rms": 1978619.8096842915,
+          "max_abs": 4109098.3175828434,
+          "low": -3249709.4056422436,
+          "high": 4109098.3175828434
+        }
+      },
+      "native": {
+        "hours": 45,
+        "failed": 1,
+        "solved": 44,
+        "first_failure": {
+          "step": 20,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              15
+            ],
+            "edges": 3,
+            "required": -8925.496294029075,
+            "lo": -7010.987062487941,
+            "hi": 57214.61400581719,
+            "shortfall": 1914.5092315411339
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 44,
+        "freeze_hours": 44,
+        "velocity_hours": 44,
+        "physical_hours": 0,
+        "cell_max": 2.8321665013208985e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 2.0116885934839956e-10,
+        "join_max": 2.8212525648996234e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.25416865636681557,
+        "unserved_max": 26402.249260549474,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 262,
+        "energy_mean": 15418278.89276773,
+        "unserved_mean": 9179.879690495793,
+        "new_gross_mean": 277788.7222900844,
+        "rms_join_edit": 0.04529808284371486,
+        "bay_rms": 0.0026003846492316275,
+        "coastal_rms": 0.002210163027424683,
+        "rms_velocity_edit": 0.004421251363718816,
+        "supported_hours": 0,
+        "failures": {
+          "PrimalInfeasible": 1
+        },
+        "certified": 1,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            15
+          ],
+          "edges": 3,
+          "required": -8925.496294029075,
+          "lo": -7010.987062487941,
+          "hi": 57214.61400581719,
+          "shortfall": 1914.5092315411339
+        },
+        "status": {
+          "Solved": 44
+        },
+        "trial_pass_total": 44,
+        "stopped_total": 7,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 10390.26617379619,
+        "salt_contact_psu_m3_s": {
+          "n": 44,
+          "mean": -245923.94401708382,
+          "rms": 3398051.5980555154,
+          "max_abs": 5913497.107508808,
+          "low": -5175653.6946599325,
+          "high": 5913497.107508808
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 44,
+          "mean": -168472.84988548546,
+          "rms": 1972632.6000716654,
+          "max_abs": 3391084.466093368,
+          "low": -3091950.7963254196,
+          "high": 3391084.466093368
+        }
+      },
+      "continued": {
+        "hours": 291,
+        "failed": 2,
+        "solved": 289,
+        "first_failure": {
+          "step": 46,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              296
+            ],
+            "edges": 3,
+            "required": -5264.60545892353,
+            "lo": -4565.609112876258,
+            "hi": 33731.91534266438,
+            "shortfall": 698.9963460472718
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 289,
+        "freeze_hours": 289,
+        "velocity_hours": 289,
+        "physical_hours": 3,
+        "cell_max": 7.328708306886256e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 1.4953233318237835e-08,
+        "join_max": 1.4528268366120756e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.47837049322314656,
+        "unserved_max": 51416.488364476696,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 1883,
+        "energy_mean": 15738473.392624281,
+        "unserved_mean": 11736.092043010573,
+        "new_gross_mean": 279361.61253193405,
+        "rms_join_edit": 0.04627382897227062,
+        "bay_rms": 0.0028813509882037003,
+        "coastal_rms": 0.0024063772848320546,
+        "rms_velocity_edit": 0.00464143122159955,
+        "supported_hours": 3,
+        "failures": {
+          "PrimalInfeasible": 2
+        },
+        "certified": 2,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            4096
+          ],
+          "edges": 3,
+          "required": 3492.7459311937655,
+          "lo": -26610.01463295403,
+          "hi": 2510.5097589611855,
+          "shortfall": 982.23617223258
+        },
+        "status": {
+          "Solved": 289
+        },
+        "trial_pass_total": 289,
+        "stopped_total": 160,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 0,
+        "gain_max": 1625883.6309638028,
+        "salt_contact_psu_m3_s": {
+          "n": 289,
+          "mean": 93533.35503343576,
+          "rms": 3451719.908734085,
+          "max_abs": 7209664.442537673,
+          "low": -5659005.922012993,
+          "high": 7209664.442537673
+        },
+        "temp_contact_degC_m3_s": {
+          "n": 289,
+          "mean": 36462.13299246433,
+          "rms": 1979529.768775643,
+          "max_abs": 4109098.3175828434,
+          "low": -3249709.4056422436,
+          "high": 4109098.3175828434
+        }
+      }
+    },
+    "counterflow": {
+      "all": {
+        "hours": 336,
+        "failed": 20,
+        "solved": 316,
+        "first_failure": {
+          "step": 1,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4447.346705762426,
+            "lo": -3976.786238989819,
+            "hi": 92400.2432357649,
+            "shortfall": 470.56046677260656
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 316,
+        "freeze_hours": 316,
+        "velocity_hours": 316,
+        "physical_hours": 316,
+        "cell_max": 9.502400644123554e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.3387912051475723e-08,
+        "join_max": 2.2329913917928934e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.5686709501957518,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16692613.688426144,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 305049.18806768203,
+        "rms_join_edit": 0.0436235506689875,
+        "bay_rms": 0.0028217678226446666,
+        "coastal_rms": 0.002548004078837196,
+        "rms_velocity_edit": 0.004454713018568075,
+        "supported_hours": 316,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 316,
+          "mean": 21595.029238809842,
+          "rms": 3444667.511638749,
+          "max_abs": 7209603.62759264,
+          "low": -5660108.320551772,
+          "high": 7209603.62759264
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 316,
+          "mean": -4992.9545526697975,
+          "rms": 1979352.59993828,
+          "max_abs": 4108865.5617271205,
+          "low": -3251852.8472798094,
+          "high": 4108865.5617271205
+        },
+        "failures": {
+          "PrimalInfeasible": 17,
+          "closed component": 3
+        },
+        "certified": 20,
+        "largest_cut": {
+          "cells": 13,
+          "ids": [
+            19,
+            67,
+            68,
+            283,
+            284,
+            1292,
+            3787,
+            3788
+          ],
+          "edges": 15,
+          "required": -3835.3550297024794,
+          "lo": 878.4447876432794,
+          "hi": 878.4447876432794,
+          "shortfall": 4713.799817345759
+        },
+        "status": {
+          "Solved": 316
+        },
+        "trial_pass_total": 316,
+        "stopped_total": 388,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 3706,
+        "gain_max": 2845267.3405894283
+      },
+      "native": {
+        "hours": 45,
+        "failed": 2,
+        "solved": 43,
+        "first_failure": {
+          "step": 1,
+          "error": "PrimalInfeasible",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              1262
+            ],
+            "edges": 3,
+            "required": -4447.346705762426,
+            "lo": -3976.786238989819,
+            "hi": 92400.2432357649,
+            "shortfall": 470.56046677260656
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 43,
+        "freeze_hours": 43,
+        "velocity_hours": 43,
+        "physical_hours": 43,
+        "cell_max": 6.803929863963276e-09,
+        "shared_max": 1.8189894035458565e-12,
+        "ocean_max": 4.403190700941195e-09,
+        "join_max": 6.740947355865501e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.26732815265458937,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16390179.422438117,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 316114.2211264135,
+        "rms_join_edit": 0.044806546421914666,
+        "bay_rms": 0.0027150635212572884,
+        "coastal_rms": 0.0023189036281569394,
+        "rms_velocity_edit": 0.0044550804042822936,
+        "supported_hours": 43,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 43,
+          "mean": -194906.85812442563,
+          "rms": 3417253.899441813,
+          "max_abs": 5913800.046116593,
+          "low": -5175796.476676272,
+          "high": 5913800.046116593
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 43,
+          "mean": -138225.56009558024,
+          "rms": 1982817.779455859,
+          "max_abs": 3391391.3086113427,
+          "low": -3092681.1784351347,
+          "high": 3391391.3086113427
+        },
+        "failures": {
+          "PrimalInfeasible": 2
+        },
+        "certified": 2,
+        "largest_cut": {
+          "cells": 1,
+          "ids": [
+            15
+          ],
+          "edges": 3,
+          "required": -8925.496294029075,
+          "lo": -7010.987062487941,
+          "hi": 57214.61400581719,
+          "shortfall": 1914.5092315411339
+        },
+        "status": {
+          "Solved": 43
+        },
+        "trial_pass_total": 43,
+        "stopped_total": 37,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 535,
+        "gain_max": 556742.966328483
+      },
+      "continued": {
+        "hours": 291,
+        "failed": 18,
+        "solved": 273,
+        "first_failure": {
+          "step": 46,
+          "error": "closed component",
+          "cut": {
+            "cells": 1,
+            "ids": [
+              296
+            ],
+            "edges": 3,
+            "required": -5264.60545892353,
+            "lo": -4565.609112876258,
+            "hi": -4565.609112876258,
+            "shortfall": 698.9963460472718
+          }
+        },
+        "max_imbalance_m3_s": 0.0,
+        "closure_hours": 273,
+        "freeze_hours": 273,
+        "velocity_hours": 273,
+        "physical_hours": 273,
+        "cell_max": 9.502400644123554e-09,
+        "shared_max": 3.637978807091713e-12,
+        "ocean_max": 2.3387912051475723e-08,
+        "join_max": 2.2329913917928934e-08,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "speed_max": 0.5686709501957518,
+        "unserved_max": 0.0,
+        "reversals_count": 0,
+        "seam_reversals_count": 0,
+        "missing_count": 0,
+        "energy_mean": 16740249.854863813,
+        "unserved_mean": 0.0,
+        "new_gross_mean": 303306.3440327903,
+        "rms_join_edit": 0.04343428090077408,
+        "bay_rms": 0.002838209055227311,
+        "coastal_rms": 0.0025822372450017166,
+        "rms_velocity_edit": 0.0044546551491917025,
+        "supported_hours": 273,
+        "oceanward_salt_proxy_psu_m3_s": {
+          "n": 273,
+          "mean": 55696.05911653556,
+          "rms": 3448965.543699454,
+          "max_abs": 7209603.62759264,
+          "low": -5660108.320551772,
+          "high": 7209603.62759264
+        },
+        "oceanward_temperature_proxy_degC_m3_s": {
+          "n": 273,
+          "mean": 15992.40089914392,
+          "rms": 1978806.2492748743,
+          "max_abs": 4108865.5617271205,
+          "low": -3251852.8472798094,
+          "high": 4108865.5617271205
+        },
+        "failures": {
+          "closed component": 3,
+          "PrimalInfeasible": 15
+        },
+        "certified": 18,
+        "largest_cut": {
+          "cells": 13,
+          "ids": [
+            19,
+            67,
+            68,
+            283,
+            284,
+            1292,
+            3787,
+            3788
+          ],
+          "edges": 15,
+          "required": -3835.3550297024794,
+          "lo": 878.4447876432794,
+          "hi": 878.4447876432794,
+          "shortfall": 4713.799817345759
+        },
+        "status": {
+          "Solved": 273
+        },
+        "trial_pass_total": 273,
+        "stopped_total": 351,
+        "turn_total": 0,
+        "stopped_outer_total": 0,
+        "opposing_total": 3171,
+        "gain_max": 2845267.3405894283
+      }
+    }
+  }
+}

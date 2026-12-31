@@ -1,0 +1,10 @@
+# Can a change of shape avoid changing the water budget?
+
+The pressure cone screen passed 671 of 672 hourly frames. On the first issue at 05:00 UTC on 3 January, the constant coastal correction was declared infeasible even if more signs could move. This is a forecast-extension frame. Inspect the active geometric constraints and affected face geometry. Keep all physical and numerical limits, including every protected fast normal and the Golden Gate interior.
+
+Use a fresh solution of the original opposed-contact pressure trial before its conic restrictions. Preserve all integrated water transfers and existing signs from that solution. Limit the extra freedoms to triangles whose original speed, gradient or jump bound was violated and adjacent opening triangles needed for the common trace.
+
+1. Adjust the zero-mean part of the velocity correction at the artificial opening only. Start with the profile that adds uniform velocity, rather than uniform depth transport, along the shelf face. Its changing transport follows depth. If needed, solve the two independent endpoint changes corresponding to a zero-integral quadratic transport variation on that opening. Impose identical changes on the other side, checking both complete vector fields.
+2. Allow a purely local circulation in each affected triangle. Add the rotated gradient of the product of its three barycentric coordinates. The streamfunction vanishes at every edge so every normal water profile is unchanged. Test this on its own and jointly with the two opening modes. Minimize added disturbance under the same spatial bounds and no temporal or observational inputs.
+
+Certify every changed field by the same positive-depth rational velocity and gradient checks and the same scalar and tangential screens as before. Do not fit to observations. Any shape success applies only to the isolated failure under the prior conditional pressure policy. The original failed tests are preserved. If necessary, identify additional geometric restrictions in a different registration. No promotion.

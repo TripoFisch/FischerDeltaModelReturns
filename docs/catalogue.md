@@ -3753,6 +3753,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bonneville_returns_20261227/README.md`](../tools/validation/bonneville_returns_20261227/README.md)
 - [`tools/validation/bonneville_returns_20261227/protocol.md`](../tools/validation/bonneville_returns_20261227/protocol.md)
 
+## Validation archive / branch_quadrature_20261231
+
+- [`tools/validation/branch_quadrature_20261231/plan.md`](../tools/validation/branch_quadrature_20261231/plan.md)
+- [`tools/validation/branch_quadrature_20261231/reproduction.md`](../tools/validation/branch_quadrature_20261231/reproduction.md)
+
 ## Validation archive / branch_sections_20261231
 
 - [`tools/validation/branch_sections_20261231/plan.md`](../tools/validation/branch_sections_20261231/plan.md)
@@ -4278,6 +4283,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_channel_sampling_20261231/README.md`](../tools/validation/delta_channel_sampling_20261231/README.md)
 
+## Validation archive / delta_clock_20261231
+
+- [`tools/validation/delta_clock_20261231/README.md`](../tools/validation/delta_clock_20261231/README.md)
+- [`tools/validation/delta_clock_20261231/plan.md`](../tools/validation/delta_clock_20261231/plan.md)
+
 ## Validation archive / delta_comparator_support_20261231
 
 - [`tools/validation/delta_comparator_support_20261231/plan.md`](../tools/validation/delta_comparator_support_20261231/plan.md)
@@ -4285,6 +4295,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / delta_cross_site_20261231
 
 - [`tools/validation/delta_cross_site_20261231/README.md`](../tools/validation/delta_cross_site_20261231/README.md)
+
+## Validation archive / delta_dispersion_20261231
+
+- [`tools/validation/delta_dispersion_20261231/README.md`](../tools/validation/delta_dispersion_20261231/README.md)
+- [`tools/validation/delta_dispersion_20261231/plan.md`](../tools/validation/delta_dispersion_20261231/plan.md)
 
 ## Validation archive / delta_early_water_20261230
 
@@ -4841,6 +4856,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_sky_runs_20261230/sites.md`](../tools/validation/delta_sky_runs_20261230/sites.md)
 - [`tools/validation/delta_sky_runs_20261230/truth.md`](../tools/validation/delta_sky_runs_20261230/truth.md)
 
+## Validation archive / delta_sparse_tide_20261231
+
+- [`tools/validation/delta_sparse_tide_20261231/README.md`](../tools/validation/delta_sparse_tide_20261231/README.md)
+- [`tools/validation/delta_sparse_tide_20261231/plan.md`](../tools/validation/delta_sparse_tide_20261231/plan.md)
+- [`tools/validation/delta_sparse_tide_20261231/supplement.md`](../tools/validation/delta_sparse_tide_20261231/supplement.md)
+
 ## Validation archive / delta_spatial_air_20261230
 
 - [`tools/validation/delta_spatial_air_20261230/README.md`](../tools/validation/delta_spatial_air_20261230/README.md)
@@ -4932,6 +4953,17 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_tidal_routes_20261230/precision.md`](../tools/validation/delta_tidal_routes_20261230/precision.md)
 - [`tools/validation/delta_tidal_routes_20261230/protocol.md`](../tools/validation/delta_tidal_routes_20261230/protocol.md)
 - [`tools/validation/delta_tidal_routes_20261230/seeds.md`](../tools/validation/delta_tidal_routes_20261230/seeds.md)
+
+## Validation archive / delta_tidal_shape_20261231
+
+- [`tools/validation/delta_tidal_shape_20261231/README.md`](../tools/validation/delta_tidal_shape_20261231/README.md)
+- [`tools/validation/delta_tidal_shape_20261231/clock.md`](../tools/validation/delta_tidal_shape_20261231/clock.md)
+- [`tools/validation/delta_tidal_shape_20261231/plan.md`](../tools/validation/delta_tidal_shape_20261231/plan.md)
+
+## Validation archive / delta_tide_age_20261231
+
+- [`tools/validation/delta_tide_age_20261231/README.md`](../tools/validation/delta_tide_age_20261231/README.md)
+- [`tools/validation/delta_tide_age_20261231/plan.md`](../tools/validation/delta_tide_age_20261231/plan.md)
 
 ## Validation archive / delta_tide_bands_20261231
 
@@ -5029,6 +5061,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_wet_fraction_20261230/delta-fine-active.md`](../tools/validation/delta_wet_fraction_20261230/delta-fine-active.md)
 - [`tools/validation/delta_wet_fraction_20261230/delta-fine-storage.md`](../tools/validation/delta_wet_fraction_20261230/delta-fine-storage.md)
+
+## Validation archive / delta_width_transfer_20261231
+
+- [`tools/validation/delta_width_transfer_20261231/README.md`](../tools/validation/delta_width_transfer_20261231/README.md)
+- [`tools/validation/delta_width_transfer_20261231/plan.md`](../tools/validation/delta_width_transfer_20261231/plan.md)
+- [`tools/validation/delta_width_transfer_20261231/stress.md`](../tools/validation/delta_width_transfer_20261231/stress.md)
 
 ## Validation archive / depth_sheared_plumes_20k_c9_20261208
 
@@ -5145,6 +5183,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/fork_blend_20261231/plan.md`](../tools/validation/fork_blend_20261231/plan.md)
 
+## Validation archive / fork_conservation_20261231
+
+- [`tools/validation/fork_conservation_20261231/plan.md`](../tools/validation/fork_conservation_20261231/plan.md)
+- [`tools/validation/fork_conservation_20261231/reproduction.md`](../tools/validation/fork_conservation_20261231/reproduction.md)
+
 ## Validation archive / fork_downstream_20261231
 
 - [`tools/validation/fork_downstream_20261231/direction.md`](../tools/validation/fork_downstream_20261231/direction.md)
@@ -5166,6 +5209,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / fork_network_20261231
 
 - [`tools/validation/fork_network_20261231/plan.md`](../tools/validation/fork_network_20261231/plan.md)
+
+## Validation archive / fork_response_20261231
+
+- [`tools/validation/fork_response_20261231/plan.md`](../tools/validation/fork_response_20261231/plan.md)
+- [`tools/validation/fork_response_20261231/reproduction.md`](../tools/validation/fork_response_20261231/reproduction.md)
 
 ## Validation archive / fork_supply_20261231
 
@@ -5502,6 +5550,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/history/README.md`](../tools/validation/history/README.md)
 
+## Validation archive / holland_network_20261231
+
+- [`tools/validation/holland_network_20261231/plan.md`](../tools/validation/holland_network_20261231/plan.md)
+
 ## Validation archive / hope216_channels_20261230
 
 - [`tools/validation/hope216_channels_20261230/README.md`](../tools/validation/hope216_channels_20261230/README.md)
@@ -5812,6 +5864,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/PRE_REGISTRATION.md`](../tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/RESULTS.md`](../tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/RESULTS.md)
+
+## Validation archive / native_coast_mortar_20261231
+
+- [`tools/validation/native_coast_mortar_20261231/ABSOLUTE.md`](../tools/validation/native_coast_mortar_20261231/ABSOLUTE.md)
+- [`tools/validation/native_coast_mortar_20261231/CAPACITY.md`](../tools/validation/native_coast_mortar_20261231/CAPACITY.md)
+- [`tools/validation/native_coast_mortar_20261231/CELLS.md`](../tools/validation/native_coast_mortar_20261231/CELLS.md)
+- [`tools/validation/native_coast_mortar_20261231/CONES.md`](../tools/validation/native_coast_mortar_20261231/CONES.md)
+- [`tools/validation/native_coast_mortar_20261231/CURL.md`](../tools/validation/native_coast_mortar_20261231/CURL.md)
+- [`tools/validation/native_coast_mortar_20261231/DONOR.md`](../tools/validation/native_coast_mortar_20261231/DONOR.md)
+- [`tools/validation/native_coast_mortar_20261231/PINCH.md`](../tools/validation/native_coast_mortar_20261231/PINCH.md)
+- [`tools/validation/native_coast_mortar_20261231/PLAN.md`](../tools/validation/native_coast_mortar_20261231/PLAN.md)
+- [`tools/validation/native_coast_mortar_20261231/README.md`](../tools/validation/native_coast_mortar_20261231/README.md)
+- [`tools/validation/native_coast_mortar_20261231/REMAP.md`](../tools/validation/native_coast_mortar_20261231/REMAP.md)
+- [`tools/validation/native_coast_mortar_20261231/SHELF.md`](../tools/validation/native_coast_mortar_20261231/SHELF.md)
+- [`tools/validation/native_coast_mortar_20261231/SOURCE.md`](../tools/validation/native_coast_mortar_20261231/SOURCE.md)
+- [`tools/validation/native_coast_mortar_20261231/SPEED.md`](../tools/validation/native_coast_mortar_20261231/SPEED.md)
+- [`tools/validation/native_coast_mortar_20261231/TIME.md`](../tools/validation/native_coast_mortar_20261231/TIME.md)
+- [`tools/validation/native_coast_mortar_20261231/TURN.md`](../tools/validation/native_coast_mortar_20261231/TURN.md)
+- [`tools/validation/native_coast_mortar_20261231/VECTOR.md`](../tools/validation/native_coast_mortar_20261231/VECTOR.md)
 
 ## Validation archive / nearshore_join
 

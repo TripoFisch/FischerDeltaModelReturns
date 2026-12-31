@@ -1,0 +1,5 @@
+# Holding the full velocity inside protected triangles
+
+The first two frames can sometimes keep the integrated discharge on every incident edge of a protected triangle unchanged. This does not by itself keep the velocity unchanged inside it. A zero-mean edge perturbation can change the vector. Before evaluating the full pair of cohorts, freeze both the flux integral and its quadratic profile on each opening belonging to a protected cell. Preserve the exact original profile if either mesh owns a frozen triangle there. If both do and their original profiles differ, mark infeasible. All other openings retain the predeclared local kinetic profile construction.
+
+Run the same spatial screens on all solved strict frames and report all failed times. Check that the maximum possible vector change inside the protected cells is below 1e-9 m/s in addition to the previous masks. Preserve the original, less restrictive contact test as a separate result. Import resolution was corrected before the pilot by renaming the local profile helper to avoid conflicts with earlier study modules.

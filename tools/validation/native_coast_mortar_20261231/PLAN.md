@@ -1,0 +1,25 @@
+# A common discharge across the offshore mesh boundary
+
+Registered on 31 December 2026. This is a private consistency study on already issued fields. The release remains unchanged. None of the tests use held-out observations.
+
+## Question and distinction from earlier work
+
+Does one conservative face transfer between the two native triangle meshes require dissipating the jet in the deep channel? The earlier inlet experiment preserved an inherited difference when it passed only the *increment* across the offshore boundary. Earlier coastal polynomial trials optimized the coastal velocity trace against a raw source. Here both sides of the delivered issue participate in a single dual finite-volume problem, starting with the actual two saved fields and testing a single signed integrated face quantity. We do not infer improved velocity or dye trajectories from closure.
+
+## Population and controls
+
+Freeze the Bay and coast fields as issued at 01:15 and 04:45 UTC on 31 December 2026. Use every complete common hourly frame after publication for 14 days or until support ends. Check archive identity, time, geometry, orientation, wet support and quality fields. Separate hours where neither reach has entered extension from all later hours. The issues have overlapping weather and verifying times. This tests recurrence, not independent weather. No readings, radar, future observations, Delta fixes, new boundary data, map edits or operational writes.
+
+The baseline is each side's own exact integral of piecewise-linear depth times piecewise-linear normal velocity on every shared native edge. Resolve positive and negative streams before aggregation. Report net, local, absolute and cancelling errors. A one-way alternative keeps the entire Bay fixed and imposes the Bay transfer on the coast, routing the signed difference to the existing open ocean through wet cells. Keep all walls and Delta inputs unchanged.
+
+## Frozen comparisons
+
+1. Characteristic coupling. Combine both outward long-wave characteristics using local admittances given by edge length times shallow-water wave speed. Use mean depth on each wet edge. Resolve the arbitrary uniform pressure difference by a single head offset enforcing the original Bay total at each timestamp. Use the cross-interface level difference, with no mixing of adjacent faces. Also report the impedance-only result to isolate the head term. Route all imposed changes through the dual mesh with minimum depth-weighted kinetic disturbance.
+2. High-risk joint solve. Free the interface flux itself in the kinetic minimization. Edge resistance is center-to-face distance over wet cross-section, summed on joined faces. Each side is penalized for displacement from its own issued transport. The unknown shared transfer and both connected interiors must solve together. Land and Delta get zero increment. The outer ocean carries the diagnosed mismatch. No smoothing or regularization along the interface.
+3. Protected joint solve. Keep every face belonging to, or bordering, a triangle inside the published Golden Gate mask unchanged. Additionally freeze the locally fastest deep paths, defined in each mesh before solving as the upper quartile of absolute original normal speed among the deeper half of wet interior faces by mean water depth that hour. A split residual without a wet route fails that hour. Do not discard failed times or modify the selection rule.
+
+All tests use the same lossless face representation. The signs on a joined face are positive toward the ocean. Report exact added cell divergence, common transfer mismatch, ocean reaction and original net crossing. Check every triangle, including disconnected and dry cells. Quantify correction peak and RMS normal speeds, the fast-channel change (including the protected paths and Golden Gate), reversals among active faces (original absolute speed above 0.1 m/s), and a conservative single-donor salinity and temperature transfer by direction using the original signed face moments. These scalar proxies are bookkeeping only. Report any directional transfer with no donor support. Examine gross exchange as well as net transfer. Do not inject water, invent storage, move bed elevations or silently discard an hour.
+
+## Decision
+
+The hourly face test requires residuals at most 1e-6 m³/s per joined edge, triangle and ocean sum, and no unsupported or dry transfer. Preserving the channel additionally requires changes below 1e-9 m/s on both protected masks, no active reversal on these masks, no greater mesh-wide maximum face-average absolute speed than 1.01 times the same-hour original, and no new dry flow. Record all other active reversals and new scalar demand separately. A numerical pass is a statement about spatial face balances at hourly instants. It cannot establish full continuity in time, safe nodal velocities, health of inherited source continuity, tracer skill or forecast skill. Any additional interval, bounded or tracer trial requires a new registration. No production decision can follow from this experiment alone.

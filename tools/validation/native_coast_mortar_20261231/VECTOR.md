@@ -1,0 +1,17 @@
+# Can the finite-volume solution correspond to a local velocity field?
+
+This is a separate, pre-registered spatial reconstruction. The first constrained pilots found that an arbitrarily small existing donor limb can be asked to carry over 2,400 times its previous flow. This makes a simple multiplicative velocity interpretation unsafe even where the integrated water test passes. We retain all original results and gates.
+
+## Representation
+
+Take the contact version of the protected constrained water solve, with no scalar-from-future inputs. On each common face prescribe a single continuous normal transport density. Start with the resistance-weighted mean of the two original water-depth-times-normal-speed quadratics. Add one constant velocity times the mean wet depth profile to supply the exact required net. This is a two-sided local correction, without averaging adjacent edges. Integrate positive and negative regions of that quadratic exactly. Use the upstream salinity and temperature trace at each coordinate. Never use a velocity multiplier when the previous donor is nearly zero.
+
+Construct a vector transport change on every triangle by solving the three oriented integrated edge conditions for one constant two-component vector. Compatibility is the zero added divergence already checked by the finite-volume solve. On a joined edge the remaining quadratic normal correction has zero integral. Extend its primitive as a cubic streamfunction of the two barycentric edge coordinates. Its rotated gradient has no normal transport on the other two edges. Sum these lifts in cells with two interface edges. Both steps are divergence free. Do not change land, bed, the Delta or any issued quality or history values.
+
+## Checks
+
+Test all 336 hours of both 01:15 and 04:45 issues, including split source support, unless the relevant constrained solve failed. Failed solves remain failed times. Require an unchanged Golden Gate interior, exact normal trace through the interface and no altered non-wet cell. Check every changed triangle, common face, wall and open edge. Report movement of vectors in cells adjoining protected faces even if those faces have zero normal edit. Separately test a stricter variant freezing every triangle touching a protected face by excluding all its incident edges. A violation cannot be cured by silently unprotecting a face. Report cut infeasibility or the common transfer where feasible.
+
+Screen physical realizability at the hourly snapshots using the previous coastal engineering limits of twice the original maximum speed, twice the original maximum spatial gradient and no larger tangential jump than the original maximum speed. Apply these separately to each mesh against its own baseline, using the larger baseline speed for the interface jump. Give sampled maxima as lower bounds and positive rational Bernstein coefficient bounds for spatial speed, derivative and interior jump as upper bounds. Any unresolved bound counts against the screen. Check local normal water transport at endpoints and midpoints to 1e-6 m³/s in integrated edge units. Use a 1e-6 m³/s threshold on the net and each cell, including open-ocean reaction and land. Retain the prior integrated velocity gates and donor/contact distinction.
+
+This does not authorize node averaging, a time-interpolated public layer or a validation claim. Time interpolation and the original absolute water budget require separate tests. No observations or operational writes.

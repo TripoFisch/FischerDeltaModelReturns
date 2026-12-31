@@ -1,0 +1,13 @@
+# How much of the issue conflict is directional, and which side should carry it?
+
+Registration follows the original hourly and donor screens. The contact version failed at four timestamps, each with a direct one-cell capacity certificate under the previous no-turn rule. The first two frames also showed a coastal spatial-gradient violation during full vector recovery. Those results remain separate.
+
+## New physical hypotheses
+
+1. At an artificial interface with two opposing estimates, the sign of both cannot generally be preserved by a single nonzero transfer. Treat the seam as a contact discontinuity. Allow one side to change direction there only where the two original mean signed discharges are opposed. Preserve the active sign bound on each interior and outer-ocean face and on all other openings. Preserve every registered fast normal flux, the whole Golden Gate interior, the original speed envelope and cell budgets. Measure all incurred reversals separately. The wet upstream trace, split by the actual zeroes of the new shared polynomial, supplies the scalar. This is a new directional condition and not a rescue of the old one.
+2. In the first pilot the coastal velocity gradients were more fragile than Bay gradients. Compare the previous resistance-weighted profile to a physical alternative retaining the high-frequency part of the coastal transport. Keep the exact coastal quadratic profile plus a spatially constant normal-transport offset per opening. The constant choice changes no higher coastal transport moment about its midpoint. Route mean water to both sides using the same unmodified kinetic projection. This can transfer excessive shear into the Bay. Retain separate speed, gradient and jump screens on both sides.
+3. A low-shear parent should receive less disturbance. Measure the original per-mesh maximum spatial velocity gradient at this instant. Penalize changes by squared inverse gradient in the kinetic objective, so neither side is privileged by its name. Use the previous two-sided profile with the same relative weight. The corresponding spatial response may still fail. Test all frames and keep every failure. Also diagnose wall-adjacent, interior, and shared-edge velocity-gradient maxima.
+
+## Decision
+
+No variant with an infeasible hour, unsupported or nonfinite donor, violated speed, divergence or interface gate, or unresolved vector bound is eligible. The prior strict no-turn test and the whole-cell lock retain their original definitions and all negative outcomes. Report the new direction policy distinctly. No observations, operational writes, forecast skill or deployment.

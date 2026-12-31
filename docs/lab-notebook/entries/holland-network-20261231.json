@@ -1,0 +1,576 @@
+{
+  "id": "holland-network-20261231",
+  "title": "Can a separate tidal compartment improve flow at both sloughs?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "Keeping Little Holland water in the northern compartment improved Shag and Ryer against a travel-time partition. Giving the tract its own two openings recovered a southern flow preference but lost those station gains.",
+  "question": "How much of the change comes from reallocating the same storage and how much depends on which of Little Holland’s two physical paths carries the water?",
+  "method": [
+    "Use the independently mapped tract and opening sections. Preserve the original combined storage table at every elevation. Keep the northern allocation together, then separate the same area into a pool served from the north, the south or both. Hold the other connections fixed.",
+    "Repeat each option with distributed and equivalent channel geometry, both configurations of the restored wetlands and all six earlier development starts. Seal the 96 water trajectories and verify bidirectional exchange, pressure signs, conservation, geometry, clock and unchanged controls before comparing to stations."
+  ],
+  "measured": [
+    "Root mean square flow and mean-removed level errors, twice-daily phase and amplitude, sign and high-water errors, omitted dates and gross bidirectional exchange shares under a conserved overall storage curve."
+  ],
+  "results": [
+    "All 96 attempts passed the numerical screens. In the two-opening case the southern entrance carried 90.1–91.8% of gross modeled exchange across periods and configurations. This matches the direction of the independent field description. It does not validate exchange magnitude.",
+    "In the later distributed linked case, keeping the extra area in the northern compartment lowered Shag error from 51.48 to 43.32 m³/s and Ryer from 219.86 to 216.81 against the depth-based allocation. The two stations improved on all 28 relevant repeated omission checks in the distributed configurations. None beat the earlier one-third allocation, and high-water errors rose by 0.36 m³/s at Miner and 0.32 at Sutter.",
+    "Giving the tract only a northern route, only a southern route or both raised Shag error to 52.17, 55.07 and 55.70 m³/s. Ryer rose to 222.69, 238.62 and 238.93. With both openings, Shag’s timing error rose from 3.22 to 10.33 minutes and Ryer’s from 4.68 to 5.95.",
+    "The two-opening configuration reduced Sutter error from 28.47 to 27.91 m³/s and Steamboat from 44.24 to 43.97. Miner rose from 29.31 to 30.84. Against original Sturgeon the linked version improved six of ten later flow gauges and all ten mean-removed level gauges. Earlier Miner error still rose from 24.55 to 109.15 m³/s."
+  ],
+  "limitations": [
+    "The openings use estimated effective areas derived from historical geometry. Gross exchange includes many cycles of the same water and overlapping replays. It is not the total amount of new water delivered.",
+    "The time windows, gauge support and station positions are shared with earlier studies. The unverified Prospect dates preclude prospective claims. A better protected site cannot offset an adverse response elsewhere."
+  ],
+  "reproduction": [
+    "Run tract_run.py geometry GEOMETRY_ZIP SECTIONS_JSON. Use tract_run.py with the same source base and reference, geometry archive, new output, each route and section variant, and each registered DAY:MODE pair.",
+    "Run grade_tract.py PRIVATE LAB216 REFERENCE SPUR_SCORE TERRAIN_RUNS LIBERTY_RUNS RUNS NEW_SCORE. Keep the aggregate tables, then run verify_network.py."
+  ],
+  "physics": "Splitting a fixed combined volume into multiple routes can move the tidal phase without adding water. The southern preference is a plausible local feature. Neither the route nor its physical dimensions establish which part of the historical Liberty allocation belongs to this tract.",
+  "prediction": "No configuration retained gains across the older control, local current, stage, high-water checks and sites farther away. The earlier activation problem affects both geographically plausible and simplified candidate geometries.",
+  "decision": "Reject all four changes for operating forecasts. Keep the measured opening asymmetry as independent evidence. Seek observed two-way exchange and time-specific channel partitions before representing the historic storage as separate compartments.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reject all four changes for operating forecasts. Keep the measured opening asymmetry as independent evidence. Seek observed two-way exchange and time-specific channel partitions before representing the historic storage as separate compartments."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "aggregate-distributed/decision.json",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/decision.json"
+    },
+    {
+      "label": "aggregate-distributed/high.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/high.csv"
+    },
+    {
+      "label": "aggregate-distributed/network.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/network.csv"
+    },
+    {
+      "label": "aggregate-distributed/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/pooled.csv"
+    },
+    {
+      "label": "aggregate-distributed/receipt.json",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/receipt.json"
+    },
+    {
+      "label": "aggregate-distributed/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/route_amplitude.csv"
+    },
+    {
+      "label": "aggregate-distributed/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/route_crest.csv"
+    },
+    {
+      "label": "aggregate-distributed/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/route_deletions.csv"
+    },
+    {
+      "label": "aggregate-distributed/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/route_deltas.csv"
+    },
+    {
+      "label": "aggregate-distributed/stations.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/stations.csv"
+    },
+    {
+      "label": "aggregate-distributed/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/third_amplitude.csv"
+    },
+    {
+      "label": "aggregate-distributed/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/third_crest.csv"
+    },
+    {
+      "label": "aggregate-distributed/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/third_deletions.csv"
+    },
+    {
+      "label": "aggregate-distributed/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/third_deltas.csv"
+    },
+    {
+      "label": "aggregate-distributed/tides.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-distributed/tides.csv"
+    },
+    {
+      "label": "aggregate-equivalent/decision.json",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/decision.json"
+    },
+    {
+      "label": "aggregate-equivalent/high.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/high.csv"
+    },
+    {
+      "label": "aggregate-equivalent/network.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/network.csv"
+    },
+    {
+      "label": "aggregate-equivalent/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/pooled.csv"
+    },
+    {
+      "label": "aggregate-equivalent/receipt.json",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/receipt.json"
+    },
+    {
+      "label": "aggregate-equivalent/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/route_amplitude.csv"
+    },
+    {
+      "label": "aggregate-equivalent/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/route_crest.csv"
+    },
+    {
+      "label": "aggregate-equivalent/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/route_deletions.csv"
+    },
+    {
+      "label": "aggregate-equivalent/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/route_deltas.csv"
+    },
+    {
+      "label": "aggregate-equivalent/stations.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/stations.csv"
+    },
+    {
+      "label": "aggregate-equivalent/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/third_amplitude.csv"
+    },
+    {
+      "label": "aggregate-equivalent/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/third_crest.csv"
+    },
+    {
+      "label": "aggregate-equivalent/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/third_deletions.csv"
+    },
+    {
+      "label": "aggregate-equivalent/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/third_deltas.csv"
+    },
+    {
+      "label": "aggregate-equivalent/tides.csv",
+      "path": "tools/validation/holland_network_20261231/aggregate-equivalent/tides.csv"
+    },
+    {
+      "label": "decision.json",
+      "path": "tools/validation/holland_network_20261231/decision.json"
+    },
+    {
+      "label": "grade tract.py",
+      "path": "tools/validation/holland_network_20261231/grade_tract.py"
+    },
+    {
+      "label": "north-distributed/decision.json",
+      "path": "tools/validation/holland_network_20261231/north-distributed/decision.json"
+    },
+    {
+      "label": "north-distributed/high.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/high.csv"
+    },
+    {
+      "label": "north-distributed/network.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/network.csv"
+    },
+    {
+      "label": "north-distributed/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/pooled.csv"
+    },
+    {
+      "label": "north-distributed/receipt.json",
+      "path": "tools/validation/holland_network_20261231/north-distributed/receipt.json"
+    },
+    {
+      "label": "north-distributed/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/route_amplitude.csv"
+    },
+    {
+      "label": "north-distributed/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/route_crest.csv"
+    },
+    {
+      "label": "north-distributed/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/route_deletions.csv"
+    },
+    {
+      "label": "north-distributed/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/route_deltas.csv"
+    },
+    {
+      "label": "north-distributed/shares.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/shares.csv"
+    },
+    {
+      "label": "north-distributed/stations.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/stations.csv"
+    },
+    {
+      "label": "north-distributed/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/third_amplitude.csv"
+    },
+    {
+      "label": "north-distributed/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/third_crest.csv"
+    },
+    {
+      "label": "north-distributed/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/third_deletions.csv"
+    },
+    {
+      "label": "north-distributed/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/third_deltas.csv"
+    },
+    {
+      "label": "north-distributed/tides.csv",
+      "path": "tools/validation/holland_network_20261231/north-distributed/tides.csv"
+    },
+    {
+      "label": "north-equivalent/decision.json",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/decision.json"
+    },
+    {
+      "label": "north-equivalent/high.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/high.csv"
+    },
+    {
+      "label": "north-equivalent/network.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/network.csv"
+    },
+    {
+      "label": "north-equivalent/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/pooled.csv"
+    },
+    {
+      "label": "north-equivalent/receipt.json",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/receipt.json"
+    },
+    {
+      "label": "north-equivalent/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/route_amplitude.csv"
+    },
+    {
+      "label": "north-equivalent/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/route_crest.csv"
+    },
+    {
+      "label": "north-equivalent/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/route_deletions.csv"
+    },
+    {
+      "label": "north-equivalent/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/route_deltas.csv"
+    },
+    {
+      "label": "north-equivalent/shares.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/shares.csv"
+    },
+    {
+      "label": "north-equivalent/stations.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/stations.csv"
+    },
+    {
+      "label": "north-equivalent/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/third_amplitude.csv"
+    },
+    {
+      "label": "north-equivalent/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/third_crest.csv"
+    },
+    {
+      "label": "north-equivalent/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/third_deletions.csv"
+    },
+    {
+      "label": "north-equivalent/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/third_deltas.csv"
+    },
+    {
+      "label": "north-equivalent/tides.csv",
+      "path": "tools/validation/holland_network_20261231/north-equivalent/tides.csv"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/holland_network_20261231/plan.md"
+    },
+    {
+      "label": "sections.json",
+      "path": "tools/validation/holland_network_20261231/sections.json"
+    },
+    {
+      "label": "south-distributed/decision.json",
+      "path": "tools/validation/holland_network_20261231/south-distributed/decision.json"
+    },
+    {
+      "label": "south-distributed/high.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/high.csv"
+    },
+    {
+      "label": "south-distributed/network.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/network.csv"
+    },
+    {
+      "label": "south-distributed/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/pooled.csv"
+    },
+    {
+      "label": "south-distributed/receipt.json",
+      "path": "tools/validation/holland_network_20261231/south-distributed/receipt.json"
+    },
+    {
+      "label": "south-distributed/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/route_amplitude.csv"
+    },
+    {
+      "label": "south-distributed/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/route_crest.csv"
+    },
+    {
+      "label": "south-distributed/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/route_deletions.csv"
+    },
+    {
+      "label": "south-distributed/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/route_deltas.csv"
+    },
+    {
+      "label": "south-distributed/shares.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/shares.csv"
+    },
+    {
+      "label": "south-distributed/stations.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/stations.csv"
+    },
+    {
+      "label": "south-distributed/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/third_amplitude.csv"
+    },
+    {
+      "label": "south-distributed/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/third_crest.csv"
+    },
+    {
+      "label": "south-distributed/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/third_deletions.csv"
+    },
+    {
+      "label": "south-distributed/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/third_deltas.csv"
+    },
+    {
+      "label": "south-distributed/tides.csv",
+      "path": "tools/validation/holland_network_20261231/south-distributed/tides.csv"
+    },
+    {
+      "label": "south-equivalent/decision.json",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/decision.json"
+    },
+    {
+      "label": "south-equivalent/high.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/high.csv"
+    },
+    {
+      "label": "south-equivalent/network.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/network.csv"
+    },
+    {
+      "label": "south-equivalent/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/pooled.csv"
+    },
+    {
+      "label": "south-equivalent/receipt.json",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/receipt.json"
+    },
+    {
+      "label": "south-equivalent/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/route_amplitude.csv"
+    },
+    {
+      "label": "south-equivalent/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/route_crest.csv"
+    },
+    {
+      "label": "south-equivalent/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/route_deletions.csv"
+    },
+    {
+      "label": "south-equivalent/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/route_deltas.csv"
+    },
+    {
+      "label": "south-equivalent/shares.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/shares.csv"
+    },
+    {
+      "label": "south-equivalent/stations.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/stations.csv"
+    },
+    {
+      "label": "south-equivalent/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/third_amplitude.csv"
+    },
+    {
+      "label": "south-equivalent/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/third_crest.csv"
+    },
+    {
+      "label": "south-equivalent/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/third_deletions.csv"
+    },
+    {
+      "label": "south-equivalent/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/third_deltas.csv"
+    },
+    {
+      "label": "south-equivalent/tides.csv",
+      "path": "tools/validation/holland_network_20261231/south-equivalent/tides.csv"
+    },
+    {
+      "label": "through-distributed/decision.json",
+      "path": "tools/validation/holland_network_20261231/through-distributed/decision.json"
+    },
+    {
+      "label": "through-distributed/high.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/high.csv"
+    },
+    {
+      "label": "through-distributed/network.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/network.csv"
+    },
+    {
+      "label": "through-distributed/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/pooled.csv"
+    },
+    {
+      "label": "through-distributed/receipt.json",
+      "path": "tools/validation/holland_network_20261231/through-distributed/receipt.json"
+    },
+    {
+      "label": "through-distributed/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/route_amplitude.csv"
+    },
+    {
+      "label": "through-distributed/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/route_crest.csv"
+    },
+    {
+      "label": "through-distributed/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/route_deletions.csv"
+    },
+    {
+      "label": "through-distributed/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/route_deltas.csv"
+    },
+    {
+      "label": "through-distributed/shares.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/shares.csv"
+    },
+    {
+      "label": "through-distributed/stations.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/stations.csv"
+    },
+    {
+      "label": "through-distributed/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/third_amplitude.csv"
+    },
+    {
+      "label": "through-distributed/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/third_crest.csv"
+    },
+    {
+      "label": "through-distributed/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/third_deletions.csv"
+    },
+    {
+      "label": "through-distributed/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/third_deltas.csv"
+    },
+    {
+      "label": "through-distributed/tides.csv",
+      "path": "tools/validation/holland_network_20261231/through-distributed/tides.csv"
+    },
+    {
+      "label": "through-equivalent/decision.json",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/decision.json"
+    },
+    {
+      "label": "through-equivalent/high.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/high.csv"
+    },
+    {
+      "label": "through-equivalent/network.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/network.csv"
+    },
+    {
+      "label": "through-equivalent/pooled.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/pooled.csv"
+    },
+    {
+      "label": "through-equivalent/receipt.json",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/receipt.json"
+    },
+    {
+      "label": "through-equivalent/route amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/route_amplitude.csv"
+    },
+    {
+      "label": "through-equivalent/route crest.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/route_crest.csv"
+    },
+    {
+      "label": "through-equivalent/route deletions.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/route_deletions.csv"
+    },
+    {
+      "label": "through-equivalent/route deltas.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/route_deltas.csv"
+    },
+    {
+      "label": "through-equivalent/shares.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/shares.csv"
+    },
+    {
+      "label": "through-equivalent/stations.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/stations.csv"
+    },
+    {
+      "label": "through-equivalent/third amplitude.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/third_amplitude.csv"
+    },
+    {
+      "label": "through-equivalent/third crest.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/third_crest.csv"
+    },
+    {
+      "label": "through-equivalent/third deletions.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/third_deletions.csv"
+    },
+    {
+      "label": "through-equivalent/third deltas.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/third_deltas.csv"
+    },
+    {
+      "label": "through-equivalent/tides.csv",
+      "path": "tools/validation/holland_network_20261231/through-equivalent/tides.csv"
+    },
+    {
+      "label": "tract run.py",
+      "path": "tools/validation/holland_network_20261231/tract_run.py"
+    },
+    {
+      "label": "verify network.py",
+      "path": "tools/validation/holland_network_20261231/verify_network.py"
+    }
+  ]
+}

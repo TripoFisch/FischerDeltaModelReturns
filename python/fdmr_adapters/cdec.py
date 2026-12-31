@@ -266,6 +266,16 @@ class CdecAdapter:
                     yield row, None
             t = t1
 
+    def _save(self, station: str, parameter: str, unit: str, values: list[Value]) -> int:
+        """Overlapping CDEC downloads must not redate an unchanged observation.
+
+        An empty series still records its unit. Keep any batch with a provider
+        flag on the original tagged path, including qualifier-specific clocks.
+        """
+        if not values or any(v.qualifier is not None for v in values):
+            return self.store.put_values(SOURCE, station, parameter, unit, values)
+        return self.store.put_rolling(SOURCE, station, {parameter: (unit, values)})
+
     def fetch_values(self, station: str, parameter: str, start: int, end: int, duration: str = "H") -> int:
         """Fetch one sensor at one station for [start, end) (s since 1970), store it,
         and return how many readings were kept."""
@@ -281,7 +291,7 @@ class CdecAdapter:
             if start <= ts < end:
                 value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
                 series.add(value, adjacent)
-        return self.store.put_values(SOURCE, station, parameter, sensor.unit, series.screened(sensor))
+        return self._save(station, parameter, sensor.unit, series.screened(sensor))
 
     def fetch_many(self, stations: Sequence[str], parameters: Sequence[str], start: int, end: int, duration: str = "H") -> dict[tuple[str, str], int]:
         """Several sensors at several stations for [start, end), in one request
@@ -317,5 +327,5 @@ class CdecAdapter:
         out = {}
         for (st, p), series in raw.items():
             sensor = SENSORS[p]
-            out[(st, p)] = self.store.put_values(SOURCE, st, p, sensor.unit, series.screened(sensor))
+            out[(st, p)] = self._save(st, p, sensor.unit, series.screened(sensor))
         return out

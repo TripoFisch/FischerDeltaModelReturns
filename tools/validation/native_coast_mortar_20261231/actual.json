@@ -1,0 +1,896 @@
+{
+  "first": {
+    "shelf": {
+      "all": {
+        "intervals": 335,
+        "solved": 335,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cell_max": 1.7462298274040222e-10,
+        "budget_max": 1.4224497135728598e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.184088615823663,
+        "movement_max": 0.5020025879313706,
+        "turns_total": 1516,
+        "fast_changed_total": 0,
+        "closure_total": 335,
+        "safe_total": 88,
+        "ocean_change_m3_s": {
+          "n": 335,
+          "mean": -406.9927898020103,
+          "rms": 19070.102612137453,
+          "max_abs": 40680.996449120925,
+          "low": -40680.996449120925,
+          "high": 35506.32901491789
+        },
+        "face_delta_m_s": {
+          "n": 335,
+          "mean": 0.00586766140946825,
+          "rms": 0.0062537088068258815,
+          "max_abs": 0.011340946804962792,
+          "low": 0.0019021300134506665,
+          "high": 0.011340946804962792
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 335,
+          "mean": 2342.2349556503395,
+          "rms": 2428.51501850696,
+          "max_abs": 4604.004704170638,
+          "low": 891.3523215766043,
+          "high": 4604.004704170638
+        }
+      },
+      "native": {
+        "intervals": 42,
+        "solved": 42,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cell_max": 1.6007106751203537e-10,
+        "budget_max": 8.403731044381857e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.3823863705635122,
+        "turns_total": 272,
+        "fast_changed_total": 0,
+        "closure_total": 42,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 42,
+          "mean": -4952.004425531659,
+          "rms": 20106.658813359783,
+          "max_abs": 37423.53418524134,
+          "low": -37423.53418524134,
+          "high": 32459.161179063416
+        },
+        "face_delta_m_s": {
+          "n": 42,
+          "mean": 0.006839255527250931,
+          "rms": 0.0069193803340224045,
+          "max_abs": 0.008431060033632707,
+          "low": 0.004977345860964825,
+          "high": 0.008431060033632707
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 42,
+          "mean": 2603.74470610996,
+          "rms": 2626.3545410813817,
+          "max_abs": 3201.4989932358853,
+          "low": 1919.5854391608073,
+          "high": 3201.4989932358853
+        }
+      },
+      "continued": {
+        "intervals": 293,
+        "solved": 293,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cell_max": 1.7462298274040222e-10,
+        "budget_max": 1.4224497135728598e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.184088615823663,
+        "movement_max": 0.5020025879313706,
+        "turns_total": 1244,
+        "fast_changed_total": 0,
+        "closure_total": 293,
+        "safe_total": 88,
+        "ocean_change_m3_s": {
+          "n": 293,
+          "mean": 244.5105846029221,
+          "rms": 18916.8639181447,
+          "max_abs": 40680.996449120925,
+          "low": -40680.996449120925,
+          "high": 35506.32901491789
+        },
+        "face_delta_m_s": {
+          "n": 293,
+          "mean": 0.005728388532516467,
+          "rms": 0.006152389063949874,
+          "max_abs": 0.011340946804962792,
+          "low": 0.0019021300134506665,
+          "high": 0.011340946804962792
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 293,
+          "mean": 2304.7489163353084,
+          "rms": 2398.819061697667,
+          "max_abs": 4604.004704170638,
+          "low": 891.3523215766043,
+          "high": 4604.004704170638
+        }
+      }
+    },
+    "joint": {
+      "all": {
+        "intervals": 335,
+        "solved": 1,
+        "rejected": 334,
+        "minimum_cells": 2518,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 154,
+              "stranded": 329,
+              "deficit": 177834.40432251006,
+              "worst": 18329.069179435643,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2027-01-06T23:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 147,
+          "max_stranded_cells": 388,
+          "absolute_defect_m3_s": {
+            "n": 334,
+            "mean": 52677.568662479476,
+            "rms": 69363.02121251078,
+            "max_abs": 177834.40432251006,
+            "low": 82.05299925226858,
+            "high": 177834.40432251006
+          }
+        },
+        "cell_max": 2.5352164811920375e-11,
+        "budget_max": 1.2050804798491299e-11,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.09545404980754281,
+        "turns_total": 0,
+        "fast_changed_total": 0,
+        "closure_total": 1,
+        "safe_total": 1,
+        "ocean_change_m3_s": {
+          "n": 1,
+          "mean": -856.9397020392814,
+          "rms": 856.9397020392814,
+          "max_abs": 856.9397020392814,
+          "low": -856.9397020392814,
+          "high": -856.9397020392814
+        },
+        "face_delta_m_s": {
+          "n": 1,
+          "mean": 0.0037738140240308584,
+          "rms": 0.0037738140240308584,
+          "max_abs": 0.0037738140240308584,
+          "low": 0.0037738140240308584,
+          "high": 0.0037738140240308584
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 1,
+          "mean": 590.672885925551,
+          "rms": 590.672885925551,
+          "max_abs": 590.672885925551,
+          "low": 590.672885925551,
+          "high": 590.672885925551
+        }
+      },
+      "native": {
+        "intervals": 42,
+        "solved": 0,
+        "rejected": 42,
+        "minimum_cells": 2518,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 149,
+              "stranded": 334,
+              "deficit": 148699.1008499029,
+              "worst": 15835.104549738382,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2026-12-31T18:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 21,
+          "max_stranded_cells": 367,
+          "absolute_defect_m3_s": {
+            "n": 42,
+            "mean": 61064.338815115516,
+            "rms": 74944.54047269403,
+            "max_abs": 152908.5551215145,
+            "low": 1985.8513612332486,
+            "high": 152908.5551215145
+          }
+        }
+      },
+      "continued": {
+        "intervals": 293,
+        "solved": 1,
+        "rejected": 292,
+        "minimum_cells": 2518,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 154,
+              "stranded": 329,
+              "deficit": 177834.40432251006,
+              "worst": 18329.069179435643,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2027-01-06T23:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 126,
+          "max_stranded_cells": 388,
+          "absolute_defect_m3_s": {
+            "n": 292,
+            "mean": 51471.25240764828,
+            "rms": 68522.81030963025,
+            "max_abs": 177834.40432251006,
+            "low": 82.05299925226858,
+            "high": 177834.40432251006
+          }
+        },
+        "cell_max": 2.5352164811920375e-11,
+        "budget_max": 1.2050804798491299e-11,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.09545404980754281,
+        "turns_total": 0,
+        "fast_changed_total": 0,
+        "closure_total": 1,
+        "safe_total": 1,
+        "ocean_change_m3_s": {
+          "n": 1,
+          "mean": -856.9397020392814,
+          "rms": 856.9397020392814,
+          "max_abs": 856.9397020392814,
+          "low": -856.9397020392814,
+          "high": -856.9397020392814
+        },
+        "face_delta_m_s": {
+          "n": 1,
+          "mean": 0.0037738140240308584,
+          "rms": 0.0037738140240308584,
+          "max_abs": 0.0037738140240308584,
+          "low": 0.0037738140240308584,
+          "high": 0.0037738140240308584
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 1,
+          "mean": 590.672885925551,
+          "rms": 590.672885925551,
+          "max_abs": 590.672885925551,
+          "low": 590.672885925551,
+          "high": 590.672885925551
+        }
+      }
+    },
+    "mobile": {
+      "all": {
+        "intervals": 335,
+        "solved": 335,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cell_max": 2.1903545643908728e-10,
+        "budget_max": 9.022187441587448e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.2460643950649156,
+        "gate_max": 0.0,
+        "peak_max": 1.1798322312272593,
+        "movement_max": 0.3881290049489623,
+        "turns_total": 458,
+        "fast_changed_total": 197948,
+        "closure_total": 335,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 335,
+          "mean": -492.24423984663645,
+          "rms": 14581.693238833564,
+          "max_abs": 38694.909880381034,
+          "low": -31452.83332357893,
+          "high": 38694.909880381034
+        },
+        "face_delta_m_s": {
+          "n": 335,
+          "mean": 0.009574292151373108,
+          "rms": 0.010139873073858925,
+          "max_abs": 0.018366729498327083,
+          "low": 0.003202887232843996,
+          "high": 0.018366729498327083
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 335,
+          "mean": 1015.2117857763982,
+          "rms": 1045.291716321679,
+          "max_abs": 1877.5758978135068,
+          "low": 416.90825425442995,
+          "high": 1877.5758978135068
+        }
+      },
+      "native": {
+        "intervals": 42,
+        "solved": 42,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cell_max": 1.7831602860951534e-10,
+        "budget_max": 7.203198038041592e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.22010585381587114,
+        "gate_max": 0.0,
+        "peak_max": 1.0029926865759877,
+        "movement_max": 0.3881290049489623,
+        "turns_total": 62,
+        "fast_changed_total": 24153,
+        "closure_total": 42,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 42,
+          "mean": -6512.318031233912,
+          "rms": 13411.78592120303,
+          "max_abs": 31452.83332357893,
+          "low": -31452.83332357893,
+          "high": 11467.821110850433
+        },
+        "face_delta_m_s": {
+          "n": 42,
+          "mean": 0.009939845734028563,
+          "rms": 0.010225503677780697,
+          "max_abs": 0.014879571216624893,
+          "low": 0.005230824432992632,
+          "high": 0.014879571216624893
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 42,
+          "mean": 1123.6991876285044,
+          "rms": 1131.080893561251,
+          "max_abs": 1383.925344065655,
+          "low": 893.0465907006726,
+          "high": 1383.925344065655
+        }
+      },
+      "continued": {
+        "intervals": 293,
+        "solved": 293,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 7,
+        "mixed_intervals": 2,
+        "cell_max": 2.1903545643908728e-10,
+        "budget_max": 9.022187441587448e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.2460643950649156,
+        "gate_max": 0.0,
+        "peak_max": 1.1798322312272593,
+        "movement_max": 0.36331609586219415,
+        "turns_total": 396,
+        "fast_changed_total": 173795,
+        "closure_total": 293,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 293,
+          "mean": 370.7014913419835,
+          "rms": 14741.787031018283,
+          "max_abs": 38694.909880381034,
+          "low": -29624.304615353205,
+          "high": 38694.909880381034
+        },
+        "face_delta_m_s": {
+          "n": 293,
+          "mean": 0.009521891979115332,
+          "rms": 0.01012753904878028,
+          "max_abs": 0.018366729498327083,
+          "low": 0.003202887232843996,
+          "high": 0.018366729498327083
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 293,
+          "mean": 999.6606906303622,
+          "rms": 1032.4102836904667,
+          "max_abs": 1877.5758978135068,
+          "low": 416.90825425442995,
+          "high": 1877.5758978135068
+        }
+      }
+    }
+  },
+  "second": {
+    "shelf": {
+      "all": {
+        "intervals": 335,
+        "solved": 335,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cell_max": 1.8917489796876907e-10,
+        "budget_max": 9.313225746154785e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.183700963569111,
+        "movement_max": 0.6378577114093299,
+        "turns_total": 1343,
+        "fast_changed_total": 0,
+        "closure_total": 335,
+        "safe_total": 101,
+        "ocean_change_m3_s": {
+          "n": 335,
+          "mean": -3514.7914082773536,
+          "rms": 20622.657700220836,
+          "max_abs": 61107.91104115614,
+          "low": -61107.91104115614,
+          "high": 35655.71777299036
+        },
+        "face_delta_m_s": {
+          "n": 335,
+          "mean": 0.005761397792185268,
+          "rms": 0.006227530599265705,
+          "max_abs": 0.01364258120722501,
+          "low": 0.0019073628038225564,
+          "high": 0.01364258120722501
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 335,
+          "mean": 2410.0596441010557,
+          "rms": 2557.8511202402397,
+          "max_abs": 6525.591889575377,
+          "low": 764.2018070410858,
+          "high": 6525.591889575377
+        }
+      },
+      "native": {
+        "intervals": 44,
+        "solved": 44,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cell_max": 1.1641532182693481e-10,
+        "budget_max": 8.712959242984653e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.3599294283229602,
+        "turns_total": 172,
+        "fast_changed_total": 0,
+        "closure_total": 44,
+        "safe_total": 4,
+        "ocean_change_m3_s": {
+          "n": 44,
+          "mean": -13278.7233970465,
+          "rms": 24030.3811546978,
+          "max_abs": 45298.05733156653,
+          "low": -45298.05733156653,
+          "high": 25437.117528423325
+        },
+        "face_delta_m_s": {
+          "n": 44,
+          "mean": 0.005861159575437976,
+          "rms": 0.0059622645836542474,
+          "max_abs": 0.008466173442883303,
+          "low": 0.004195811424721697,
+          "high": 0.008466173442883303
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 44,
+          "mean": 2351.9173258316227,
+          "rms": 2397.753621419225,
+          "max_abs": 3541.278932355063,
+          "low": 1794.3920372878433,
+          "high": 3541.278932355063
+        }
+      },
+      "continued": {
+        "intervals": 291,
+        "solved": 291,
+        "rejected": 0,
+        "minimum_cells": 412,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cell_max": 1.8917489796876907e-10,
+        "budget_max": 9.313225746154785e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.183700963569111,
+        "movement_max": 0.6378577114093299,
+        "turns_total": 1171,
+        "fast_changed_total": 0,
+        "closure_total": 291,
+        "safe_total": 97,
+        "ocean_change_m3_s": {
+          "n": 291,
+          "mean": -2038.458049150748,
+          "rms": 20057.07388615204,
+          "max_abs": 61107.91104115614,
+          "low": -61107.91104115614,
+          "high": 35655.71777299036
+        },
+        "face_delta_m_s": {
+          "n": 291,
+          "mean": 0.0057463135362982596,
+          "rms": 0.0062666623700512545,
+          "max_abs": 0.01364258120722501,
+          "low": 0.0019073628038225564,
+          "high": 0.01364258120722501
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 291,
+          "mean": 2418.8509224648187,
+          "rms": 2581.194215664403,
+          "max_abs": 6525.591889575377,
+          "low": 764.2018070410858,
+          "high": 6525.591889575377
+        }
+      }
+    },
+    "joint": {
+      "all": {
+        "intervals": 335,
+        "solved": 1,
+        "rejected": 334,
+        "minimum_cells": 2518,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 153,
+              "stranded": 329,
+              "deficit": 176725.6961811539,
+              "worst": 18314.119029020556,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2027-01-06T23:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 145,
+          "max_stranded_cells": 388,
+          "absolute_defect_m3_s": {
+            "n": 334,
+            "mean": 52625.08831980828,
+            "rms": 69356.19128366665,
+            "max_abs": 176725.6961811539,
+            "low": 82.52570783096154,
+            "high": 176725.6961811539
+          }
+        },
+        "cell_max": 3.2010838424412213e-11,
+        "budget_max": 4.2518877307884395e-11,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.09541117897064057,
+        "turns_total": 0,
+        "fast_changed_total": 0,
+        "closure_total": 1,
+        "safe_total": 1,
+        "ocean_change_m3_s": {
+          "n": 1,
+          "mean": -723.3638792981085,
+          "rms": 723.3638792981085,
+          "max_abs": 723.3638792981085,
+          "low": -723.3638792981085,
+          "high": -723.3638792981085
+        },
+        "face_delta_m_s": {
+          "n": 1,
+          "mean": 0.0037918471935511023,
+          "rms": 0.0037918471935511023,
+          "max_abs": 0.0037918471935511023,
+          "low": 0.0037918471935511023,
+          "high": 0.0037918471935511023
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 1,
+          "mean": 593.1234451759267,
+          "rms": 593.1234451759267,
+          "max_abs": 593.1234451759267,
+          "low": 593.1234451759267,
+          "high": 593.1234451759267
+        }
+      },
+      "native": {
+        "intervals": 44,
+        "solved": 0,
+        "rejected": 44,
+        "minimum_cells": 2518,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 148,
+              "stranded": 334,
+              "deficit": 148341.21970047435,
+              "worst": 15809.427833948046,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2026-12-31T18:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 18,
+          "max_stranded_cells": 367,
+          "absolute_defect_m3_s": {
+            "n": 44,
+            "mean": 56129.09652783244,
+            "rms": 70751.03763078613,
+            "max_abs": 152577.04622263648,
+            "low": 1915.3512668081944,
+            "high": 152577.04622263648
+          }
+        }
+      },
+      "continued": {
+        "intervals": 291,
+        "solved": 1,
+        "rejected": 290,
+        "minimum_cells": 2518,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cuts": {
+          "worst": {
+            "error": {
+              "components": 153,
+              "stranded": 329,
+              "deficit": 176725.6961811539,
+              "worst": 18314.119029020556,
+              "worst_size": 1,
+              "sample": [
+                9820
+              ],
+              "coast": false,
+              "bay": true
+            },
+            "eligible": 2524,
+            "at": "2027-01-06T23:00:00Z",
+            "mixed": 0
+          },
+          "isolated_intervals": 127,
+          "max_stranded_cells": 388,
+          "absolute_defect_m3_s": {
+            "n": 290,
+            "mean": 52093.44569514254,
+            "rms": 69142.10089361748,
+            "max_abs": 176725.6961811539,
+            "low": 82.52570783096154,
+            "high": 176725.6961811539
+          }
+        },
+        "cell_max": 3.2010838424412213e-11,
+        "budget_max": 4.2518877307884395e-11,
+        "dry_max": 0.0,
+        "fast_max": 0.0,
+        "gate_max": 0.0,
+        "peak_max": 1.0,
+        "movement_max": 0.09541117897064057,
+        "turns_total": 0,
+        "fast_changed_total": 0,
+        "closure_total": 1,
+        "safe_total": 1,
+        "ocean_change_m3_s": {
+          "n": 1,
+          "mean": -723.3638792981085,
+          "rms": 723.3638792981085,
+          "max_abs": 723.3638792981085,
+          "low": -723.3638792981085,
+          "high": -723.3638792981085
+        },
+        "face_delta_m_s": {
+          "n": 1,
+          "mean": 0.0037918471935511023,
+          "rms": 0.0037918471935511023,
+          "max_abs": 0.0037918471935511023,
+          "low": 0.0037918471935511023,
+          "high": 0.0037918471935511023
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 1,
+          "mean": 593.1234451759267,
+          "rms": 593.1234451759267,
+          "max_abs": 593.1234451759267,
+          "low": 593.1234451759267,
+          "high": 593.1234451759267
+        }
+      }
+    },
+    "mobile": {
+      "all": {
+        "intervals": 335,
+        "solved": 335,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cell_max": 1.73006498016548e-10,
+        "budget_max": 1.1386873666197062e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.24617910425647457,
+        "gate_max": 0.0,
+        "peak_max": 1.179527993754088,
+        "movement_max": 0.6816610227219738,
+        "turns_total": 422,
+        "fast_changed_total": 199305,
+        "closure_total": 335,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 335,
+          "mean": -3573.54672839353,
+          "rms": 16137.988014098077,
+          "max_abs": 45870.410868619525,
+          "low": -45870.410868619525,
+          "high": 31163.664616497357
+        },
+        "face_delta_m_s": {
+          "n": 335,
+          "mean": 0.009571077625078958,
+          "rms": 0.01018784391075327,
+          "max_abs": 0.018322137287334058,
+          "low": 0.0032062106514499406,
+          "high": 0.018322137287334058
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 335,
+          "mean": 1042.690606872441,
+          "rms": 1094.565353037033,
+          "max_abs": 2648.7070054886103,
+          "low": 395.76461924027,
+          "high": 2648.7070054886103
+        }
+      },
+      "native": {
+        "intervals": 44,
+        "solved": 44,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 0,
+        "mixed_intervals": 0,
+        "cell_max": 1.6909673661302804e-10,
+        "budget_max": 5.384208634495735e-10,
+        "dry_max": 0.0,
+        "fast_max": 0.21979425050835263,
+        "gate_max": 0.0,
+        "peak_max": 1.004534453866284,
+        "movement_max": 0.33101890740785445,
+        "turns_total": 25,
+        "fast_changed_total": 24816,
+        "closure_total": 44,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 44,
+          "mean": -11595.257663942624,
+          "rms": 17750.239274831314,
+          "max_abs": 41653.22443617141,
+          "low": -41653.22443617141,
+          "high": 18288.790099066206
+        },
+        "face_delta_m_s": {
+          "n": 44,
+          "mean": 0.009242730501526754,
+          "rms": 0.009622899458667481,
+          "max_abs": 0.014901373298753863,
+          "low": 0.004577735383538819,
+          "high": 0.014901373298753863
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 44,
+          "mean": 1023.306588272456,
+          "rms": 1039.257460869133,
+          "max_abs": 1500.3513772656347,
+          "low": 791.1054902109618,
+          "high": 1500.3513772656347
+        }
+      },
+      "continued": {
+        "intervals": 291,
+        "solved": 291,
+        "rejected": 0,
+        "minimum_cells": 2518,
+        "max_mixed": 9,
+        "mixed_intervals": 7,
+        "cell_max": 1.73006498016548e-10,
+        "budget_max": 1.1386873666197062e-09,
+        "dry_max": 0.0,
+        "fast_max": 0.24617910425647457,
+        "gate_max": 0.0,
+        "peak_max": 1.179527993754088,
+        "movement_max": 0.6816610227219738,
+        "turns_total": 397,
+        "fast_changed_total": 174489,
+        "closure_total": 291,
+        "safe_total": 0,
+        "ocean_change_m3_s": {
+          "n": 291,
+          "mean": -2360.6419821249397,
+          "rms": 15879.971434482844,
+          "max_abs": 45870.410868619525,
+          "low": -45870.410868619525,
+          "high": 31163.664616497357
+        },
+        "face_delta_m_s": {
+          "n": 291,
+          "mean": 0.009620724612832556,
+          "rms": 0.010270560847168037,
+          "max_abs": 0.018322137287334058,
+          "low": 0.0032062106514499406,
+          "high": 0.018322137287334058
+        },
+        "initial_open_wallzero_residual_m3_s": {
+          "n": 291,
+          "mean": 1045.621523774157,
+          "rms": 1102.6866479286698,
+          "max_abs": 2648.7070054886103,
+          "low": 395.76461924027,
+          "high": 2648.7070054886103
+        }
+      }
+    }
+  }
+}

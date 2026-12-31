@@ -1,0 +1,173 @@
+{
+  "topology": {
+    "up": 339,
+    "down": 340,
+    "length_m": 2538.0696000000003,
+    "roughness": 0.028,
+    "points": 2,
+    "gravity": 9.81,
+    "reference": 1.5,
+    "area_min": 937.6155805958491,
+    "area_max": 991.5435636604019,
+    "inertia": 0.2673635225448062,
+    "arms": {
+      "339": {
+        "channels": {
+          "379": "out",
+          "418": "in",
+          "419": "out"
+        },
+        "pools": [],
+        "gates": [],
+        "forcing": 1,
+        "stage_boundary": 0
+      },
+      "340": {
+        "channels": {
+          "383": "out",
+          "419": "in",
+          "420": "out"
+        },
+        "pools": [],
+        "gates": [],
+        "forcing": 1,
+        "stage_boundary": 0
+      }
+    }
+  },
+  "positions": {
+    "midpoint": {
+      "SUT": 0.5,
+      "SSS": 0.5
+    },
+    "USBR": {
+      "SUT": 0.40101698994610346,
+      "SSS": 0.7145900309759897
+    },
+    "photo_USBR": {
+      "SUT": 0.40259635125214094,
+      "SSS": 0.7132092835560861
+    },
+    "USGS": {
+      "SUT": 0.4098362885561419,
+      "SSS": 0.7084666733586181
+    },
+    "photo_USGS": {
+      "SUT": 0.41202205127517294,
+      "SSS": 0.7084351789108033
+    },
+    "CDEC": {
+      "SUT": 0.23734072793998431,
+      "SSS": 0.7098350266197342
+    },
+    "photo_CDEC": {
+      "SUT": 0.2365464610797398,
+      "SSS": 0.7064241338677948
+    }
+  },
+  "flow": "1f3122fb095663395df8365fc7393261425fa167902ded5e1f37d4d4559a7df0",
+  "support": [
+    {
+      "day": "08-19",
+      "n": 1340,
+      "first_week": 672,
+      "eligible": true
+    },
+    {
+      "day": "09-03",
+      "n": 1315,
+      "first_week": 672,
+      "eligible": true
+    },
+    {
+      "day": "10-03",
+      "n": 1340,
+      "first_week": 672,
+      "eligible": true
+    },
+    {
+      "day": "10-18",
+      "n": 847,
+      "first_week": 672,
+      "eligible": false
+    },
+    {
+      "day": "11-02",
+      "n": 343,
+      "first_week": 0,
+      "eligible": false
+    },
+    {
+      "day": "11-19",
+      "n": 1323,
+      "first_week": 667,
+      "eligible": true
+    }
+  ],
+  "decisions": {
+    "base": {
+      "cases": [
+        "10-03",
+        "11-19"
+      ],
+      "tests": {
+        "differential": false,
+        "centered": false,
+        "sign_limited": false,
+        "paired": true,
+        "extended": true,
+        "every_time": false,
+        "every_tide": true
+      },
+      "majority": false
+    },
+    "dsm": {
+      "cases": [
+        "10-03",
+        "11-19"
+      ],
+      "tests": {
+        "differential": false,
+        "centered": false,
+        "sign_limited": false,
+        "paired": true,
+        "extended": true,
+        "every_time": false,
+        "every_tide": true
+      },
+      "majority": false
+    },
+    "paired": {
+      "cases": [
+        "10-03",
+        "11-19"
+      ],
+      "tests": {
+        "differential": false,
+        "centered": false,
+        "sign_limited": false,
+        "paired": true,
+        "extended": true,
+        "every_time": false,
+        "every_tide": true
+      },
+      "majority": false
+    },
+    "coupled": {
+      "cases": [
+        "10-03",
+        "11-19"
+      ],
+      "tests": {
+        "differential": false,
+        "centered": false,
+        "sign_limited": false,
+        "paired": true,
+        "extended": true,
+        "every_time": false,
+        "every_tide": true
+      },
+      "majority": false
+    }
+  }
+}
