@@ -19,6 +19,8 @@
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
   import { forecastStatus } from "./forecastStatus";
+  import { tidalInputs } from "./tidalNotice";
+  import { availableAt, tidalWindow, type TidalWindow } from "../compute-interface/tidal";
   import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
   import { FloodLayer, LAND as FLOOD_LAND, type ChannelLine } from "./flood";
@@ -56,6 +58,10 @@
   /** The release and build that made this cycle (index.json, #171). */
   let releaseName = $state<string | null>(null);
   let issueNote = $state("");
+  let tidal = $state.raw<TidalWindow | null>(null);
+  let tideInputs = $state("");
+  let tideFields = $state.raw<string[]>([]);
+  let tideSeen = $state<number | null>(null);
   let qualityNote = $state("");
   let modelVersion = $state<Index["model_version"] | null>(null);
   let displayWater: DisplayWater | undefined;
@@ -290,6 +296,7 @@
   function startPlacing() {
     if (tracing) closeTrace();
     placing = true;
+    siteNote = null;
     if (narrow && menuOpen) setMenu(false, false);
   }
   /** The time strip's height and the whole foot's (with a release being placed), px: the menu and the map's own controls keep clear of them. */
@@ -575,6 +582,31 @@
   const fmt = (s: number) =>
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
 
+  const tideField = $derived(({ temperature: "temperature", salinity: "salinity", sediment: "ssc",
+    mixing: "ri_e", depth: "depth" } as Partial<Record<Layer, string>>)[layer]);
+  const timeLabel = $derived(!tidal ? text[words] : ready && t === ready.now && ready.end > t ? text.forecast_start :
+    words === "rough_guide" ? text.forecast_rough : text[words]);
+  const tideVisible = $derived(availableAt(tidal, t, tideSeen === t));
+  const tideRange = $derived.by(() => {
+    if (!tidal || !ready) return "";
+    const bounds = tidal.last < ready.end
+      ? text.tidal_forecast_window.replace("{river}", fmt(ready.end)).replace("{tide}", fmt(tidal.last))
+      : text.tidal_forecast_same.replace("{end}", fmt(ready.end));
+    const offset = Number.isFinite(tidal.issue) && tidal.issue !== ready.now
+      ? " " + text.tidal_issue.replace("{time}", fmt(tidal.issue)) : "";
+    return bounds + offset;
+  });
+  const tideExpired = $derived(tidal && Number.isFinite(tidal.last)
+    ? text.tidal_expired.replace("{time}", fmt(tidal.last)) : "");
+  const tideNotice = $derived(!tidal || !ready ? "" : t > tidal.last ? tideExpired : tideVisible ? tideRange : text.tidal_gap);
+  // Keep a selected point tied to the time actually drawn, including after a seek.
+  const tideReleaseBlocked = (id?: string) => !!tidal && id === tidal.id && (!tideVisible || t >= tidal.last);
+  const tidalDraft = $derived(!!tidal && draft?.network?.id === tidal.id);
+  const releaseEnd = $derived(!ready ? 0 : tidalDraft && tidal ? Math.min(ready.end, tidal.last) : ready.end);
+  const overrun = $derived(tidalDraft && !ongoing && continuousHours > 0 && t + continuousHours * 3600 > releaseEnd);
+  const ongoingTitle = $derived(tidalDraft ? text.tidal_ongoing : text.release_ongoing);
+  const ongoingNote = $derived(tidalDraft ? text.tidal_ongoing_note : text.release_ongoing_note);
+
   const drawn = new Set<string>();
   const painter = new FramePainter<Frame>((f) => {
     if (map && reach) {
@@ -603,6 +635,7 @@
     balance = f.massBalance;
     fickianM = f.fickianM;
     substance = f.substance ?? null;
+    if (tidal) tideSeen = f.networks.some(n => n.id === tidal?.id) ? f.t : null;
     words = f.words;
     painter.set(f);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
@@ -652,7 +685,7 @@
       return;
     }
     let from = t;
-    if (from >= ready.end - 900) {
+    if (from >= ready.end) {
       from = ready.start;
       t = from;
       request({ type: "seek", t: from });
@@ -701,6 +734,10 @@
   function scrub(e: Event) {
     if (!ready) return;
     const to = Number((e.target as HTMLInputElement).value);
+    if (tidal) {
+      siteNote = null;
+      traceNote = null;
+    }
     mode = to > ready.now ? "next" : "past";
     playing = false;
     busy = true;
@@ -718,11 +755,12 @@
   function ongoingHours(): number {
     if (!ready) return 0;
     const from = mode === "now" ? (forecastAhead ? ready.now : Math.max(ready.start, ready.now - NO_FORECAST_LOOKBACK)) : t;
-    return Math.max(0, Math.round((ready.end - from) / 3600));
+    const hours = Math.max(0, (releaseEnd - from) / 3600);
+    return tidalDraft ? Math.round(hours * 100) / 100 : Math.round(hours);
   }
 
   function release() {
-    if (!draft || !ready) return;
+    if (!draft || !ready || overrun || tideReleaseBlocked(draft.network?.id)) return;
     const back = mode === "now" && !forecastAhead;
     const start = back ? Math.max(ready.start, ready.now - NO_FORECAST_LOOKBACK) : mode === "now" ? ready.now : t;
     if (mode === "now") {
@@ -730,7 +768,7 @@
       request({ type: "seek", t: start });
     }
     // Ongoing: to the end of the timeline, the amount given per hour.
-    const duration = ongoing ? Math.max(0, ready.end - start) : Math.max(0, continuousHours) * 3600;
+    const duration = ongoing ? Math.max(0, releaseEnd - start) : Math.max(0, continuousHours) * 3600;
     const per = ongoing ? duration / 3600 : 1;
     request({
       type: "release",
@@ -927,6 +965,17 @@
       }
       whatif = index.whatif ?? null;
       issueNote = forecastStatus(index);
+      const linked = index.reaches.find(r => r.network && r.kind === "1d-tidal-network");
+      tidal = tidalWindow(linked);
+      if (linked) {
+        // Keep geometry, dates and the worker on the index that supplied this clock.
+        if (index.cycle && /^\d{8}T\d{4}Z$/.test(index.cycle)) cycle = cycle.replace(/\/current\/?$/, "/" + index.cycle);
+        tideFields = linked.quality_fields ?? [];
+        const zone = index.timezone ?? "UTC";
+        const clock = new Intl.DateTimeFormat(undefined, { timeZone: zone, month: "short", day: "numeric",
+          hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+        tideInputs = tidalInputs(linked, s => clock.format(s * 1000));
+      }
       releaseName = index.release ?? null;
       modelVersion = index.model_version ?? null;
       qualityNote = deltaQuality(index.reaches.find((r) => r.id === "delta")?.quality_fields ?? []);
@@ -992,7 +1041,13 @@
             }
           }
           const river = Math.min(reach.nearest(e.lngLat.lng, e.lngLat.lat).metres, ...[...lineReaches.values()].map((l) => l.nearest(e.lngLat.lng, e.lngLat.lat).metres));
-          if (pick && best <= MAX_SNAP_M && best <= river) return traceFrom(pick);
+          if (pick && best <= MAX_SNAP_M && best <= river) {
+            if (tidal && pick.network?.id === tidal.id && !tideVisible) {
+              traceNote = text.tidal_gap;
+              return;
+            }
+            return traceFrom(pick);
+          }
           traceNote = river <= MAX_SNAP_M ? text.back_river_not_yet : text.back_no_water;
           return;
         }
@@ -1037,6 +1092,10 @@
           }
         }
         if (best > MAX_SNAP_M) return; // still placing: no water near enough
+        if (tideReleaseBlocked(pick.network?.id)) {
+          siteNote = text.tidal_no_release;
+          return;
+        }
         draft = pick;
         placing = false;
       });
@@ -1070,7 +1129,7 @@
       <button type="button" class="logo-btn" aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
         <img class="logo" src="./sturgeon-logo.webp" alt="Sturgeon" width="48" height="48" />
       </button>
-      <button type="button" class="brand-toggle" class:has-notice={!headerOpen && (!!issueNote || waterSupportState === "unavailable" || supportMismatch || missingInterfaces.length > 0)} aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
+      <button type="button" class="brand-toggle" class:has-notice={!headerOpen && (!!issueNote || !tideVisible || waterSupportState === "unavailable" || supportMismatch || missingInterfaces.length > 0)} aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
         <span>{headerOpen ? "▴ " + text.header_pop_in : "▾ " + text.header_pop_out}</span>
       </button>
     </div>
@@ -1086,6 +1145,13 @@
           <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={text.privacy_about}>{text.privacy_nav}</a>
         </p>
         {#if issueNote}<p class="release-line forecast-notice" role="status">{issueNote}</p>{/if}
+        {#if tideNotice}
+          <p class="release-line" class:forecast-notice={!tideVisible} role="status">{tideNotice}</p>
+          {#if tideVisible && tideField && !tideFields.includes(tideField)}
+            <p class="release-line forecast-notice">{text.tidal_field_missing.replace("{layer}", key(`layer_${layer}`))}</p>
+          {/if}
+          {#if tideVisible && tideInputs}<p class="release-line">{tideInputs}</p>{/if}
+        {/if}
         {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
@@ -1128,9 +1194,9 @@
             {/if}
             {#if chosen}
               <label>{chosen.amount.unit === "kg" ? text.release_mass : chosen.kind === "sewage" ? text.release_volume_effluent : text.release_volume_oil}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" placeholder={String(chosen.amount.default)} bind:value={amount} /></label>
-              <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+              <label><input type="checkbox" bind:checked={ongoing} /> {ongoingTitle}</label>
               {#if ongoing}
-                <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
+                <span class="note">{ongoingNote.replace("{hours}", String(ongoingHours())).replace("{total}", ((amount && amount > 0 ? amount : chosen.amount.default) * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " " + chosen.amount.unit)}</span>
               {:else}
                 <label>{chosen.kind === "oil" ? text.release_continuous : text.release_outfall_hours} <input type="number" min="0" bind:value={continuousHours} /></label>
               {/if}
@@ -1146,9 +1212,9 @@
               <span class="note">{chosen.note} {chosen.floats && (phone || !ready.views) ? text.release_floats_depth_mean : ""} {substance && substance.id !== chosen.id ? text.release_one_at_a_time : ""}</span>
             {:else}
               <label>{text.release_mass}{ongoing ? text.release_per_hour : ""} <input type="number" min="0" bind:value={mass} /></label>
-              <label><input type="checkbox" bind:checked={ongoing} /> {text.release_ongoing}</label>
+              <label><input type="checkbox" bind:checked={ongoing} /> {ongoingTitle}</label>
               {#if ongoing}
-                <span class="note">{text.release_ongoing_note.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
+                <span class="note">{ongoingNote.replace("{hours}", String(ongoingHours())).replace("{total}", (mass * ongoingHours()).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " kg")}</span>
               {:else}
                 <label>{text.release_continuous} <input type="number" min="0" bind:value={continuousHours} /></label>
               {/if}
@@ -1167,7 +1233,9 @@
               </label>
             {/if}
             {#if mode === "now"}<span class="note">{forecastAhead ? text.release_plays_ahead : text.release_starts_back}</span>{/if}
-            <button class="go" onclick={release}>{text.release_go}</button>
+            {#if tideReleaseBlocked(draft.network?.id)}<span class="note">{text.tidal_no_release}</span>
+            {:else if overrun}<span class="note">{text.tidal_duration.replace("{hours}", String(ongoingHours()))}</span>{/if}
+            <button class="go" disabled={overrun || tideReleaseBlocked(draft.network?.id)} onclick={release}>{text.release_go}</button>
             <button onclick={() => (draft = null)}>{text.cancel}</button>
           {:else}
             <span>{text.click_the_river}</span>
@@ -1178,8 +1246,8 @@
                   {#each spillSites as s, i}<option value={String(i)} disabled={siteOff[i]}>{siteOff[i] ? text.spill_site_off.replace("{name}", s.name) : s.name}</option>{/each}
                 </select>
               </label>
-              {#if siteNote}<span class="note">{siteNote}</span>{/if}
             {/if}
+            {#if siteNote}<span class="note">{siteNote}</span>{/if}
             <button onclick={() => (placing = false)}>{text.cancel}</button>
           {/if}
         </section>
@@ -1251,9 +1319,9 @@
             {/each}
             <span class="nowmark" style="left: {((ready.now - ready.start) / Math.max(1, ready.end - ready.start)) * 100}%" title={text.mode_now}></span>
           </div>
-          <input type="range" aria-label={text.time_slider} title={text.tip_time_slider} aria-valuetext={fmt(t)} min={ready.start} max={ready.end} step="900" value={t} oninput={scrub} style={track(ready)} />
+          <input type="range" aria-label={text.time_slider} title={text.tip_time_slider} aria-valuetext={fmt(t) + " · " + timeLabel} min={ready.start} max={ready.end} step={ready.step} value={t} oninput={scrub} style={track(ready)} />
         </div>
-        <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {text[words]}</span>
+        <span class="when" class:faint={words === "rough_guide"}>{fmt(t)} · {timeLabel}</span>
         <label class="play"><span class="speed">{text.speed}</span>
           <select bind:value={hoursPerSecond} title={text.tip_speed}>
             {#each SPEEDS as h}<option value={h}>{h} {text.hours_per_second}</option>{/each}

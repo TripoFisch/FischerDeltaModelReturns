@@ -812,6 +812,15 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
                 "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
     }
+    # Station verification is optional. A bad locator must not block the map.
+    if (region_dir / "tidal_scores.toml").is_file():
+        from . import tidal_scores, tidal_stations
+
+        try:
+            points = [g for g in tidal_scores.gauges_for(region_dir) if g.section is not None]
+            tidal_stations.write(pub, entry, points, built["channels"], d.stations, built["datum"], out, now)
+        except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
+            print(f"Station levels unavailable: {exc}", flush=True)
     if "gauge_forecast" in cfg:
         from .gauge_forecast import build
 

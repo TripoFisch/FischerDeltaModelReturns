@@ -76,3 +76,19 @@ test("playing waits where a day let go of is not fetched again yet", async () =>
   assert.equal(s.heldFrom(t), t0 + 9 * DAY, "held from the sixth day to the ninth");
   assert.equal(s.heldFrom(t0 + DAY), t0 + DAY, "the second day is not held");
 });
+
+test("a day listed but unavailable does not extend a field or trigger extra unlisted requests", async () => {
+  const requests: string[] = [];
+  const d = new DayFiles(["2027-01-03","2027-01-04"], name => name, () => {}, true, true, async name => {
+    requests.push(name);
+    return name === "2027-01-03" ? new Uint8Array([1]) : null;
+  });
+  const t = Date.parse("2027-01-04T00:00Z") / 1000;
+  await d.want(t - 1, t + 86400);
+  assert.deepEqual(requests,["2027-01-03","2027-01-04"]);
+  assert.equal(d.hasAt(t - 1), true);
+  assert.equal(d.hasAt(t), false);
+  assert.equal(d.hasAt(t + 86400), false);
+  d.keep(t,t + 86400);
+  assert.equal(d.hasAt(t - 1), false);
+});

@@ -39,6 +39,7 @@ NOTES = {"coast_tide": ("The Pacific grid reaches Point Reyes. Its NOAA source r
          "bay_tide": ("The gauge and forecast both cover the same full hour. This measures the rise or fall, not the height above sea level. "
                       "Bay levels use NOAA forecasts followed by an extension. Martinez also helps drive the Delta. Point Reyes lies outside the grid limit."),
          "boundary": "This gauge checks the edge of the model. It cannot establish accuracy inside the estuary.",
+         "section": "The model samples the gauge section directly. These stations were not set aside as independent checks.",
          "regional": "These gauges are regional proxies, away from the modeled channel.",
          "proxy": "The gauge measures cloudiness. A station-specific conversion estimates sediment concentration."}
 
@@ -208,24 +209,34 @@ def tidal(store, region_dir, start, end, inventory, audit):
     if not (region_dir / "tidal_scores.toml").exists():
         return
     dbpath = store / ("tidal-scores-" + region_dir.name + ".sqlite")
-    for g in tidal_scores.gauges_for(region_dir):
-        param = "discharge" if g.measure == "flow" else g.measure
-        key = Site("tidal", g.source, g.site, g.name, param, g.role)
-        inventory.add(key)
-        if not dbpath.exists():
-            audit["missingTidalArchive"] += 1
-            continue
-        with closing(contest._read_only(dbpath)) as db, \
-             closing(contest._read_only(store / "fdmr.sqlite")) as obs:
-            values = tidal_scores.observations(db, obs, g, start, end)
-            used = set()
-            for pub, clock, version, predictions in db.execute(
-                "SELECT published, clock, version, predictions FROM issues "
-                "WHERE published>=? AND published<? AND proof IN ('receipt','current') ORDER BY published,token",
-                (start, end)):
-                if pub // HALF in used or clock < pub:
-                    continue
-                predictions = json.loads(predictions).get(g.site, [])
+    gauges = tidal_scores.gauges_for(region_dir)
+    keys = {g.site: Site("tidal", g.source, g.site, g.name,
+                         "discharge" if g.measure == "flow" else g.measure,
+                         "section" if g.section is not None and g.role == "regional" else g.role)
+            for g in gauges}
+    inventory.update(keys.values())
+    if not dbpath.exists():
+        audit["missingTidalArchive"] += len(gauges)
+        return
+    with closing(contest._read_only(dbpath)) as db, \
+         closing(contest._read_only(store / "fdmr.sqlite")) as obs:
+        readings = {g.site: tidal_scores.observations(db, obs, g, start, end) for g in gauges}
+        used = set()
+        # Each issue holds all stations. Decode it once, regardless of the
+        # size of the network, and retain the first valid half-day per site.
+        for pub, clock, version, raw, proof in db.execute(
+            "SELECT published, clock, version, predictions, proof FROM issues "
+            "WHERE published>=? AND published<? AND proof IN ('receipt','current') ORDER BY published,token",
+            (start, end)):
+            if clock < pub:
+                continue
+            active = [g for g in gauges if (g.site, pub // HALF) not in used
+                      and (g.section is None or proof == "receipt")]
+            if not active:
+                continue
+            group = json.loads(raw)
+            for g in active:
+                predictions = group.get(g.site, [])
                 fields = {t: v for t, v in predictions if clock < t <= pub + DAY * 14 and math.isfinite(v)}
                 if not fields:
                     continue
@@ -233,10 +244,10 @@ def tidal(store, region_dir, start, end, inventory, audit):
                     raise ValueError("nonfinite tidal prediction")
                 if len(predictions) != len(set(t for t, _ in predictions)):
                     raise ValueError("ambiguous tidal predictions")
-                used.add(pub // HALF)
+                used.add((g.site, pub // HALF))
                 samples = [Sample(pub, lead(t, pub), t, t, val - ref, ref)
-                           for t, val, ref in tidal_scores.pairs(g, fields, values, clock, start, end)]
-                yield key, Offer(pub, pub, describe(json.loads(version)), samples)
+                           for t, val, ref in tidal_scores.pairs(g, fields, readings[g.site], clock, start, end)]
+                yield keys[g.site], Offer(pub, pub, describe(json.loads(version)), samples)
 
 
 def summarize(group, bands, flow):
@@ -321,7 +332,7 @@ def tabulate(inventory, offers, end):
     for cat, group in sorted(grouped.items(), key=lambda kv: (not kv[0][2], kv[0][0], kv[0][1])):
         param, role, complete = cat
         label, _, unit, bands = BANDS[param]
-        label += {"regional": " · regional proxy", "boundary": " · boundary",
+        label += {"section": " · no independent holdout", "regional": " · regional proxy", "boundary": " · boundary",
                   "bay_tide": " · Bay", "coast_tide": " · coast"}.get(role, "")
         days = []
         for day in range(1, 15):

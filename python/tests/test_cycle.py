@@ -100,10 +100,11 @@ def test_rhine_cycles_check_sea_age_before_publishing(tmp_path):
                                            "--cmems", str(tool), "--stop-by", ASKED + 30 * 60)]),
         ("publish", _m("fdmr_runner.publish", rdir, store, d / "publish" / "rhine-meuse", "--calibration",
                        d / "calibration" / "rhine-meuse.json", "--with-reach", network / "published" / "latest")),
+        ("tidal-scores", _m("fdmr_runner.tidal_scores", d, rdir)),
     ]
     _latest(sea / "published" / "latest")
     nightly = dict(_plan("nightly", "rhine-meuse", d, cmems=str(tool)))
-    assert list(nightly) == ["fetch", "calibrate", "network", "sea", "publish", "nightly"]
+    assert list(nightly) == ["fetch", "calibrate", "network", "sea", "publish", "tidal-scores", "nightly"]
     assert nightly["sea"] == ["timeout", "2100", *_m("fdmr_runner.sea", rdir, sea, "--publish", sea / "published",
                                                      "--cmems", tool, "--stop-by", ASKED + 30 * 60)]
     assert nightly["publish"][-2:] == ["--with-reach", str(sea / "published" / "latest")]

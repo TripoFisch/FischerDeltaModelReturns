@@ -13,6 +13,7 @@
 // parcel belongs to one reach at a time, with its mass, so the total balances.
 
 import init, { Engine, MeshEngine, NetworkEngine, PoolBanks, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
+import { availableAt, tidalWindow, type TidalWindow } from "../compute-interface/tidal";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
 import { groundCells, wetCells, type GroundCell } from "../compute-interface/floodplain";
@@ -139,6 +140,7 @@ let riverId = "river";
 let region: Region | null = null;
 
 interface Net {
+  window: TidalWindow | null;
   id: string;
   topo: {
     up: Uint32Array;
@@ -698,6 +700,7 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
   }
   const net: Net = {
     id,
+    window: tidalWindow(index?.reaches.find(r => r.id === id)),
     topo: {
       up: Uint32Array.from(g.elements.map((e) => ix(e.up))),
       down: Uint32Array.from(g.elements.map((e) => ix(e.down))),
@@ -1380,7 +1383,8 @@ function reachCertainty(id: string, t: number): number {
   if (!r?.certainty?.length) return certaintyAt(t);
   const t0 = r.time?.start ? epoch(r.time.start) : start;
   const st = r.time?.step_s ?? step;
-  const i = Math.max(0, Math.min(r.certainty.length - 1, Math.round((t - t0) / st)));
+  const first = r.kind === "1d-tidal-network" ? t0 + st : t0;
+  const i = Math.max(0, Math.min(r.certainty.length - 1, Math.round((t - first) / st)));
   return r.certainty[i] ?? 1;
 }
 
@@ -1578,7 +1582,12 @@ function frame(seq?: number): void {
   const t = engine.time();
   const c = certaintyAt(t);
   const cats = floodCategories(t);
-  const networks: NetworkFrame[] = nets.filter((n) => n.engine).map((n) => networkFrame(n, t, cats));
+  // Linked tidal fields may stop days before the river. Leave the river clock
+  // intact, but never portray a missing network sample as slow or still water.
+  const networks: NetworkFrame[] = nets.filter(n => n.engine && availableAt(n.window, t,
+    n.channels.hasAt(t) && n.nodeDays.hasAt(t) && (!n.linkDays || n.linkDays.hasAt(t)) &&
+    (!QUALITY_LAYERS.has(layer) || (!!n.quality && n.quality.hasAt(t)))
+  )).map(n => networkFrame(n, t, cats));
   const meshFrames: MeshFrame[] = meshes.filter((m) => m.engine).map((m) => meshFrame(m, t));
   const lineFrames: LineFrame[] = lines
     .filter((l) => l.engine)

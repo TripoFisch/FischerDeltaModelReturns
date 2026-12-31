@@ -1,0 +1,61 @@
+{
+  "id": "prospect-dates-20261231",
+  "title": "When did the Prospect Island openings actually connect?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "California reports October completion. The individual opening dates, early partial connections and spillway operation are unresolved.",
+  "question": "Can independent construction records establish when to use each water path?",
+  "method": [
+    "Separate plans, permit conditions, contractor descriptions, state project status and dated satellite evidence. Require an explicit record of action and location before assigning a date to an individual opening.",
+    "Use only the optical paths already reported by the preceding study. For every pass and location, require both the 20 m labels and 10 m green contrast to show side-connected water. Check all four translated masks."
+  ],
+  "measured": [
+    "Strength and date resolution of the construction evidence, and corroborated optical paths on the 22 previously inspected acquisitions."
+  ],
+  "results": [
+    "The contractor discussed future reconnection on October 7. California reports completion during October. Neither gives the separate water-contact or commissioning dates.",
+    "The northern footprint had a joint local path on October 10 and 15, November 4 and 11. The southern footprint had one on the last three dates. All seven positives survived each one-cell shift.",
+    "No matching path for the interior crossing or entire spur met the same requirement. The overflow crest is outside this screen."
+  ],
+  "limitations": [
+    "The published month does not necessarily measure initial water contact. Optical tests share imagery and cannot establish a crest level or continuous exchange under vegetation. No station time series, reserved numerical starts or outcomes were opened."
+  ],
+  "reproduction": [
+    "Read timeline.md for the evidence and limits. Run date_paths.py against the previously published paths.csv to check all visible.csv rows. No new images or model data are required."
+  ],
+  "physics": "A large open interior can result from many processes. Visible water in both breach boxes is compatible with a tidal connection. Partial cuts, dewatering, or residual water can complicate the interpretation.",
+  "prediction": "No daily switch or as-of forecast can be verified from these records.",
+  "decision": "Keep the historic branches separate. Seek actual water-contact logs and signed surveys for each link. Neither an October-wide switch nor selecting an opening day by hydraulic fit is justified.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Keep the historic branches separate. Seek actual water-contact logs and signed surveys for each link. Neither an October-wide switch nor selecting an opening day by hydraulic fit is justified."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "date paths.py",
+      "path": "tools/validation/prospect_dates_20261231/date_paths.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/prospect_dates_20261231/plan.md"
+    },
+    {
+      "label": "timeline.md",
+      "path": "tools/validation/prospect_dates_20261231/timeline.md"
+    },
+    {
+      "label": "visible.csv",
+      "path": "tools/validation/prospect_dates_20261231/visible.csv"
+    }
+  ]
+}

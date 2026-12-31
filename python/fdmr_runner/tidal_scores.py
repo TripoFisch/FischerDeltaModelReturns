@@ -34,6 +34,8 @@ class Gauge:
     role: str
     measure: str = "level"
     qualifier: str | None = None
+    section: int | None = None
+    datum: str | None = None
 
     @property
     def field(self):
@@ -47,6 +49,9 @@ def gauges_for(region_dir: Path):
     if not gauges or len({g.site for g in gauges}) != len(gauges):
         raise ValueError("empty or duplicate gauge configuration")
     for g in gauges:
+        if g.section is not None:
+            if type(g.section) is not int or g.section < 0 or g.measure != "level" or not g.datum:
+                raise ValueError(f"invalid station section {g.site}")
         if g.measure not in {"flow", "level", "change"} or g.role not in {
             "independent",
             "regional",
@@ -93,9 +98,17 @@ def receipt(path: Path, index: dict) -> int | None:
 
 
 def predictions(cdir: Path, entry: dict, gauges, cutoff: int) -> dict:
+    sections = [g for g in gauges if getattr(g, "section", None) is not None]
+    gauges = [g for g in gauges if getattr(g, "section", None) is None]
+    out = {}
+    if sections:
+        from . import tidal_stations
+
+        out.update(tidal_stations.read(cdir, entry, sections, cutoff, ledger.stamp(entry["now"])))
+    if not gauges:
+        return out
     geometry = json.loads((cdir / "geometry/tidal.json").read_bytes())["elements"]
     names = [el["name"] for el in geometry]
-    out = {}
     for field in sorted({g.field for g in gauges}):
         points = [g for g in gauges if g.field == field]
         if any(names.count(g.channel) != 1 for g in points):
@@ -142,7 +155,9 @@ def capture(db, data: Path, region: str, gauges, cdir: Path | None = None):
     published = receipt(data / "store/ledger" / (region + ".sqlite"), index)
     proof = "receipt"
     if published is None:
-        if not live:
+        # New station forecasts must carry their original release receipt.
+        # Preserve conservative current-link timing for older reach records.
+        if not live or any(g.section is not None for g in gauges):
             return False
         published, proof = math.ceil(time.time()), "current"
     clock = max(ledger.stamp(entry["now"]), ledger.stamp(index["now"]), published)

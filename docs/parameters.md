@@ -629,6 +629,15 @@ Every number the model is set with: in each region's settings and among the mode
 | [900](../regions/columbia/tidal.toml#L900) | `gates[2]`<br>`closed_windows[1].start_s` | `823910400` | Plugged by sediment/debris during the Feb 1996 flood until USACE bridge opened 15 Nov 2018: |
 | [900](../regions/columbia/tidal.toml#L900) | `gates[2]`<br>`closed_windows[1].end_s` | `1542240000` | Plugged by sediment/debris during the Feb 1996 flood until USACE bridge opened 15 Nov 2018: |
 
+### tidal_scores.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [8](../regions/columbia/tidal_scores.toml#L8) | `gauges[1]`<br>`section` | `7` |  |
+| [19](../regions/columbia/tidal_scores.toml#L19) | `gauges[2]`<br>`section` | `17` |  |
+| [30](../regions/columbia/tidal_scores.toml#L30) | `gauges[3]`<br>`section` | `4` |  |
+| [41](../regions/columbia/tidal_scores.toml#L41) | `gauges[4]`<br>`section` | `8` |  |
+
 ## Region humboldt-bay
 
 ### biofilters.toml
@@ -1198,6 +1207,13 @@ Every number the model is set with: in each region's settings and among the mode
 | [675](../regions/ny-harbor/tidal.toml#L675) | `pools[6]`<br>`bed` | `-3.4` | surveyed Tappan Zee / Haverstraw lateral bay sheet mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | [676](../regions/ny-harbor/tidal.toml#L676) | `pools[6]`<br>`opening_m2` | `14000` | 24 km open lateral bay exchange interface along Hudson thalweg, m2 (FDMR's choice) |
 
+### tidal_scores.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [8](../regions/ny-harbor/tidal_scores.toml#L8) | `gauges[1]`<br>`section` | `1` |  |
+| [19](../regions/ny-harbor/tidal_scores.toml#L19) | `gauges[2]`<br>`section` | `3` |  |
+
 ## Region puget-sound
 
 ### biofilters.toml
@@ -1364,6 +1380,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [512](../regions/puget-sound/tidal.toml#L512) | `stations[3]`<br>`off_m` | `2000` |  |
 | | **`stations[4]`** | | See the note on `stations[1]`. |
 | [519](../regions/puget-sound/tidal.toml#L519) | `stations[4]`<br>`off_m` | `2500` |  |
+
+### tidal_scores.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [8](../regions/puget-sound/tidal_scores.toml#L8) | `gauges[1]`<br>`section` | `3` |  |
+| [19](../regions/puget-sound/tidal_scores.toml#L19) | `gauges[2]`<br>`section` | `0` |  |
+| [30](../regions/puget-sound/tidal_scores.toml#L30) | `gauges[3]`<br>`section` | `10` |  |
 
 ## Region rhine-meuse
 
@@ -2065,6 +2089,40 @@ Every number the model is set with: in each region's settings and among the mode
 | [2158](../regions/rhine-meuse/tidal.toml#L2158) | `stations[41]`<br>`off_m` | `2000` |  |
 | | **`stations[42]`** | | See the note on `stations[1]`. |
 | [2165](../regions/rhine-meuse/tidal.toml#L2165) | `stations[42]`<br>`off_m` | `3000` |  |
+
+### tidal_scores.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [8](../regions/rhine-meuse/tidal_scores.toml#L8) | `gauges[1]`<br>`section` | `5` |  |
+| [18](../regions/rhine-meuse/tidal_scores.toml#L18) | `gauges[2]`<br>`section` | `2` |  |
+| [28](../regions/rhine-meuse/tidal_scores.toml#L28) | `gauges[3]`<br>`section` | `4` |  |
+| [38](../regions/rhine-meuse/tidal_scores.toml#L38) | `gauges[4]`<br>`section` | `26` |  |
+| [48](../regions/rhine-meuse/tidal_scores.toml#L48) | `gauges[5]`<br>`section` | `14` |  |
+| [58](../regions/rhine-meuse/tidal_scores.toml#L58) | `gauges[6]`<br>`section` | `0` |  |
+| [68](../regions/rhine-meuse/tidal_scores.toml#L68) | `gauges[7]`<br>`section` | `1` |  |
+| [78](../regions/rhine-meuse/tidal_scores.toml#L78) | `gauges[8]`<br>`section` | `6` |  |
+| [88](../regions/rhine-meuse/tidal_scores.toml#L88) | `gauges[9]`<br>`section` | `1` |  |
+| [98](../regions/rhine-meuse/tidal_scores.toml#L98) | `gauges[10]`<br>`section` | `5` |  |
+| [108](../regions/rhine-meuse/tidal_scores.toml#L108) | `gauges[11]`<br>`section` | `13` |  |
+| [118](../regions/rhine-meuse/tidal_scores.toml#L118) | `gauges[12]`<br>`section` | `2` |  |
+| [128](../regions/rhine-meuse/tidal_scores.toml#L128) | `gauges[13]`<br>`section` | `13` |  |
+| [138](../regions/rhine-meuse/tidal_scores.toml#L138) | `gauges[14]`<br>`section` | `8` |  |
+| [148](../regions/rhine-meuse/tidal_scores.toml#L148) | `gauges[15]`<br>`section` | `5` |  |
+| [158](../regions/rhine-meuse/tidal_scores.toml#L158) | `gauges[16]`<br>`section` | `0` |  |
+| [168](../regions/rhine-meuse/tidal_scores.toml#L168) | `gauges[17]`<br>`section` | `1` |  |
+| [178](../regions/rhine-meuse/tidal_scores.toml#L178) | `gauges[18]`<br>`section` | `11` |  |
+| [188](../regions/rhine-meuse/tidal_scores.toml#L188) | `gauges[19]`<br>`section` | `13` |  |
+| [198](../regions/rhine-meuse/tidal_scores.toml#L198) | `gauges[20]`<br>`section` | `35` |  |
+| [208](../regions/rhine-meuse/tidal_scores.toml#L208) | `gauges[21]`<br>`section` | `39` |  |
+| [218](../regions/rhine-meuse/tidal_scores.toml#L218) | `gauges[22]`<br>`section` | `19` |  |
+| [228](../regions/rhine-meuse/tidal_scores.toml#L228) | `gauges[23]`<br>`section` | `11` |  |
+| [238](../regions/rhine-meuse/tidal_scores.toml#L238) | `gauges[24]`<br>`section` | `0` |  |
+| [248](../regions/rhine-meuse/tidal_scores.toml#L248) | `gauges[25]`<br>`section` | `4` |  |
+| [258](../regions/rhine-meuse/tidal_scores.toml#L258) | `gauges[26]`<br>`section` | `0` |  |
+| [268](../regions/rhine-meuse/tidal_scores.toml#L268) | `gauges[27]`<br>`section` | `11` |  |
+| [278](../regions/rhine-meuse/tidal_scores.toml#L278) | `gauges[28]`<br>`section` | `0` |  |
+| [288](../regions/rhine-meuse/tidal_scores.toml#L288) | `gauges[29]`<br>`section` | `5` |  |
 
 ## Region sf-bay-delta
 
@@ -4059,10 +4117,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/ledger.py:50](../python/fdmr_runner/ledger.py#L50) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
 | [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
 | [python/fdmr_runner/ledger.py:53](../python/fdmr_runner/ledger.py#L53) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:572](../python/fdmr_runner/ledger.py#L572) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:573](../python/fdmr_runner/ledger.py#L573) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
-| [python/fdmr_runner/ledger.py:574](../python/fdmr_runner/ledger.py#L574) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
-| [python/fdmr_runner/ledger.py:732](../python/fdmr_runner/ledger.py#L732) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:567](../python/fdmr_runner/ledger.py#L567) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:568](../python/fdmr_runner/ledger.py#L568) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:569](../python/fdmr_runner/ledger.py#L569) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:727](../python/fdmr_runner/ledger.py#L727) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -4134,6 +4192,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/solver_publish.py:18](../python/fdmr_runner/solver_publish.py#L18) | `STEP` | `900` |  |
 | [python/fdmr_runner/tidal_scores.py:23](../python/fdmr_runner/tidal_scores.py#L23) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/tidal_stations.py:13](../python/fdmr_runner/tidal_stations.py#L13) | `STEP` | `900` |  |
+| [python/fdmr_runner/tidal_stations.py:14](../python/fdmr_runner/tidal_stations.py#L14) | `DAY` | `86400` | unit: seconds in a day |
 | [python/fdmr_runner/tidal_window.py:15](../python/fdmr_runner/tidal_window.py#L15) | `DAY` | `86400` | unit: seconds in a day |
 | [python/fdmr_runner/tidal_window.py:16](../python/fdmr_runner/tidal_window.py#L16) | `STEP` | `900` |  |
 | [python/fdmr_runner/tidal_window.py:17](../python/fdmr_runner/tidal_window.py#L17) | `LUNAR_DAY` | `2 * 12.4206012 * 3600` |  |
@@ -4423,17 +4483,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/outfall.ts:8](../ui/src/compute/outfall.ts#L8) | `OUTFALL_SHARE_SAID` | `0.05` | The share of the channel's flow above which the app says so: specification 3.3's "more than a few percent", taken as 5 % (FDMR's choice). */ |
 | [ui/src/compute/outfall.ts:13](../ui/src/compute/outfall.ts#L13) | `CHANNEL_WINDOW_S` | `25 * 3600` | The channel's flow is averaged over the outfall's run, but no longer than this, s: a tidal day (the M2 tide twice, 2 × 12.42 h, NOAA's tidal constituents; rounded up to 25 h), so a tidal channel's ebb and flood both count. */ |
 | [ui/src/compute/outfall.ts:16](../ui/src/compute/outfall.ts#L16) | `CHANNEL_STEP_S` | `900` | Every this many seconds over the window, the channel's water is read. */ |
-| [ui/src/compute/worker.ts:56](../ui/src/compute/worker.ts#L56) | `PARCELS_PER_RELEASE` | `20_000` |  |
-| [ui/src/compute/worker.ts:61](../ui/src/compute/worker.ts#L61) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
-| [ui/src/compute/worker.ts:65](../ui/src/compute/worker.ts#L65) | `CHANNEL_PARTICLES_PER_KM2` | `3.2` | 1D river & channel networks use a lighter per-km² density and gentler minimum counted width so narrow channels flow as readable streams instead of solid ribbons next to open 2D bays (which carry larger-volume ▲ and ■ markers). |
-| [ui/src/compute/worker.ts:69](../ui/src/compute/worker.ts#L69) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
-| [ui/src/compute/worker.ts:70](../ui/src/compute/worker.ts#L70) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
-| [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `MIN_COUNTED_WIDTH_M` | `45` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
-| [ui/src/compute/worker.ts:83](../ui/src/compute/worker.ts#L83) | `NETWORK_PARTICLES` | `2_600` | A network without channel widths (an older publication) is seeded by volume, with this many. |
-| [ui/src/compute/worker.ts:89](../ui/src/compute/worker.ts#L89) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
-| [ui/src/compute/worker.ts:105](../ui/src/compute/worker.ts#L105) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
-| [ui/src/compute/worker.ts:108](../ui/src/compute/worker.ts#L108) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:256](../ui/src/compute/worker.ts#L256) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
-| [ui/src/compute/worker.ts:257](../ui/src/compute/worker.ts#L257) | `VISIT_FIELDS` | `12` |  |
-| [ui/src/compute/worker.ts:1131](../ui/src/compute/worker.ts#L1131) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
-| [ui/src/compute/worker.ts:1133](../ui/src/compute/worker.ts#L1133) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |
+| [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `PARCELS_PER_RELEASE` | `20_000` |  |
+| [ui/src/compute/worker.ts:62](../ui/src/compute/worker.ts#L62) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
+| [ui/src/compute/worker.ts:66](../ui/src/compute/worker.ts#L66) | `CHANNEL_PARTICLES_PER_KM2` | `3.2` | 1D river & channel networks use a lighter per-km² density and gentler minimum counted width so narrow channels flow as readable streams instead of solid ribbons next to open 2D bays (which carry larger-volume ▲ and ■ markers). |
+| [ui/src/compute/worker.ts:70](../ui/src/compute/worker.ts#L70) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
+| [ui/src/compute/worker.ts:71](../ui/src/compute/worker.ts#L71) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
+| [ui/src/compute/worker.ts:82](../ui/src/compute/worker.ts#L82) | `MIN_COUNTED_WIDTH_M` | `45` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
+| [ui/src/compute/worker.ts:84](../ui/src/compute/worker.ts#L84) | `NETWORK_PARTICLES` | `2_600` | A network without channel widths (an older publication) is seeded by volume, with this many. |
+| [ui/src/compute/worker.ts:90](../ui/src/compute/worker.ts#L90) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
+| [ui/src/compute/worker.ts:106](../ui/src/compute/worker.ts#L106) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
+| [ui/src/compute/worker.ts:109](../ui/src/compute/worker.ts#L109) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:258](../ui/src/compute/worker.ts#L258) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
+| [ui/src/compute/worker.ts:259](../ui/src/compute/worker.ts#L259) | `VISIT_FIELDS` | `12` |  |
+| [ui/src/compute/worker.ts:1134](../ui/src/compute/worker.ts#L1134) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
+| [ui/src/compute/worker.ts:1136](../ui/src/compute/worker.ts#L1136) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |

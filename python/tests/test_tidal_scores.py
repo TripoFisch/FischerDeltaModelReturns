@@ -140,7 +140,10 @@ def test_radar_never_buckets_or_substitutes_another_sensor(db):
 
 def test_station_identity_and_cycle_order(tmp_path):
     dirs = list((ROOT / "regions").glob("*/tidal_scores.toml"))
-    assert len(dirs) == 4
+    assert {d.parent.name for d in dirs} == {
+        "bosporus", "humboldt-bay", "mississippi-atchafalaya", "venice-lagoon",
+        "ny-harbor", "columbia", "puget-sound", "rhine-meuse",
+    }
     for p in dirs:
         region = p.parent
         gauges = ts.gauges_for(region)
@@ -149,6 +152,16 @@ def test_station_identity_and_cycle_order(tmp_path):
         stages = {j["stage"]["site"] for j in cfg["junctions"] if "stage" in j}
         for g in gauges:
             assert sum(c["id"] == g.channel for c in channels) == 1
+            if g.section is not None:
+                locations = [s for s in cfg["stations"] if s["site"] == g.site]
+                assert locations and g.datum == net["datum"]
+                assert (g.source, g.datum, g.qualifier) in {
+                    ("rws", "NAP", None), ("noaa-tides", "NAVD88", "NAVD")}
+                for station in locations:
+                    ci, ix = open_network.place(channels, station)
+                    assert (channels[ci]["id"], ix) == (g.channel, g.section)
+                    assert (g.site in stages) == (g.role == "boundary")
+                    assert bool(station.get("held_out")) == (g.role == "independent")
             if g.measure == "flow":
                 station = next(s for s in cfg["stations"] if s["site"] == g.site)
                 assert station["held_out"] and g.site not in stages

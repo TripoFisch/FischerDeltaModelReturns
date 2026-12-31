@@ -16,6 +16,8 @@ export interface TimeAxis {
 
 export interface ReachEntry {
   id: string;
+  /** Published input conventions for a reach, when the writer supplies them. */
+  assumptions?: { how?: string }[];
   /** Linked forecasts may have an earlier cycle than the enclosing region. */
   now?: string;
   kind?: string;

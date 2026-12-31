@@ -101,6 +101,11 @@ export class DayFiles {
     return this.fetch(this.names.filter((d) => dayStart(d) <= to && dayStart(d) + DAY > from), give);
   }
 
+  /** A named day may still be absent on the server. Do not display stale fields in its place. */
+  hasAt(t: number): boolean {
+    return this.held.has(dayName(t));
+  }
+
   /** Fetch every day. */
   wantAll(): Promise<void> {
     return this.fetch(this.names, true);

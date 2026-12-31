@@ -1,0 +1,104 @@
+{
+  "created": 1798700884,
+  "first": 1798701300,
+  "first_pressure": 1798702200,
+  "sealed": 1798700884,
+  "software": {
+    "atmosphere.py": "21b5d2a962f4a05b03947c6debde5138c4ddb339b4c4d85e343233150b0befc7",
+    "candidate.py": "2e94b0bfaa40c9316a5417393802f0f926b36e9b920986a95512611960b43ab3",
+    "forward_issue.py": "43ddf97112486eae9b26d3f8b60ecc1b7d7ce06a54ddfb9534d3c054e2b7625b",
+    "initialized.py": "7c228024eaf6920fd1445510ba775367fba376d26a9b0667d099019a8a125709",
+    "pilot_input.py": "3207162a9099aecf160d7723f23e968b6702aead802d3821fe46aa71b69c0993"
+  },
+  "source": "7649f7a31bc261c2408ef7b19aca630c77e92c0985ba4e9be335213cb8a03230",
+  "trials": {
+    "ecmwf_ifs": {
+      "coverage": {
+        "CSV": {
+          "accepted": 685,
+          "excluded": {}
+        },
+        "JSON": {
+          "accepted": 685,
+          "excluded": {}
+        },
+        "air_pressure": 1711,
+        "conflicting": 0,
+        "predictions": 2041,
+        "single_format": 0,
+        "valid": 685
+      },
+      "cutoff": 1798696800,
+      "end": 1799906400,
+      "run": {
+        "age_hours": 18,
+        "initialized": 1798632000,
+        "km": 5.6357113778757215,
+        "point": [
+          38.066784,
+          -122.09961
+        ],
+        "usable_hours": 337
+      },
+      "sha256": "e71943661214f7fac0a80afc9e308e38cbd177a584002554a5ed07d285e3bba5",
+      "status": "applied",
+      "support": {
+        "adjustment": {
+          "offset": 0.6465662794633248,
+          "scale": 0.9764569165759317,
+          "shift": 0.0
+        },
+        "cutoff": true,
+        "forecast_now": 1008.2,
+        "level": 1.0,
+        "p_mean": 1016.0421248142646,
+        "p_now": 1008.5,
+        "pressure": 1.0
+      }
+    },
+    "gfs_global": {
+      "coverage": {
+        "CSV": {
+          "accepted": 685,
+          "excluded": {}
+        },
+        "JSON": {
+          "accepted": 685,
+          "excluded": {}
+        },
+        "air_pressure": 1711,
+        "conflicting": 0,
+        "predictions": 2041,
+        "single_format": 0,
+        "valid": 685
+      },
+      "cutoff": 1798696800,
+      "end": 1799906400,
+      "run": {
+        "age_hours": 18,
+        "initialized": 1798632000,
+        "km": 3.0678627115005437,
+        "point": [
+          38.01497,
+          -122.109375
+        ],
+        "usable_hours": 337
+      },
+      "sha256": "8d77129abe36e5e0111f9e68b655a196ed7629538ee153cfd21f3e28cdb78ef0",
+      "status": "applied",
+      "support": {
+        "adjustment": {
+          "offset": 0.6465662794633248,
+          "scale": 0.9764569165759317,
+          "shift": 0.0
+        },
+        "cutoff": true,
+        "forecast_now": 1008.9,
+        "level": 1.0,
+        "p_mean": 1016.0421248142646,
+        "p_now": 1008.5,
+        "pressure": 1.0
+      }
+    }
+  }
+}
