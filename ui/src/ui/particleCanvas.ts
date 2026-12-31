@@ -265,14 +265,17 @@ export class ParticleCanvas implements ParticleSink {
         let x: number;
         let y: number;
         if (unrotated) {
+          // Flat views can reject longitude before the expensive latitude projection.
           x = mercatorX(lon, worldPx) - cx0;
+          if (x < -pad || x > w + pad) continue;
           y = mercatorY(lat, worldPx) - cy0;
         } else {
           const p = this.map.project([lon, lat]);
           x = p.x;
+          if (x < -pad || x > w + pad) continue;
           y = p.y;
         }
-        if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
+        if (y < -pad || y > h + pad) continue;
         const shp = (this.flowShape[i] <= 2 ? this.flowShape[i] : 0) as ParticleShape;
         const col = this.flowCol[i];
         if (col !== undefined) {
@@ -327,13 +330,15 @@ export class ParticleCanvas implements ParticleSink {
         let y: number;
         if (unrotated) {
           x = mercatorX(this.parcelLon[i], worldPx) - cx0;
+          if (x < -pad || x > w + pad) continue;
           y = mercatorY(this.parcelLat[i], worldPx) - cy0;
         } else {
           const p = this.map.project([this.parcelLon[i], this.parcelLat[i]]);
           x = p.x;
+          if (x < -pad || x > w + pad) continue;
           y = p.y;
         }
-        if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
+        if (y < -pad || y > h + pad) continue;
         const clamped = Math.max(MIN_VISIBLE_LOG_MGL, Math.min(0, logC));
         const idx = Math.min(bandCount - 1, Math.max(0, Math.round((clamped - MIN_VISIBLE_LOG_MGL) * 4)));
         bandCoords[idx].push(x, y);

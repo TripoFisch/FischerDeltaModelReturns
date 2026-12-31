@@ -30,6 +30,7 @@ def test_the_store_can_be_shared_between_threads():
         try:
             for k in range(50):
                 store.put_values("x", site, "flow", "m3/s", [Value(k, float(k))])
+                assert store.time_bounds("x", site, "flow") == (0, k)
                 store.coverage("x", site, "flow")
         except Exception as e:  # noqa: BLE001
             errors.append(e)
@@ -79,3 +80,32 @@ def test_tide_predictions_are_kept_a_month_back_and_ahead():
     assert predictions_from((now - 36 * DAY, now + 2 * DAY, 9), now, 35 * DAY, 40 * DAY, 15 * DAY) == now + DAY
     assert predictions_from(None, now, 35 * DAY, 40 * DAY, 15 * DAY) == now - 40 * DAY
     assert predictions_from((now - 20 * DAY, now + 16 * DAY, 9), now, 35 * DAY, 40 * DAY, 15 * DAY) == now - 40 * DAY
+
+
+def test_fetch_time_bounds_match_coverage_without_counting_the_history():
+    store = Store()
+    key = ("provider", "gauge", "level")
+    assert store.time_bounds(*key) is None
+    store.put_values(*key, "m", [])
+    assert store.time_bounds(*key) is None
+    store.put_values(*key, "m", [Value(0, None)])
+    assert store.time_bounds(*key) == (0, 0)
+    store.put_values(*key, "m", [Value(i * 900, float(i)) for i in range(4096)])
+    store.put_values(*key, "m", [Value(0, None), Value(4095 * 900, None), Value(900, 19.0)])
+    store.put_values("provider", "other", "level", "m", [Value(-1, 0.0), Value(9999999, 0.0)])
+    cov = store.coverage(*key)
+    assert cov == (0, 4095 * 900, 4096)
+
+    # A series scan requires at least one operation per row. Keep the
+    # threshold well above the cost of two seeks on supported SQLite builds.
+    store._db.set_progress_handler(lambda: 1, 1000)
+    try:
+        bounds = store.time_bounds(*key)
+    finally:
+        store._db.set_progress_handler(None, 0)
+    assert bounds == cov[:2]
+    for now in (cov[1], cov[1] + 1800, cov[1] + DAY):
+        assert window(bounds, 0, after=-3600) == window(cov, 0, after=-3600)
+        assert held(bounds, 0, now - 1800) == held(cov, 0, now - 1800)
+        assert predictions_from(bounds, now, 5 * DAY, 7 * DAY, DAY) == predictions_from(cov, now, 5 * DAY, 7 * DAY, DAY)
+    store.close()

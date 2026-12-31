@@ -477,9 +477,12 @@ It reinstalls the
 project's own Python packages and the binding under the same lock (so a
 package added since the first install is importable everywhere), then
 rebuilds the engine's WebAssembly and
-the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). The app step
-rechecks source identity and every artifact byte against the build's
-`.release.json` SHA-256 manifest, which also records its verified source commit.
+the viewer. Under the same lock, `runner/web/activate_viewer.py` verifies the
+entire source again after the build and writes a SHA-256 manifest for that
+commit. It checks every staged file before switching the current link and
+verifies the live copy against that same manifest. A failed live check restores
+the previous link. For a standalone redeploy, `runner/web/deploy_app.sh`
+requires an existing manifest and verifies both source and build under the lock.
 After the live copy passes, `runner/web/retire_viewers.py` retires other
 timestamped viewer builds with release manifests. Run it only under the
 deployment lock. Keep no permanent runner rollback. For a staged switch,

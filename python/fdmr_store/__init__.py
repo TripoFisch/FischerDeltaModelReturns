@@ -265,6 +265,22 @@ class Store:
         return (row[0], row[1]) if row else None
 
     @_locked
+    def time_bounds(self, source: str, site: str, parameter: str) -> tuple[int, int] | None:
+        """First and last stored timestamps, including rows with missing values.
+
+        The fetch planner only needs the two endpoints. Read both in one
+        snapshot using opposite ends of the (series_id, t) key. Combining
+        MIN, MAX and COUNT would scan the entire history under the store lock.
+        """
+        row = self._db.execute(
+            "SELECT (SELECT t FROM obs WHERE series_id = s.id ORDER BY t LIMIT 1), "
+            "(SELECT t FROM obs WHERE series_id = s.id ORDER BY t DESC LIMIT 1) "
+            "FROM series s WHERE s.source=? AND s.site=? AND s.parameter=?",
+            (source, site, parameter),
+        ).fetchone()
+        return row if row and row[0] is not None else None
+
+    @_locked
     def coverage(self, source: str, site: str, parameter: str) -> tuple[int, int, int] | None:
         """(first time, last time, number of values) held for a series, or None."""
         row = self._db.execute(

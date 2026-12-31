@@ -29,10 +29,10 @@ flock -w 3000 9
 "$PY" -m pip install -q -e ./python ./crates/fdmr-py
 wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
 cd ui
-npm ci --silent
+npm ci --silent --prefer-offline --no-audit --no-fund
 npm run -s check
 rm -rf dist
 npm run -s build
 [ -f dist/index.html ] || { echo "no build: nothing put live" >&2; exit 1; }
-"$PY" "$ROOT/runner/require_main.py" --root "$ROOT" --commit "$FDMR_DEPLOY_COMMIT" --write-viewer-manifest "$ROOT/ui/dist"
-sh "$ROOT/runner/web/deploy_app.sh"
+# Keep FD 9 locked through the post-build source check, copy and live verification.
+"$PY" -IB "$ROOT/runner/web/activate_viewer.py" "$ROOT" "${FDMR_APP:-/srv/fdmr-data/app}" "$FDMR_DEPLOY_COMMIT" --built

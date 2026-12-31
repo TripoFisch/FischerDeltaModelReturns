@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import urllib.request
 
 REPOSITORY = "TripoFisch/FischerDeltaModelReturns"
@@ -154,10 +155,12 @@ def generated_path(name):
 
 def reject_extra_source(root, tracked):
     for directory, directories, files in os.walk(root, followlinks=False):
+        # Compute the common prefix once, even for large evidence directories.
         current = Path(directory)
+        prefix = "" if current == root else current.relative_to(root).as_posix() + "/"
         for name in list(directories):
             path = current / name
-            relative = path.relative_to(root).as_posix()
+            relative = prefix + name
             if generated_path(relative):
                 directories.remove(name)
             elif path.is_symlink():
@@ -165,34 +168,63 @@ def reject_extra_source(root, tracked):
                 if relative not in tracked:
                     raise ValueError("Untracked source symlink: " + relative)
         for name in files:
-            relative = (current / name).relative_to(root).as_posix()
+            relative = prefix + name
             if relative not in tracked and not generated_path(relative):
                 raise ValueError("Untracked source file: " + relative)
+
+
+def _file_blob(path, name, expected_executable):
+    """Stream a Git blob from a regular file without making a second payload copy."""
+    try:
+        info = os.lstat(path)
+    except FileNotFoundError:
+        raise ValueError("Missing or substituted tracked source: " + name) from None
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Missing or substituted tracked source: " + name)
+    if os.name == "posix" and bool(info.st_mode & 0o111) != expected_executable:
+        raise ValueError("Tracked source executable mode differs: " + name)
+
+    digest = hashlib.sha1(b"blob " + str(info.st_size).encode() + b"\0")
+    with open(path, "rb") as stream:
+        if not os.path.samestat(info, os.fstat(stream.fileno())):
+            raise ValueError("Substituted source during verification: " + name)
+        size = 0
+        block_size = min(info.st_size + 1, 1024 * 1024)
+        while chunk := stream.read(block_size):
+            digest.update(chunk)
+            size += len(chunk)
+    if size != info.st_size:
+        raise ValueError("Source size changed during verification: " + name)
+    return digest.hexdigest(), size
 
 
 def verify_source(root, commit, fetch=None):
     """Check tracked files and reject extras outside specific build/cache paths."""
     blobs, receipt = release_tree(commit, fetch)
     root = Path(root).resolve(strict=True)
+    prefix = str(root) + os.sep
     total = 0
     for name, item in blobs.items():
-        path = root / name
-        # A symlinked parent must not substitute another tree or escape the root.
-        if any(parent.is_symlink() for parent in path.parents if parent != root and root in parent.parents):
-            raise ValueError("Symlinked source directory: " + name)
+        # release_tree has already rejected absolute and noncanonical paths.
+        # Check every parent, from the root down, again for every tracked file.
+        # Never cache a directory identity across files or verification runs.
+        path = prefix
+        for part in name.split("/")[:-1]:
+            path += part
+            if os.path.islink(path):
+                raise ValueError("Symlinked source directory: " + name)
+            path += os.sep
+        path = prefix + name
         if item["mode"] == "120000":
-            if not path.is_symlink():
+            if not os.path.islink(path):
                 raise ValueError("Missing source symlink: " + name)
             data = os.fsencode(os.readlink(path))
+            digest, size = blob_sha(data), len(data)
         else:
-            if path.is_symlink() or not path.is_file():
-                raise ValueError("Missing or substituted tracked source: " + name)
-            data = path.read_bytes()
-            if os.name == "posix" and bool(path.stat().st_mode & 0o111) != (item["mode"] == "100755"):
-                raise ValueError("Tracked source executable mode differs: " + name)
-        if blob_sha(data) != item["sha"]:
+            digest, size = _file_blob(path, name, item["mode"] == "100755")
+        if digest != item["sha"]:
             raise ValueError("Tracked source differs from the main commit: " + name)
-        total += len(data)
+        total += size
     reject_extra_source(root, blobs)
     receipt.update(checked_files=len(blobs), checked_bytes=total)
     return receipt

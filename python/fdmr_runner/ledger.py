@@ -94,6 +94,9 @@ def connect(path: Path) -> sqlite3.Connection:
     db = sqlite3.connect(str(path))
     db.executescript(SCHEMA)
     _migrate(db)
+    # Older ledgers gain kind by rebuilding predictions. Create this index
+    # afterwards so it survives the rebuild and supports ordered point reads.
+    db.execute("CREATE INDEX IF NOT EXISTS predictions_point_cycle_kind_t ON predictions(point,cycle,kind,t)")
     return db
 
 
@@ -447,7 +450,8 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
     scored as SSC."""
     for pid, reach, source, site, parameter, name, relation in db.execute(
             "SELECT id, reach, source, site, parameter, name, relation FROM points ORDER BY reach, name").fetchall():
-        preds = db.execute("SELECT cycle, kind, t, value, source FROM predictions WHERE point=? AND t>=? AND t<=?",
+        preds = db.execute("SELECT cycle, kind, t, value, source FROM predictions WHERE point=? AND t>=? AND t<=? "
+                           "ORDER BY cycle, kind, t",
                            (pid, t_from, now)).fetchall()
         if not preds:
             continue

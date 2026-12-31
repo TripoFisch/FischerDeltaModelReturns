@@ -23,11 +23,11 @@ def test_short_lead_inputs_refresh_while_regular_gauges_stay_cached():
         now=ISSUE,
         fresh_s=3600,
     )
-    run.store.coverage.return_value = (0, ISSUE - 3600)
+    run.store.time_bounds.return_value = (0, ISSUE - 3600)
     plan_stations(run)
     assert [c.args[0] for c in run.attempt.call_args_list] == ["noaa rapid water_level"]
     run.attempt.reset_mock()
-    run.store.coverage.return_value = (0, ISSUE - 600)
+    run.store.time_bounds.return_value = (0, ISSUE - 600)
     plan_stations(run)
     run.attempt.assert_not_called()
 

@@ -145,7 +145,9 @@ def iso(t: float) -> str:
 # --- The window: from where the store's copy ends ------------------------------
 
 
-Coverage = tuple[int, int, int] | None  # the store's first and last time for a series and its count (Store.coverage), or None
+# Only timestamps matter to these decisions. Existing callers can also
+# pass the full coverage tuple, which includes a count.
+Coverage = tuple[int, int] | tuple[int, int, int] | None
 
 
 def window(cov: Coverage, back: float, after: float = 1, slack: float | None = SLACK_S) -> float:
@@ -332,13 +334,13 @@ def plan_gauges(r: Run, series: UsgsSeries) -> None:
     station_series = {(s["source"], s["site"], p) for s in r.region.stations for p in s["quantities"]}
     cdec_gauges = {(g.site, g.parameter) for g in r.region.gauges if g.source == CDEC}
     for g in [g for g in r.region.gauges if g.source == CDEC]:
-        f0 = window(r.store.coverage(CDEC, g.site, g.parameter), r.start)
+        f0 = window(r.store.time_bounds(CDEC, g.site, g.parameter), r.start)
         r.attempt(f"cdec {g.site} {g.parameter}", lambda g=g, f0=f0: r.cdec.fetch_values(g.site, g.parameter, int(f0), int(r.now), duration=g.duration or "H"))
         if g.usgs_site and not r.args.no_measurements:
             r.attempt(f"{g.usgs_site} channel_measurements", lambda g=g: r.usgs.fetch_channel_measurements(g.usgs_site))
     for (source, site, p), m in explicit.items():
         if source == CDEC and (site, p) not in cdec_gauges and (source, site, p) not in station_series:
-            f0 = window(r.store.coverage(CDEC, site, p), r.start)
+            f0 = window(r.store.time_bounds(CDEC, site, p), r.start)
             r.attempt(f"cdec {site} {p}", lambda site=site, p=p, f0=f0, duration=m.get("duration", "H"):
                       r.cdec.fetch_values(site, p, int(f0), int(r.now), duration=duration))
 
@@ -356,7 +358,7 @@ def plan_gauges(r: Run, series: UsgsSeries) -> None:
                 print(f"{site} series list FAILED {e}", flush=True)
         to_fetch = dict.fromkeys([p for p in PARAMETERS if p in have] + sorted(wanted))
         for p in to_fetch:
-            cov = r.store.coverage(USGS, site, p)
+            cov = r.store.time_bounds(USGS, site, p)
             if held(cov, r.start, r.now - r.fresh_s):  # held from (about) the start of the period to a moment ago
                 print(f"{site} {p:31s} held    {name}", flush=True)
                 continue
@@ -377,7 +379,7 @@ def plan_gauges(r: Run, series: UsgsSeries) -> None:
     # Each release and main gauge's datum, for the river's measured slope: kept
     # in the store and fetched again monthly, so publish never asks USGS itself (#52).
     for g in [g for g in r.region.gauges if g.source == USGS and g.role in ("release", "main")]:
-        cov = r.store.coverage(USGS, g.site, DATUM)
+        cov = r.store.time_bounds(USGS, g.site, DATUM)
         if not (cov and cov[1] >= r.now - DATUM_EVERY_S):
             r.attempt(f"{g.site} datum", lambda g=g: r.usgs.fetch_datum(g.site, int(r.now)))
 
@@ -402,13 +404,13 @@ def plan_stations(r: Run) -> None:
                     continue  # explicitly included with the river gauge
                 parameter, sensor = _sensor(p)
                 _usgs_values(r, f"{s['site']} {p}", s["site"], parameter,
-                             window(r.store.coverage(USGS, s["site"], p), r.start, after=0), sensor=sensor)
+                             window(r.store.time_bounds(USGS, s["site"], p), r.start, after=0), sensor=sensor)
         elif s["source"] == CDEC:
             for p in s["quantities"]:
                 request = (CDEC, s["site"], p)
                 if request in r.measured_gauges and request in gauges:
                     continue
-                cov = r.store.coverage(CDEC, s["site"], p)
+                cov = r.store.time_bounds(CDEC, s["site"], p)
                 if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
                     print(f"{s['site']} {p:31s} held    {s['name']}", flush=True)
                     continue
@@ -418,7 +420,7 @@ def plan_stations(r: Run) -> None:
             tides, datum = NoaaTidesAdapter(r.store), s.get("datum", "MLLW")
             for p in s["quantities"]:
                 if p == TIDE:
-                    f0 = predictions_from(r.store.coverage(TIDES, s["site"], TIDE), r.now, r.now - r.start, r.now - r.start + DAY,
+                    f0 = predictions_from(r.store.time_bounds(TIDES, s["site"], TIDE), r.now, r.now - r.start, r.now - r.start + DAY,
                                           PREDICTIONS_AHEAD_S)
                     if f0 is not None:
                         r.attempt(f"noaa {s['site']} {TIDE}", lambda s=s, f0=f0, datum=datum: tides.fetch_predictions(
@@ -427,7 +429,7 @@ def plan_stations(r: Run) -> None:
                     continue
                 if p not in OBSERVED:
                     raise ValueError(f"station {s['site']}: NOAA tides measures {sorted(OBSERVED)} and predicts {TIDE}, not {p}")
-                cov = r.store.coverage(TIDES, s["site"], OBSERVED[p][0][1])
+                cov = r.store.time_bounds(TIDES, s["site"], OBSERVED[p][0][1])
                 # Six-minute water levels can have tighter latency requirements
                 # than the two-hour default for ordinary hourly sources.
                 age = max(r.fresh_s, MIN_FRESH_S)
@@ -444,7 +446,7 @@ def plan_stations(r: Run) -> None:
             if len(s["quantities"]) != 1:
                 raise ValueError(f"station {s['site']}: a CWMS series is one quantity")
             q = s["quantities"][0]
-            cov = r.store.coverage(CWMS, s["site"], q)
+            cov = r.store.time_bounds(CWMS, s["site"], q)
             if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
                 print(f"cwms {s['site']} {q} held    {s['name']}", flush=True)
                 continue
@@ -457,7 +459,7 @@ def plan_stations(r: Run) -> None:
             models.setdefault((ofs, tuple(s["cycles"])), []).append(name)
     for (ofs, hours), names in models.items():
         back = max(r.start, r.now - OFS_STATION_DAYS * DAY)
-        f0 = min(window(r.store.coverage(OFS_STATIONS, f"{ofs}:{n}", "water_level"), back) for n in names)
+        f0 = min(window(r.store.time_bounds(OFS_STATIONS, f"{ofs}:{n}", "water_level"), back) for n in names)
         r.attempt(f"ofs {ofs} {len(names)} stations", lambda ofs=ofs, hours=hours, names=names, f0=f0: OfsStationsAdapter(r.store).fetch(
             ofs, names, list(hours), int(f0), int(r.now)))
 
@@ -505,22 +507,22 @@ def plan_map_stations(r: Run) -> None:
         elif src == TIDES:
             for prod in s.get("products", ["water_temperature"]):
                 pback = r.now - (TIDE_LEVEL_DAYS if prod == "water_level" else OBSERVED_DAYS) * DAY
-                f0 = window(r.store.coverage(src, s["site"], OBSERVED[prod][0][1]), pback, slack=DAY)
+                f0 = window(r.store.time_bounds(src, s["site"], OBSERVED[prod][0][1]), pback, slack=DAY)
                 r.attempt(f"noaa {s['site']} {prod}", lambda s=s, f0=f0, prod=prod: NoaaTidesAdapter(r.store).fetch_observed(s["site"], prod, int(f0), int(r.now)))
             if "water_level" in s.get("products", []):  # its predictions, for the tide residual
-                f0 = predictions_from(r.store.coverage(src, s["site"], TIDE), r.now, TIDE_LEVEL_DAYS * DAY, (TIDE_LEVEL_DAYS + 1) * DAY, DAY)
+                f0 = predictions_from(r.store.time_bounds(src, s["site"], TIDE), r.now, TIDE_LEVEL_DAYS * DAY, (TIDE_LEVEL_DAYS + 1) * DAY, DAY)
                 if f0 is not None:
                     r.attempt(f"noaa {s['site']} {TIDE}", lambda s=s, f0=f0: NoaaTidesAdapter(r.store).fetch_predictions(s["site"], int(f0), int(r.now + 3 * DAY)))
         elif src == USGS:
             for p in s.get("measures", ["water_temperature", "specific_conductance"]):
-                _usgs_values(r, f"{s['site']} {p}", s["site"], p, window(r.store.coverage(USGS, s["site"], p), back, after=0, slack=None))
+                _usgs_values(r, f"{s['site']} {p}", s["site"], p, window(r.store.time_bounds(USGS, s["site"], p), back, after=0, slack=None))
         elif src.startswith("erddap:"):
-            f0 = window(r.store.coverage(src, s["site"], "water_temperature"), back, slack=None)
+            f0 = window(r.store.time_bounds(src, s["site"], "water_temperature"), back, slack=None)
             r.attempt(f"erddap {s['site']}", lambda s=s, f0=f0: erddap.ErddapAdapter(r.store, s["server"]).fetch(s["site"], iso(f0), ["water_temperature", "salinity"]))
     for dur, group, shown in cdec_groups(o):
         ends = {}
         for site in group:
-            covs = [c for c in (r.store.coverage(CDEC, site, p) for p in shown) if c]
+            covs = [c for c in (r.store.time_bounds(CDEC, site, p) for p in shown) if c]
             if covs:
                 ends[site] = max(c[1] for c in covs)
         old, new = [s for s in group if s in ends], [s for s in group if s not in ends]
@@ -586,7 +588,7 @@ def plan_ocean(r: Run) -> None:
         r.attempt("cpc enso indices", lambda: CpcAdapter(r.store).fetch())
     if ostate.get("sea_level"):
         sl = ostate["sea_level"]
-        f0 = window(r.store.coverage(erddap.source(sl["server"]), sl["site"], "sea_level_anomaly"), r.now - SEA_LEVEL_DAYS * DAY, slack=None)
+        f0 = window(r.store.time_bounds(erddap.source(sl["server"]), sl["site"], "sea_level_anomaly"), r.now - SEA_LEVEL_DAYS * DAY, slack=None)
         split = r.now - SEA_LEVEL_ASK_DAYS * DAY
 
         def sea_level(f0: float = f0) -> int:
@@ -620,7 +622,7 @@ def plan_delta_feeds(r: Run) -> None:
         return
     for f in delta.feeds(r.region_dir):
         src, site, p = f["source"], f["site"], f["parameter"]
-        cov = r.store.coverage(src, site, p)
+        cov = r.store.time_bounds(src, site, p)
         if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
             print(f"{site} {p:31s} held    {f.get('name', f.get('path', ''))}", flush=True)
             continue
@@ -647,7 +649,7 @@ def plan_weather(r: Run) -> None:
             if "ndbc" in s:  # an NDBC weather station: its file holds the last 45 days
                 r.attempt(f"ndbc {s['ndbc']} weather", lambda s=s: NdbcAdapter(r.store).fetch_met(s["ndbc"]))
                 continue
-            cov = r.store.coverage(GHCNH, s["ghcnh"], "air_temperature")
+            cov = r.store.time_bounds(GHCNH, s["ghcnh"], "air_temperature")
             fetched = r.store.latest(GHCNH, s["ghcnh"], "air_temperature")
             if cov and cov[0] <= r.start + SLACK_S and fetched and fetched[1] >= r.now - ARCHIVE_EVERY_S:
                 print(f"ghcnh {s['ghcnh']} {'':25s} held    {s['name']}", flush=True)
@@ -673,7 +675,7 @@ def plan_bay(r: Run) -> None:
     if ext and ext["outflow"]["source"] == CDEC:
         o = ext["outflow"]
         back = r.now - (ext["fit_days"] + 10) * DAY
-        cov = r.store.coverage(CDEC, o["site"], o["parameter"])
+        cov = r.store.time_bounds(CDEC, o["site"], o["parameter"])
         if cov and cov[1] >= r.now - DAY:
             print(f"cdec {o['site']} {o['parameter']:26s} held", flush=True)
         else:
@@ -682,7 +684,7 @@ def plan_bay(r: Run) -> None:
     back = r.now - OBSERVED_DAYS * DAY
     for st in (b.get("quality") or {}).get("stations", []):
         if st["source"].startswith("erddap:"):
-            f0 = window(r.store.coverage(st["source"], st["site"], "water_temperature"), back, slack=None)
+            f0 = window(r.store.time_bounds(st["source"], st["site"], "water_temperature"), back, slack=None)
             r.attempt(f"erddap {st['site']}", lambda st=st, f0=f0: erddap.ErddapAdapter(r.store, st["server"]).fetch(st["site"], iso(f0), ["water_temperature", "salinity"]))
         elif st["source"] == NDBC:  # its file holds the last 45 days
             if st.get("file") == "standard":  # a buoy: sea temperature in its standard file
@@ -690,12 +692,12 @@ def plan_bay(r: Run) -> None:
             else:
                 r.attempt(f"ndbc {st['site']}", lambda s=st["site"]: NdbcAdapter(r.store).fetch(s))
         elif st["source"] == TIDES:
-            f0 = window(r.store.coverage(TIDES, st["site"], "water_temperature"), back, slack=None)
+            f0 = window(r.store.time_bounds(TIDES, st["site"], "water_temperature"), back, slack=None)
             r.attempt(f"noaa {st['site']} water_temperature", lambda s=st["site"], f0=f0: NoaaTidesAdapter(r.store).fetch_water_temperature(s, int(f0), int(r.now)))
         elif st["source"] == USGS:
             for p in [*st.get("conductance", []), *st.get("temperature", [])]:
                 base, _, sensor = p.rpartition("_") if p.endswith(("_upper", "_lower")) else (p, "", "")
-                cov = r.store.coverage(USGS, st["site"], p)
+                cov = r.store.time_bounds(USGS, st["site"], p)
                 if held(cov, back, r.now - max(r.fresh_s, MIN_FRESH_S), slack=None):
                     print(f"{st['site']} {p:31s} held    {st['name']}", flush=True)
                     continue
@@ -715,7 +717,7 @@ def plan_bay(r: Run) -> None:
                   lambda w=wind: NoaaWeatherAdapter(r.store).fetch_forecast(w["office"], w["x"], w["y"])[1])
     for c in b.get("outflow_checks", []):
         if c["source"] == USGS and c.get("duration") == "D":
-            f0 = window(r.store.coverage(USGS, c["site"], c["parameter"]), r.start, after=-3 * DAY, slack=None)  # its last days again: revised
+            f0 = window(r.store.time_bounds(USGS, c["site"], c["parameter"]), r.start, after=-3 * DAY, slack=None)  # its last days again: revised
             r.attempt(f"{c['site']} {c['parameter']} (daily)", lambda c=c, f0=f0: r.usgs.fetch_daily(c["site"], c["parameter"], f"{iso(f0)}/{iso(r.now)}"))
 
 
@@ -765,7 +767,7 @@ def plan_forecasts(r: Run) -> None:
     for fc in delta_forecasts if r.gauges_too else []:
         if fc["source"] != TIDES:
             continue
-        f0 = predictions_from(r.store.coverage(TIDES, fc["station"], TIDE), r.now, 35 * DAY, 40 * DAY, 15 * DAY)
+        f0 = predictions_from(r.store.time_bounds(TIDES, fc["station"], TIDE), r.now, 35 * DAY, 40 * DAY, 15 * DAY)
         if f0 is None:
             print(f"noaa {fc['station']} {TIDE:26s} held", flush=True)
             continue
@@ -800,7 +802,7 @@ def plan_rws(r: Run) -> None:
     rws = RwsAdapter(r.store)
     for st in live:
         for q in st.get("quantities", []):
-            f0 = window(r.store.coverage(RWS, st["site"], q), r.start)
+            f0 = window(r.store.time_bounds(RWS, st["site"], q), r.start)
             r.attempt(f"rws {st['site']} {q}", lambda st=st, q=q, f0=f0: rws.fetch(st["site"], q, int(f0), int(r.now),
                                                                   depth_cm=st.get("depth_cm") if q in st.get("depth_for", ["chloride", "water_temperature"]) else None))
         for q in st.get("forecasts", []):
@@ -840,7 +842,7 @@ def plan_ispra(r: Run) -> None:
         fcs = set(st.get("forecasts", []))
         lon, lat = st.get("lon"), st.get("lat")
         if "water_level" in qs and st.get("ioc_code"):
-            f0 = window(r.store.coverage(ISPRA, site, "water_level"), r.start, after=-1800)
+            f0 = window(r.store.time_bounds(ISPRA, site, "water_level"), r.start, after=-1800)
             lag_s = float(st.get("lag_s", 0.0))
             ioc_code = st["ioc_code"]
             r.attempt(f"ispra {site} water_level",
@@ -849,18 +851,18 @@ def plan_ispra(r: Run) -> None:
                 r.attempt(f"ispra {site} water_level forecast",
                           lambda site=site, lon=lon, lat=lat: ispra.fetch_water_level_forecast(site, lon, lat, int(r.now)))
         elif "water_level" in qs and st.get("marine_level") and lon is not None and lat is not None:
-            f0 = window(r.store.coverage(ISPRA, site, "water_level"), r.start, after=-3600)
+            f0 = window(r.store.time_bounds(ISPRA, site, "water_level"), r.start, after=-3600)
             offset_m = float(st.get("datum_offset_m", 0.0))
             want_fc = "water_level" in fcs
             r.attempt(f"ispra {site} marine water_level",
                       lambda site=site, lon=lon, lat=lat, f0=f0, offset_m=offset_m, want_fc=want_fc:
                       ispra.fetch_marine_water_level(site, float(lon), float(lat), int(f0), int(r.now), datum_offset_m=offset_m, forecast=want_fc))
         if "wind_speed" in qs and lon is not None and lat is not None:
-            f0 = window(r.store.coverage(ISPRA, site, "wind_speed"), r.start, after=-3600)
+            f0 = window(r.store.time_bounds(ISPRA, site, "wind_speed"), r.start, after=-3600)
             r.attempt(f"ispra {site} wind",
                       lambda site=site, lon=lon, lat=lat, f0=f0: ispra.fetch_wind(site, float(lon), float(lat), int(f0), int(r.now)))
         if "discharge" in qs and st.get("catchment") and lon is not None and lat is not None:
-            f0 = window(r.store.coverage(ISPRA, site, "discharge"), r.start, after=-3600)
+            f0 = window(r.store.time_bounds(ISPRA, site, "discharge"), r.start, after=-3600)
             catchment = dict(st["catchment"])
             also = tuple(st.get("also_sites") or ())
             want_fc = "discharge" in fcs

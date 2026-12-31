@@ -464,3 +464,103 @@ def test_notebook_interrupted_or_low_space_cleans_staging_and_preserves_current(
         deploy.edge('20261209T020000Z', manifest_sha, COMMIT, content_only=True, notebook_root=nb_root)
     assert not (nb_root / 'releases/20261209T020000Z').exists()
     assert cur.resolve() == prev.resolve()
+
+
+@pytest.mark.parametrize("size", [0, 1, 2**20 - 1, 2**20, 2**20 + 1, 2**21 + 33])
+def test_main_blob_stream_matches_git_and_rejects_changed_tail(tmp_path, size):
+    """The last byte and the Git length prefix count at every read boundary."""
+    name = "some/nested/evidence.bin"
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    data = b"z" * size
+    path.write_bytes(data)
+    fetch, _ = metadata([source_blob(name, data)])
+    receipt = guard.verify_source(tmp_path, COMMIT, fetch)
+    assert receipt["checked_bytes"] == size
+    path.write_bytes(data[:-1] + b"x")
+    with pytest.raises(ValueError, match="differs from the main commit"):
+        guard.verify_source(tmp_path, COMMIT, fetch)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="requires POSIX symlinks and executable bit")
+def test_source_rejects_parent_links_and_mode_changes(tmp_path):
+    root = tmp_path / "staging"
+    root.mkdir()
+    actual = tmp_path / "other"
+    actual.mkdir()
+    (actual / "tracked.py").write_bytes(b"committed\n")
+    parent = root / "first/second"
+    parent.parent.mkdir()
+    parent.symlink_to(actual, target_is_directory=True)
+    fetch, _ = metadata([source_blob("first/second/tracked.py")])
+    with pytest.raises(ValueError, match="Symlinked source directory"):
+        guard.verify_source(root, COMMIT, fetch)
+    parent.unlink()
+    parent.mkdir()
+    target = parent / "tracked.py"
+    target.symlink_to(actual / "tracked.py")
+    with pytest.raises(ValueError, match="substituted tracked"):
+        guard.verify_source(root, COMMIT, fetch)
+    target.unlink()
+    target.write_bytes(b"committed\n")
+    target.chmod(0o755)
+    with pytest.raises(ValueError, match="executable mode"):
+        guard.verify_source(root, COMMIT, fetch)
+    fetch, _ = metadata([source_blob("first/second/tracked.py", mode="100755")])
+    assert guard.verify_source(root, COMMIT, fetch)["checked_files"] == 1
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="production uses GNU cp and POSIX links")
+@pytest.mark.parametrize("case", ["fresh", "standalone", "source", "modified", "copy", "live", "first-failure"])
+def test_deploy_checks_artifacts_before_switch_and_rolls_back(tmp_path, monkeypatch, case):
+    module = load("activation_test", "runner/web/activate_viewer.py")
+    root = tmp_path / "root"
+    dist = root / "ui/dist"
+    app = tmp_path / "app"
+    old = app / "20261201T000000Z"
+    current = app / "current"
+    dist.mkdir(parents=True)
+    (dist / "index.html").write_bytes(b"new")
+    app.mkdir()
+    if case != "first-failure":
+        old.mkdir()
+        (old / "index.html").write_bytes(b"old")
+        guard.write_viewer_manifest(old, {"source_commit": MAIN})
+        current.symlink_to(old.name)
+    if case in ("standalone", "modified"):
+        guard.write_viewer_manifest(dist, {"source_commit": COMMIT})
+        if case == "modified":
+            (dist / "index.html").write_bytes(b"changed")
+
+    checks = []
+
+    def verify_source(path, commit):
+        checks.append((path, commit))
+        if case == "source":
+            raise ValueError("source changed")
+        return {"source_commit": commit}
+
+    def verify_artifact(path, commit):
+        if path == current and case in ("live", "first-failure"):
+            (path / "index.html").write_bytes(b"damaged")
+        if case == "copy" and path.parent == app and path != current:
+            assert current.resolve() == old
+            (path / "index.html").write_bytes(b"damaged")
+        return guard.verify_viewer_manifest(path, commit)
+
+    monkeypatch.setattr(module.guard, "verify_source", verify_source)
+    monkeypatch.setattr(module.guard, "verify_viewer_manifest", verify_artifact)
+    built = case not in ("standalone", "modified")
+    if case in ("fresh", "standalone"):
+        module.activate(root, app, COMMIT, built=built)
+        assert not old.exists() and (current / "index.html").read_bytes() == b"new"
+        guard.verify_viewer_manifest(current, COMMIT)
+    else:
+        with pytest.raises(ValueError):
+            module.activate(root, app, COMMIT, built=built)
+        if case == "first-failure":
+            assert not list(app.iterdir())
+        else:
+            assert set(app.iterdir()) == {old, current}
+            assert current.resolve() == old and (current / "index.html").read_bytes() == b"old"
+    assert checks == [(root, COMMIT)]

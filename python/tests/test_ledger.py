@@ -171,6 +171,36 @@ def test_a_hindcast_never_replaces_the_live_cycle_at_the_same_time():
     assert {g["kind"]: g["mean_misfit"] for g in got["groups"]} == {"live": 4.0, "hindcast": 8.0}
 
 
+def _assert_point_index(db):
+    columns = [row[2] for row in db.execute("PRAGMA index_info(predictions_point_cycle_kind_t)")]
+    assert columns == ["point", "cycle", "kind", "t"]
+
+
+def test_ordered_point_lookup_on_new_and_reopened_ledgers(tmp_path):
+    path = tmp_path / "points.sqlite"
+    store = Store()
+    store.put_values("usgs", "G", "discharge", "m3/s", [Value(t, 12.0) for t in (1, 2, 3, 4)])
+    db = ledger.connect(path)
+    _assert_point_index(db)
+    db.execute("INSERT INTO points VALUES (1, 'river', 'usgs', 'G', 'discharge', 'flow', 3, 'Gauge', NULL)")
+    rows = [(2, "live", 1, 4, 12.1, None), (1, "live", 1, 4, 11.9, 10.0),
+            (1, "live", 1, 3, 11.6, 11.0), (1, "hindcast", 1, 4, 12.2, None)]
+    db.executemany("INSERT INTO predictions VALUES (?,?,?,?,?,?)", rows)
+    db.commit()
+    db.close()
+    db = ledger.connect(path)
+    try:
+        _assert_point_index(db)
+        # Enforce the same traversal order even if SQLite changes its plan.
+        db.execute("PRAGMA reverse_unordered_selects = ON")
+        matches = list(ledger._matches(db, store, 3, 4))
+        assert [(c, k, t, v, src) for _, k, c, t, _, v, _, src in matches] == [
+            (c, k, t, v, src) for c, k, _, t, v, src in sorted(rows)]
+    finally:
+        db.close()
+        store.close()
+
+
 def test_a_ledger_from_before_is_migrated_whole(tmp_path):
     path = tmp_path / "old.sqlite"
     old = sqlite3.connect(str(path))
@@ -187,6 +217,7 @@ def test_a_ledger_from_before_is_migrated_whole(tmp_path):
     old.commit()
     old.close()
     db = ledger.connect(path)
+    _assert_point_index(db)
     assert sorted(db.execute("SELECT cycle, kind, point, t, value FROM predictions")) == [(10, "live", 1, 11, 1.0), (20, "hindcast", 1, 21, 2.0)]
     assert sorted(db.execute("SELECT cycle, kind FROM cycles")) == [(10, "live"), (20, "hindcast")]
     db.execute("INSERT INTO cycles (cycle, kind, recorded, made) VALUES (10, 'hindcast', 0, '')")  # same time, other kind: allowed
@@ -249,6 +280,7 @@ def test_a_ledger_without_the_source_column_gains_it(tmp_path):
     old.commit()
     old.close()
     db = ledger.connect(p)
+    _assert_point_index(db)
     assert db.execute("SELECT value, source FROM predictions").fetchall() == [(3.0, None)]
 
 
