@@ -1,0 +1,9 @@
+# Is a future-free two-store test possible at Yolo?
+
+Registered 31 December 2026 UTC before inspecting the common archived issue coverage for this question. The development evidence is the six earlier Cache Creek records. They use measured upstream inflows and cannot answer a forecast question.
+
+## Scope and decision
+
+Inspect only the previously frozen December 2026 public issue ledger and immutable station histories used by river_memory_20261231, not its verification readings. The ledger contains published forecasts, their publication timestamps and numerical histories. Require forecast issue and publication identity at both stations, units of m³/s, unambiguous reach and station and a recoverable upstream history, using observation and acquisition no later than nominal issue. Never substitute a later revision. Identify the eligible 15-minute or hourly lead and release coverage at Rumsey and Yolo. Inventory adjacent gauge pairs on other non-tidal California river reaches in the same source and indicate the measured reach length. Require a physically connected flow path. Check whether upstream model forecasts and directly observed baselines are recoverable for each pair. Use the earlier archive end of 31 December 2026 at 00 UTC.
+
+A station with no eligible upstream forecast can still support a short pre-issue-only routing diagnostic using only retained readings and a separately labelled held boundary. Report ineligible points and absences explicitly. No use of a measured post-issue upstream sample, current station database, estimated observation times or eventual verification outcomes. No new comparison with the historical hydrograph archive. Register the actual transfer rules before simulating or scoring anything. If no actual publication supports the experiment, retain this as a coverage diagnosis.

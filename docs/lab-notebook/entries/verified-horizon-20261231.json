@@ -1,0 +1,69 @@
+{
+  "id": "verified-horizon-20261231",
+  "date": "2026-12-31",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "title": "How far into day 14 did the last measured comparison reach?",
+  "question": "Does a measurement on each day mean every gauge was verified to hour 336?",
+  "summary": "The Delta gauges had matches on all fourteen days. Their final matched targets ranged from 316.47 to 334.85 hours after publication. No previous score changed.",
+  "method": [
+    "On the original 30-day nine-region archive, group each measure by unique station and publication after the existing source and measurement checks. Only for complete 14-day samples, find each group’s latest matched target minus actual publication, in seconds. Report minimum, median, maximum and count by quantity and geography. Count the Delta separately as an overlapping area. A measurement may be slightly offset in time, so use the target timestamp.",
+    "Remove the added fields in a copy. Require exact equality of all previous results and their ordering against the frozen archive. The new range must remain within day 14 and its count cannot exceed that day's pair count. Include sparse early-ending tracks, duplicate reaches and unsupported days in synthetic controls. Do not infer expiry of the forecast product from absence of a measured pair."
+  ],
+  "measured": [
+    "Last matched target in hours after publication, complete station-forecast counts and unchanged scores."
+  ],
+  "results": [
+    "All 11 complete quantity groups across the nine regions and overlapping Delta area satisfied the day 14 limits. Removing the new metadata reproduced the frozen results exactly, including ordering, station counts and errors.",
+    "Among 552 Delta conductivity station forecasts, the median last matched target was 334.81 hours after publication. The earliest final match was 316.47 hours and the latest 334.85. Day 14 therefore cannot be interpreted as exactly 336 hours.",
+    "The last matched target for the 26 Columbia flow station forecasts ranged from 334.39 to 335.40 hours. Four regions had only shorter or incomplete matches and got no last-day claim."
+  ],
+  "limitations": [
+    "The comparator table uses a different paired sample. It cannot inherit last-target counts from this regional archive."
+  ],
+  "reproduction": [
+    "Run tools/validation/forecast_evidence_20261231/score.py STORE regions OUTPUT.json --as-of 2026-12-31T00:00:00Z, then compare.py OUTPUT.json. Run pytest on test_horizon.py for incomplete, duplicate and shifted measurements."
+  ],
+  "physics": "The measurement schedule and recorded target clocks affect the evidence available. No physical model changed.",
+  "physics_verdict": "diagnostic",
+  "prediction": "Unchanged forecasts and measurements. The new ranges describe the evidence for each lead and do not measure nominal product length.",
+  "prediction_verdict": "not-evaluated",
+  "decision": "Retain the actual target ranges on regional reports. Keep the direct Delta comparisons on their own paired sample.",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Recorded the comparison, prior inputs and decision criteria before evaluating outcomes."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Verified exact recovery of the previous results in every area before retaining the additional time information."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/verified_horizon_20261231/plan.md",
+      "label": "Experiment design"
+    },
+    {
+      "path": "tools/validation/verified_horizon_20261231/prior.py",
+      "label": "Frozen scorer before the timing addition"
+    },
+    {
+      "path": "tools/validation/verified_horizon_20261231/compare.py",
+      "label": "Exact comparison of all previous fields"
+    },
+    {
+      "path": "tools/validation/verified_horizon_20261231/inventory.json",
+      "label": "Last matched targets by area"
+    },
+    {
+      "path": "tools/validation/verified_horizon_20261231/test_horizon.py",
+      "label": "Publication and duplication controls"
+    },
+    {
+      "path": "tools/validation/forecast_evidence_20261231/score.py",
+      "label": "Scorer with last matched target times"
+    }
+  ]
+}

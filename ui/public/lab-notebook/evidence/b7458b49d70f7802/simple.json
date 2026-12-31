@@ -1,0 +1,2505 @@
+{
+  "code": "f900f6892dc63aea782925daa9d36bea649b31a359e8ba7dee4d123ed3113af2",
+  "coverage": {
+    "aug19": {
+      "available": 25,
+      "last_age_h": 1
+    },
+    "nov02": {
+      "available": 24,
+      "last_age_h": 1
+    },
+    "nov19": {
+      "available": 25,
+      "last_age_h": 1
+    },
+    "oct03": {
+      "available": 25,
+      "last_age_h": 1
+    },
+    "oct18": {
+      "available": 25,
+      "last_age_h": 1
+    },
+    "sep03": {
+      "available": 25,
+      "last_age_h": 1
+    }
+  },
+  "inputs": {
+    "model": "edc6a94acc71027c8d9804e9286a47a2ac34fb13d66e8c615c2dfadbdfddde10",
+    "records": {
+      "aug19": {
+        "digest": "1447f807178dfa84a3eaaa4dd72243e031d57f410ccc4d14814b86acca11208e",
+        "end": 1787122800,
+        "issue": 1787126400,
+        "kept": 25,
+        "source": {
+          "acquired": 1798693391,
+          "sha256": "e9a7a424c7b7cf8cb7dc66cb39c6ed13d27ad604904af570e1afb39df9c292b4",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-08-17&End=2026-08-19"
+        },
+        "start": 1787036400
+      },
+      "nov02": {
+        "digest": "99ebea7ad7eadbcda178bf8492791bd03b8d141537adb43b23ad8a35f93ffc03",
+        "end": 1793602800,
+        "issue": 1793606400,
+        "kept": 24,
+        "source": {
+          "acquired": 1798693392,
+          "sha256": "3ae10a8936922315902031c307090fe0ba83b98cf36f050219b2c467f682e224",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-10-31&End=2026-11-02"
+        },
+        "start": 1793516400
+      },
+      "nov19": {
+        "digest": "2651cbe292f1a458d5bfeea432241d3dd92fd7b3b0860fd40ced2a40bdd5d720",
+        "end": 1795086000,
+        "issue": 1795089600,
+        "kept": 25,
+        "source": {
+          "acquired": 1798693392,
+          "sha256": "8a3543c191f572b76a520cd13d6b8f2fc5237b7451b114c26250866d18b09af5",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-11-18&End=2026-11-20"
+        },
+        "start": 1794999600
+      },
+      "oct03": {
+        "digest": "94bcc848b4d825623609ac7a5318479a06d8b21bc16a4a25f18cbc0778dc97c7",
+        "end": 1791010800,
+        "issue": 1791014400,
+        "kept": 25,
+        "source": {
+          "acquired": 1798693391,
+          "sha256": "3afcf1995926ca1967eef65b88995bfe21bc2fb78886724853388042b9317c18",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-10-01&End=2026-10-03"
+        },
+        "start": 1790924400
+      },
+      "oct18": {
+        "digest": "f55a3f7e776929f2bc7eb651570630d5113a97d57eb847b1c972c920d9643f7e",
+        "end": 1792306800,
+        "issue": 1792310400,
+        "kept": 25,
+        "source": {
+          "acquired": 1798693392,
+          "sha256": "3090091bac4bd3f8ad017b4b00045501ba84fae26e9bde0a0444f9a590977556",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-10-16&End=2026-10-18"
+        },
+        "start": 1792220400
+      },
+      "sep03": {
+        "digest": "b3780a9f2468da82dd7b5b83aeda33b3cff0f28005d30439051fee3962904226",
+        "end": 1788418800,
+        "issue": 1788422400,
+        "kept": 25,
+        "source": {
+          "acquired": 1798693391,
+          "sha256": "855505d70b7d7175750ad040803aee430c1b380a98e8f99dc726d6d159a4c23a",
+          "source_modified": null,
+          "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=HBP&SensorNums=100,146&dur_code=H&Start=2026-09-01&End=2026-09-03"
+        },
+        "start": 1788332400
+      }
+    },
+    "saved_at": 1798693393,
+    "station": {
+      "acquired": 1798693391,
+      "sha256": "c8071a2a290e1bd7f489702096e16fe7eb1dc581a92ffc3751c4c18b0113b5c5",
+      "source_modified": null,
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=HBP"
+    }
+  },
+  "results": {
+    "s6_channels": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.934781619896741,
+            "maximum": 65.61224527626757,
+            "median_abs": 10.773621884503257,
+            "rms": 16.417341668792712,
+            "samples": 81
+          },
+          "control": {
+            "bias": 1.7953292064712072,
+            "maximum": 126.5169730189034,
+            "median_abs": 57.77810487265816,
+            "rms": 82.01899029304707,
+            "samples": 81
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.02282542056048,
+            "maximum": 149.11633757292543,
+            "median_abs": 26.200680749787807,
+            "rms": 50.84109080981683,
+            "samples": 288
+          },
+          "control": {
+            "bias": 68.3265165669117,
+            "maximum": 207.97367155962388,
+            "median_abs": 101.053196554547,
+            "rms": 110.33737056372006,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 19.134959908515267,
+            "maximum": 243.2499419710809,
+            "median_abs": 65.02404123425197,
+            "rms": 80.3537904489977,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 83.1032122832013,
+            "maximum": 286.58451344401635,
+            "median_abs": 94.27894713415935,
+            "rms": 113.15456296550246,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.2306194415813703,
+            "maximum": 132.74755662639308,
+            "median_abs": 21.202736075443852,
+            "rms": 42.022470900331996,
+            "samples": 576
+          },
+          "control": {
+            "bias": 63.07307170476983,
+            "maximum": 258.4492625352259,
+            "median_abs": 95.15987401366644,
+            "rms": 113.12544976514086,
+            "samples": 576
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.639065209349237,
+              "maximum": 102.60845521477859,
+              "median_abs": 26.915895499730766,
+              "rms": 40.911220565627524,
+              "samples": 333
+            },
+            "control": {
+              "bias": -64.6924682723512,
+              "maximum": 119.2474289814312,
+              "median_abs": 65.53339223547525,
+              "rms": 71.37874679266884,
+              "samples": 333
+            }
+          },
+          "block_wins": 10,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": true
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.09007490246981,
+              "maximum": 136.69893325207926,
+              "median_abs": 81.20353141133785,
+              "rms": 82.74583202514718,
+              "samples": 313
+            },
+            "control": {
+              "bias": 112.64409328689197,
+              "maximum": 195.8115094348542,
+              "median_abs": 109.5306367780239,
+              "rms": 115.92025134413117,
+              "samples": 313
+            }
+          },
+          "block_wins": 12,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 313,
+          "spikes": 0,
+          "wins": true
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.722576820683197,
+              "maximum": 92.13710393345696,
+              "median_abs": 15.022045524748876,
+              "rms": 29.771479183404104,
+              "samples": 326
+            },
+            "control": {
+              "bias": 132.63771565656336,
+              "maximum": 221.0522427693371,
+              "median_abs": 127.63945284440601,
+              "rms": 135.88689049784503,
+              "samples": 326
+            }
+          },
+          "block_wins": 14,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.76607165014346,
+              "maximum": 243.2499419710809,
+              "median_abs": 65.1687239600966,
+              "rms": 101.611754924769,
+              "samples": 332
+            },
+            "control": {
+              "bias": 119.10064312307892,
+              "maximum": 286.58451344401635,
+              "median_abs": 108.50329543303206,
+              "rms": 137.00151210088032,
+              "samples": 332
+            }
+          },
+          "block_wins": 14,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -17.567694820020908,
+              "maximum": 130.9628114916431,
+              "median_abs": 49.42869834404155,
+              "rms": 56.22133478619756,
+              "samples": 311
+            },
+            "control": {
+              "bias": 124.73529354839042,
+              "maximum": 258.4492625352259,
+              "median_abs": 118.78640646350635,
+              "rms": 135.68753826514595,
+              "samples": 311
+            }
+          },
+          "block_wins": 12,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": true
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.7970762378247,
+              "maximum": 106.66356741277934,
+              "median_abs": 40.0229274857204,
+              "rms": 50.7966235776426,
+              "samples": 333
+            },
+            "control": {
+              "bias": 12.663889731043716,
+              "maximum": 79.53038090599836,
+              "median_abs": 26.181338302631673,
+              "rms": 34.012700465113305,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 71.61502549229624,
+            "maximum": 286.58451344401635,
+            "median_abs": 94.32687851540538,
+            "rms": 111.60752652167747,
+            "samples": 1948
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 66,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 71.61502549229624,
+            "maximum": 286.58451344401635,
+            "median_abs": 94.32687851540538,
+            "rms": 111.60752652167747,
+            "samples": 1948
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -2.759633933002494,
+            "maximum": 243.2499419710809,
+            "median_abs": 49.398293197014254,
+            "rms": 73.05951492223261,
+            "samples": 1282
+          },
+          "control": {
+            "bias": 122.3335306655604,
+            "maximum": 286.58451344401635,
+            "median_abs": 119.0880168910493,
+            "rms": 131.54224285273747,
+            "samples": 1282
+          }
+        },
+        "passes": true,
+        "starts_won": 5,
+        "summer": {
+          "candidate": {
+            "bias": 33.71807072358696,
+            "maximum": 106.66356741277934,
+            "median_abs": 29.694378664058718,
+            "rms": 46.11954539594975,
+            "samples": 666
+          },
+          "control": {
+            "bias": -26.014289270653748,
+            "maximum": 119.2474289814312,
+            "median_abs": 42.74963294068564,
+            "rms": 55.90970079790023,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s6_inlet_mean": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.934781619896741,
+            "maximum": 65.61224527626757,
+            "median_abs": 10.773621884503257,
+            "rms": 16.417341668792712,
+            "samples": 81
+          },
+          "control": {
+            "bias": -15.263477366255145,
+            "maximum": 83.54166666666669,
+            "median_abs": 11.47999999999999,
+            "rms": 20.789439053663298,
+            "samples": 81
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.02282542056048,
+            "maximum": 149.11633757292543,
+            "median_abs": 26.200680749787807,
+            "rms": 50.84109080981683,
+            "samples": 288
+          },
+          "control": {
+            "bias": -7.593333333333337,
+            "maximum": 95.54166666666669,
+            "median_abs": 37.67999999999999,
+            "rms": 45.901839060833574,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 19.134959908515267,
+            "maximum": 243.2499419710809,
+            "median_abs": 65.02404123425197,
+            "rms": 80.3537904489977,
+            "samples": 1003
+          },
+          "control": {
+            "bias": -9.415034895314065,
+            "maximum": 134.68,
+            "median_abs": 34.47999999999999,
+            "rms": 54.432782509240134,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.2306194415813703,
+            "maximum": 132.74755662639308,
+            "median_abs": 21.202736075443852,
+            "rms": 42.022470900331996,
+            "samples": 576
+          },
+          "control": {
+            "bias": -7.424930555555559,
+            "maximum": 111.63999999999999,
+            "median_abs": 30.541666666666686,
+            "rms": 39.437972621456346,
+            "samples": 576
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.639065209349237,
+              "maximum": 102.60845521477859,
+              "median_abs": 26.915895499730766,
+              "rms": 40.911220565627524,
+              "samples": 333
+            },
+            "control": {
+              "bias": -15.967927927927915,
+              "maximum": 54.03999999999999,
+              "median_abs": 23.039999999999992,
+              "rms": 26.40143166561226,
+              "samples": 333
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.09007490246981,
+              "maximum": 136.69893325207926,
+              "median_abs": 81.20353141133785,
+              "rms": 82.74583202514718,
+              "samples": 313
+            },
+            "control": {
+              "bias": -74.15189030883923,
+              "maximum": 115.54166666666669,
+              "median_abs": 80.54166666666669,
+              "rms": 78.85814163305723,
+              "samples": 313
+            }
+          },
+          "block_wins": 7,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 313,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.722576820683197,
+              "maximum": 92.13710393345696,
+              "median_abs": 15.022045524748876,
+              "rms": 29.771479183404104,
+              "samples": 326
+            },
+            "control": {
+              "bias": 37.96515337423312,
+              "maximum": 73.63999999999999,
+              "median_abs": 47.639999999999986,
+              "rms": 48.275048159961734,
+              "samples": 326
+            }
+          },
+          "block_wins": 11,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.76607165014346,
+              "maximum": 243.2499419710809,
+              "median_abs": 65.1687239600966,
+              "rms": 101.611754924769,
+              "samples": 332
+            },
+            "control": {
+              "bias": -13.850120481927705,
+              "maximum": 134.68,
+              "median_abs": 32.0,
+              "rms": 51.13727322856599,
+              "samples": 332
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -17.567694820020908,
+              "maximum": 130.9628114916431,
+              "median_abs": 49.42869834404155,
+              "rms": 56.22133478619756,
+              "samples": 311
+            },
+            "control": {
+              "bias": 27.778263665594842,
+              "maximum": 111.63999999999999,
+              "median_abs": 25.360000000000014,
+              "rms": 40.51836888823812,
+              "samples": 311
+            }
+          },
+          "block_wins": 3,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.7970762378247,
+              "maximum": 106.66356741277934,
+              "median_abs": 40.0229274857204,
+              "rms": 50.7966235776426,
+              "samples": 333
+            },
+            "control": {
+              "bias": -15.116636636636626,
+              "maximum": 56.47999999999999,
+              "median_abs": 15.52000000000001,
+              "rms": 24.041865586948543,
+              "samples": 333
+            }
+          },
+          "block_wins": 2,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": -8.800442334017802,
+            "maximum": 134.68,
+            "median_abs": 32.590833333333336,
+            "rms": 48.11390533500639,
+            "samples": 1948
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 33,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": -8.800442334017802,
+            "maximum": 134.68,
+            "median_abs": 32.590833333333336,
+            "rms": 48.11390533500639,
+            "samples": 1948
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -2.759633933002494,
+            "maximum": 243.2499419710809,
+            "median_abs": 49.398293197014254,
+            "rms": 73.05951492223261,
+            "samples": 1282
+          },
+          "control": {
+            "bias": -5.298051222048895,
+            "maximum": 134.68,
+            "median_abs": 44.639999999999986,
+            "rms": 56.447951168858324,
+            "samples": 1282
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.71807072358696,
+            "maximum": 106.66356741277934,
+            "median_abs": 29.694378664058718,
+            "rms": 46.11954539594975,
+            "samples": 666
+          },
+          "control": {
+            "bias": -15.54228228228227,
+            "maximum": 56.47999999999999,
+            "median_abs": 20.039999999999992,
+            "rms": 25.249226670285314,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s6_pump_last": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.934781619896741,
+            "maximum": 65.61224527626757,
+            "median_abs": 10.773621884503257,
+            "rms": 16.417341668792712,
+            "samples": 81
+          },
+          "control": {
+            "bias": -2.3950617283950617,
+            "maximum": 58.0,
+            "median_abs": 20.0,
+            "rms": 22.7980939207591,
+            "samples": 81
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.02282542056048,
+            "maximum": 149.11633757292543,
+            "median_abs": 26.200680749787807,
+            "rms": 50.84109080981683,
+            "samples": 288
+          },
+          "control": {
+            "bias": 3.5902777777777777,
+            "maximum": 80.0,
+            "median_abs": 21.0,
+            "rms": 29.540226810232856,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 19.134959908515267,
+            "maximum": 243.2499419710809,
+            "median_abs": 65.02404123425197,
+            "rms": 80.3537904489977,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 1.9401794616151546,
+            "maximum": 129.0,
+            "median_abs": 30.0,
+            "rms": 42.18167988175742,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.2306194415813703,
+            "maximum": 132.74755662639308,
+            "median_abs": 21.202736075443852,
+            "rms": 42.022470900331996,
+            "samples": 576
+          },
+          "control": {
+            "bias": 3.7586805555555554,
+            "maximum": 87.0,
+            "median_abs": 27.0,
+            "rms": 35.722235722306074,
+            "samples": 576
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.639065209349237,
+              "maximum": 102.60845521477859,
+              "median_abs": 26.915895499730766,
+              "rms": 40.911220565627524,
+              "samples": 333
+            },
+            "control": {
+              "bias": 15.072072072072071,
+              "maximum": 72.0,
+              "median_abs": 13.0,
+              "rms": 25.86944584308346,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.09007490246981,
+              "maximum": 136.69893325207926,
+              "median_abs": 81.20353141133785,
+              "rms": 82.74583202514718,
+              "samples": 313
+            },
+            "control": {
+              "bias": 11.389776357827476,
+              "maximum": 80.0,
+              "median_abs": 16.0,
+              "rms": 29.151855359934082,
+              "samples": 313
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 313,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.722576820683197,
+              "maximum": 92.13710393345696,
+              "median_abs": 15.022045524748876,
+              "rms": 29.771479183404104,
+              "samples": 326
+            },
+            "control": {
+              "bias": 24.32515337423313,
+              "maximum": 74.0,
+              "median_abs": 35.5,
+              "rms": 38.48169033186492,
+              "samples": 326
+            }
+          },
+          "block_wins": 11,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.76607165014346,
+              "maximum": 243.2499419710809,
+              "median_abs": 65.1687239600966,
+              "rms": 101.611754924769,
+              "samples": 332
+            },
+            "control": {
+              "bias": -22.53012048192771,
+              "maximum": 129.0,
+              "median_abs": 38.0,
+              "rms": 54.13687472342006,
+              "samples": 332
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -17.567694820020908,
+              "maximum": 130.9628114916431,
+              "median_abs": 49.42869834404155,
+              "rms": 56.22133478619756,
+              "samples": 311
+            },
+            "control": {
+              "bias": -33.861736334405144,
+              "maximum": 87.0,
+              "median_abs": 39.0,
+              "rms": 44.907944427114565,
+              "samples": 311
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.7970762378247,
+              "maximum": 106.66356741277934,
+              "median_abs": 40.0229274857204,
+              "rms": 50.7966235776426,
+              "samples": 333
+            },
+            "control": {
+              "bias": 19.363363363363362,
+              "maximum": 61.0,
+              "median_abs": 22.0,
+              "rms": 26.91539407919636,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 2.541581108829569,
+            "maximum": 129.0,
+            "median_abs": 26.0,
+            "rms": 38.00106045207878,
+            "samples": 1948
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 24,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 2.541581108829569,
+            "maximum": 129.0,
+            "median_abs": 26.0,
+            "rms": 38.00106045207878,
+            "samples": 1948
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -2.759633933002494,
+            "maximum": 243.2499419710809,
+            "median_abs": 49.398293197014254,
+            "rms": 73.05951492223261,
+            "samples": 1282
+          },
+          "control": {
+            "bias": -5.082683307332293,
+            "maximum": 129.0,
+            "median_abs": 32.0,
+            "rms": 42.80509468562407,
+            "samples": 1282
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.71807072358696,
+            "maximum": 106.66356741277934,
+            "median_abs": 29.694378664058718,
+            "rms": 46.11954539594975,
+            "samples": 666
+          },
+          "control": {
+            "bias": 17.21771771771772,
+            "maximum": 72.0,
+            "median_abs": 17.0,
+            "rms": 26.397600901092005,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s6_pump_mean": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.934781619896741,
+            "maximum": 65.61224527626757,
+            "median_abs": 10.773621884503257,
+            "rms": 16.417341668792712,
+            "samples": 81
+          },
+          "control": {
+            "bias": 4.617551440329221,
+            "maximum": 39.639999999999986,
+            "median_abs": 9.240000000000009,
+            "rms": 14.297507021511766,
+            "samples": 81
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.02282542056048,
+            "maximum": 149.11633757292543,
+            "median_abs": 26.200680749787807,
+            "rms": 50.84109080981683,
+            "samples": 288
+          },
+          "control": {
+            "bias": 10.140555555555562,
+            "maximum": 80.51999999999998,
+            "median_abs": 20.679999999999993,
+            "rms": 35.56185854072267,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 19.134959908515267,
+            "maximum": 243.2499419710809,
+            "median_abs": 65.02404123425197,
+            "rms": 80.3537904489977,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 8.415992023928224,
+            "maximum": 144.36,
+            "median_abs": 27.28,
+            "rms": 46.18493703981726,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.2306194415813703,
+            "maximum": 132.74755662639308,
+            "median_abs": 21.202736075443852,
+            "rms": 42.022470900331996,
+            "samples": 576
+          },
+          "control": {
+            "bias": 10.30895833333334,
+            "maximum": 86.54166666666669,
+            "median_abs": 21.38000000000001,
+            "rms": 34.76402929900175,
+            "samples": 576
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.639065209349237,
+              "maximum": 102.60845521477859,
+              "median_abs": 26.915895499730766,
+              "rms": 40.911220565627524,
+              "samples": 333
+            },
+            "control": {
+              "bias": 6.31207207207208,
+              "maximum": 63.24000000000001,
+              "median_abs": 12.240000000000009,
+              "rms": 21.95229203353321,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.09007490246981,
+              "maximum": 136.69893325207926,
+              "median_abs": 81.20353141133785,
+              "rms": 82.74583202514718,
+              "samples": 313
+            },
+            "control": {
+              "bias": 17.93144302449416,
+              "maximum": 86.54166666666669,
+              "median_abs": 15.458333333333314,
+              "rms": 32.27445296803452,
+              "samples": 313
+            }
+          },
+          "block_wins": 1,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 313,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.722576820683197,
+              "maximum": 92.13710393345696,
+              "median_abs": 15.022045524748876,
+              "rms": 29.771479183404104,
+              "samples": 326
+            },
+            "control": {
+              "bias": 50.84515337423312,
+              "maximum": 86.51999999999998,
+              "median_abs": 59.51999999999998,
+              "rms": 58.943676724198916,
+              "samples": 326
+            }
+          },
+          "block_wins": 11,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.76607165014346,
+              "maximum": 243.2499419710809,
+              "median_abs": 65.1687239600966,
+              "rms": 101.611754924769,
+              "samples": 332
+            },
+            "control": {
+              "bias": -4.170120481927696,
+              "maximum": 144.36,
+              "median_abs": 25.5,
+              "rms": 49.402275056143836,
+              "samples": 332
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -17.567694820020908,
+              "maximum": 130.9628114916431,
+              "median_abs": 49.42869834404155,
+              "rms": 56.22133478619756,
+              "samples": 311
+            },
+            "control": {
+              "bias": -32.50173633440514,
+              "maximum": 85.63999999999999,
+              "median_abs": 37.639999999999986,
+              "rms": 43.891561259987405,
+              "samples": 311
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.7970762378247,
+              "maximum": 106.66356741277934,
+              "median_abs": 40.0229274857204,
+              "rms": 50.7966235776426,
+              "samples": 333
+            },
+            "control": {
+              "bias": 14.643363363363363,
+              "maximum": 56.28,
+              "median_abs": 19.28,
+              "rms": 23.747140633943456,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 9.072742128678996,
+            "maximum": 144.36,
+            "median_abs": 22.320000000000007,
+            "rms": 40.63371965876839,
+            "samples": 1948
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 24,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 9.711696303798627,
+            "maximum": 243.2499419710809,
+            "median_abs": 42.03708470980246,
+            "rms": 65.11525231324173,
+            "samples": 1948
+          },
+          "control": {
+            "bias": 9.072742128678996,
+            "maximum": 144.36,
+            "median_abs": 22.320000000000007,
+            "rms": 40.63371965876839,
+            "samples": 1948
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -2.759633933002494,
+            "maximum": 243.2499419710809,
+            "median_abs": 49.398293197014254,
+            "rms": 73.05951492223261,
+            "samples": 1282
+          },
+          "control": {
+            "bias": 8.342856214248577,
+            "maximum": 144.36,
+            "median_abs": 33.590833333333336,
+            "rms": 47.298961719274075,
+            "samples": 1282
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.71807072358696,
+            "maximum": 106.66356741277934,
+            "median_abs": 29.694378664058718,
+            "rms": 46.11954539594975,
+            "samples": 666
+          },
+          "control": {
+            "bias": 10.477717717717722,
+            "maximum": 63.24000000000001,
+            "median_abs": 14.719999999999999,
+            "rms": 22.86733274579497,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s7_channels": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.331096177145495,
+            "maximum": 46.32721571365346,
+            "median_abs": 10.641315076391976,
+            "rms": 14.98874611832745,
+            "samples": 80
+          },
+          "control": {
+            "bias": 0.14896393218502837,
+            "maximum": 125.66001010822481,
+            "median_abs": 56.69823824193958,
+            "rms": 81.3619476153353,
+            "samples": 80
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.4308438598244475,
+            "maximum": 147.11716264912945,
+            "median_abs": 25.52427671853792,
+            "rms": 50.246774997499486,
+            "samples": 288
+          },
+          "control": {
+            "bias": 68.73453500617565,
+            "maximum": 198.09075743810433,
+            "median_abs": 105.79546213307987,
+            "rms": 110.78025024032485,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 13.980427715700538,
+            "maximum": 236.15138332695875,
+            "median_abs": 69.50734795630365,
+            "rms": 84.62923282184794,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 77.94868009038657,
+            "maximum": 279.4859547998942,
+            "median_abs": 86.7908369457358,
+            "rms": 109.89368561550671,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.0026484470962436,
+            "maximum": 135.04443127005715,
+            "median_abs": 21.669085211808067,
+            "rms": 41.63385675970911,
+            "samples": 574
+          },
+          "control": {
+            "bias": 62.944893266737424,
+            "maximum": 259.15850562233527,
+            "median_abs": 94.29628325215742,
+            "rms": 113.22202671898656,
+            "samples": 574
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.566365106703767,
+              "maximum": 102.50858715446435,
+              "median_abs": 26.937649768649237,
+              "rms": 40.85579813149782,
+              "samples": 333
+            },
+            "control": {
+              "bias": -64.76516837499668,
+              "maximum": 119.448263633972,
+              "median_abs": 65.52271478493626,
+              "rms": 71.44101616303674,
+              "samples": 333
+            }
+          },
+          "block_wins": 10,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": true
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.08272248759393,
+              "maximum": 135.04443127005715,
+              "median_abs": 81.05316489728887,
+              "rms": 82.5800813761138,
+              "samples": 311
+            },
+            "control": {
+              "bias": 112.65144570176784,
+              "maximum": 197.3823699298531,
+              "median_abs": 109.68100329207289,
+              "rms": 115.81410323319572,
+              "samples": 311
+            }
+          },
+          "block_wins": 12,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": true
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.826367556052583,
+              "maximum": 89.51676864095839,
+              "median_abs": 15.574089931251052,
+              "rms": 29.539339426222785,
+              "samples": 326
+            },
+            "control": {
+              "bias": 132.74150639193275,
+              "maximum": 218.43190747683855,
+              "median_abs": 127.0178586549938,
+              "rms": 135.9346865382898,
+              "samples": 326
+            }
+          },
+          "block_wins": 14,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.06263254949974,
+              "maximum": 236.15138332695875,
+              "median_abs": 65.27223141085713,
+              "rms": 100.91891630822091,
+              "samples": 332
+            },
+            "control": {
+              "bias": 118.39720402243519,
+              "maximum": 279.4859547998942,
+              "median_abs": 108.6068028837926,
+              "rms": 136.26491398703712,
+              "samples": 332
+            }
+          },
+          "block_wins": 14,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -32.99311651224505,
+              "maximum": 146.15461674270477,
+              "median_abs": 58.381122598274885,
+              "rms": 74.58938894141524,
+              "samples": 310
+            },
+            "control": {
+              "bias": 109.30987185616625,
+              "maximum": 259.15850562233527,
+              "median_abs": 102.1506269215308,
+              "rms": 128.1549034983626,
+              "samples": 310
+            }
+          },
+          "block_wins": 9,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 310,
+          "spikes": 0,
+          "wins": true
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.70044303264404,
+              "maximum": 106.68960155814648,
+              "median_abs": 39.71035171254232,
+              "rms": 50.71526388998226,
+              "samples": 333
+            },
+            "control": {
+              "bias": 12.56725652586305,
+              "maximum": 79.55641505136549,
+              "median_abs": 26.169674699775214,
+              "rms": 33.96834925381526,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 68.95648229414829,
+            "maximum": 279.4859547998942,
+            "median_abs": 92.6646208978616,
+            "rms": 110.00135966195882,
+            "samples": 1945
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 63,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 68.95648229414829,
+            "maximum": 279.4859547998942,
+            "median_abs": 92.6646208978616,
+            "rms": 110.00135966195882,
+            "samples": 1945
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -6.523379970860534,
+            "maximum": 236.15138332695875,
+            "median_abs": 53.56163183200425,
+            "rms": 76.63423590183372,
+            "samples": 1279
+          },
+          "control": {
+            "bias": 118.45368468168873,
+            "maximum": 279.4859547998942,
+            "median_abs": 117.66515433154711,
+            "rms": 129.506426077425,
+            "samples": 1279
+          }
+        },
+        "passes": true,
+        "starts_won": 5,
+        "summer": {
+          "candidate": {
+            "bias": 33.633404069673894,
+            "maximum": 106.68960155814648,
+            "median_abs": 29.50058715618283,
+            "rms": 46.05015869892437,
+            "samples": 666
+          },
+          "control": {
+            "bias": -26.098955924566813,
+            "maximum": 119.448263633972,
+            "median_abs": 42.82236215213365,
+            "rms": 55.9359792147972,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s7_inlet_mean": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.331096177145495,
+            "maximum": 46.32721571365346,
+            "median_abs": 10.641315076391976,
+            "rms": 14.98874611832745,
+            "samples": 80
+          },
+          "control": {
+            "bias": -14.409999999999997,
+            "maximum": 49.31999999999999,
+            "median_abs": 11.47999999999999,
+            "rms": 18.717990276736437,
+            "samples": 80
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.4308438598244475,
+            "maximum": 147.11716264912945,
+            "median_abs": 25.52427671853792,
+            "rms": 50.246774997499486,
+            "samples": 288
+          },
+          "control": {
+            "bias": -7.593333333333337,
+            "maximum": 95.54166666666669,
+            "median_abs": 37.67999999999999,
+            "rms": 45.901839060833574,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 13.980427715700538,
+            "maximum": 236.15138332695875,
+            "median_abs": 69.50734795630365,
+            "rms": 84.62923282184794,
+            "samples": 1003
+          },
+          "control": {
+            "bias": -9.415034895314065,
+            "maximum": 134.68,
+            "median_abs": 34.47999999999999,
+            "rms": 54.432782509240134,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.0026484470962436,
+            "maximum": 135.04443127005715,
+            "median_abs": 21.669085211808067,
+            "rms": 41.63385675970911,
+            "samples": 574
+          },
+          "control": {
+            "bias": -7.496268873403025,
+            "maximum": 111.63999999999999,
+            "median_abs": 30.541666666666686,
+            "rms": 39.11915675172619,
+            "samples": 574
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.566365106703767,
+              "maximum": 102.50858715446435,
+              "median_abs": 26.937649768649237,
+              "rms": 40.85579813149782,
+              "samples": 333
+            },
+            "control": {
+              "bias": -15.967927927927915,
+              "maximum": 54.03999999999999,
+              "median_abs": 23.039999999999992,
+              "rms": 26.40143166561226,
+              "samples": 333
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.08272248759393,
+              "maximum": 135.04443127005715,
+              "median_abs": 81.05316489728887,
+              "rms": 82.5800813761138,
+              "samples": 311
+            },
+            "control": {
+              "bias": -74.10436763129692,
+              "maximum": 115.54166666666669,
+              "median_abs": 80.54166666666669,
+              "rms": 78.84042551497475,
+              "samples": 311
+            }
+          },
+          "block_wins": 7,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.826367556052583,
+              "maximum": 89.51676864095839,
+              "median_abs": 15.574089931251052,
+              "rms": 29.539339426222785,
+              "samples": 326
+            },
+            "control": {
+              "bias": 37.96515337423312,
+              "maximum": 73.63999999999999,
+              "median_abs": 47.639999999999986,
+              "rms": 48.275048159961734,
+              "samples": 326
+            }
+          },
+          "block_wins": 11,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.06263254949974,
+              "maximum": 236.15138332695875,
+              "median_abs": 65.27223141085713,
+              "rms": 100.91891630822091,
+              "samples": 332
+            },
+            "control": {
+              "bias": -13.850120481927705,
+              "maximum": 134.68,
+              "median_abs": 32.0,
+              "rms": 51.13727322856599,
+              "samples": 332
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -32.99311651224505,
+              "maximum": 146.15461674270477,
+              "median_abs": 58.381122598274885,
+              "rms": 74.58938894141524,
+              "samples": 310
+            },
+            "control": {
+              "bias": 27.527096774193534,
+              "maximum": 111.63999999999999,
+              "median_abs": 25.0,
+              "rms": 40.13769750858066,
+              "samples": 310
+            }
+          },
+          "block_wins": 3,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 310,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.70044303264404,
+              "maximum": 106.68960155814648,
+              "median_abs": 39.71035171254232,
+              "rms": 50.71526388998226,
+              "samples": 333
+            },
+            "control": {
+              "bias": -15.116636636636626,
+              "maximum": 56.47999999999999,
+              "median_abs": 15.52000000000001,
+              "rms": 24.041865586948543,
+              "samples": 333
+            }
+          },
+          "block_wins": 2,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": -8.784482433590409,
+            "maximum": 134.68,
+            "median_abs": 32.541666666666686,
+            "rms": 48.02020026245429,
+            "samples": 1945
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 33,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": -8.784482433590409,
+            "maximum": 134.68,
+            "median_abs": 32.541666666666686,
+            "rms": 48.02020026245429,
+            "samples": 1945
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -6.523379970860534,
+            "maximum": 236.15138332695875,
+            "median_abs": 53.56163183200425,
+            "rms": 76.63423590183372,
+            "samples": 1279
+          },
+          "control": {
+            "bias": -5.265565545999493,
+            "maximum": 134.68,
+            "median_abs": 44.639999999999986,
+            "rms": 56.344619632955194,
+            "samples": 1279
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.633404069673894,
+            "maximum": 106.68960155814648,
+            "median_abs": 29.50058715618283,
+            "rms": 46.05015869892437,
+            "samples": 666
+          },
+          "control": {
+            "bias": -15.54228228228227,
+            "maximum": 56.47999999999999,
+            "median_abs": 20.039999999999992,
+            "rms": 25.249226670285314,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s7_pump_last": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.331096177145495,
+            "maximum": 46.32721571365346,
+            "median_abs": 10.641315076391976,
+            "rms": 14.98874611832745,
+            "samples": 80
+          },
+          "control": {
+            "bias": -2.45,
+            "maximum": 58.0,
+            "median_abs": 20.0,
+            "rms": 22.939049675171812,
+            "samples": 80
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.4308438598244475,
+            "maximum": 147.11716264912945,
+            "median_abs": 25.52427671853792,
+            "rms": 50.246774997499486,
+            "samples": 288
+          },
+          "control": {
+            "bias": 3.5902777777777777,
+            "maximum": 80.0,
+            "median_abs": 21.0,
+            "rms": 29.540226810232856,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 13.980427715700538,
+            "maximum": 236.15138332695875,
+            "median_abs": 69.50734795630365,
+            "rms": 84.62923282184794,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 1.9401794616151546,
+            "maximum": 129.0,
+            "median_abs": 30.0,
+            "rms": 42.18167988175742,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.0026484470962436,
+            "maximum": 135.04443127005715,
+            "median_abs": 21.669085211808067,
+            "rms": 41.63385675970911,
+            "samples": 574
+          },
+          "control": {
+            "bias": 3.6846689895470384,
+            "maximum": 87.0,
+            "median_abs": 27.0,
+            "rms": 35.73637992542356,
+            "samples": 574
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.566365106703767,
+              "maximum": 102.50858715446435,
+              "median_abs": 26.937649768649237,
+              "rms": 40.85579813149782,
+              "samples": 333
+            },
+            "control": {
+              "bias": 15.072072072072071,
+              "maximum": 72.0,
+              "median_abs": 13.0,
+              "rms": 25.86944584308346,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.08272248759393,
+              "maximum": 135.04443127005715,
+              "median_abs": 81.05316489728887,
+              "rms": 82.5800813761138,
+              "samples": 311
+            },
+            "control": {
+              "bias": 11.437299035369774,
+              "maximum": 80.0,
+              "median_abs": 16.0,
+              "rms": 29.243241998320695,
+              "samples": 311
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.826367556052583,
+              "maximum": 89.51676864095839,
+              "median_abs": 15.574089931251052,
+              "rms": 29.539339426222785,
+              "samples": 326
+            },
+            "control": {
+              "bias": 24.32515337423313,
+              "maximum": 74.0,
+              "median_abs": 35.5,
+              "rms": 38.48169033186492,
+              "samples": 326
+            }
+          },
+          "block_wins": 12,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.06263254949974,
+              "maximum": 236.15138332695875,
+              "median_abs": 65.27223141085713,
+              "rms": 100.91891630822091,
+              "samples": 332
+            },
+            "control": {
+              "bias": -22.53012048192771,
+              "maximum": 129.0,
+              "median_abs": 38.0,
+              "rms": 54.13687472342006,
+              "samples": 332
+            }
+          },
+          "block_wins": 5,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -32.99311651224505,
+              "maximum": 146.15461674270477,
+              "median_abs": 58.381122598274885,
+              "rms": 74.58938894141524,
+              "samples": 310
+            },
+            "control": {
+              "bias": -34.11290322580645,
+              "maximum": 87.0,
+              "median_abs": 39.0,
+              "rms": 44.91084357889241,
+              "samples": 310
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 310,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.70044303264404,
+              "maximum": 106.68960155814648,
+              "median_abs": 39.71035171254232,
+              "rms": 50.71526388998226,
+              "samples": 333
+            },
+            "control": {
+              "bias": 19.363363363363362,
+              "maximum": 61.0,
+              "median_abs": 22.0,
+              "rms": 26.91539407919636,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 2.5187660668380465,
+            "maximum": 129.0,
+            "median_abs": 26.0,
+            "rms": 38.01699660478624,
+            "samples": 1945
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 25,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 2.5187660668380465,
+            "maximum": 129.0,
+            "median_abs": 26.0,
+            "rms": 38.01699660478624,
+            "samples": 1945
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -6.523379970860534,
+            "maximum": 236.15138332695875,
+            "median_abs": 53.56163183200425,
+            "rms": 76.63423590183372,
+            "samples": 1279
+          },
+          "control": {
+            "bias": -5.135261923377639,
+            "maximum": 129.0,
+            "median_abs": 32.0,
+            "rms": 42.83723764262426,
+            "samples": 1279
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.633404069673894,
+            "maximum": 106.68960155814648,
+            "median_abs": 29.50058715618283,
+            "rms": 46.05015869892437,
+            "samples": 666
+          },
+          "control": {
+            "bias": 17.21771771771772,
+            "maximum": 72.0,
+            "median_abs": 17.0,
+            "rms": 26.397600901092005,
+            "samples": 666
+          }
+        }
+      }
+    },
+    "s7_pump_mean": {
+      "leads": {
+        "1-24": {
+          "candidate": {
+            "bias": -8.331096177145495,
+            "maximum": 46.32721571365346,
+            "median_abs": 10.641315076391976,
+            "rms": 14.98874611832745,
+            "samples": 80
+          },
+          "control": {
+            "bias": 4.568500000000002,
+            "maximum": 39.639999999999986,
+            "median_abs": 9.360000000000014,
+            "rms": 14.35485771437669,
+            "samples": 80
+          }
+        },
+        "121-168": {
+          "candidate": {
+            "bias": 4.4308438598244475,
+            "maximum": 147.11716264912945,
+            "median_abs": 25.52427671853792,
+            "rms": 50.246774997499486,
+            "samples": 288
+          },
+          "control": {
+            "bias": 10.140555555555562,
+            "maximum": 80.51999999999998,
+            "median_abs": 20.679999999999993,
+            "rms": 35.56185854072267,
+            "samples": 288
+          }
+        },
+        "169-336": {
+          "candidate": {
+            "bias": 13.980427715700538,
+            "maximum": 236.15138332695875,
+            "median_abs": 69.50734795630365,
+            "rms": 84.62923282184794,
+            "samples": 1003
+          },
+          "control": {
+            "bias": 8.415992023928224,
+            "maximum": 144.36,
+            "median_abs": 27.28,
+            "rms": 46.18493703981726,
+            "samples": 1003
+          }
+        },
+        "25-120": {
+          "candidate": {
+            "bias": -1.0026484470962436,
+            "maximum": 135.04443127005715,
+            "median_abs": 21.669085211808067,
+            "rms": 41.63385675970911,
+            "samples": 574
+          },
+          "control": {
+            "bias": 10.244004065040658,
+            "maximum": 86.54166666666669,
+            "median_abs": 21.38000000000001,
+            "rms": 34.76909675717664,
+            "samples": 574
+          }
+        }
+      },
+      "starts": {
+        "aug19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 27.566365106703767,
+              "maximum": 102.50858715446435,
+              "median_abs": 26.937649768649237,
+              "rms": 40.85579813149782,
+              "samples": 333
+            },
+            "control": {
+              "bias": 6.31207207207208,
+              "maximum": 63.24000000000001,
+              "median_abs": 12.240000000000009,
+              "rms": 21.95229203353321,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov02": {
+          "all_hours": {
+            "candidate": {
+              "bias": -78.08272248759393,
+              "maximum": 135.04443127005715,
+              "median_abs": 81.05316489728887,
+              "rms": 82.5800813761138,
+              "samples": 311
+            },
+            "control": {
+              "bias": 17.978965702036458,
+              "maximum": 86.54166666666669,
+              "median_abs": 15.458333333333314,
+              "rms": 32.36662789143905,
+              "samples": 311
+            }
+          },
+          "block_wins": 1,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 311,
+          "spikes": 0,
+          "wins": false
+        },
+        "nov19": {
+          "all_hours": {
+            "candidate": {
+              "bias": 3.826367556052583,
+              "maximum": 89.51676864095839,
+              "median_abs": 15.574089931251052,
+              "rms": 29.539339426222785,
+              "samples": 326
+            },
+            "control": {
+              "bias": 50.84515337423312,
+              "maximum": 86.51999999999998,
+              "median_abs": 59.51999999999998,
+              "rms": 58.943676724198916,
+              "samples": 326
+            }
+          },
+          "block_wins": 11,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 332,
+          "paired": 326,
+          "spikes": 0,
+          "wins": true
+        },
+        "oct03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 75.06263254949974,
+              "maximum": 236.15138332695875,
+              "median_abs": 65.27223141085713,
+              "rms": 100.91891630822091,
+              "samples": 332
+            },
+            "control": {
+              "bias": -4.170120481927696,
+              "maximum": 144.36,
+              "median_abs": 25.5,
+              "rms": 49.402275056143836,
+              "samples": 332
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 332,
+          "spikes": 0,
+          "wins": false
+        },
+        "oct18": {
+          "all_hours": {
+            "candidate": {
+              "bias": -32.99311651224505,
+              "maximum": 146.15461674270477,
+              "median_abs": 58.381122598274885,
+              "rms": 74.58938894141524,
+              "samples": 310
+            },
+            "control": {
+              "bias": -32.75290322580644,
+              "maximum": 85.63999999999999,
+              "median_abs": 37.639999999999986,
+              "rms": 43.886744857571145,
+              "samples": 310
+            }
+          },
+          "block_wins": 0,
+          "blocks": 13,
+          "eligible": true,
+          "expected": 336,
+          "paired": 310,
+          "spikes": 0,
+          "wins": false
+        },
+        "sep03": {
+          "all_hours": {
+            "candidate": {
+              "bias": 39.70044303264404,
+              "maximum": 106.68960155814648,
+              "median_abs": 39.71035171254232,
+              "rms": 50.71526388998226,
+              "samples": 333
+            },
+            "control": {
+              "bias": 14.643363363363363,
+              "maximum": 56.28,
+              "median_abs": 19.28,
+              "rms": 23.747140633943456,
+              "samples": 333
+            }
+          },
+          "block_wins": 4,
+          "blocks": 14,
+          "eligible": true,
+          "expected": 336,
+          "paired": 333,
+          "spikes": 0,
+          "wins": false
+        }
+      },
+      "summary": {
+        "all_starts": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 9.052574978577558,
+            "maximum": 144.36,
+            "median_abs": 22.360000000000014,
+            "rms": 40.650579550032234,
+            "samples": 1945
+          }
+        },
+        "blocks": 82,
+        "blocks_won": 24,
+        "eligible": [
+          "aug19",
+          "sep03",
+          "oct03",
+          "oct18",
+          "nov02",
+          "nov19"
+        ],
+        "eligible_scores": {
+          "candidate": {
+            "bias": 7.226963561785192,
+            "maximum": 236.15138332695875,
+            "median_abs": 43.95710451609267,
+            "rms": 67.73473899952607,
+            "samples": 1945
+          },
+          "control": {
+            "bias": 9.052574978577558,
+            "maximum": 144.36,
+            "median_abs": 22.360000000000014,
+            "rms": 40.650579550032234,
+            "samples": 1945
+          }
+        },
+        "fall": {
+          "candidate": {
+            "bias": -6.523379970860534,
+            "maximum": 236.15138332695875,
+            "median_abs": 53.56163183200425,
+            "rms": 76.63423590183372,
+            "samples": 1279
+          },
+          "control": {
+            "bias": 8.310475632004179,
+            "maximum": 144.36,
+            "median_abs": 33.639999999999986,
+            "rms": 47.33551066175904,
+            "samples": 1279
+          }
+        },
+        "passes": false,
+        "starts_won": 1,
+        "summer": {
+          "candidate": {
+            "bias": 33.633404069673894,
+            "maximum": 106.68960155814648,
+            "median_abs": 29.50058715618283,
+            "rms": 46.05015869892437,
+            "samples": 666
+          },
+          "control": {
+            "bias": 10.477717717717722,
+            "maximum": 63.24000000000001,
+            "median_abs": 14.719999999999999,
+            "rms": 22.86733274579497,
+            "samples": 666
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Does freezing the last source hour misrepresent the next twelve days of Bay water?
+
+At every mature San Francisco Bay forecast station with hourly water temperature or salinity, read the Bay extension boundary from that actual issue. Report the range of its submitted continuation and days 3–14 error. Require 26 consecutive, finite hourly predictions at or before the source cutoff. Use only those 26 issued values for alternatives. No new observations enter them. Compare at the same measured times beyond both that cutoff and day two.
+
+Use a 25-hour mean, repeat a 24-hour local heating cycle, and repeat a 24.8412-hour lunar cycle using linear interpolation. Also test a separate 24-hour and 12.4206-hour harmonic fit with the mean, clipped to the source range as a bounded combined hypothesis. For all alternatives blend continuously from the endpoint over the first six hours with a linear ramp. Compare against the original issue, and against the last available thermometer or salt reading from the baseline frozen with that issue where present. Treat these replays separately from released scores.
+
+Compare common RMSE at every gauge and lead day. Require a lower pooled RMSE and lower day 14 RMSE, no station worsening by more than 5%, and no increase in missed temperature windows or extra windows at China Camp. Recheck the first and second halves of the issues. A failed check bars automatic use. Keep salinity and temperature decisions independent and do not alter layer means, boundaries or public forecasts.

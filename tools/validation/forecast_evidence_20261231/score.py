@@ -283,6 +283,19 @@ def unique_checks(inventory, offers):
     return set(labels.values()), [(labels[code], offer) for (code, _), (_, offer) in first.items()]
 
 
+def last_matched_lead(group):
+    """Last scored target of each station-issue, measured from publication."""
+    ends = {}
+    for site, samples in group.items():
+        for s in samples:
+            key = (site, s.issued)
+            ends[key] = max(ends.get(key, 0), s.target - s.issued)
+    if not ends or not all(13 * DAY < v <= 14 * DAY for v in ends.values()):
+        raise ValueError("Incomplete last-day support")
+    return dict(count=len(ends), minSeconds=min(ends.values()),
+                medianSeconds=median(ends.values()), maxSeconds=max(ends.values()))
+
+
 def tabulate(inventory, offers, end):
     inventory, offers = unique_checks(inventory, offers)
     assert len({(k, o.pub // HALF) for k, o in offers}) == len(offers)
@@ -321,6 +334,8 @@ def tabulate(inventory, offers, end):
         measures.append(dict(parameter=param, label=label, unit=unit, thresholds=bands, complete=complete,
                              role=role, note=NOTES.get(role), days=days, total=total,
                              releases=sorted({r[0] for r in versions[cat]}), builds=len(versions[cat])))
+        if complete:
+            measures[-1]["lastMatch"] = last_matched_lead(group)
     reason = None if measures else "No published estimate could be paired with a later measurement."
     return dict(measures=measures, coverage=coverage, reason=reason)
 

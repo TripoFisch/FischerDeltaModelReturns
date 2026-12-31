@@ -1,0 +1,5 @@
+# What happens to forecasts of exactly the same low water as the date approaches?
+
+Match the paired water study on source, site, reach, target, measurement time, temperature and salt. Use only complete issues from the same verification archive. At each target keep one forecast in each age group, closest to 24, 120 and 252 hours for days 1–2, 3–7 and 8–14 respectively. Break ties toward the earlier publication. If several targets match a reading, prefer the closest. Do not interpolate or substitute an observation. Compare the early group separately with each later group, then all three together. Check the subset made with the same version tuple.
+
+Use the previous study's fixed low and high sensor-depth limits of 1.0 m and 1.8 m. Measurement depth is for diagnosis only. If at least twenty distinct observations span three dates in each depth group and the older forecast error is larger there, carry the age hypothesis forward. Count improvements and paired shifts in signed and absolute temperature and salt error. Do not infer that different issues are independent.

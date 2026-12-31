@@ -1,0 +1,422 @@
+{
+  "start": "2026-12-31T06:00:00+00:00",
+  "cutoff": "2026-12-31T05:00:00+00:00",
+  "first": "2026-12-31T08:00:00+00:00",
+  "end": "2027-01-14T06:00:00+00:00",
+  "step": 7200,
+  "meters": {
+    "s06010": {
+      "route": "martinez",
+      "bins": [
+        {
+          "num": 16,
+          "distance": 65.01,
+          "depth": null
+        }
+      ],
+      "deployment": {
+        "orientation": "side",
+        "sensor_depth": 4.6,
+        "measured_depth": 12.1,
+        "flood_direction_degrees": 60.0,
+        "height_from_bottom": 7.5,
+        "sample_interval": 360
+      },
+      "widths": {
+        "1": {
+          "strict": false,
+          "support": [
+            0.0,
+            0.7096774193548381
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            2.605853380915032,
+            20.180543052762673
+          ],
+          "width_m": 604.0,
+          "width_fraction": [
+            0.3841059602649004,
+            0.6158940397350993
+          ],
+          "min_depth_m": 1.5307269666561394,
+          "residual": 3.552713678800501e-15,
+          "speed": 1.2396273630758807
+        },
+        "2": {
+          "strict": false,
+          "support": [
+            0.009174311926605517,
+            0.8352941176470572
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            1.8797894930280845,
+            20.83572320741141
+          ],
+          "width_m": 1116.0,
+          "width_fraction": [
+            0.39068100358422886,
+            0.6093189964157705
+          ],
+          "min_depth_m": 0.8046630787691917,
+          "residual": 3.66205343881779e-15,
+          "speed": 1.2267832413153101
+        }
+      },
+      "mesh": {
+        "node": 5957,
+        "depth_m": 13.43,
+        "distance_m": 288.2884654957698
+      },
+      "methods": [
+        "mean",
+        "log",
+        "friction_1",
+        "last_1",
+        "week_1",
+        "harmonics_1",
+        "individual_1",
+        "friction_2",
+        "last_2",
+        "week_2",
+        "harmonics_2",
+        "individual_2"
+      ],
+      "samples": 168
+    },
+    "s08010": {
+      "route": "pier_richmond",
+      "bins": [
+        {
+          "num": 4,
+          "distance": null,
+          "depth": 6.71
+        },
+        {
+          "num": 1,
+          "distance": null,
+          "depth": 3.69
+        },
+        {
+          "num": 10,
+          "distance": null,
+          "depth": 12.71
+        }
+      ],
+      "deployment": {
+        "orientation": "down",
+        "sensor_depth": 1.9,
+        "measured_depth": 15.2,
+        "flood_direction_degrees": 353.0,
+        "height_from_bottom": 13.3,
+        "sample_interval": 360
+      },
+      "widths": {
+        "1": {
+          "strict": true,
+          "support": [
+            0.9047619047619045,
+            1.0
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            10.309717961385694,
+            12.779131377184061
+          ],
+          "width_m": 620.0,
+          "width_fraction": [
+            0.27096774193548373,
+            0.7290322580645171
+          ],
+          "min_depth_m": 8.866422904382379,
+          "residual": 3.552713678800501e-15,
+          "speed": 1.2531634002291052
+        },
+        "2": {
+          "strict": true,
+          "support": [
+            0.7365269461077844,
+            0.9930555555555556
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            10.078339136850474,
+            14.466162251013623
+          ],
+          "width_m": 1244.0,
+          "width_fraction": [
+            0.536977491961416,
+            0.4630225080385865
+          ],
+          "min_depth_m": 8.635044079847159,
+          "residual": 3.552713678800501e-15,
+          "speed": 1.3234017775938427
+        }
+      },
+      "mesh": {
+        "node": 4594,
+        "depth_m": 12.11,
+        "distance_m": 90.34180952014205
+      },
+      "methods": [
+        "mean",
+        "log",
+        "friction_1",
+        "last_1",
+        "week_1",
+        "harmonics_1",
+        "individual_1",
+        "friction_2",
+        "last_2",
+        "week_2",
+        "harmonics_2",
+        "individual_2"
+      ],
+      "samples": 168
+    },
+    "s09010": {
+      "route": "southern",
+      "bins": [
+        {
+          "num": 2,
+          "distance": null,
+          "depth": 4.3
+        }
+      ],
+      "deployment": {
+        "orientation": "down",
+        "sensor_depth": 1.9,
+        "measured_depth": 15.2,
+        "flood_direction_degrees": 175.0,
+        "height_from_bottom": 13.3,
+        "sample_interval": 360
+      },
+      "widths": {
+        "1": {
+          "strict": true,
+          "support": [
+            1.0,
+            1.0
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            7.0822390429995155,
+            9.600153165931044
+          ],
+          "width_m": 572.0,
+          "width_fraction": [
+            0.49650349650349623,
+            0.5034965034965032
+          ],
+          "min_depth_m": 5.6114038249367475,
+          "residual": 8.95090418262362e-16,
+          "speed": 0.5644589631790256
+        },
+        "2": {
+          "strict": true,
+          "support": [
+            1.0,
+            1.0
+          ],
+          "class_id": 1,
+          "inherited_m": [
+            7.015819325016767,
+            9.674915531406898
+          ],
+          "width_m": 1148.0,
+          "width_fraction": [
+            0.49825783972125626,
+            0.5017421602787475
+          ],
+          "min_depth_m": 5.544984106953999,
+          "residual": 8.95090418262362e-16,
+          "speed": 0.5663896578184269
+        }
+      },
+      "mesh": {
+        "node": 4673,
+        "depth_m": 8.35,
+        "distance_m": 247.17825101810217
+      },
+      "methods": [
+        "mean",
+        "log",
+        "friction_1",
+        "last_1",
+        "week_1",
+        "harmonics_1",
+        "individual_1",
+        "friction_2",
+        "last_2",
+        "week_2",
+        "harmonics_2",
+        "individual_2"
+      ],
+      "samples": 168
+    },
+    "s10010": {
+      "route": "southern",
+      "bins": [
+        {
+          "num": 2,
+          "distance": null,
+          "depth": 4.3
+        },
+        {
+          "num": 1,
+          "distance": null,
+          "depth": 3.32
+        },
+        {
+          "num": 7,
+          "distance": null,
+          "depth": 9.3
+        }
+      ],
+      "deployment": {
+        "orientation": "down",
+        "sensor_depth": 1.9,
+        "measured_depth": 15.24,
+        "flood_direction_degrees": 167.0,
+        "height_from_bottom": 13.34,
+        "sample_interval": 360
+      },
+      "widths": {
+        "1": {
+          "strict": true,
+          "support": [
+            1.0,
+            1.0
+          ],
+          "class_id": 0,
+          "inherited_m": [
+            8.613114794075994,
+            13.839565164377486
+          ],
+          "width_m": 428.0,
+          "width_fraction": [
+            0.5700934579439252,
+            0.42990654205607476
+          ],
+          "min_depth_m": 7.14629041153243,
+          "residual": 1.831026719408895e-15,
+          "speed": 0.9468640824350585
+        },
+        "2": {
+          "strict": true,
+          "support": [
+            1.0,
+            1.0
+          ],
+          "class_id": 0,
+          "inherited_m": [
+            8.159244731912922,
+            13.965868558300189
+          ],
+          "width_m": 860.0,
+          "width_fraction": [
+            0.5348837209302314,
+            0.46511627906976644
+          ],
+          "min_depth_m": 6.692420349369359,
+          "residual": 1.831026719408895e-15,
+          "speed": 0.9489488564700146
+        }
+      },
+      "mesh": {
+        "node": 4560,
+        "depth_m": 10.86,
+        "distance_m": 192.75441794316384
+      },
+      "methods": [
+        "mean",
+        "log",
+        "friction_1",
+        "last_1",
+        "week_1",
+        "harmonics_1",
+        "individual_1",
+        "friction_2",
+        "last_2",
+        "week_2",
+        "harmonics_2",
+        "individual_2"
+      ],
+      "samples": 168
+    }
+  },
+  "model": {
+    "cycle": "2026-12-31T01:15:00+00:00",
+    "published": "2026-12-31T02:24:41+00:00",
+    "index": "8cec7760c6cf3bbd9e2f178d67b9daae992e93838264ae81574c835b4d342df6",
+    "geometry": "ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de",
+    "native_through": "2027-01-01T21:00Z",
+    "source": "noaa-ofs:sfbofs cycle 20261230T2100Z",
+    "files": {
+      "2026-12-23": "f488506c3fce702638bd28102beae9a96b3e359fc7b4dafb85ee4c6b4a8d2952",
+      "2026-12-24": "e4cf8643500950ffc9c499cae749205cfbd74d464d3208c2313317c3fbfe2e72",
+      "2026-12-25": "99a498918aa8a60de2072191d80e332c2c25b02870898954c6ef92d376fa488d",
+      "2026-12-26": "d596cde99323614ac7109f531583f7aad66e28e889aa59e62636ca2c235ad89a",
+      "2026-12-27": "9f76222eadaae71f8e7a6fdbce67b1cfaab7550e5c6bf012c615516d42fb8183",
+      "2026-12-28": "fbfb458e501bf4963673a77fddb1d13478a3d6f607f5c0d8bb82856750cfb9df",
+      "2026-12-29": "2e3638946ef43824c21edb219ca37666e4de6daf02d0b9222f9a0a965fc35f1d",
+      "2026-12-30": "0bb067284702b48a30a21f67a198f91aeab6a2981706d24c2a593c2e5c80b405",
+      "2026-12-31": "534a38fca2aadfcc1d0b699b9a0e2b5256dcc0823edef612c161467127df561b",
+      "2027-01-01": "fd21de8ee8cb4e41e6ffdfbc01c051888a52d128fa5375603a39ec20120e22af",
+      "2027-01-02": "9ffeddd9ec53c6c27c6cfbd88e539956c64e67e620cad0d7bd040660f0810f44",
+      "2027-01-03": "8a81ae1d2865d848d5aabc924bb709ad77d518e69aa3493b9f8097a44b0b8c9e",
+      "2027-01-04": "0c1a3a6f45aa21754b34dba00705061612fe6b02896cd665d8aa23f2f3c7ed64",
+      "2027-01-05": "62328cd4bdb8eb7a0cfe816c1378af8777735cf8298214aafabe4255fab0f458",
+      "2027-01-06": "5443dcf5e18834009b84fcd5c88403730f775a73188a70334d7ef639f69b157b",
+      "2027-01-07": "a673b42e67138a20e5a5d99b764bbb82d32be110eb1b0917021231074ce73dac",
+      "2027-01-08": "1a0028a622096081c607496c96e486ab56a1a9f4a13654d9b36e1ff454f4cb64",
+      "2027-01-09": "8e3e3030bcfcf93b9e2c860e7eb0459bf6f41fee3832c239a02c40574f3c3688",
+      "2027-01-10": "9e7f4fa043a9c80ddf9eb73e1837d435d7a7fbd755b52519e4707a671700e000",
+      "2027-01-11": "98966ab0c1eecab8e75605094b3d922a5cfc132bd20e84d0dd7c7f11d659f8e5",
+      "2027-01-12": "f6c14edaa7094a11cb589efe1352414ef192e473712ebef1e1ad2ff68f0d04a7",
+      "2027-01-13": "4b824b47180379861977aac5e08312046dd9af91afc504f3fb29e283abe1090d",
+      "2027-01-14": "963c2cb6884af2fb2d642f54b392117ff7607b80d237d747e55c145d3c9154d9"
+    }
+  },
+  "sensor_digest": "b98d881400b7d5f823266241ac316ba01fe94dc576a115755ed8ef8caacd9bde",
+  "files": {
+    "currents.py": "47d81d7a5dcb63cfd527151bbc06c47f76632b89625943ef3fc86bd2f8cb4432",
+    "CURRENT.md": "ed16258a22c11c056ac0dec7013a978f3567760b70fa3eb510fa95401cb2e5d1",
+    "seal.py": "7b5843d0f4f9d7daa58a405bf2c651ffbeb187b961407a865d34e28ddba9a216",
+    "sections.json": "129529d8763ad934cf419804cf651f1896ac02acdacfd1c9d101c85f490fc9d5",
+    "split.json": "8458d107438633e5e6ff55c601b35432a9464fc20c54ae6c70057ae89f112a01",
+    "flowpack.json": "acf09b36d75ce4690171ed8e9eaad2286d5f69001cdcc1e1886d1bde3451cfc5",
+    "pressure.json": "1934eb9709e8d28c1ee5c9b73ab8d7c081fc9a73a5aa2efdc7b2ef69a6d3925c",
+    "exchange_modes.py": "e33b3ad6a00f721b678ec52b297538b86ee4c922d4bab290e6a6f456db0e3cd7",
+    "pressure.py": "2dc9fa6875fe4768cee7bd7bcb9382917f4830223ad76589457807828e566994"
+  },
+  "sealed": "2026-12-31T05:08:24+00:00",
+  "filename": "currents-0600.npz",
+  "sha256": "af17019594072802aaf71e976643fddb97b9745deadf7a4013fa012591b14559",
+  "shape": {
+    "t": [
+      168
+    ],
+    "s06010": [
+      168,
+      12,
+      1
+    ],
+    "s08010": [
+      168,
+      12,
+      3
+    ],
+    "s09010": [
+      168,
+      12,
+      1
+    ],
+    "s10010": [
+      168,
+      12,
+      3
+    ]
+  }
+}
