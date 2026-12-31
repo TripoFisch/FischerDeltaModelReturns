@@ -4976,10 +4976,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_routing_codec_20261230/followup.md`](../tools/validation/delta_routing_codec_20261230/followup.md)
 - [`tools/validation/delta_routing_codec_20261230/protocol.md`](../tools/validation/delta_routing_codec_20261230/protocol.md)
 
+## Validation archive / delta_salt_bands_20261231
+
+- [`tools/validation/delta_salt_bands_20261231/README.md`](../tools/validation/delta_salt_bands_20261231/README.md)
+- [`tools/validation/delta_salt_bands_20261231/plan.md`](../tools/validation/delta_salt_bands_20261231/plan.md)
+
 ## Validation archive / delta_salt_forward_20261231
 
 - [`tools/validation/delta_salt_forward_20261231/README.md`](../tools/validation/delta_salt_forward_20261231/README.md)
 - [`tools/validation/delta_salt_forward_20261231/plan.md`](../tools/validation/delta_salt_forward_20261231/plan.md)
+
+## Validation archive / delta_salt_tail_20261231
+
+- [`tools/validation/delta_salt_tail_20261231/README.md`](../tools/validation/delta_salt_tail_20261231/README.md)
+- [`tools/validation/delta_salt_tail_20261231/plan.md`](../tools/validation/delta_salt_tail_20261231/plan.md)
+
+## Validation archive / delta_salt_weathering_20261231
+
+- [`tools/validation/delta_salt_weathering_20261231/README.md`](../tools/validation/delta_salt_weathering_20261231/README.md)
+- [`tools/validation/delta_salt_weathering_20261231/plan.md`](../tools/validation/delta_salt_weathering_20261231/plan.md)
 
 ## Validation archive / delta_sampling_20261231
 

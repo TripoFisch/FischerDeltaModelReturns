@@ -1,0 +1,7 @@
+# Did the gauge dip once or did we miss a sustained change in salt?
+
+Use the complete, unchanged set of conductivity targets and capped ranges from delta-salt-weathering-20261231. Keep only published and verified matches with a range. Preserve the original full-period day one and the later three-day and one-day groups separately. Start from the exact lower and upper bounds and reproduce the earlier counts, including missing series and repeated observations.
+
+Call a miss sustained only if three or more consecutive matched readings lie beyond the same side of the interval in the same forecast and at the same gauge. Break sequences at a gap exceeding six hours or a change of sign. Also count isolated misses that have an in-range observation on both sides within six hours. Treat forecast edges, gaps and short sequences separately. Repeat with three hours as a stricter limit. Repeated forecasts can reuse a reading. Give each distinct observation equal total weight as a second view.
+
+For lower misses check if the last available reading, original Sturgeon and DSM2 each exceeded the observed value. Show the number shared by all three, how often a simple hold is closer than the candidate, the lead distribution, and results by location. Keep the upper side as a control. No gauge exclusions, fit, reforecast, causal identification or new thresholds after inspection. Treat a majority in sequences and a majority shared by the controls under both time limits and weights as a reason to investigate sustained change before single-reading filters.

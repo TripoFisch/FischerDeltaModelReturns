@@ -159,7 +159,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a later or sharper tide help Grant Line Canal and Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-tidal-shape-20261231.html) · 2026-12-31 · completed
 - [Can six-hour forecasts recover the timing of a tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-sparse-tide-20261231.html) · 2026-12-31 · completed
 - [Can sparse day 14 sampling make a tidal miss look like a salt supply error?](https://tripofisch.com/sturgeon/lab-notebook/delta-sampling-20261231.html) · 2026-12-31 · completed
+- [How long should recent salt variability affect the forecast range?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-weathering-20261231.html) · 2026-12-31 · completed
+- [Did the gauge dip once or did we miss a sustained change in salt?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-tail-20261231.html) · 2026-12-31 · completed
 - [Will the simulated trend help as a new Delta forecast ages?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · 2026-12-31 · blocked
+- [Can we give a useful range for salt two weeks ahead?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-bands-20261231.html) · 2026-12-31 · completed
 - [Can we preserve local water until the upstream signal arrives?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-turnover-20261231.html) · 2026-12-31 · completed
 - [Can the upstream river tell us when the salt at Mossdale or Freeport will change?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-signal-20261231.html) · 2026-12-31 · completed
 - [Will the same salt forecast beat DSM2 across the whole Delta network on a new issue?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-network-20261231.html) · 2026-12-31 · running
