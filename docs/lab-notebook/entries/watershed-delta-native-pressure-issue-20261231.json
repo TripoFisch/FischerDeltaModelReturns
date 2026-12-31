@@ -4,11 +4,11 @@
   "date": "2026-12-31",
   "phase": "Prospective boundary timing and weather delivery",
   "status": "running",
-  "summary": "All 79 original forecast pressure records arrived before noon. The separate station lookback and measured release clock still decide whether this cycle can issue.",
+  "summary": "The noon pressure trial was issued from the original weather run and eligible gauge history. The measured comparison is pending.",
   "question": "Can the candidate be issued before the first native observation time, without a delayed gauge, a later weather model, interpolated pressure or a reconstructed starting level?",
   "physics": "One local pressure change affects the level of the sea surface. Relief of the atmospheric load should lift the water. Tide, estuary storage and wind also move that surface.",
   "prediction": "The first release should be possible using one 00 UTC operational run and the 12 UTC cutoff. Net RMS should fall with a pressure correction over 14 days, without more than five percent first-day harm.",
-  "decision": "Pending actual issuance. Keep the existing operational control for unsupported inputs. No live promotion or claim on a single issue.",
+  "decision": "Keep this pressure forecast separate from the earlier issue. Wait for all January 14 observations before testing the pressure response.",
   "physics_verdict": "diagnostic",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "research",
@@ -24,7 +24,11 @@
   ],
   "results": [
     "Registered prior to retrieving this cycle or new observations. The earlier 06 UTC lock at Martinez is a separate forecast with interpolated weather.",
-    "All 79 required weather records arrived directly from the same publisher and operational run. The catalogue of receipts was sealed on 31 December at 08:42:07 UTC. Its SHA256 is ee4f14c2d14bca9f8a9e6a3c8f31faf0a0177f1095611b8d3e8a857e66219caa. No gauge observations for the noon cutoff were available at the time of this weather receipt."
+    "All 79 required weather records arrived directly from the same publisher and operational run. The catalogue of receipts was sealed on 31 December at 08:42:07 UTC. Its SHA256 is ee4f14c2d14bca9f8a9e6a3c8f31faf0a0177f1095611b8d3e8a857e66219caa. No gauge observations for the noon cutoff were available at the time of this weather receipt.",
+    "The 12:15 attempt lacked sufficient water level support. The 12:30 attempt received an HTTP 504 gateway timeout. The issue uses the last registered slot.",
+    "The station request began at 12:40:03 UTC. The last required station history was locked by 12:40:13 UTC.",
+    "The forecast was fixed at 12:40:13 UTC on December 31, 2 h 19 min 47 s before the first eligible comparison at 15 UTC.",
+    "Receipt SHA256 98d8b318497082451d5936300feb387e125e9cac6c70af2f4e2d2ea20a3610ac. No verification observations were opened."
   ],
   "limitations": [
     "A 12 UTC cutoff is not a 12 UTC release. The first forecast lead is shorter once delivery time is counted. One forecast is not independent proof of general improvement."
@@ -48,6 +52,10 @@
     {
       "label": "Earliest eligible lookback",
       "path": "tools/validation/delta_native_pressure_issue_20261231/seal_issue.py"
+    },
+    {
+      "label": "Forecast registration and input checksums",
+      "path": "tools/validation/delta_native_pressure_issue_20261231/issued.json"
     }
   ],
   "history": [
@@ -62,6 +70,10 @@
     {
       "date": "2026-12-31",
       "note": "Retained every arrival and failed attempt. The sixth serial pass completed the native-message digest at 08:42:07 UTC. No later initializer or imputed pressure was used."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The forecast was fixed at 12:40:13 UTC on December 31, 2 h 19 min 47 s before the first eligible comparison at 15 UTC."
     }
   ]
 }

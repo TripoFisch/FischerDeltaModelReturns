@@ -162,6 +162,8 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How long should recent salt variability affect the forecast range?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-weathering-20261231.html) · 2026-12-31 · completed
 - [Did the gauge dip once or did we miss a sustained change in salt?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-tail-20261231.html) · 2026-12-31 · completed
 - [Will the simulated trend help as a new Delta forecast ages?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · 2026-12-31 · blocked
+- [Can the salt change already passing a gauge improve the next tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-edge-20261231.html) · 2026-12-31 · completed
+- [Does the last six hours of salt usually carry into tomorrow?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-carry-20261231.html) · 2026-12-31 · completed
 - [Can we give a useful range for salt two weeks ahead?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-bands-20261231.html) · 2026-12-31 · completed
 - [Can we preserve local water until the upstream signal arrives?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-turnover-20261231.html) · 2026-12-31 · completed
 - [Can the upstream river tell us when the salt at Mossdale or Freeport will change?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-signal-20261231.html) · 2026-12-31 · completed

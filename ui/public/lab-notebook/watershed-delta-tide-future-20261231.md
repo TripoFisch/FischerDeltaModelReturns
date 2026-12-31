@@ -2,7 +2,7 @@
 
 [Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-future-20261231.html) · Prospective timing check at the Martinez reference pair · 2026-12-31 · running
 
-Use the same fresh measured inputs as the separate pressure issue. Lock the ordinary and short-delay forecasts separately, with no pressure in either timing arm.
+2 of 4 timing series selected a change. The largest change was 5.772 cm.
 
 ## Question
 
@@ -26,6 +26,12 @@ Actual receipt and lock dates, changed exposure, stage and timing error at the s
 
 Registration precedes the noon cutoff and observation pull. This trial is independent of the meteorological correction.
 
+2 of 4 timing series selected a change. The largest change was 5.772 cm.
+
+The forecast was fixed at 12:40:25 UTC on December 31, 2 h 19 min 35 s before the first eligible comparison at 15 UTC.
+
+Receipt SHA256 99c54806b03a2f1315899957c510133eddf258f3077ccfbd16139390478ec365. No verification observations were opened.
+
 ## Physics
 
 Two nearby locations can experience a tide at slightly different times. A small unresolved lag can shift stage on a fast limb, but a resolved tide must keep its original transfer.
@@ -36,7 +42,7 @@ A genuine zero-lag opportunity should let the signed six-hour changes arm reduce
 
 ## Decision
 
-Wait for the independently timed pressure trial to lock. Reuse only its eligible earlier gauges. Keep unsupported inputs as missing and all estimates separate from live forecasts.
+Keep timing and atmospheric pressure separate. Preserve the control and every trial until the full window has elapsed. An unchanged forecast cannot demonstrate a new gain.
 
 ## Limitations
 
@@ -50,5 +56,6 @@ Retain the original pressure station receipt, later pressure target receipts and
 
 - 2026-12-31 · Registered the paired supplement before the station lookback or any future observation was available. The source and verification clocks match the pressure trial.
 - 2026-12-31 · The separate timing verifier loaded its read-only study dependencies. It has no station collector and can issue only from the matching pressure trial’s first successful receipt.
+- 2026-12-31 · The forecast was fixed at 12:40:25 UTC on December 31, 2 h 19 min 35 s before the first eligible comparison at 15 UTC.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-future-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/watershed-delta-tide-future-20261231.json)

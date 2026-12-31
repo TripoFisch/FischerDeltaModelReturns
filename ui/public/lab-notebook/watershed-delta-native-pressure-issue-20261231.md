@@ -2,7 +2,7 @@
 
 [Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-native-pressure-issue-20261231.html) · Prospective boundary timing and weather delivery · 2026-12-31 · running
 
-All 79 original forecast pressure records arrived before noon. The separate station lookback and measured release clock still decide whether this cycle can issue.
+The noon pressure trial was issued from the original weather run and eligible gauge history. The measured comparison is pending.
 
 ## Question
 
@@ -30,6 +30,14 @@ Registered prior to retrieving this cycle or new observations. The earlier 06 UT
 
 All 79 required weather records arrived directly from the same publisher and operational run. The catalogue of receipts was sealed on 31 December at 08:42:07 UTC. Its SHA256 is ee4f14c2d14bca9f8a9e6a3c8f31faf0a0177f1095611b8d3e8a857e66219caa. No gauge observations for the noon cutoff were available at the time of this weather receipt.
 
+The 12:15 attempt lacked sufficient water level support. The 12:30 attempt received an HTTP 504 gateway timeout. The issue uses the last registered slot.
+
+The station request began at 12:40:03 UTC. The last required station history was locked by 12:40:13 UTC.
+
+The forecast was fixed at 12:40:13 UTC on December 31, 2 h 19 min 47 s before the first eligible comparison at 15 UTC.
+
+Receipt SHA256 98d8b318497082451d5936300feb387e125e9cac6c70af2f4e2d2ea20a3610ac. No verification observations were opened.
+
 ## Physics
 
 One local pressure change affects the level of the sea surface. Relief of the atmospheric load should lift the water. Tide, estuary storage and wind also move that surface.
@@ -40,7 +48,7 @@ The first release should be possible using one 00 UTC operational run and the 12
 
 ## Decision
 
-Pending actual issuance. Keep the existing operational control for unsupported inputs. No live promotion or claim on a single issue.
+Keep this pressure forecast separate from the earlier issue. Wait for all January 14 observations before testing the pressure response.
 
 ## Limitations
 
@@ -55,5 +63,6 @@ Use the dedicated receipt, immutable forecast bundle and guarded prospective ver
 - 2026-12-31 · Registered the exact 00 UTC operational run, noon cutoff, receipt tests, first available stage, forecast grids and stopping rule before requesting the current pressure archive.
 - 2026-12-31 · The AWS public data replica returned service slowdown responses. Use the original ECMWF server for the current run if available. Preserve the same issued cycle, exact field and full native support. Record the endpoint in each file, keep the entire run on one host and avoid repeated parallel requests.
 - 2026-12-31 · Retained every arrival and failed attempt. The sixth serial pass completed the native-message digest at 08:42:07 UTC. No later initializer or imputed pressure was used.
+- 2026-12-31 · The forecast was fixed at 12:40:13 UTC on December 31, 2 h 19 min 47 s before the first eligible comparison at 15 UTC.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-native-pressure-issue-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/watershed-delta-native-pressure-issue-20261231.json)
