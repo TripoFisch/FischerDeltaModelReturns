@@ -154,8 +154,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Which Delta channel supplied each gauge comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-element-20261231.html) · 2026-12-31 · completed
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed
+- [How much of the apparent salt gain depends on a particular day or a gauge error?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-margin-20261231.html) · 2026-12-31 · completed
 - [Will the persistent salt signal survive a new measurement window?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-forward-20261231.html) · 2026-12-31 · running
 - [What if a steady change lasts for just one tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-context-20261231.html) · 2026-12-31 · completed
+- [Do different sampling clocks hide a recent change in the salt error?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-clock-20261231.html) · 2026-12-31 · completed
 - [Should steady salt transport be allowed to outrun local mixing?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-20261231.html) · 2026-12-31 · completed
 - [Can the connected channels explain where the Delta salt forecast drifts?](https://tripofisch.com/sturgeon/lab-notebook/delta-dispersion-20261231.html) · 2026-12-31 · completed
 - [Can the Delta comparisons survive a missing baseline?](https://tripofisch.com/sturgeon/lab-notebook/delta-comparator-support-20261231.html) · 2026-12-31 · completed

@@ -4327,6 +4327,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_drift_20261231/README.md`](../tools/validation/delta_drift_20261231/README.md)
 - [`tools/validation/delta_drift_20261231/plan.md`](../tools/validation/delta_drift_20261231/plan.md)
 
+## Validation archive / delta_drift_clock_20261231
+
+- [`tools/validation/delta_drift_clock_20261231/README.md`](../tools/validation/delta_drift_clock_20261231/README.md)
+- [`tools/validation/delta_drift_clock_20261231/plan.md`](../tools/validation/delta_drift_clock_20261231/plan.md)
+
 ## Validation archive / delta_drift_context_20261231
 
 - [`tools/validation/delta_drift_context_20261231/README.md`](../tools/validation/delta_drift_context_20261231/README.md)
@@ -4336,6 +4341,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_drift_forward_20261231/README.md`](../tools/validation/delta_drift_forward_20261231/README.md)
 - [`tools/validation/delta_drift_forward_20261231/plan.md`](../tools/validation/delta_drift_forward_20261231/plan.md)
+
+## Validation archive / delta_drift_margin_20261231
+
+- [`tools/validation/delta_drift_margin_20261231/README.md`](../tools/validation/delta_drift_margin_20261231/README.md)
+- [`tools/validation/delta_drift_margin_20261231/plan.md`](../tools/validation/delta_drift_margin_20261231/plan.md)
 
 ## Validation archive / delta_early_water_20261230
 
