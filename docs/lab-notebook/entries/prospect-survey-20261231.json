@@ -1,0 +1,103 @@
+{
+  "id": "prospect-survey-20261231",
+  "title": "Where do the new openings actually join Miner Slough?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Whole-system quality assessment",
+  "summary": "The southern opening reaches the river through a roughly 617 m spur. Both river connections appear to fall along the same mapped reach, downstream of the previously assumed northern junction. Two automatic location checks failed, so we retained only broad bounds.",
+  "question": "Do the latest project drawings and visible landmarks support midpoint connections on channels 389 and 390?",
+  "method": [
+    "Check the later permit, the 2026 addendum and agency restoration inventory against the original design assumptions. Match design landmarks to the 2016 aerial mosaic in UTM zone 10, using nonoverlapping validation locations. Freeze the transformation before a second exterior grid test.",
+    "Inspect the finer one-metre aerial frame over both planned sites. Trace the visible side channel from its mouth to its head. Measure apparent width at five fixed cross sections. Check the projected connection to the directed Delta centerlines with uncertainty of at least 150 m plus half the planned aperture and the local offset from the mapped axis."
+  ],
+  "measured": [
+    "Image correlation and independent landmark error in metres, projected nearest channel and chainage, aperture uncertainty and mapped side-channel length and visible width."
+  ],
+  "results": [
+    "The Fish and Wildlife permit gives 510 and 394 ft for the outer openings and about 220 ft for the internal cut. An earlier trial used 531, 394 and 395 ft, respectively. The permit describes a velocity transition in the north. A 2026 amendment retains 220 acres of vegetation.",
+    "The initial registration yielded only one qualifying check, with a 66 m error. On the second fixed grid 17 of 24 patches qualified, with median error 5.5 m. The 90th percentile was 38.9 m, above the 25 m ceiling. Neither test validated precise placement.",
+    "The northern site is about 3.0 km from the midpoint of 389. A diagnostic position projects to 40% along 390, with a broad interval of 36–44%. The upstream end of the spur is nearly 319 m from the native centerline. Its mouth is within 39 m and projects to 73% along 390, with a 69–78% interval. Both mouth intervals precede the Miner gauge at 83%.",
+    "Visible spur widths ranged from 24 to 41 m. An old engineering account gives an existing bed 5 to 8 ft below NAVD88. Its deeper dredging option was dropped in the 2019 assessment. Neither the old profile nor the visible width proves present bathymetry."
+  ],
+  "limitations": [
+    "The 2016 aerial photographs predate the works, and the permit uses an earlier concept illustration. The map and the aerial rely on the same 2016 imagery. The georeferencing checks failed. The later visual interpretation uses the geometry of the water and nearby banks only.",
+    "These are map-space distances. They do not determine the actual wetted depth, cross-section, final sill profile, connection date or gate behavior. No field reading, prospective data or held-out model case was used."
+  ],
+  "reproduction": [
+    "See survey.md for source dates, links and reproduction commands. Run verify.py to confirm the published distance, aperture and uncertainty checks without fetching the imagery."
+  ],
+  "physics": "A southern connection at the levee alone would bypass several hundred metres of bending channel. It would also place the river connection farther upstream than the visible mouth. The later internal aperture is substantially smaller than the older concept.",
+  "prediction": "These bounds justify testing two connections on the same mapped reach. The image checks fail the registered standard for an exact georeferenced installation. No new flow or salt score was examined.",
+  "decision": "Reject precise placement from the drawing. Retain broad reach and side-channel limits for separate diagnostic replays. Obtain as-built geometry before a permanent network change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reject precise placement from the drawing. Retain broad reach and side-channel limits for separate diagnostic replays. Obtain as-built geometry before a permanent network change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/prospect_survey_20261231/aerial.py"
+    },
+    {
+      "label": "external.json",
+      "path": "tools/validation/prospect_survey_20261231/external.json"
+    },
+    {
+      "label": "external.py",
+      "path": "tools/validation/prospect_survey_20261231/external.py"
+    },
+    {
+      "label": "fine.py",
+      "path": "tools/validation/prospect_survey_20261231/fine.py"
+    },
+    {
+      "label": "fit plates.py",
+      "path": "tools/validation/prospect_survey_20261231/fit_plates.py"
+    },
+    {
+      "label": "get plates.py",
+      "path": "tools/validation/prospect_survey_20261231/get_plates.py"
+    },
+    {
+      "label": "independent.md",
+      "path": "tools/validation/prospect_survey_20261231/independent.md"
+    },
+    {
+      "label": "locations.json",
+      "path": "tools/validation/prospect_survey_20261231/locations.json"
+    },
+    {
+      "label": "mouth.json",
+      "path": "tools/validation/prospect_survey_20261231/mouth.json"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/prospect_survey_20261231/plan.md"
+    },
+    {
+      "label": "registration.md",
+      "path": "tools/validation/prospect_survey_20261231/registration.md"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/prospect_survey_20261231/survey.md"
+    },
+    {
+      "label": "trace spur.py",
+      "path": "tools/validation/prospect_survey_20261231/trace_spur.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/prospect_survey_20261231/verify.py"
+    }
+  ]
+}

@@ -2376,6 +2376,9 @@ Used in:
 - `crates/fdmr-math/src/dispersion.rs:144`: for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
 - `crates/fdmr-math/src/dispersion.rs:161`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
 - `crates/fdmr-math/src/dispersion.rs:181`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
 - `python/fdmr_plugins/registry.py:193`: "Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 "
 - `python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
 
@@ -2443,6 +2446,12 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:920`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
 - `crates/fdmr-math/src/layered.rs:2499`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:75`: WELL_MIXED_BELOW = 0.08  # Ri_E: well mixed below (Fischer et al. 1979, ch. 7; ref:fischer1979)
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:75`: WELL_MIXED_BELOW = 0.08  # Ri_E: well mixed below (Fischer et al. 1979, ch. 7; ref:fischer1979)
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:75`: WELL_MIXED_BELOW = 0.08  # Ri_E: well mixed below (Fischer et al. 1979, ch. 7; ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:464`: PATCH_SHEAR = 0.045  # unresolved horizontal shear across a coarsened patch L_patch * |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2943,7 +2952,7 @@ Used in:
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:60`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
-- `regions/rhine-meuse/region.toml:295`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+- `regions/rhine-meuse/region.toml:296`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -3095,7 +3104,7 @@ Used in:
 - `python/fdmr_runner/ground_build.py:52`: "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build"
-- `regions/rhine-meuse/region.toml:190`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/region.toml:191`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 - `regions/rhine-meuse/tidal.toml:45`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
 - `regions/rhine-meuse/tidal.toml:407`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
 - `regions/rhine-meuse/tidal.toml:625`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
@@ -4868,7 +4877,7 @@ Used in:
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/region.toml:83`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/rhine-meuse/region.toml:176`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+- `regions/rhine-meuse/region.toml:177`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:663`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `regions/sf-bay-delta/marsh.toml:12`: ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
@@ -5240,7 +5249,7 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:26`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
-- `regions/rhine-meuse/region.toml:192`: stations about the gauge with no weir between (ref:rws_ddapi), the median
+- `regions/rhine-meuse/region.toml:193`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:61`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 - `tools/validation/checks.toml:73`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 - `tools/validation/checks.toml:85`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
@@ -5789,7 +5798,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3489)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3494)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -5827,6 +5836,12 @@ Checked: Crossref record of the DOI (title, journal, volume, pages), 1 Dec 2026
 
 Used in:
 
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:30`: below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:77`: FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:30`: below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:77`: FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:30`: below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:77`: FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
 - `python/fdmr_plugins/registry.py:195`: "system (ref:venice1958)",
 - `python/fdmr_plugins/stratification.py:30`: below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
 - `python/fdmr_plugins/stratification.py:77`: FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
@@ -6335,6 +6350,12 @@ Used in:
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
 - `docs/design/salt-wedge.md:675`: ref:unesco1981: the equation of state.
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:25`: (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
+- `docs/lab-notebook/snapshots/heat216-buoyancy-20261230/python/fdmr_plugins/stratification.py:89`: Poisson 1981, in UNESCO 1981, ref:unesco1981)."""
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:25`: (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
+- `docs/lab-notebook/snapshots/heat216-density-20261230/python/fdmr_plugins/stratification.py:89`: Poisson 1981, in UNESCO 1981, ref:unesco1981)."""
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:25`: (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
+- `docs/lab-notebook/snapshots/heat216-hourly-20261230/python/fdmr_plugins/stratification.py:89`: Poisson 1981, in UNESCO 1981, ref:unesco1981)."""
 - `python/fdmr_plugins/registry.py:194`: "(ref:fischer1979); density by EOS-80 (ref:unesco1981); the fresh-water limit 0.5, the Venice "
 - `python/fdmr_plugins/registry.py:388`: "salinity-from-conductance": [Maths("pss-78", "Practical salinity from specific conductance", "UNESCO 1981, the Practical Salinity Scale 1978 (ref:unesco1981)",
 - `python/fdmr_plugins/stratification.py:25`: (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
@@ -6680,7 +6701,7 @@ Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:319`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+- `regions/rhine-meuse/region.toml:320`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
 
 ## vanrijn1984
 
@@ -6735,8 +6756,8 @@ Used in:
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/region.toml:128`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
 - `regions/rhine-meuse/region.toml:138`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
-- `regions/rhine-meuse/region.toml:215`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
-- `regions/rhine-meuse/region.toml:292`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+- `regions/rhine-meuse/region.toml:216`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:293`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 
@@ -6887,7 +6908,7 @@ Used in:
 
 - `python/fdmr_plugins/open_network/salt.py:44`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
 - `python/fdmr_plugins/registry.py:392`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
-- `python/fdmr_runner/network_run.py:74`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/fdmr_runner/network_run.py:73`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
 - `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
 
 ## wright2005
@@ -6923,7 +6944,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3489)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3494)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

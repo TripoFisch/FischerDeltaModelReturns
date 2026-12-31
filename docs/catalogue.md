@@ -2040,6 +2040,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_passage_20261229/passage-window-plan.md`](../tools/validation/bay_passage_20261229/passage-window-plan.md)
 - [`tools/validation/bay_passage_20261229/reproduce.md`](../tools/validation/bay_passage_20261229/reproduce.md)
 
+## Validation archive / bay_pier_salt_20261231
+
+- [`tools/validation/bay_pier_salt_20261231/PLAN.md`](../tools/validation/bay_pier_salt_20261231/PLAN.md)
+- [`tools/validation/bay_pier_salt_20261231/README.md`](../tools/validation/bay_pier_salt_20261231/README.md)
+- [`tools/validation/bay_pier_salt_20261231/SHAPE.md`](../tools/validation/bay_pier_salt_20261231/SHAPE.md)
+- [`tools/validation/bay_pier_salt_20261231/SOURCES.md`](../tools/validation/bay_pier_salt_20261231/SOURCES.md)
+
 ## Validation archive / bay_piertrial_20261229
 
 - [`tools/validation/bay_piertrial_20261229/README.md`](../tools/validation/bay_piertrial_20261229/README.md)
@@ -4179,6 +4186,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_arrival_20261231/direction-check.md`](../tools/validation/delta_arrival_20261231/direction-check.md)
 - [`tools/validation/delta_arrival_20261231/plan.md`](../tools/validation/delta_arrival_20261231/plan.md)
 
+## Validation archive / delta_barrier_clock_20261231
+
+- [`tools/validation/delta_barrier_clock_20261231/README.md`](../tools/validation/delta_barrier_clock_20261231/README.md)
+
 ## Validation archive / delta_bed_heat_20261230
 
 - [`tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md`](../tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md)
@@ -4748,6 +4759,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / delta_sugar_cut_20261231
 
 - [`tools/validation/delta_sugar_cut_20261231/README.md`](../tools/validation/delta_sugar_cut_20261231/README.md)
+
+## Validation archive / delta_sugar_phase_20261231
+
+- [`tools/validation/delta_sugar_phase_20261231/README.md`](../tools/validation/delta_sugar_phase_20261231/README.md)
 
 ## Validation archive / delta_survey_sections_20261231
 
@@ -5811,6 +5826,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/prospect_storage_20261231/plan.md`](../tools/validation/prospect_storage_20261231/plan.md)
 
+## Validation archive / prospect_survey_20261231
+
+- [`tools/validation/prospect_survey_20261231/independent.md`](../tools/validation/prospect_survey_20261231/independent.md)
+- [`tools/validation/prospect_survey_20261231/plan.md`](../tools/validation/prospect_survey_20261231/plan.md)
+- [`tools/validation/prospect_survey_20261231/registration.md`](../tools/validation/prospect_survey_20261231/registration.md)
+- [`tools/validation/prospect_survey_20261231/survey.md`](../tools/validation/prospect_survey_20261231/survey.md)
+
 ## Validation archive / prospect_taper_20261231
 
 - [`tools/validation/prospect_taper_20261231/plan.md`](../tools/validation/prospect_taper_20261231/plan.md)
@@ -6638,6 +6660,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/striped_bass_20261227/renewal.md`](../tools/validation/striped_bass_20261227/renewal.md)
 - [`tools/validation/striped_bass_20261227/salinity.md`](../tools/validation/striped_bass_20261227/salinity.md)
 - [`tools/validation/striped_bass_20261227/spatial.md`](../tools/validation/striped_bass_20261227/spatial.md)
+
+## Validation archive / successive_issue_drift_20261231
+
+- [`tools/validation/successive_issue_drift_20261231/plan.md`](../tools/validation/successive_issue_drift_20261231/plan.md)
 
 ## Validation archive / survey_wq
 

@@ -5,8 +5,8 @@ driven by `fdmr_plugins.open_network` on the store's readings.
 
 Each run starts from rest a week (with salt; two days without) before the
 published window, so that what is published has settled; the window runs
-from 14 days before now to the end of the sea level's forecast (at most
-AHEAD_S). "Now" is the sea station's last measured level. Published at
+from 14 days before now to the common supported sea-level horizon
+(up to 15 days, allowing for publication delay). "Now" is the sea station's last measured level. Published at
 STEP_S steps, as the Delta's network is (docs/format.md, network geometry):
 
 - `geometry/<reach>.json`: every channel an element, its two junctions, its
@@ -58,13 +58,12 @@ from fdmr_plugins import open_network
 from fdmr_plugins.open_network.salt import KNUDSEN
 from fdmr_store import Store
 
-from . import writer
+from . import tidal_window, writer
 from .region import load_region
 
 STEP_S = 900  # published every 15 minutes, as the Delta's network (FDMR's choice)
 DAY = 86_400
 DAYS_BACK = 14
-AHEAD_S = 2 * DAY  # the sea's forecast reaches about 48 hours; the run stops at its end, or here
 SALT_SPIN_UP_S = 7 * DAY  # chloride settles from the rivers' water in about a week (tools/validation/rhine_meuse_tidal)
 CHECK_DAYS = 7  # each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights)
 
@@ -647,9 +646,10 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     if latest is None:
         raise ValueError(f"no level at {sea['site']} in the store")
     now = latest[0] // STEP_S * STEP_S
-    fsrc, fq = sea_forecast(sea)
-    fc = store.values(fsrc["source"], fsrc["site"], fq, now, now + AHEAD_S + 1, present=True)
-    end = max(now, min(now + AHEAD_S, fc[-1].t if fc else now) // STEP_S * STEP_S)
+    stages = [j["stage"] for j in cfg["junctions"] if "stage" in j]
+    end, inputs, notes = tidal_window.plan(
+        stages, store_series(store), now, harmonic=r.get("extend_tide", False),
+    )
     start = (now - DAYS_BACK * DAY) // DAY * DAY
     salt = cfg.get("salt")
     spin = SALT_SPIN_UP_S if salt else open_network.SPIN_UP_S
@@ -665,12 +665,13 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         raise ValueError("network dt must be positive and no longer than a publication step")
     steps = (end - t0 + dt - 1) // dt  # bracket the final quarter hour
     every = STEP_S // dt if STEP_S % dt == 0 else 1
-    series = store_series(store)
+    series = inputs
     clock = time.monotonic()
     d = open_network.drive(region_dir, name, series, t0, steps, now=now)
     out = open_network.simulate(d, every=every, salt=salt, series=series, channels=True)
     if STEP_S % dt:
         _publish_grid(out, np.arange(t0 + STEP_S, end + 1, STEP_S))
+    d.notes.extend(notes)
     seconds = time.monotonic() - clock
 
     t = out["times"]
@@ -739,7 +740,8 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     n = len(geo["elements"])
     # Keep the same precision if the stratification pass re-opens the daily file.
-    salinity_f32 = bool(salt and salt.get("publish_salinity_f32", False))
+    # A changing partial-day range must not rescale earlier readings.
+    salinity_f32 = True
     days = []
     for d0 in range(start, end + 1, DAY):
         k = np.where((t >= d0) & (t < d0 + DAY) & keep_rec)[0]
@@ -750,10 +752,10 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         fdmr_py.write_field_file(str(pub / reach / f"{day}.fdf"), reach, 1, n, 1, steps_d, a, STEP_S, [
             ("flow_up", "m3/s", False, q[k, :, 0].ravel().tolist()),
             ("flow_down", "m3/s", False, q[k, :, 1].ravel().tolist()),
-            ("area", "m2", True, area[k].ravel().tolist()),
-            ("level", "m", True, level[k].ravel().tolist()),
+            ("area", "m2", False, area[k].ravel().tolist()),
+            ("level", "m", False, level[k].ravel().tolist()),
         ])
-        qf = [("depth", "m", True, depth[k].ravel().tolist())]
+        qf = [("depth", "m", False, depth[k].ravel().tolist())]
         if sal is not None:
             qf.insert(0, ("salinity", "psu", not salinity_f32, sal[k].ravel().tolist()))
         fdmr_py.write_field_file(str(pub / reach / f"{day}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps_d, a, STEP_S, qf)
@@ -788,7 +790,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
                 t[keep_rec], q[keep_rec].mean(axis=2), area[keep_rec], [e["width_m"] for e in els], sal[keep_rec],
                 [e["name"] for e in els], [e["up"] for e in els], [e["down"] for e in els], [e["end_m"] for e in els],
                 stratification.seams(region_dir, block), node_ids, stratification.vertical_of(region_dir, block))
-            stratification.add_to_days(pub, reach, days, ri, t[keep_rec], salinity_f32=salinity_f32)
+            stratification.add_to_days(pub, reach, days, ri, t[keep_rec], salinity_f32=salinity_f32, depth_f32=True)
         except Exception as e:  # noqa: BLE001
             print(f"vertical checks (#181) FAILED: {type(e).__name__}: {e}", flush=True)
             vertical = None

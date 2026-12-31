@@ -101,7 +101,7 @@ SEA_LEVEL_DAYS = 40
 SEA_LEVEL_ASK_DAYS = 10  # the server refuses a longer window over a box
 NWS_OBSERVED_DAYS = 7  # the Weather Service's observations: its last week
 OFS_STATION_DAYS = 8  # a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS)
-PREDICTIONS_AHEAD_S = 3 * DAY  # a region station's tide predictions are kept this far ahead (a network's run reaches 2 days past now)
+PREDICTIONS_AHEAD_S = 15 * DAY  # leave a day for publication lag on a 14-day issue
 
 # The host each fetch goes to, by the first word of its label: one queue each,
 # run side by side. A label that starts with a site number is USGS's.

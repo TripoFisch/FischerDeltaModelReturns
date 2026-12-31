@@ -151,6 +151,7 @@ id = "tidal"
 name = "The tidal rivers, Hagestein, Gorinchem and Heusden to the sea"
 kind = "1d-tidal-network"
 network = "tidal"
+extend_tide = true  # M2, S2, K1, O1, M4 and MS4 only beyond the provider forecast
 certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 to the end of Rijkswaterstaat's 48-hour forecast at Hoek van Holland, where the run stops; the starting floor as every reach's, set by hand (specification 8.2)
 maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
 parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]

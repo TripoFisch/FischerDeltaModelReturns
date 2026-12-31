@@ -2,9 +2,9 @@
   "id": "vernalis-forward-20261231",
   "title": "Does the measured Vernalis response hold on an unseen start?",
   "date": "2026-12-31",
-  "status": "running",
+  "status": "blocked",
   "phase": "Forecast scoring",
-  "summary": "At Vernalis we are testing whether the earlier direction-agreement result holds on a genuine operational start. The inputs and predictions are separate from the Feather experiment.",
+  "summary": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Vernalis inputs were sealed at 06:13:09 UTC. The nominal issue preceded them. The sealed input digest was b474c9f937bc96a36700cac7bbeb772c2439bdffd3624dc4bce41ef60d3c2b5e.",
   "question": "Can the direction-agreement approach beat both the incoming product and holding while protecting later flow accuracy at Vernalis?",
   "method": [
     "Freeze only the latest eligible San Joaquin guidance file and already acquired Vernalis observations. Require the first paired publication and pre-start Crows Landing, Modesto and Ripon records. Verify the exact guidance end and two supplied anchors at each upstream station. Use the same static geometry and formulas for all alternatives.",
@@ -14,7 +14,8 @@
     "Root mean square, absolute and signed errors of discharge in m³/s, observation availability and start and end times. Score only elapsed intervals using at least 75% of the eligible targets in each covered day."
   ],
   "results": [
-    "Two December 30 rehearsals matched all seven frozen research trajectories exactly, yielded the same digest, refused duplicate output and rejected historical verification as prospective. Three synthetic checks of source, timing and coverage passed. No future observation score is available yet."
+    "Two December 30 rehearsals matched all seven frozen research trajectories exactly, yielded the same digest, refused duplicate output and rejected historical verification as prospective. Three synthetic checks of source, timing and coverage passed. No future observation score is available yet.",
+    "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Vernalis inputs were sealed at 06:13:09 UTC. The nominal issue preceded them. The sealed input digest was b474c9f937bc96a36700cac7bbeb772c2439bdffd3624dc4bce41ef60d3c2b5e."
   ],
   "limitations": [
     "The measured balance and three-clock treatment are outlet estimates. They do not impose channel storage on a full river network. The preceding test lost on the Feather.",
@@ -23,10 +24,10 @@
   "reproduction": [
     "Use README.md, registered.json and the exact original receipts. Keep the prediction file, upstream series and agency archives private."
   ],
-  "physics": "We test whether the arriving change shared by three wave times is more useful than an absolute flow sum at a confluence. No terminal guidance drives the prediction.",
-  "prediction": "Rehearsals do not establish an independent score.",
-  "decision": "Keep the live model unchanged. Report any unavailable or mismatched issue as blocked and leave the independent Feather methods intact.",
-  "physics_verdict": "diagnostic",
+  "physics": "The clock and availability checks left no eligible comparison.",
+  "prediction": "No valid prospective score for this registration.",
+  "decision": "Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.",
+  "physics_verdict": "withheld",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "followup",
   "history": [
@@ -37,6 +38,10 @@
     {
       "date": "2026-12-31",
       "note": "Registered immutable inputs and passed two dry runs. Independent results remain pending."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Vernalis inputs were sealed at 06:13:09 UTC. The nominal issue preceded them. The sealed input digest was b474c9f937bc96a36700cac7bbeb772c2439bdffd3624dc4bce41ef60d3c2b5e."
     }
   ],
   "evidence": [

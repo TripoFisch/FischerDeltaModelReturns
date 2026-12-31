@@ -2,9 +2,9 @@
   "id": "feather-branch-20261231",
   "title": "Does the nearer Yuba improve an unseen day above Star Bend?",
   "date": "2026-12-31",
-  "status": "running",
+  "status": "blocked",
   "phase": "Forecast scoring",
-  "summary": "The development replays suggest a shorter path for Yuba water can improve the next day above Star Bend. A separate prospective test fixes the prediction before any measurements count.",
+  "summary": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin.",
   "question": "Does feeding an issued tributary wave on its own shorter clock improve an independent downstream launch without losing longer-horizon accuracy?",
   "method": [
     "Use the exact release guidance, pre-start gauges and published receipt from the first Feather study. Reproduce its archived numerical forecast exactly. Reject changed source files or incompatible receipts. Seal the three confluence alternatives separately before scoring.",
@@ -14,7 +14,8 @@
     "Matched discharge errors above Star Bend in m³/s, including signed, mean absolute and root mean squared errors. Keep the unverified front and tail explicit. Examine first-day skill and protect errors over days 2 to 7, days 8 to 14 and the full available horizon."
   ],
   "results": [
-    "Two rehearsals on the earlier December 30 start reproduced the first lock and gave identical numerical predictions. Both rejected duplicate writes and refused historical verification as new data. Two additional verification tests passed. No fresh outcome has been scored."
+    "Two rehearsals on the earlier December 30 start reproduced the first lock and gave identical numerical predictions. Both rejected duplicate writes and refused historical verification as new data. Two additional verification tests passed. No fresh outcome has been scored.",
+    "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin."
   ],
   "limitations": [
     "The same weather, measurements and starts are shared with the first forward study. Treat this as one event for both studies. No separate agency forecast is available at this outlet.",
@@ -23,10 +24,10 @@
   "reproduction": [
     "Use the independent commands and source manifest in README.md and registered.json. Retain separate digests for the first launch and its companion."
   ],
-  "physics": "The Yuba meets the Feather much nearer to the outlet than Gridley. Water from these two sources reaches the outlet on different clocks.",
-  "prediction": "Pending a valid private launch followed by independent measurements.",
-  "decision": "Keep the original model and earlier prospective study intact. This experiment cannot itself authorize a change.",
-  "physics_verdict": "diagnostic",
+  "physics": "The clock and availability checks left no eligible comparison.",
+  "prediction": "No valid prospective score for this registration.",
+  "decision": "Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.",
+  "physics_verdict": "withheld",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "followup",
   "history": [
@@ -37,6 +38,10 @@
     {
       "date": "2026-12-31",
       "note": "Confirmed both immutable rehearsals and registered source hashes. New outcomes remain pending."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin."
     }
   ],
   "evidence": [

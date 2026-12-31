@@ -5,7 +5,7 @@
   "status": "running",
   "title": "Do long tidal forecasts survive the production path?",
   "question": "Do the extended water fields reach the existing transfer protocol, archive and viewer while retaining a real short-horizon fallback?",
-  "summary": "Use the previously tested timing and precision rules in an isolated copy of the operating network, with the published code as a control.",
+  "summary": "The extended runs preserved the tested fields through the station readers. Browser and release verification are still open.",
   "method": [
     "Validate the candidate on the same private December 31 inputs as tidal-endpoint-guard. The first-stage solver has 15 days of requested water beyond each marine source time. Let the earliest supplied boundary reduce that span where no continuation is supported. No artificial tail in the Bosporus. Use the preceding signed clock and level rules for the Netherlands and Venice. Preserve the existing interpretation of held flow and of missing measured inputs. Ask NOAA for sufficient future astronomical support through its normal fetch path. Confirm every native and decoded prefix against the earlier trial and all extended endpoints, with no missing fields or shifted days.",
     "Keep forecast values only through 14 days from actual publication in the station evidence archive. Preserve the existing short-lead reports, and verify long-lead readings appear only after measurement. Check publication clocks, the notice of synthetic tide assumptions, reviewer-facing score coverage and browser day-file handling. Bound the wire format using the actual solver step interval, the maximum spin-up and the validated new horizon. Require isolated tests of input rejection, timeouts and the fallback path before activating anything."
@@ -14,17 +14,21 @@
     "Release and study water fields, timing, packet size, branch support, field archive capture and browser clocks."
   ],
   "results": [
-    "Measurement pending."
+    "In an isolated worker round trip, all 4,367,008 decoded numerical values agreed exactly with the previously registered long runs. Fields included channel-end flows, water level, depth, area and salinity where modeled.",
+    "Seven domains reached 15 days from the marine origin, allowing for issue lag. The Bosporus stopped at the supported four-day boundary. For the three longer dedicated station archives all 1,344 quarter-hour samples per gauge survived an off-grid publication. Each other general ledger reader reached its actual last field.",
+    "The largest response was 28,782,323 bytes. Rhine–Meuse took 46.27 seconds locally through the worker protocol, below its 90-second limit. These times exclude network latency.",
+    "Six detached worker tests passed, including timeout fallback, invalid clock and corrupt field rejection. The first isolated harness missed the transport dependency in a child process and was corrected before rerunning all six."
   ],
   "limitations": [
     "A transfer rehearsal is not a live publication. The new future days require later measured outcomes."
   ],
   "reproduction": [
-    "Use the registered cutoffs and the retained, timestamped inputs."
+    "Run python tools/validation/tidal_window_integration_20261231/checks.py for the saved endpoint, field and archive audit.",
+    "For a new measurement, use the tidal-endpoint-guard inputs and compare every decoded day file against its extended control. Test the station archive with publication 3,667 seconds after the boundary origin. The private worker uses the same serialization with network communication replaced by a local invocation."
   ],
-  "physics": "Diagnosis pending.",
+  "physics": "Numerical agreement tests transfer and reading only. Astronomical continuation cannot predict unobserved atmospheric forcing.",
   "physics_verdict": "diagnostic",
-  "prediction": "Evaluation pending.",
+  "prediction": "The extended forecast period has not yet been verified against future observations.",
   "prediction_verdict": "not-evaluated",
   "decision": "Leave all operating forecasts and scores unchanged.",
   "decision_verdict": "research",
@@ -36,12 +40,24 @@
     {
       "date": "2026-12-31",
       "note": "The private production candidate loaded the 15-day clocks for seven regions and the four-day source forecast for the Bosporus. The first harness selected the old installation and a later partial test copy lacked two prior validation fixtures. Verified the package path and restored the original network_salt_units and network_weather fixtures. All 161 targeted regression tests passed. Whole-run worker, archive and browser checks remain."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "All eight worker round trips and the isolated guard tests passed. Browser verification remains open."
     }
   ],
   "evidence": [
     {
       "path": "tools/validation/tidal_window_integration_20261231/plan.md",
       "label": "Experiment design"
+    },
+    {
+      "path": "tools/validation/tidal_window_integration_20261231/checks.py",
+      "label": "Endpoint and support verifier"
+    },
+    {
+      "path": "tools/validation/tidal_window_integration_20261231/results.json",
+      "label": "Eight-region transport and station audit"
     }
   ]
 }

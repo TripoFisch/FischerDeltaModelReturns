@@ -1,0 +1,4439 @@
+{
+  "aug19": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "paired": 1340,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          }
+        },
+        "paired": 1342,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          }
+        },
+        "paired": 1342,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          },
+          "flags": {},
+          "records": 1369
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          },
+          "flags": {},
+          "records": 1369
+        },
+        "longest_gap_quarters": 1,
+        "paired": 1342,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 165,
+            "n": 165,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 165,
+            "n": 165,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 165,
+            "n": 165,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 165,
+            "n": 165,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 159,
+            "n": 522,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 159,
+            "n": 522,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 159,
+            "n": 522,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 159,
+            "n": 522,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "single": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 217,
+            "n": 677,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.474009353932765,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.3304789823103568,
+            "error_min": -0.317971465402934,
+            "peak_min": 42.5962477886516,
+            "residual_rms": 0.1319088619415559
+          },
+          "observed": {
+            "amplitude": 0.300283404875954,
+            "error_min": 0.0,
+            "peak_min": 42.91421925405453,
+            "residual_rms": 0.18270977243900763
+          },
+          "sturgeon": {
+            "amplitude": 0.33042446015322025,
+            "error_min": -0.3154912829413661,
+            "peak_min": 42.598727971113156,
+            "residual_rms": 0.13192192430866262
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1340,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.4772258760340327,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.32770717243608793,
+            "error_min": 2.42038810328404,
+            "peak_min": 41.494174028897476,
+            "residual_rms": 0.13135290086942394
+          },
+          "observed": {
+            "amplitude": 0.29888365196526206,
+            "error_min": 0.0,
+            "peak_min": 39.07378592561344,
+            "residual_rms": 0.18405847881872286
+          },
+          "sturgeon": {
+            "amplitude": 0.32765114109879523,
+            "error_min": 2.422741166758499,
+            "peak_min": 41.49652709237196,
+            "residual_rms": 0.13136520241605773
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1342,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.25245005080510685,
+            "error_min": 7.130834886074695,
+            "peak_min": 115.72153772072598,
+            "residual_rms": 0.1328619365480041
+          },
+          "observed": {
+            "amplitude": 0.21983407868455315,
+            "error_min": 0.0,
+            "peak_min": 108.5907028346513,
+            "residual_rms": 0.18230966077264202
+          },
+          "sturgeon": {
+            "amplitude": 0.25235942593933136,
+            "error_min": 7.141869608629349,
+            "peak_min": 115.73257244328065,
+            "residual_rms": 0.13290431888094328
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.4772258760340327,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.33621202945478107,
+            "error_min": -1.8493600998943407,
+            "peak_min": 38.50043064040283,
+            "residual_rms": 0.13202029221448258
+          },
+          "observed": {
+            "amplitude": 0.3158276676384081,
+            "error_min": 0.0,
+            "peak_min": 40.34979074029715,
+            "residual_rms": 0.1827125622309683
+          },
+          "sturgeon": {
+            "amplitude": 0.3361557359882929,
+            "error_min": -1.8555064384339062,
+            "peak_min": 38.49428430186325,
+            "residual_rms": 0.13203662455684223
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1342,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.4772258760340327,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.30633558314197273,
+            "error_min": -24.63977243390542,
+            "peak_min": 81.86914365609836,
+            "residual_rms": 0.12925014925426517
+          },
+          "observed": {
+            "amplitude": 0.23947149304467596,
+            "error_min": 0.0,
+            "peak_min": 106.50891609000377,
+            "residual_rms": 0.1775063036060681
+          },
+          "sturgeon": {
+            "amplitude": 0.3062860267868457,
+            "error_min": -24.635320384408715,
+            "peak_min": 81.87359570559506,
+            "residual_rms": 0.1292882671405978
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1342,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.009359414347190113,
+            "error_min": 46.30808301938515,
+            "peak_min": -131.2483345402492,
+            "residual_rms": 0.10878052078838184
+          },
+          "observed": {
+            "amplitude": 0.031520776951935,
+            "error_min": 0.0,
+            "peak_min": -177.55641755963438,
+            "residual_rms": 0.6858351558228656
+          },
+          "sturgeon": {
+            "amplitude": 0.008369215305360157,
+            "error_min": 23.169439391157084,
+            "peak_min": -154.3869781684773,
+            "residual_rms": 0.10802569719280594
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "expected": 336,
+        "hours": 217,
+        "n": 677,
+        "qualified": false,
+        "status": "insufficient shared hours"
+      }
+    }
+  },
+  "nov02": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "paired": 1340,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "longest_gap_quarters": 0,
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.321816743902104,
+            "local_minus_main_min": -10.05573399309037
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.32777000762411,
+            "local_minus_main_min": -10.053824845020529
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.923541753275401,
+                "error_min": -45.63054454931165,
+                "peak_min": 78.67738989729949,
+                "residual_rms": 0.3931187329941905
+              },
+              "observed": {
+                "amplitude": 0.7948201409323872,
+                "error_min": 0.0,
+                "peak_min": 124.30793444661116,
+                "residual_rms": 0.3815910183904779
+              },
+              "sturgeon": {
+                "amplitude": 0.9230247953083133,
+                "error_min": -45.65871071501232,
+                "peak_min": 78.64922373159885,
+                "residual_rms": 0.393097386693935
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8285357792385922,
+                "error_min": -19.36247040782922,
+                "peak_min": 80.89828069089764,
+                "residual_rms": 0.3986106270766716
+              },
+              "observed": {
+                "amplitude": 0.718095837771294,
+                "error_min": 0.0,
+                "peak_min": 100.26075109872689,
+                "residual_rms": 0.3933125122953545
+              },
+              "sturgeon": {
+                "amplitude": 0.828104540713346,
+                "error_min": -19.401202485458555,
+                "peak_min": 80.8595486132683,
+                "residual_rms": 0.3985903693762799
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8486169744902421,
+                "error_min": -42.55224147166081,
+                "peak_min": 96.66550714381712,
+                "residual_rms": 0.41679472135148876
+              },
+              "observed": {
+                "amplitude": 0.6990162538433564,
+                "error_min": 0.0,
+                "peak_min": 139.21774861547794,
+                "residual_rms": 0.3962494355516832
+              },
+              "sturgeon": {
+                "amplitude": 0.8481984289395795,
+                "error_min": -42.583781445255966,
+                "peak_min": 96.63396717022195,
+                "residual_rms": 0.4167701275474083
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 183.926901443685,
+                "error_min": -74.87405821556291,
+                "peak_min": 297.7039957694555,
+                "residual_rms": 86.46270577467466
+              },
+              "observed": {
+                "amplitude": 239.08441299962897,
+                "error_min": 0.0,
+                "peak_min": 372.5780539850184,
+                "residual_rms": 108.27068390533002
+              },
+              "sturgeon": {
+                "amplitude": 183.8481439305246,
+                "error_min": -74.91155145288008,
+                "peak_min": 297.66650253213834,
+                "residual_rms": 86.42261699836817
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.77099943615383,
+            "local_minus_main_min": -9.870517446635517
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.776394498260174,
+            "local_minus_main_min": -9.867510668892294
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.492462959382773,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9236309557940042,
+                "error_min": -45.903517413968814,
+                "peak_min": 79.42517000479529,
+                "residual_rms": 0.39201152215289226
+              },
+              "observed": {
+                "amplitude": 0.7998000436350031,
+                "error_min": 0.0,
+                "peak_min": 125.32868741876412,
+                "residual_rms": 0.3805149309135888
+              },
+              "sturgeon": {
+                "amplitude": 0.923110097943879,
+                "error_min": -45.93220420119479,
+                "peak_min": 79.39648321756935,
+                "residual_rms": 0.3919716072753344
+              }
+            },
+            "expected": 336,
+            "hours": 331,
+            "n": 331,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.492462959382773,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8281198828112641,
+                "error_min": -19.633724395713045,
+                "peak_min": 81.58047613502023,
+                "residual_rms": 0.3976352491360586
+              },
+              "observed": {
+                "amplitude": 0.7203835459020006,
+                "error_min": 0.0,
+                "peak_min": 101.21420053073331,
+                "residual_rms": 0.39217561014776253
+              },
+              "sturgeon": {
+                "amplitude": 0.8276842434082687,
+                "error_min": -19.673128897845004,
+                "peak_min": 81.54107163288832,
+                "residual_rms": 0.3976023942131174
+              }
+            },
+            "expected": 336,
+            "hours": 331,
+            "n": 331,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.492462959382773,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8490580142185523,
+                "error_min": -42.63913835147645,
+                "peak_min": 97.4368801433906,
+                "residual_rms": 0.4153025575918774
+              },
+              "observed": {
+                "amplitude": 0.7043577236570681,
+                "error_min": 0.0,
+                "peak_min": 140.07601849486701,
+                "residual_rms": 0.39585030770615665
+              },
+              "sturgeon": {
+                "amplitude": 0.848634663683105,
+                "error_min": -42.670177218412164,
+                "peak_min": 97.40584127645485,
+                "residual_rms": 0.4152671261748568
+              }
+            },
+            "expected": 336,
+            "hours": 331,
+            "n": 331,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.492462959382773,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 185.77956862033727,
+                "error_min": -75.41013778763028,
+                "peak_min": 296.273663459041,
+                "residual_rms": 86.86133863269468
+              },
+              "observed": {
+                "amplitude": 239.1555884351788,
+                "error_min": 0.0,
+                "peak_min": 371.6838012466713,
+                "residual_rms": 108.43553665212269
+              },
+              "sturgeon": {
+                "amplitude": 185.700228139054,
+                "error_min": -75.44657171667234,
+                "peak_min": 296.23722952999896,
+                "residual_rms": 86.83359607960178
+              }
+            },
+            "expected": 336,
+            "hours": 331,
+            "n": 331,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -34.39645010651088,
+            "local_minus_main_min": -10.05573399309037
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -34.4022482716112,
+            "local_minus_main_min": -10.053824845020529
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.923541753275401,
+                "error_min": -45.63054454931165,
+                "peak_min": 78.67738989729949,
+                "residual_rms": 0.3931187329941905
+              },
+              "observed": {
+                "amplitude": 0.7948201409323872,
+                "error_min": 0.0,
+                "peak_min": 124.30793444661116,
+                "residual_rms": 0.3815910183904779
+              },
+              "sturgeon": {
+                "amplitude": 0.9230247953083133,
+                "error_min": -45.65871071501232,
+                "peak_min": 78.64922373159885,
+                "residual_rms": 0.393097386693935
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8285357792385922,
+                "error_min": -19.36247040782922,
+                "peak_min": 80.89828069089764,
+                "residual_rms": 0.3986106270766716
+              },
+              "observed": {
+                "amplitude": 0.718095837771294,
+                "error_min": 0.0,
+                "peak_min": 100.26075109872689,
+                "residual_rms": 0.3933125122953545
+              },
+              "sturgeon": {
+                "amplitude": 0.828104540713346,
+                "error_min": -19.401202485458555,
+                "peak_min": 80.8595486132683,
+                "residual_rms": 0.3985903693762799
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8486169744902421,
+                "error_min": -42.55224147166081,
+                "peak_min": 96.66550714381712,
+                "residual_rms": 0.41679472135148876
+              },
+              "observed": {
+                "amplitude": 0.6990162538433564,
+                "error_min": 0.0,
+                "peak_min": 139.21774861547794,
+                "residual_rms": 0.3962494355516832
+              },
+              "sturgeon": {
+                "amplitude": 0.8481984289395795,
+                "error_min": -42.583781445255966,
+                "peak_min": 96.63396717022195,
+                "residual_rms": 0.4167701275474083
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5064295736470275,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 184.40597848104844,
+                "error_min": -76.94869157817169,
+                "peak_min": 295.6293624068467,
+                "residual_rms": 87.03844098119471
+              },
+              "observed": {
+                "amplitude": 239.08441299962897,
+                "error_min": 0.0,
+                "peak_min": 372.5780539850184,
+                "residual_rms": 108.27068390533002
+              },
+              "sturgeon": {
+                "amplitude": 184.32263537488745,
+                "error_min": -76.98602971686717,
+                "peak_min": 295.59202426815125,
+                "residual_rms": 86.9934915568603
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -28.250267713096832,
+            "local_minus_main_min": -10.699753531481747
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -28.257596809352776,
+            "local_minus_main_min": -10.698724936231315
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5789888287925895,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9330372375768293,
+                "error_min": -45.23451791172954,
+                "peak_min": 78.54773489281159,
+                "residual_rms": 0.39407964550457936
+              },
+              "observed": {
+                "amplitude": 0.7900072700507746,
+                "error_min": 0.0,
+                "peak_min": 123.78225280454112,
+                "residual_rms": 0.37489464542632667
+              },
+              "sturgeon": {
+                "amplitude": 0.932519257998824,
+                "error_min": -45.26049476720681,
+                "peak_min": 78.52175803733428,
+                "residual_rms": 0.394054917980327
+              }
+            },
+            "expected": 336,
+            "hours": 327,
+            "n": 1204,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5789888287925895,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.837662433346286,
+                "error_min": -19.360102431081657,
+                "peak_min": 80.24748948008386,
+                "residual_rms": 0.393438183917521
+              },
+              "observed": {
+                "amplitude": 0.7257252621768174,
+                "error_min": 0.0,
+                "peak_min": 99.60759191116553,
+                "residual_rms": 0.3808521448940838
+              },
+              "sturgeon": {
+                "amplitude": 0.8372355946582763,
+                "error_min": -19.396109806566187,
+                "peak_min": 80.21148210459934,
+                "residual_rms": 0.3934174208787527
+              }
+            },
+            "expected": 336,
+            "hours": 327,
+            "n": 1204,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5789888287925895,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8553909874906409,
+                "error_min": -42.997063702887374,
+                "peak_min": 95.63651163945661,
+                "residual_rms": 0.41148280796842096
+              },
+              "observed": {
+                "amplitude": 0.6943017427273156,
+                "error_min": 0.0,
+                "peak_min": 138.633575342344,
+                "residual_rms": 0.38393599027374936
+              },
+              "sturgeon": {
+                "amplitude": 0.8549786384862536,
+                "error_min": -43.02702722311784,
+                "peak_min": 95.60654811922615,
+                "residual_rms": 0.4114595435535529
+              }
+            },
+            "expected": 336,
+            "hours": 327,
+            "n": 1204,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5789888287925895,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 183.7816435388672,
+                "error_min": -71.2473314159842,
+                "peak_min": 303.4176402025036,
+                "residual_rms": 84.67437256646674
+              },
+              "observed": {
+                "amplitude": 245.7417194663995,
+                "error_min": 0.0,
+                "peak_min": -370.5711016081603,
+                "residual_rms": 108.62439009598835
+              },
+              "sturgeon": {
+                "amplitude": 183.69418793561144,
+                "error_min": -71.28462403247062,
+                "peak_min": 303.3803475860172,
+                "residual_rms": 84.63206239975787
+              }
+            },
+            "expected": 336,
+            "hours": 327,
+            "n": 1204,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "single": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -30.767912800411864,
+            "local_minus_main_min": -10.192833297312745
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -30.772672644535362,
+            "local_minus_main_min": -10.19105098119013
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.489249053374445,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9356484063565597,
+                "error_min": -46.69781041239611,
+                "peak_min": 78.27496803502892,
+                "residual_rms": 0.7365533163976397
+              },
+              "observed": {
+                "amplitude": 0.8069301442773603,
+                "error_min": 0.0,
+                "peak_min": 124.972778447425,
+                "residual_rms": 0.6699150112316707
+              },
+              "sturgeon": {
+                "amplitude": 0.935120732302683,
+                "error_min": -46.72783328215036,
+                "peak_min": 78.24494516527463,
+                "residual_rms": 0.736489375826781
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.489249053374445,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8393567901628396,
+                "error_min": -20.462212146503475,
+                "peak_min": 80.53828329202872,
+                "residual_rms": 0.6877364271809194
+              },
+              "observed": {
+                "amplitude": 0.7319523446550378,
+                "error_min": 0.0,
+                "peak_min": 101.00049543853218,
+                "residual_rms": 0.6539918705163948
+              },
+              "sturgeon": {
+                "amplitude": 0.8389170660822957,
+                "error_min": -20.50286391834095,
+                "peak_min": 80.49763152019123,
+                "residual_rms": 0.6876952633480752
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.489249053374445,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8599281831409264,
+                "error_min": -43.772844576762566,
+                "peak_min": 96.44438043880292,
+                "residual_rms": 0.7191120368091779
+              },
+              "observed": {
+                "amplitude": 0.7126620399811814,
+                "error_min": 0.0,
+                "peak_min": 140.21722501556548,
+                "residual_rms": 0.6577776413511472
+              },
+              "sturgeon": {
+                "amplitude": 0.8595006100564111,
+                "error_min": -43.80639958143581,
+                "peak_min": 96.41082543412965,
+                "residual_rms": 0.7190742045083041
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.489249053374445,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 189.10201640365344,
+                "error_min": -74.54075737717443,
+                "peak_min": 298.1021644310985,
+                "residual_rms": 115.79948067425997
+              },
+              "observed": {
+                "amplitude": 245.0698227930407,
+                "error_min": 0.0,
+                "peak_min": -372.59315141837516,
+                "residual_rms": 151.49712505215325
+              },
+              "sturgeon": {
+                "amplitude": 189.0212973362624,
+                "error_min": -74.57907222597117,
+                "peak_min": 298.06384958230177,
+                "residual_rms": 115.76232990434892
+              }
+            },
+            "expected": 336,
+            "hours": 336,
+            "n": 1316,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.479464702943248,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8687910104566614,
+            "error_min": -18.107553738061767,
+            "peak_min": 72.08102282106192,
+            "residual_rms": 0.40239919238607796
+          },
+          "observed": {
+            "amplitude": 0.7627246408829711,
+            "error_min": 0.0,
+            "peak_min": 90.18857655912367,
+            "residual_rms": 0.4077345375407327
+          },
+          "sturgeon": {
+            "amplitude": 0.8683106221982635,
+            "error_min": -18.144119263119933,
+            "peak_min": 72.04445729600376,
+            "residual_rms": 0.40238177606272224
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1340,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8768796213994238,
+            "error_min": -15.966429305784516,
+            "peak_min": 67.58749713925107,
+            "residual_rms": 0.40315116448331145
+          },
+          "observed": {
+            "amplitude": 0.7696594742817893,
+            "error_min": 0.0,
+            "peak_min": 83.55392644503559,
+            "residual_rms": 0.4098276206811608
+          },
+          "sturgeon": {
+            "amplitude": 0.8763789192686361,
+            "error_min": -16.001466262343797,
+            "peak_min": 67.55246018269179,
+            "residual_rms": 0.4031330790837842
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.927884922092675,
+            "error_min": -45.48761720834199,
+            "peak_min": 78.53110557767135,
+            "residual_rms": 0.3917872452751125
+          },
+          "observed": {
+            "amplitude": 0.8056811518378846,
+            "error_min": 0.0,
+            "peak_min": 124.01872278601334,
+            "residual_rms": 0.3831599772463034
+          },
+          "sturgeon": {
+            "amplitude": 0.9273672843377947,
+            "error_min": -45.5173478485205,
+            "peak_min": 78.50137493749286,
+            "residual_rms": 0.3917651862920984
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8338993277040027,
+            "error_min": -19.453797889317002,
+            "peak_min": 80.79476807771874,
+            "residual_rms": 0.39683630796703995
+          },
+          "observed": {
+            "amplitude": 0.7280685239273507,
+            "error_min": 0.0,
+            "peak_min": 100.24856596703573,
+            "residual_rms": 0.39356071986662605
+          },
+          "sturgeon": {
+            "amplitude": 0.8334653229842764,
+            "error_min": -19.49437686033326,
+            "peak_min": 80.75418910670246,
+            "residual_rms": 0.3968148314294243
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8550171715301992,
+            "error_min": -41.99027646197527,
+            "peak_min": 96.6695818617767,
+            "residual_rms": 0.4154478199409346
+          },
+          "observed": {
+            "amplitude": 0.7108925943419818,
+            "error_min": 0.0,
+            "peak_min": 138.65985832375196,
+            "residual_rms": 0.39836075135686816
+          },
+          "sturgeon": {
+            "amplitude": 0.8545945518736744,
+            "error_min": -42.023215946142216,
+            "peak_min": 96.63664237760972,
+            "residual_rms": 0.41542099283695805
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.06067966259866823,
+            "error_min": -96.96993694713018,
+            "peak_min": 293.00947393214403,
+            "residual_rms": 0.3976390769114031
+          },
+          "observed": {
+            "amplitude": 0.056948311836528646,
+            "error_min": 0.0,
+            "peak_min": -355.2566623473739,
+            "residual_rms": 0.2448201748264573
+          },
+          "sturgeon": {
+            "amplitude": 0.06064879507238587,
+            "error_min": -97.05598623231998,
+            "peak_min": 292.9234246469543,
+            "residual_rms": 0.397551707577417
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "condition": 3.5064295736470275,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 183.926901443685,
+            "error_min": -74.87405821556291,
+            "peak_min": 297.7039957694555,
+            "residual_rms": 86.46270577467466
+          },
+          "observed": {
+            "amplitude": 239.08441299962897,
+            "error_min": 0.0,
+            "peak_min": 372.5780539850184,
+            "residual_rms": 108.27068390533002
+          },
+          "sturgeon": {
+            "amplitude": 183.8481439305246,
+            "error_min": -74.91155145288008,
+            "peak_min": 297.66650253213834,
+            "residual_rms": 86.42261699836817
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1316,
+        "qualified": true,
+        "status": "ok"
+      }
+    }
+  },
+  "nov19": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1349,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1349,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "paired": 1324,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1248,
+          "excluded": {
+            "invalid": 105
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1248,
+          "excluded": {
+            "invalid": 105
+          }
+        },
+        "paired": 1223,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1349,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1349,
+          "excluded": {}
+        },
+        "paired": 1324,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1229,
+          "excluded": {
+            "invalid": 121
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1229,
+          "excluded": {
+            "invalid": 121
+          }
+        },
+        "paired": 1204,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1247,
+          "excluded": {
+            "invalid": 106
+          },
+          "flags": {},
+          "records": 1353
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1247,
+          "excluded": {
+            "invalid": 106
+          },
+          "flags": {},
+          "records": 1353
+        },
+        "longest_gap_quarters": 97,
+        "paired": 1222,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1353,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1353,
+          "excluded": {}
+        },
+        "paired": 1328,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -16.43398323139752,
+            "local_minus_main_min": -9.357188277513728
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -16.356561523571997,
+            "local_minus_main_min": -9.366506680466898
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9582806100929725,
+                "error_min": -68.20953397303543,
+                "peak_min": -78.35740697330787,
+                "residual_rms": 0.3331443270745831
+              },
+              "observed": {
+                "amplitude": 0.7387414695526582,
+                "error_min": 0.0,
+                "peak_min": -10.147873000272476,
+                "residual_rms": 0.2312937691202846
+              },
+              "sturgeon": {
+                "amplitude": 0.9591064011929948,
+                "error_min": -68.2873675553297,
+                "peak_min": -78.4352405556022,
+                "residual_rms": 0.33201823304577954
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.882840985298072,
+                "error_min": -45.06424761914815,
+                "peak_min": -77.73480246033645,
+                "residual_rms": 0.323538309807357
+              },
+              "observed": {
+                "amplitude": 0.7115554873127994,
+                "error_min": 0.0,
+                "peak_min": -32.67055484118829,
+                "residual_rms": 0.7473483472448269
+              },
+              "sturgeon": {
+                "amplitude": 0.8836309691735452,
+                "error_min": -45.147812278139156,
+                "peak_min": -77.81836711932742,
+                "residual_rms": 0.3224275582343438
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8985510214076815,
+                "error_min": -65.99407907360552,
+                "peak_min": -63.03433230433371,
+                "residual_rms": 0.333634449511309
+              },
+              "observed": {
+                "amplitude": 0.6724241537508155,
+                "error_min": 0.0,
+                "peak_min": 2.9597467692718356,
+                "residual_rms": 0.23600078208049272
+              },
+              "sturgeon": {
+                "amplitude": 0.8993214618496358,
+                "error_min": -66.08409659720132,
+                "peak_min": -63.12434982792948,
+                "residual_rms": 0.33252034647097445
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 213.84178434846362,
+                "error_min": -82.42806230500304,
+                "peak_min": 157.5736110219754,
+                "residual_rms": 84.57478435173279
+              },
+              "observed": {
+                "amplitude": 247.99209845454513,
+                "error_min": 0.0,
+                "peak_min": 240.00167332697845,
+                "residual_rms": 101.62211239668159
+              },
+              "sturgeon": {
+                "amplitude": 213.9832661002377,
+                "error_min": -82.44065812077332,
+                "peak_min": 157.56101520620516,
+                "residual_rms": 84.60343131047142
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -17.11001474570014,
+            "local_minus_main_min": -7.1112513224252325
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -17.046271488499258,
+            "local_minus_main_min": -7.1232503725264
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.728363492684617,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9597239801025776,
+                "error_min": -68.0715979522459,
+                "peak_min": -77.65243328862002,
+                "residual_rms": 0.3333208851681167
+              },
+              "observed": {
+                "amplitude": 0.7359166732461522,
+                "error_min": 0.0,
+                "peak_min": -9.58083533637415,
+                "residual_rms": 0.2304876100543388
+              },
+              "sturgeon": {
+                "amplitude": 0.9607106749202073,
+                "error_min": -68.13410675060987,
+                "peak_min": -77.71494208698402,
+                "residual_rms": 0.3321465721654353
+              }
+            },
+            "expected": 332,
+            "hours": 268,
+            "n": 268,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.728363492684617,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8850234792394527,
+                "error_min": -49.208088493449964,
+                "peak_min": -76.9672743848509,
+                "residual_rms": 0.3224372844681432
+              },
+              "observed": {
+                "amplitude": 0.7670461949278347,
+                "error_min": 0.0,
+                "peak_min": -27.75918589140092,
+                "residual_rms": 0.77805415549217
+              },
+              "sturgeon": {
+                "amplitude": 0.8859701385670853,
+                "error_min": -49.272951448666106,
+                "peak_min": -77.032137340067,
+                "residual_rms": 0.32128479816216793
+              }
+            },
+            "expected": 332,
+            "hours": 268,
+            "n": 268,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.728363492684617,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9010761967739825,
+                "error_min": -65.75109454527313,
+                "peak_min": -62.36671082140333,
+                "residual_rms": 0.33365712545716325
+              },
+              "observed": {
+                "amplitude": 0.6697522094599223,
+                "error_min": 0.0,
+                "peak_min": 3.384383723869779,
+                "residual_rms": 0.23453443771635527
+              },
+              "sturgeon": {
+                "amplitude": 0.9020362882096121,
+                "error_min": -65.82677947216439,
+                "peak_min": -62.442395748294594,
+                "residual_rms": 0.3325126848551174
+              }
+            },
+            "expected": 332,
+            "hours": 268,
+            "n": 268,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.728363492684617,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 214.56258398654117,
+                "error_min": -82.86110929097327,
+                "peak_min": 157.05066929451425,
+                "residual_rms": 85.16081420482385
+              },
+              "observed": {
+                "amplitude": 247.75055966200892,
+                "error_min": 0.0,
+                "peak_min": 239.9117785854875,
+                "residual_rms": 102.48055262462604
+              },
+              "sturgeon": {
+                "amplitude": 214.676133448242,
+                "error_min": -82.87305096066365,
+                "peak_min": 157.03872762482382,
+                "residual_rms": 85.18842583421686
+              }
+            },
+            "expected": 332,
+            "hours": 268,
+            "n": 268,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -18.548067739623946,
+            "local_minus_main_min": -9.357188277513728
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -18.47220182052257,
+            "local_minus_main_min": -9.366506680466898
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9582806100929725,
+                "error_min": -68.20953397303543,
+                "peak_min": -78.35740697330787,
+                "residual_rms": 0.3331443270745831
+              },
+              "observed": {
+                "amplitude": 0.7387414695526582,
+                "error_min": 0.0,
+                "peak_min": -10.147873000272476,
+                "residual_rms": 0.2312937691202846
+              },
+              "sturgeon": {
+                "amplitude": 0.9591064011929948,
+                "error_min": -68.2873675553297,
+                "peak_min": -78.4352405556022,
+                "residual_rms": 0.33201823304577954
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.882840985298072,
+                "error_min": -45.06424761914815,
+                "peak_min": -77.73480246033645,
+                "residual_rms": 0.323538309807357
+              },
+              "observed": {
+                "amplitude": 0.7115554873127994,
+                "error_min": 0.0,
+                "peak_min": -32.67055484118829,
+                "residual_rms": 0.7473483472448269
+              },
+              "sturgeon": {
+                "amplitude": 0.8836309691735452,
+                "error_min": -45.147812278139156,
+                "peak_min": -77.81836711932742,
+                "residual_rms": 0.3224275582343438
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.8985510214076815,
+                "error_min": -65.99407907360552,
+                "peak_min": -63.03433230433371,
+                "residual_rms": 0.333634449511309
+              },
+              "observed": {
+                "amplitude": 0.6724241537508155,
+                "error_min": 0.0,
+                "peak_min": 2.9597467692718356,
+                "residual_rms": 0.23600078208049272
+              },
+              "sturgeon": {
+                "amplitude": 0.8993214618496358,
+                "error_min": -66.08409659720132,
+                "peak_min": -63.12434982792948,
+                "residual_rms": 0.33252034647097445
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.7163883540651317,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 214.09910636406474,
+                "error_min": -84.54214681322946,
+                "peak_min": 155.45952651374898,
+                "residual_rms": 84.93286755672551
+              },
+              "observed": {
+                "amplitude": 247.99209845454513,
+                "error_min": 0.0,
+                "peak_min": 240.00167332697845,
+                "residual_rms": 101.62211239668159
+              },
+              "sturgeon": {
+                "amplitude": 214.23829669323803,
+                "error_min": -84.5562984177239,
+                "peak_min": 155.44537490925453,
+                "residual_rms": 84.96343570891463
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 332,
+            "hours": 0,
+            "n": 0,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 332,
+            "hours": 0,
+            "n": 0,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 332,
+            "hours": 0,
+            "n": 0,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 332,
+            "hours": 0,
+            "n": 0,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "single": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -12.932295894770505,
+            "local_minus_main_min": -9.777934322377178
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -12.876074891848475,
+            "local_minus_main_min": -9.7867821250818
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.6774929954129356,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.993050867957252,
+                "error_min": -67.30833378897927,
+                "peak_min": -88.65733844660606,
+                "residual_rms": 0.7453501950056644
+              },
+              "observed": {
+                "amplitude": 0.7170767559691805,
+                "error_min": 0.0,
+                "peak_min": -21.34900465762678,
+                "residual_rms": 0.7144980712000808
+              },
+              "sturgeon": {
+                "amplitude": 0.9939177624328608,
+                "error_min": -67.3638045627884,
+                "peak_min": -88.7128092204152,
+                "residual_rms": 0.7449056691927687
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.6774929954129356,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9129630869416112,
+                "error_min": -46.618840080792495,
+                "peak_min": -88.02898067726476,
+                "residual_rms": 0.6974644211363493
+              },
+              "observed": {
+                "amplitude": 0.7138759941425956,
+                "error_min": 0.0,
+                "peak_min": -41.41014059647223,
+                "residual_rms": 0.9347036960052493
+              },
+              "sturgeon": {
+                "amplitude": 0.9138050699621227,
+                "error_min": -46.67937739646811,
+                "peak_min": -88.08951799294033,
+                "residual_rms": 0.6970181770536311
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.6774929954129356,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.9182735082030777,
+                "error_min": -66.74152125726306,
+                "peak_min": -74.25039975428308,
+                "residual_rms": 0.7198974363974765
+              },
+              "observed": {
+                "amplitude": 0.641383733390898,
+                "error_min": 0.0,
+                "peak_min": -7.508878497020049,
+                "residual_rms": 0.6835828495632713
+              },
+              "sturgeon": {
+                "amplitude": 0.919102845958094,
+                "error_min": -66.80837310471003,
+                "peak_min": -74.31725160173009,
+                "residual_rms": 0.7194456289871468
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.6774929954129356,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 221.460244551364,
+                "error_min": -79.67381715203356,
+                "peak_min": 157.84529523175385,
+                "residual_rms": 123.13178119155806
+              },
+              "observed": {
+                "amplitude": 262.9209560431298,
+                "error_min": 0.0,
+                "peak_min": 237.51911238378744,
+                "residual_rms": 180.2835154145176
+              },
+              "sturgeon": {
+                "amplitude": 221.59011556590468,
+                "error_min": -79.6844479965585,
+                "peak_min": 157.83466438722894,
+                "residual_rms": 123.1424170545759
+              }
+            },
+            "expected": 332,
+            "hours": 299,
+            "n": 1056,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.487386374444976,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.89575002641792,
+            "error_min": -32.62196063885699,
+            "peak_min": -85.61495848236575,
+            "residual_rms": 0.312082699831896
+          },
+          "observed": {
+            "amplitude": 0.7828243982314228,
+            "error_min": 0.0,
+            "peak_min": -52.992997843508746,
+            "residual_rms": 0.2589209106477199
+          },
+          "sturgeon": {
+            "amplitude": 0.896200919263741,
+            "error_min": -32.65793146782784,
+            "peak_min": -85.65092931133661,
+            "residual_rms": 0.31135023254048705
+          }
+        },
+        "expected": 332,
+        "hours": 332,
+        "n": 1324,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.7443988486617843,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.9130351231435013,
+            "error_min": -30.1916357798861,
+            "peak_min": -89.77731324747467,
+            "residual_rms": 0.31164804293777554
+          },
+          "observed": {
+            "amplitude": 0.7948998177662392,
+            "error_min": 0.0,
+            "peak_min": -59.58567746758854,
+            "residual_rms": 0.22923143316544248
+          },
+          "sturgeon": {
+            "amplitude": 0.9139922540719251,
+            "error_min": -30.26876443991415,
+            "peak_min": -89.85444190750268,
+            "residual_rms": 0.3103162526704667
+          }
+        },
+        "expected": 332,
+        "hours": 307,
+        "n": 1223,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.477518164181546,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.9350372475711093,
+            "error_min": -68.37201944576753,
+            "peak_min": -78.17387062396224,
+            "residual_rms": 0.3223437321303838
+          },
+          "observed": {
+            "amplitude": 0.7328202079623299,
+            "error_min": 0.0,
+            "peak_min": -9.801851178194736,
+            "residual_rms": 0.2637299100493023
+          },
+          "sturgeon": {
+            "amplitude": 0.9355059757476053,
+            "error_min": -68.39354387832628,
+            "peak_min": -78.195395056521,
+            "residual_rms": 0.32157798837450474
+          }
+        },
+        "expected": 332,
+        "hours": 332,
+        "n": 1324,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.7278011761891032,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8705398262327321,
+            "error_min": -46.2077187096192,
+            "peak_min": -77.38456925336432,
+            "residual_rms": 0.3178586007249634
+          },
+          "observed": {
+            "amplitude": 0.6895569314036128,
+            "error_min": 0.0,
+            "peak_min": -31.176850543745136,
+            "residual_rms": 0.7779273267152129
+          },
+          "sturgeon": {
+            "amplitude": 0.87146902083381,
+            "error_min": -46.30357511003609,
+            "peak_min": -77.48042565378125,
+            "residual_rms": 0.31660602452301784
+          }
+        },
+        "expected": 332,
+        "hours": 305,
+        "n": 1204,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.747193172447891,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.8880636036479708,
+            "error_min": -67.11475545415414,
+            "peak_min": -61.86933922019856,
+            "residual_rms": 0.3259357732190063
+          },
+          "observed": {
+            "amplitude": 0.6767670013363369,
+            "error_min": 0.0,
+            "peak_min": 5.245416233955585,
+            "residual_rms": 0.23377070092692162
+          },
+          "sturgeon": {
+            "amplitude": 0.8889397438866731,
+            "error_min": -67.20689164172012,
+            "peak_min": -61.96147540776453,
+            "residual_rms": 0.3247298416317043
+          }
+        },
+        "expected": 332,
+        "hours": 307,
+        "n": 1222,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.475741400053989,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.07783787913618045,
+            "error_min": -89.0618894716763,
+            "peak_min": 213.88218242891793,
+            "residual_rms": 1.3647377974940054
+          },
+          "observed": {
+            "amplitude": 0.06089183632246109,
+            "error_min": 0.0,
+            "peak_min": 302.9440719005942,
+            "residual_rms": 0.14051583353939007
+          },
+          "sturgeon": {
+            "amplitude": 0.08379465819453832,
+            "error_min": -77.02170630901077,
+            "peak_min": 225.92236559158346,
+            "residual_rms": 1.366259529671426
+          }
+        },
+        "expected": 332,
+        "hours": 332,
+        "n": 1328,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "condition": 3.7319084944919156,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 213.63098593428492,
+            "error_min": -82.57034663490907,
+            "peak_min": 157.57364809934433,
+            "residual_rms": 84.54295384006377
+          },
+          "observed": {
+            "amplitude": 248.36586732271448,
+            "error_min": 0.0,
+            "peak_min": 240.1439947342534,
+            "residual_rms": 101.07815445833036
+          },
+          "sturgeon": {
+            "amplitude": 213.77283919547565,
+            "error_min": -82.58222034650572,
+            "peak_min": 157.5617743877477,
+            "residual_rms": 84.5715235281199
+          }
+        },
+        "expected": 332,
+        "hours": 301,
+        "n": 1076,
+        "qualified": true,
+        "status": "ok"
+      }
+    }
+  },
+  "oct03": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "paired": 1340,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1361,
+          "excluded": {
+            "invalid": 8
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1361,
+          "excluded": {
+            "invalid": 8
+          }
+        },
+        "paired": 1336,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "longest_gap_quarters": 0,
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 11.809537220948812,
+            "local_minus_main_min": -19.383013444538165
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 11.811895567397755,
+            "local_minus_main_min": -19.382899359505927
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.36414065472757506,
+                "error_min": -32.38240635641449,
+                "peak_min": 110.55827272056567,
+                "residual_rms": 0.20936535879274604
+              },
+              "observed": {
+                "amplitude": 0.2931465113204314,
+                "error_min": 0.0,
+                "peak_min": 142.94067907698016,
+                "residual_rms": 0.23318996423725344
+              },
+              "sturgeon": {
+                "amplitude": 0.3640206282268301,
+                "error_min": -32.38938501685891,
+                "peak_min": 110.55129406012124,
+                "residual_rms": 0.2092766907413091
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.4602515483416086,
+                "error_min": -18.03243212704035,
+                "peak_min": 71.50100770203895,
+                "residual_rms": 0.19906894472898137
+              },
+              "observed": {
+                "amplitude": 0.37904194762718324,
+                "error_min": 0.0,
+                "peak_min": 89.53343982907928,
+                "residual_rms": 0.23202550587881354
+              },
+              "sturgeon": {
+                "amplitude": 0.46017071044816965,
+                "error_min": -18.055077572520133,
+                "peak_min": 71.47836225655914,
+                "residual_rms": 0.19899976773992661
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.42084733966451093,
+                "error_min": -44.590432686265615,
+                "peak_min": 98.45225882127136,
+                "residual_rms": 0.20118905514943267
+              },
+              "observed": {
+                "amplitude": 0.3085914317926155,
+                "error_min": 0.0,
+                "peak_min": 143.042691507537,
+                "residual_rms": 0.22936825696993338
+              },
+              "sturgeon": {
+                "amplitude": 0.4207640915357842,
+                "error_min": -44.60513065419542,
+                "peak_min": 98.43756085334155,
+                "residual_rms": 0.20111982667318984
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 130.47139161904212,
+                "error_min": -32.7808954653168,
+                "peak_min": 332.4638739280572,
+                "residual_rms": 52.13384605731312
+              },
+              "observed": {
+                "amplitude": 93.84132619074533,
+                "error_min": 0.0,
+                "peak_min": 365.244769393374,
+                "residual_rms": 50.33262524812825
+              },
+              "sturgeon": {
+                "amplitude": 130.42942184768114,
+                "error_min": -32.793235086797665,
+                "peak_min": 332.4515343065763,
+                "residual_rms": 52.09534453464567
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 220,
+            "n": 220,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 220,
+            "n": 220,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 220,
+            "n": 220,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 220,
+            "n": 220,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 9.953578596422915,
+            "local_minus_main_min": -19.383013444538165
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 9.955051434327686,
+            "local_minus_main_min": -19.382899359505927
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.36414065472757506,
+                "error_min": -32.38240635641449,
+                "peak_min": 110.55827272056567,
+                "residual_rms": 0.20936535879274604
+              },
+              "observed": {
+                "amplitude": 0.2931465113204314,
+                "error_min": 0.0,
+                "peak_min": 142.94067907698016,
+                "residual_rms": 0.23318996423725344
+              },
+              "sturgeon": {
+                "amplitude": 0.3640206282268301,
+                "error_min": -32.38938501685891,
+                "peak_min": 110.55129406012124,
+                "residual_rms": 0.2092766907413091
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.4602515483416086,
+                "error_min": -18.03243212704035,
+                "peak_min": 71.50100770203895,
+                "residual_rms": 0.19906894472898137
+              },
+              "observed": {
+                "amplitude": 0.37904194762718324,
+                "error_min": 0.0,
+                "peak_min": 89.53343982907928,
+                "residual_rms": 0.23202550587881354
+              },
+              "sturgeon": {
+                "amplitude": 0.46017071044816965,
+                "error_min": -18.055077572520133,
+                "peak_min": 71.47836225655914,
+                "residual_rms": 0.19899976773992661
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.42084733966451093,
+                "error_min": -44.590432686265615,
+                "peak_min": 98.45225882127136,
+                "residual_rms": 0.20118905514943267
+              },
+              "observed": {
+                "amplitude": 0.3085914317926155,
+                "error_min": 0.0,
+                "peak_min": 143.042691507537,
+                "residual_rms": 0.22936825696993338
+              },
+              "sturgeon": {
+                "amplitude": 0.4207640915357842,
+                "error_min": -44.60513065419542,
+                "peak_min": 98.43756085334155,
+                "residual_rms": 0.20111982667318984
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.989537914040966,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 130.609372291889,
+                "error_min": -34.6368540898427,
+                "peak_min": 330.6079153035313,
+                "residual_rms": 52.54888446275975
+              },
+              "observed": {
+                "amplitude": 93.84132619074533,
+                "error_min": 0.0,
+                "peak_min": 365.244769393374,
+                "residual_rms": 50.33262524812825
+              },
+              "sturgeon": {
+                "amplitude": 130.56739179182307,
+                "error_min": -34.650079219867735,
+                "peak_min": 330.59469017350625,
+                "residual_rms": 52.50878916051583
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 191,
+            "n": 609,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 191,
+            "n": 609,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 191,
+            "n": 609,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 191,
+            "n": 609,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "single": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 14.486876691958742,
+            "local_minus_main_min": -18.557219654937626
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": 14.486988922154694,
+            "local_minus_main_min": -18.55755930391132
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5279310342265737,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.45653822655230014,
+                "error_min": -35.96619536201803,
+                "peak_min": 87.06808796206619,
+                "residual_rms": 0.3934209829996985
+              },
+              "observed": {
+                "amplitude": 0.3432406580579626,
+                "error_min": 0.0,
+                "peak_min": 123.03428332408423,
+                "residual_rms": 0.37011168021921453
+              },
+              "sturgeon": {
+                "amplitude": 0.4564029738844471,
+                "error_min": -35.97047870977593,
+                "peak_min": 87.06380461430832,
+                "residual_rms": 0.393320500567596
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5279310342265737,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5788341513174629,
+                "error_min": -17.70317183400971,
+                "peak_min": 55.39835104984615,
+                "residual_rms": 0.395838593629546
+              },
+              "observed": {
+                "amplitude": 0.4603537369680734,
+                "error_min": 0.0,
+                "peak_min": 73.10152288385584,
+                "residual_rms": 0.3831347386330462
+              },
+              "sturgeon": {
+                "amplitude": 0.5787359552530735,
+                "error_min": -17.719658587741264,
+                "peak_min": 55.38186429611456,
+                "residual_rms": 0.3957593958195063
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5279310342265737,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5214604372253742,
+                "error_min": -45.39190325295152,
+                "peak_min": 78.16162689806369,
+                "residual_rms": 0.39088696594505035
+              },
+              "observed": {
+                "amplitude": 0.3551664045650312,
+                "error_min": 0.0,
+                "peak_min": 123.55353015101524,
+                "residual_rms": 0.36099433961710836
+              },
+              "sturgeon": {
+                "amplitude": 0.521367670263823,
+                "error_min": -45.402627952669945,
+                "peak_min": 78.15090219834529,
+                "residual_rms": 0.39081354255608186
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5279310342265737,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 158.02576574281173,
+                "error_min": -30.90502656099278,
+                "peak_min": 331.3536157849349,
+                "residual_rms": 80.84604802650159
+              },
+              "observed": {
+                "amplitude": 115.53566324833508,
+                "error_min": 0.0,
+                "peak_min": 362.2586423459277,
+                "residual_rms": 68.073125050607
+              },
+              "sturgeon": {
+                "amplitude": 157.97195486910246,
+                "error_min": -30.91563903051525,
+                "peak_min": 331.34300331541243,
+                "residual_rms": 80.80264465566059
+              }
+            },
+            "expected": 336,
+            "hours": 277,
+            "n": 870,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.4756902644019316,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.4765815807303643,
+            "error_min": -16.67701377486395,
+            "peak_min": 76.90727461992705,
+            "residual_rms": 0.19866454483033325
+          },
+          "observed": {
+            "amplitude": 0.37166012940954457,
+            "error_min": 0.0,
+            "peak_min": 93.584288394791,
+            "residual_rms": 0.237728888312406
+          },
+          "sturgeon": {
+            "amplitude": 0.47647248269410314,
+            "error_min": -16.70726035364231,
+            "peak_min": 76.87702804114868,
+            "residual_rms": 0.19858130511761518
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1340,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.4711303659545952,
+            "error_min": -15.995071447928865,
+            "peak_min": 75.52743006568076,
+            "residual_rms": 0.19956094035256872
+          },
+          "observed": {
+            "amplitude": 0.3666182243910911,
+            "error_min": 0.0,
+            "peak_min": 91.52250151360961,
+            "residual_rms": 0.23849255257708232
+          },
+          "sturgeon": {
+            "amplitude": 0.47102002081804833,
+            "error_min": -16.023704578821707,
+            "peak_min": 75.49879693478792,
+            "residual_rms": 0.19947875523891645
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.480890519809157,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.3927875779872663,
+            "error_min": -29.15756136836785,
+            "peak_min": 117.4714647751904,
+            "residual_rms": 0.20969916123974727
+          },
+          "observed": {
+            "amplitude": 0.306396732610629,
+            "error_min": 0.0,
+            "peak_min": 146.62902614355824,
+            "residual_rms": 0.24267593543461055
+          },
+          "sturgeon": {
+            "amplitude": 0.39266294705918076,
+            "error_min": -29.175064966190746,
+            "peak_min": 117.45396117736749,
+            "residual_rms": 0.20960781699970482
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1336,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.4799292258373359,
+            "error_min": -17.52635736188671,
+            "peak_min": 77.43060351853951,
+            "residual_rms": 0.19976832124678365
+          },
+          "observed": {
+            "amplitude": 0.379989248565545,
+            "error_min": 0.0,
+            "peak_min": 94.95696088042624,
+            "residual_rms": 0.23889905503681785
+          },
+          "sturgeon": {
+            "amplitude": 0.47982509209250734,
+            "error_min": -17.563829288323575,
+            "peak_min": 77.39313159210268,
+            "residual_rms": 0.19968411139336048
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.44998337997281396,
+            "error_min": -40.60198438134029,
+            "peak_min": 104.67195657290634,
+            "residual_rms": 0.20151616961743796
+          },
+          "observed": {
+            "amplitude": 0.32481891561907,
+            "error_min": 0.0,
+            "peak_min": 145.27394095424663,
+            "residual_rms": 0.23458979348634143
+          },
+          "sturgeon": {
+            "amplitude": 0.4498895433891759,
+            "error_min": -40.627959223017854,
+            "peak_min": 104.64598173122874,
+            "residual_rms": 0.20144162096807247
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.016014330753766695,
+            "error_min": 91.82327495482116,
+            "peak_min": -285.64977642016026,
+            "residual_rms": 0.4444256190513684
+          },
+          "observed": {
+            "amplitude": 0.030086653423494834,
+            "error_min": 0.0,
+            "peak_min": 367.7630218516667,
+            "residual_rms": 0.21803075761898025
+          },
+          "sturgeon": {
+            "amplitude": 0.015492512109247287,
+            "error_min": 82.52609352575325,
+            "peak_min": -294.94695784922817,
+            "residual_rms": 0.4498261430358263
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "condition": 3.971946733768369,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 130.41826115369938,
+            "error_min": -32.19955409445271,
+            "peak_min": 332.3020276827959,
+            "residual_rms": 52.01072701318706
+          },
+          "observed": {
+            "amplitude": 93.92440230910536,
+            "error_min": 0.0,
+            "peak_min": 364.5015817772486,
+            "residual_rms": 50.292675715014056
+          },
+          "sturgeon": {
+            "amplitude": 130.3759221140133,
+            "error_min": -32.21123395514462,
+            "peak_min": 332.29034782210397,
+            "residual_rms": 51.97233113019576
+          }
+        },
+        "expected": 336,
+        "hours": 277,
+        "n": 877,
+        "qualified": true,
+        "status": "ok"
+      }
+    }
+  },
+  "oct18": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1360,
+          "excluded": {
+            "ambiguous": 1,
+            "invalid": 8
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1361,
+          "excluded": {
+            "invalid": 8
+          }
+        },
+        "paired": 1335,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1368,
+          "excluded": {
+            "ambiguous": 1
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1343,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1368,
+          "excluded": {
+            "ambiguous": 1
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1343,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1368,
+          "excluded": {
+            "ambiguous": 1
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1343,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1366,
+          "excluded": {
+            "ambiguous": 1,
+            "invalid": 2
+          },
+          "flags": {},
+          "records": 1369
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1367,
+          "excluded": {
+            "invalid": 2
+          },
+          "flags": {},
+          "records": 1369
+        },
+        "longest_gap_quarters": 1,
+        "paired": 1341,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1368,
+          "excluded": {
+            "ambiguous": 1
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1343,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.20576619446956,
+            "local_minus_main_min": -8.322733714510548
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -32.210985640505044,
+            "local_minus_main_min": -8.32147913434062
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5455700072533165,
+                "error_min": -35.734220092654425,
+                "peak_min": 58.11594384265423,
+                "residual_rms": 0.27883531336377254
+              },
+              "observed": {
+                "amplitude": 0.430473949570986,
+                "error_min": 0.0,
+                "peak_min": 93.85016393530863,
+                "residual_rms": 0.25813060919214303
+              },
+              "sturgeon": {
+                "amplitude": 0.5452544725328041,
+                "error_min": -35.74582291853898,
+                "peak_min": 58.104341016769645,
+                "residual_rms": 0.2787093883446662
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5623679690706902,
+                "error_min": -20.518891065101627,
+                "peak_min": 53.42406057401862,
+                "residual_rms": 0.21485504818527315
+              },
+              "observed": {
+                "amplitude": 0.4365538212290249,
+                "error_min": 0.0,
+                "peak_min": 73.94295163912025,
+                "residual_rms": 0.2189389886412472
+              },
+              "sturgeon": {
+                "amplitude": 0.5621151826318752,
+                "error_min": -20.535528277616493,
+                "peak_min": 53.407423361503774,
+                "residual_rms": 0.21476154070930328
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5493216820746384,
+                "error_min": -36.449289293388574,
+                "peak_min": 68.39715294990431,
+                "residual_rms": 0.21780875644527203
+              },
+              "observed": {
+                "amplitude": 0.39950784364462716,
+                "error_min": 0.0,
+                "peak_min": 104.84644224329287,
+                "residual_rms": 0.22754600521143453
+              },
+              "sturgeon": {
+                "amplitude": 0.5490821201807425,
+                "error_min": -36.462154732418355,
+                "peak_min": 68.38428751087451,
+                "residual_rms": 0.21773223060850203
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 143.4363257902549,
+                "error_min": -68.65505548785814,
+                "peak_min": 293.97312614627157,
+                "residual_rms": 69.51736903269015
+              },
+              "observed": {
+                "amplitude": 122.3383132107257,
+                "error_min": 0.0,
+                "peak_min": 362.6281816341297,
+                "residual_rms": 67.91418776041233
+              },
+              "sturgeon": {
+                "amplitude": 143.37921644557562,
+                "error_min": -68.6731403729234,
+                "peak_min": 293.9550412612063,
+                "residual_rms": 69.47175747361075
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -33.32236858041421,
+            "local_minus_main_min": -8.499466793313275
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -33.321033947039666,
+            "local_minus_main_min": -8.500195152370111
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5656851106351786,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5443307263218157,
+                "error_min": -35.263252401639875,
+                "peak_min": 58.5071994868428,
+                "residual_rms": 0.2815737823547655
+              },
+              "observed": {
+                "amplitude": 0.42732788158819696,
+                "error_min": 0.0,
+                "peak_min": 93.77045188848265,
+                "residual_rms": 0.2595647748926277
+              },
+              "sturgeon": {
+                "amplitude": 0.5440250114084012,
+                "error_min": -35.270777302291265,
+                "peak_min": 58.4996745861914,
+                "residual_rms": 0.2814404059763246
+              }
+            },
+            "expected": 336,
+            "hours": 296,
+            "n": 296,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5656851106351786,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5600831361516229,
+                "error_min": -20.68668603602623,
+                "peak_min": 53.21330497412641,
+                "residual_rms": 0.21475513828648407
+              },
+              "observed": {
+                "amplitude": 0.4341822937267976,
+                "error_min": 0.0,
+                "peak_min": 73.89999101015265,
+                "residual_rms": 0.21852940803384344
+              },
+              "sturgeon": {
+                "amplitude": 0.5598367092802659,
+                "error_min": -20.70343410779998,
+                "peak_min": 53.196556902352654,
+                "residual_rms": 0.21465574032771578
+              }
+            },
+            "expected": 336,
+            "hours": 296,
+            "n": 296,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5656851106351786,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.547674663286245,
+                "error_min": -36.47443601214633,
+                "peak_min": 68.02255066729852,
+                "residual_rms": 0.2172795618394683
+              },
+              "observed": {
+                "amplitude": 0.3982009795948827,
+                "error_min": 0.0,
+                "peak_min": 104.49698667944482,
+                "residual_rms": 0.22606286685442906
+              },
+              "sturgeon": {
+                "amplitude": 0.547440556725515,
+                "error_min": -36.48730085741573,
+                "peak_min": 68.00968582202907,
+                "residual_rms": 0.21720243153538818
+              }
+            },
+            "expected": 336,
+            "hours": 296,
+            "n": 296,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5656851106351786,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 141.08735454993896,
+                "error_min": -69.79680459256053,
+                "peak_min": 292.7113643376824,
+                "residual_rms": 71.11547761163763
+              },
+              "observed": {
+                "amplitude": 120.487311943498,
+                "error_min": 0.0,
+                "peak_min": 362.50816893024296,
+                "residual_rms": 67.24621335741546
+              },
+              "sturgeon": {
+                "amplitude": 141.0156914378545,
+                "error_min": -69.8083348044554,
+                "peak_min": 292.69983412578756,
+                "residual_rms": 71.06424619744838
+              }
+            },
+            "expected": 336,
+            "hours": 296,
+            "n": 296,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -34.2880549503725,
+            "local_minus_main_min": -8.322733714510548
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": true,
+            "flow_minus_local_min": -34.29750792108297,
+            "local_minus_main_min": -8.32147913434062
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5455700072533165,
+                "error_min": -35.734220092654425,
+                "peak_min": 58.11594384265423,
+                "residual_rms": 0.27883531336377254
+              },
+              "observed": {
+                "amplitude": 0.430473949570986,
+                "error_min": 0.0,
+                "peak_min": 93.85016393530863,
+                "residual_rms": 0.25813060919214303
+              },
+              "sturgeon": {
+                "amplitude": 0.5452544725328041,
+                "error_min": -35.74582291853898,
+                "peak_min": 58.104341016769645,
+                "residual_rms": 0.2787093883446662
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5623679690706902,
+                "error_min": -20.518891065101627,
+                "peak_min": 53.42406057401862,
+                "residual_rms": 0.21485504818527315
+              },
+              "observed": {
+                "amplitude": 0.4365538212290249,
+                "error_min": 0.0,
+                "peak_min": 73.94295163912025,
+                "residual_rms": 0.2189389886412472
+              },
+              "sturgeon": {
+                "amplitude": 0.5621151826318752,
+                "error_min": -20.535528277616493,
+                "peak_min": 53.407423361503774,
+                "residual_rms": 0.21476154070930328
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5493216820746384,
+                "error_min": -36.449289293388574,
+                "peak_min": 68.39715294990431,
+                "residual_rms": 0.21780875644527203
+              },
+              "observed": {
+                "amplitude": 0.39950784364462716,
+                "error_min": 0.0,
+                "peak_min": 104.84644224329287,
+                "residual_rms": 0.22754600521143453
+              },
+              "sturgeon": {
+                "amplitude": 0.5490821201807425,
+                "error_min": -36.462154732418355,
+                "peak_min": 68.38428751087451,
+                "residual_rms": 0.21773223060850203
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.559767231002819,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 143.64486710527336,
+                "error_min": -70.73734424376107,
+                "peak_min": 291.89083739036863,
+                "residual_rms": 69.90600695102248
+              },
+              "observed": {
+                "amplitude": 122.3383132107257,
+                "error_min": 0.0,
+                "peak_min": 362.6281816341297,
+                "residual_rms": 67.91418776041233
+              },
+              "sturgeon": {
+                "amplitude": 143.59043149118463,
+                "error_min": -70.75966265350132,
+                "peak_min": 291.8685189806284,
+                "residual_rms": 69.85984853304792
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -27.78465187513291,
+            "local_minus_main_min": -8.512049164521102
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -27.783587801192652,
+            "local_minus_main_min": -8.510149677445497
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5484473108044554,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.549956359802239,
+                "error_min": -35.268872192496815,
+                "peak_min": 57.85208491938839,
+                "residual_rms": 0.2848564507352101
+              },
+              "observed": {
+                "amplitude": 0.4284986073491096,
+                "error_min": 0.0,
+                "peak_min": 93.1209571118852,
+                "residual_rms": 0.25755336477511004
+              },
+              "sturgeon": {
+                "amplitude": 0.5496222236696908,
+                "error_min": -35.27876741762924,
+                "peak_min": 57.84218969425599,
+                "residual_rms": 0.2847301860272468
+              }
+            },
+            "expected": 336,
+            "hours": 302,
+            "n": 1031,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5484473108044554,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5718216432012676,
+                "error_min": -20.01565034300205,
+                "peak_min": 54.56351470720464,
+                "residual_rms": 0.21519475553499065
+              },
+              "observed": {
+                "amplitude": 0.44208499022546516,
+                "error_min": 0.0,
+                "peak_min": 74.57916505020668,
+                "residual_rms": 0.21616223275443416
+              },
+              "sturgeon": {
+                "amplitude": 0.5715599744392383,
+                "error_min": -20.030842155502967,
+                "peak_min": 54.548322894703695,
+                "residual_rms": 0.2151060667304895
+              }
+            },
+            "expected": 336,
+            "hours": 302,
+            "n": 1031,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5484473108044554,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5556447880473716,
+                "error_min": -36.15431043227056,
+                "peak_min": 68.86091081859739,
+                "residual_rms": 0.21649980626893173
+              },
+              "observed": {
+                "amplitude": 0.39552141262067253,
+                "error_min": 0.0,
+                "peak_min": 105.01522125086797,
+                "residual_rms": 0.2222617895605511
+              },
+              "sturgeon": {
+                "amplitude": 0.5553904601337047,
+                "error_min": -36.1649544640116,
+                "peak_min": 68.85026678685635,
+                "residual_rms": 0.21642547364725753
+              }
+            },
+            "expected": 336,
+            "hours": 302,
+            "n": 1031,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5484473108044554,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 144.88584772749408,
+                "error_min": -63.93896230740347,
+                "peak_min": 301.78780825323787,
+                "residual_rms": 68.78121052483066
+              },
+              "observed": {
+                "amplitude": 128.2027101472906,
+                "error_min": 0.0,
+                "peak_min": 365.72677056064134,
+                "residual_rms": 67.49479501526625
+              },
+              "sturgeon": {
+                "amplitude": 144.8244846803803,
+                "error_min": -63.94854226520425,
+                "peak_min": 301.7782282954371,
+                "residual_rms": 68.7293518767808
+              }
+            },
+            "expected": 336,
+            "hours": 302,
+            "n": 1031,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      },
+      "single": {
+        "comparison": {
+          "dsm2": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -24.999652212117212,
+            "local_minus_main_min": -9.851526044625189
+          },
+          "sturgeon": {
+            "controls_within_15": false,
+            "flow_leads_local_30": false,
+            "flow_minus_local_min": -25.001392429413443,
+            "local_minus_main_min": -9.849961016930365
+          }
+        },
+        "fits": {
+          "OLD": {
+            "condition": 3.5262111711252224,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5593805047360556,
+                "error_min": -37.81737241218781,
+                "peak_min": 53.29450057603372,
+                "residual_rms": 0.5387297681592635
+              },
+              "observed": {
+                "amplitude": 0.4221509897323424,
+                "error_min": 0.0,
+                "peak_min": 91.11187298822153,
+                "residual_rms": 0.4798273310110897
+              },
+              "sturgeon": {
+                "amplitude": 0.5590681166217217,
+                "error_min": -37.83137527488219,
+                "peak_min": 53.28049771333936,
+                "residual_rms": 0.538534176284569
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "ORX": {
+            "condition": 3.5262111711252224,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.576498429496946,
+                "error_min": -20.860400216211815,
+                "peak_min": 48.00371480701787,
+                "residual_rms": 0.4719102829771931
+              },
+              "observed": {
+                "amplitude": 0.43438396412007224,
+                "error_min": 0.0,
+                "peak_min": 68.8641150232297,
+                "residual_rms": 0.41718700137688636
+              },
+              "sturgeon": {
+                "amplitude": 0.5762512945754635,
+                "error_min": -20.878769127510964,
+                "peak_min": 47.98534589571876,
+                "residual_rms": 0.4717892446592003
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "SGA": {
+            "condition": 3.5262111711252224,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 0.5573246119473478,
+                "error_min": -39.19041235882497,
+                "peak_min": 63.02161474995573,
+                "residual_rms": 0.477070841833832
+              },
+              "observed": {
+                "amplitude": 0.387340084659773,
+                "error_min": 0.0,
+                "peak_min": 102.21202710878067,
+                "residual_rms": 0.4248111004883655
+              },
+              "sturgeon": {
+                "amplitude": 0.5570903598689547,
+                "error_min": -39.20503321812697,
+                "peak_min": 63.0069938906537,
+                "residual_rms": 0.4769479995499071
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          },
+          "flow": {
+            "condition": 3.5262111711252224,
+            "estimates": {
+              "dsm2": {
+                "amplitude": 152.43934056646447,
+                "error_min": -64.19006457094218,
+                "peak_min": 298.31968893369964,
+                "residual_rms": 96.46173862952874
+              },
+              "observed": {
+                "amplitude": 132.23922328012452,
+                "error_min": 0.0,
+                "peak_min": 362.5097535046418,
+                "residual_rms": 89.41838996303507
+              },
+              "sturgeon": {
+                "amplitude": 152.3812540637044,
+                "error_min": -64.20642564754041,
+                "peak_min": 298.3033278571014,
+                "residual_rms": 96.42547526149461
+              }
+            },
+            "expected": 336,
+            "hours": 328,
+            "n": 1180,
+            "qualified": true,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.481855336022176,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.553206889527092,
+            "error_min": -19.263605881331273,
+            "peak_min": 51.59396537383328,
+            "residual_rms": 0.21247170992666434
+          },
+          "observed": {
+            "amplitude": 0.42722185278752034,
+            "error_min": 0.0,
+            "peak_min": 70.85757125516453,
+            "residual_rms": 0.22689782658988777
+          },
+          "sturgeon": {
+            "amplitude": 0.5529323955796603,
+            "error_min": -19.279427631684996,
+            "peak_min": 51.578143623479534,
+            "residual_rms": 0.21237316906827627
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1335,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.4787054906446437,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.549905045983156,
+            "error_min": -20.026833690451156,
+            "peak_min": 49.14311892057646,
+            "residual_rms": 0.20976129199566082
+          },
+          "observed": {
+            "amplitude": 0.4282671477469233,
+            "error_min": 0.0,
+            "peak_min": 69.16995261102764,
+            "residual_rms": 0.21782079089771356
+          },
+          "sturgeon": {
+            "amplitude": 0.5496301586313932,
+            "error_min": -20.04214254497208,
+            "peak_min": 49.12781006605555,
+            "residual_rms": 0.20966166857173732
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1343,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.4787054906446437,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.5386667947736709,
+            "error_min": -37.23694348460941,
+            "peak_min": 61.390930380187875,
+            "residual_rms": 0.2730367845324346
+          },
+          "observed": {
+            "amplitude": 0.4338643816451343,
+            "error_min": 0.0,
+            "peak_min": 98.62787386479728,
+            "residual_rms": 0.2605720352121157
+          },
+          "sturgeon": {
+            "amplitude": 0.5383563431076039,
+            "error_min": -37.25073257159352,
+            "peak_min": 61.37714129320377,
+            "residual_rms": 0.2729073862511397
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1343,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.4787054906446437,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.5493143699768281,
+            "error_min": -22.241707855915422,
+            "peak_min": 55.10208287785814,
+            "residual_rms": 0.21563284292642876
+          },
+          "observed": {
+            "amplitude": 0.4303769893064816,
+            "error_min": 0.0,
+            "peak_min": 77.34379073377357,
+            "residual_rms": 0.2221652670211139
+          },
+          "sturgeon": {
+            "amplitude": 0.5490566883536212,
+            "error_min": -22.26154428418255,
+            "peak_min": 55.08224644959104,
+            "residual_rms": 0.21552894918978746
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1343,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.477226531865776,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.542194570332971,
+            "error_min": -37.45182170858658,
+            "peak_min": 70.84173236435751,
+            "residual_rms": 0.21923886249316266
+          },
+          "observed": {
+            "amplitude": 0.40687217181476926,
+            "error_min": 0.0,
+            "peak_min": 108.29355407294409,
+            "residual_rms": 0.23240600721480223
+          },
+          "sturgeon": {
+            "amplitude": 0.5419533908564098,
+            "error_min": -37.46758790949326,
+            "peak_min": 70.82596616345081,
+            "residual_rms": 0.21915535930827715
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1341,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.4787054906446437,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.0691955825592105,
+            "error_min": -63.19402149600552,
+            "peak_min": 304.3279688736928,
+            "residual_rms": 0.26628012082506425
+          },
+          "observed": {
+            "amplitude": 0.06701673785990564,
+            "error_min": 0.0,
+            "peak_min": 367.5219903696983,
+            "residual_rms": 0.13810614776735639
+          },
+          "sturgeon": {
+            "amplitude": 0.06916936733783588,
+            "error_min": -63.2128424356402,
+            "peak_min": 304.3091479340581,
+            "residual_rms": 0.26618328980210365
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1343,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "condition": 3.559767231002819,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 143.4363257902549,
+            "error_min": -68.65505548785814,
+            "peak_min": 293.97312614627157,
+            "residual_rms": 69.51736903269015
+          },
+          "observed": {
+            "amplitude": 122.3383132107257,
+            "error_min": 0.0,
+            "peak_min": 362.6281816341297,
+            "residual_rms": 67.91418776041233
+          },
+          "sturgeon": {
+            "amplitude": 143.37921644557562,
+            "error_min": -68.6731403729234,
+            "peak_min": 293.9550412612063,
+            "residual_rms": 69.47175747361075
+          }
+        },
+        "expected": 336,
+        "hours": 328,
+        "n": 1180,
+        "qualified": true,
+        "status": "ok"
+      }
+    }
+  },
+  "sep03": {
+    "checks": {
+      "DGL": {
+        "csv": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1365,
+          "excluded": {
+            "invalid": 4
+          }
+        },
+        "paired": 1340,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "GLE": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "OLD": {
+        "csv": {
+          "accepted": 1361,
+          "excluded": {
+            "invalid": 8
+          }
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1361,
+          "excluded": {
+            "invalid": 8
+          }
+        },
+        "paired": 1336,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "ORX": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "SGA": {
+        "absent_days": [],
+        "baseline": true,
+        "csv": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {},
+          "flags": {},
+          "records": 1369
+        },
+        "longest_gap_quarters": 0,
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      },
+      "TPP": {
+        "csv": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "disagreement": 0,
+        "json": {
+          "accepted": 1369,
+          "excluded": {}
+        },
+        "paired": 1344,
+        "unsupported": 0,
+        "withheld": []
+      }
+    },
+    "common": {
+      "full": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "hourly": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 95,
+            "n": 95,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 95,
+            "n": 95,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 95,
+            "n": 95,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 95,
+            "n": 95,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "instant": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "reviewed_flow": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 90,
+            "n": 297,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 90,
+            "n": 297,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 90,
+            "n": 297,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 90,
+            "n": 297,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      },
+      "single": {
+        "comparison": {},
+        "fits": {
+          "OLD": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "ORX": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "SGA": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          },
+          "flow": {
+            "expected": 336,
+            "hours": 140,
+            "n": 396,
+            "qualified": false,
+            "status": "insufficient shared hours"
+          }
+        }
+      }
+    },
+    "stations": {
+      "DGL": {
+        "condition": 3.487197111787844,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.3838890723734612,
+            "error_min": -0.47534771947528043,
+            "peak_min": 60.38224138179007,
+            "residual_rms": 0.15203550607164543
+          },
+          "observed": {
+            "amplitude": 0.32490751192327244,
+            "error_min": 0.0,
+            "peak_min": 60.857589101265326,
+            "residual_rms": 0.20076786871128294
+          },
+          "sturgeon": {
+            "amplitude": 0.3838347798073351,
+            "error_min": -0.46805398494183237,
+            "peak_min": 60.38953511632347,
+            "residual_rms": 0.15200850360641
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1340,
+        "qualified": true,
+        "status": "ok"
+      },
+      "GLE": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.3813167389510775,
+            "error_min": 1.7691110953396674,
+            "peak_min": 58.77508273874521,
+            "residual_rms": 0.1518369764691012
+          },
+          "observed": {
+            "amplitude": 0.32415884308496035,
+            "error_min": 0.0,
+            "peak_min": 57.005971643405545,
+            "residual_rms": 0.20082979365950324
+          },
+          "sturgeon": {
+            "amplitude": 0.38126476368515944,
+            "error_min": 1.7778130685928204,
+            "peak_min": 58.78378471199835,
+            "residual_rms": 0.15181148412795073
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "OLD": {
+        "condition": 3.477422587590313,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.2945936871677391,
+            "error_min": 1.5472071351383079,
+            "peak_min": 125.16947983854216,
+            "residual_rms": 0.16051356524245872
+          },
+          "observed": {
+            "amplitude": 0.23920073402268263,
+            "error_min": 0.0,
+            "peak_min": 123.62227270340387,
+            "residual_rms": 0.20073565613822647
+          },
+          "sturgeon": {
+            "amplitude": 0.29452274742714757,
+            "error_min": 1.5670455672178036,
+            "peak_min": 125.18931827062168,
+            "residual_rms": 0.16050811799072803
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1336,
+        "qualified": true,
+        "status": "ok"
+      },
+      "ORX": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.39066450736855,
+            "error_min": 1.1291842039041171,
+            "peak_min": 56.63891491115452,
+            "residual_rms": 0.15102412763649806
+          },
+          "observed": {
+            "amplitude": 0.349241113312063,
+            "error_min": 0.0,
+            "peak_min": 55.50973070725043,
+            "residual_rms": 0.2574928231000117
+          },
+          "sturgeon": {
+            "amplitude": 0.3906093692104936,
+            "error_min": 1.1286777506907129,
+            "peak_min": 56.63840845794116,
+            "residual_rms": 0.15100121260678248
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "SGA": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.3556639185756256,
+            "error_min": -26.707226856895943,
+            "peak_min": 96.18235873557182,
+            "residual_rms": 0.1543048621286765
+          },
+          "observed": {
+            "amplitude": 0.2597854148599922,
+            "error_min": 0.0,
+            "peak_min": 122.88958559246777,
+            "residual_rms": 0.19481059602684506
+          },
+          "sturgeon": {
+            "amplitude": 0.355614690777178,
+            "error_min": -26.695548279393222,
+            "peak_min": 96.19403731307452,
+            "residual_rms": 0.15430118211350172
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "ok"
+      },
+      "TPP": {
+        "condition": 3.478614860077461,
+        "estimates": {
+          "dsm2": {
+            "amplitude": 0.0026559798380879074,
+            "error_min": 155.59685656641608,
+            "peak_min": -93.65062030328984,
+            "residual_rms": 0.10555125087895975
+          },
+          "observed": {
+            "amplitude": 0.03268717158045386,
+            "error_min": 0.0,
+            "peak_min": -249.247476869706,
+            "residual_rms": 0.44815730593661496
+          },
+          "sturgeon": {
+            "amplitude": 0.0056274633016304195,
+            "error_min": 205.42491378399797,
+            "peak_min": -43.82256308570804,
+            "residual_rms": 0.10578419565004638
+          }
+        },
+        "expected": 336,
+        "hours": 336,
+        "n": 1344,
+        "qualified": true,
+        "status": "weak amplitude"
+      },
+      "flow": {
+        "expected": 336,
+        "hours": 141,
+        "n": 402,
+        "qualified": false,
+        "status": "insufficient shared hours"
+      }
+    }
+  }
+}

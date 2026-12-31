@@ -112,7 +112,7 @@ def predictions(cdir: Path, entry: dict, gauges, cutoff: int) -> dict:
             out[g.site] = [
                 [t0 + i * step, float(v)]
                 for i, v in enumerate(column)
-                if cutoff < t0 + i * step <= cutoff + 2 * DAY and math.isfinite(v)
+                if cutoff < t0 + i * step <= cutoff + 14 * DAY and math.isfinite(v)
             ]
     return out
 
@@ -478,7 +478,7 @@ def update(data, region_dir):
         now = int(time.time())
         backfill(db, data, region, gauges, now)
         with db:
-            db.execute("DELETE FROM issues WHERE clock<?", (now - WINDOW - 2 * DAY,))
+            db.execute("DELETE FROM issues WHERE clock<?", (now - WINDOW - 14 * DAY,))
             db.execute("DELETE FROM radar WHERE t<?", (now - WINDOW - HOUR,))
         refresh_radar(db, gauges, now)
         radar_updates(db, gauges, now)

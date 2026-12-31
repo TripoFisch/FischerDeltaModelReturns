@@ -2,7 +2,7 @@
 
 [Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/bay-renewal-forward-20261231.html) · Forecast verification · 2026-12-31 · running
 
-Lock the next available issue and the unchanged comparison before reading the verification observations.
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.
 
 ## Question
 
@@ -20,7 +20,9 @@ Clock and receipt integrity, time support, frozen forecast counts, future matche
 
 ## Results
 
-Measurement pending.
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.
+
+The original files were indexed after publication. No later sensor data were inserted into the issue. The archive digest is 5a36526407536c442e55704966b0ece95996a92e7e19717fa0341c1d6f0dc2be.
 
 ## Physics
 
@@ -28,7 +30,7 @@ Diagnosis pending.
 
 ## Prediction
 
-Evaluation pending.
+Pending independent measurements. Counts describe support only.
 
 ## Decision
 
@@ -46,5 +48,6 @@ Run lock.py with the paired issue capture directory, the 01:15 native geometry r
 
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · An earlier, unrelated issue exercised admission and all 14 lead days with no verification observations. The capture checksum, clock and unique-target guards are required on the new issue.
+- 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/bay-renewal-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/bay-renewal-forward-20261231.json)

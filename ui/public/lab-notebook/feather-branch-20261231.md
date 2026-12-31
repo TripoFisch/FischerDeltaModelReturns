@@ -1,8 +1,8 @@
 # Does the nearer Yuba improve an unseen day above Star Bend?
 
-[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/feather-branch-20261231.html) · Forecast scoring · 2026-12-31 · running
+[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/feather-branch-20261231.html) · Forecast scoring · 2026-12-31 · blocked
 
-The development replays suggest a shorter path for Yuba water can improve the next day above Star Bend. A separate prospective test fixes the prediction before any measurements count.
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin.
 
 ## Question
 
@@ -22,17 +22,19 @@ Matched discharge errors above Star Bend in m³/s, including signed, mean absolu
 
 Two rehearsals on the earlier December 30 start reproduced the first lock and gave identical numerical predictions. Both rejected duplicate writes and refused historical verification as new data. Two additional verification tests passed. No fresh outcome has been scored.
 
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin.
+
 ## Physics
 
-The Yuba meets the Feather much nearer to the outlet than Gridley. Water from these two sources reaches the outlet on different clocks.
+The clock and availability checks left no eligible comparison.
 
 ## Prediction
 
-Pending a valid private launch followed by independent measurements.
+No valid prospective score for this registration.
 
 ## Decision
 
-Keep the original model and earlier prospective study intact. This experiment cannot itself authorize a change.
+Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.
 
 ## Limitations
 
@@ -48,5 +50,6 @@ Use the independent commands and source manifest in README.md and registered.jso
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Confirmed both immutable rehearsals and registered source hashes. New outcomes remain pending.
+- 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The required independent Feather lock was absent. Its upstream inputs had been sealed after the nominal forecast origin.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/feather-branch-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/feather-branch-20261231.json)

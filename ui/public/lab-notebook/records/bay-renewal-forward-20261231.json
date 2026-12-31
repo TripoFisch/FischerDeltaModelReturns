@@ -5,7 +5,7 @@
   "status": "running",
   "title": "Will the small early temperature gain repeat in a new publication?",
   "question": "Does the signed, one-tidal-day temperature adjustment improve a later issue without making Alameda worse?",
-  "summary": "Lock the next available issue and the unchanged comparison before reading the verification observations.",
+  "summary": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.",
   "method": [
     "Take the first paired Bay publication captured by the registered 06:20 UTC archive on December 31. Use only the live issue and the frozen geometry from 01:15 UTC. Reuse the exact earlier-receipt, station identity, common target and graph support checks from bay-issued-memory. Carry out the original shared rule from bay-thermal-renewal without fitting. Keep all prediction rows private. Record a digest, issue, publication, support and file count. Refuse a replacement if any output already exists.",
     "Lock before scoring. Exclude all historical targets and all targets at or before the actual lock time. Compare with the published release and holding the last available earlier reading on matching timestamps and known units. Keep lead days measured from original publication, separate the first 48 hours, days 3–7 and 8–14, and retain Alameda as a separate early control. Under 18 hours of timestamp support in the first two days at a gauge is insufficient for a station conclusion. Require improved first-two-day equal-station RMS against both controls, no site more than 5% worse, and no degradation on late days. One new issue is a check, never sufficient for general promotion."
@@ -14,7 +14,8 @@
     "Clock and receipt integrity, time support, frozen forecast counts, future matched station errors in degrees Celsius."
   ],
   "results": [
-    "Measurement pending."
+    "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC.",
+    "The original files were indexed after publication. No later sensor data were inserted into the issue. The archive digest is 5a36526407536c442e55704966b0ece95996a92e7e19717fa0341c1d6f0dc2be."
   ],
   "limitations": [
     "Measurements for this issue have not matured. The frozen proposal is separate from operational forecasts and may lack earlier station support."
@@ -24,7 +25,7 @@
   ],
   "physics": "Diagnosis pending.",
   "physics_verdict": "diagnostic",
-  "prediction": "Evaluation pending.",
+  "prediction": "Pending independent measurements. Counts describe support only.",
   "prediction_verdict": "not-evaluated",
   "decision": "Leave all operating forecasts and scores unchanged.",
   "decision_verdict": "research",
@@ -36,6 +37,10 @@
     {
       "date": "2026-12-31",
       "note": "An earlier, unrelated issue exercised admission and all 14 lead days with no verification observations. The capture checksum, clock and unique-target guards are required on the new issue."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. At 06:41:42 UTC the temperature test locked 855 future site and time pairs at nine stations. The Exploratorium instrument lacked earlier support. The first valid time was 06:45 UTC."
     }
   ],
   "evidence": [
@@ -46,6 +51,10 @@
     {
       "label": "Issue-only prediction seal",
       "path": "tools/validation/bay_renewal_forward_20261231/lock.py"
+    },
+    {
+      "path": "tools/validation/bay_renewal_forward_20261231/lock-receipt.json",
+      "label": "Sealed support and forecast digest"
     }
   ]
 }

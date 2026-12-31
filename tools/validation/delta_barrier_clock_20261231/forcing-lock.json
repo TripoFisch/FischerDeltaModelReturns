@@ -1,0 +1,445 @@
+{
+  "confirmed": "2026-11-24",
+  "exploratory": {
+    "glc": "2026-11-05",
+    "midr": "2026-11-19",
+    "oldr": "2026-10-28"
+  },
+  "previous": "0727e48a03cd8f6e2836edfd75d297b8bd526d5120e26d2a2b3f0087f74ab259",
+  "runs": {
+    "aug19": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {}
+      },
+      "end": 1788336000,
+      "issue": 1787126400,
+      "package": "frozen-20261204",
+      "sha256": "dd147ceb3b3f8aa1f28edd337d0e611e9d26cdf8cce021a44ea291134f1709ec"
+    },
+    "nov02": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {}
+      },
+      "end": 1794816000,
+      "issue": 1793606400,
+      "package": "frozen-20261204",
+      "sha256": "846daae7d64175d5d596bc178f06224b1d96929ab9bc2be7564ffbdaba6669f3"
+    },
+    "nov19": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {
+          "midr": {
+            "last": 1795195500,
+            "start": 1795089900,
+            "steps": 353
+          }
+        }
+      },
+      "end": 1796284800,
+      "issue": 1795089600,
+      "package": "nov19-frozen",
+      "sha256": "fd4e7fb909124ddcdf6d8d9efaa87c66be59c13880cda107c330e5fa1e81f630"
+    },
+    "oct03": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {}
+      },
+      "end": 1792224000,
+      "issue": 1791014400,
+      "package": "frozen-20261204",
+      "sha256": "bf0f0811025906ae087cd631559f6a2fc73c784a11b57f8998bf7d4075a14a28"
+    },
+    "oct18": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {
+          "oldr": {
+            "last": 1793297400,
+            "start": 1793174400,
+            "steps": 411
+          }
+        }
+      },
+      "end": 1793520000,
+      "issue": 1792310400,
+      "package": "frozen-20261204",
+      "sha256": "80ef1303a5f62c9fef6903e3fa7bf67ab5afc97c298b9fdb5a27bf04eda34eee"
+    },
+    "sep03": {
+      "effects": {
+        "confirmed": {},
+        "exploratory": {}
+      },
+      "end": 1789632000,
+      "issue": 1788422400,
+      "package": "frozen-20261204",
+      "sha256": "f304de031cc0867d92e358074ebcb18d919fa6e9b4f406240eff791b985fc51c"
+    }
+  },
+  "sealed": 1798699457,
+  "sites": {
+    "MAL": {
+      "assignment_m": 352.1569446352262,
+      "channel": 437,
+      "down": 357,
+      "fraction": 0.5377352557174985,
+      "index": 412,
+      "length_m": 5056.9368,
+      "offset_m": 350.37396265087784,
+      "projected_m": 2719.2932032952285,
+      "up": 356
+    },
+    "RVB": {
+      "assignment_m": 380.73808821336013,
+      "channel": 430,
+      "down": 351,
+      "fraction": 0.6317896701651626,
+      "index": 405,
+      "length_m": 4294.0224,
+      "offset_m": 341.53679224384734,
+      "projected_m": 2712.91899577782,
+      "up": 350
+    }
+  },
+  "software": "2e431c58d03eb5bb7c42596299788b15f1fccc8ef6adb773c8ab3fceeae9d964",
+  "sources": {
+    "frozen-20261204": {
+      "barrier": "09e12867219e3706349120a8de6897cc412abe1b35d77097d7aa39ea3bb16c78",
+      "changes": {
+        "glc_elev": [
+          [
+            1785744000,
+            3.313648
+          ],
+          [
+            1793638800,
+            -8.661418
+          ]
+        ],
+        "glc_install": [
+          [
+            1785744000,
+            1.0
+          ],
+          [
+            1793638800,
+            0.0
+          ]
+        ],
+        "glc_pipeopdown": [
+          [
+            1785744000,
+            0.0
+          ],
+          [
+            1793638800,
+            1.0
+          ]
+        ],
+        "glc_width": [
+          [
+            1785744000,
+            125.0
+          ],
+          [
+            1793638800,
+            150.0
+          ]
+        ],
+        "mid_elev": [
+          [
+            1785744000,
+            3.28084
+          ],
+          [
+            1786653000,
+            4.265092
+          ]
+        ],
+        "midr_install": [
+          [
+            1785744000,
+            1.0
+          ],
+          [
+            1795195800,
+            0.0
+          ]
+        ],
+        "midr_pipeopdown": [
+          [
+            1785744000,
+            0.0
+          ],
+          [
+            1795195800,
+            1.0
+          ]
+        ],
+        "oldr_install": [
+          [
+            1785744000,
+            1.0
+          ],
+          [
+            1793297700,
+            0.0
+          ]
+        ],
+        "oldr_pipeop": [
+          [
+            1785744000,
+            0.0
+          ],
+          [
+            1793290500,
+            1.0
+          ]
+        ]
+      },
+      "dt": 300,
+      "end": 1797321600,
+      "forcing": "c541dd767529cdeb83c187afe0a603044fcb5ebd917c8686d3f33fb397058dc1",
+      "initial_ft": {
+        "dss": 3.57,
+        "hydro": 5.0
+      },
+      "max_forcing_error_ft": 2.5431315098245477e-06,
+      "max_surface_error_ft": 1.9073486328125e-06,
+      "paths": {
+        "glc_elev": "/HIST+GATE/GL_CN/WEIRELEVATION//IR-DECADE/DWR-BDO_NAVD/",
+        "glc_install": "/HIST+GATE/GL_CN/INSTALL//IR-DECADE/DWR-BDO/",
+        "glc_pipeopdown": "/HIST+GATE/GL_CN/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/",
+        "glc_width": "/HIST+GATE/GL_CN/WEIRWIDTH//IR-DECADE/DWR-BDO/",
+        "mid_elev": "/HIST+GATE/MID_R/WEIRELEVATION//IR-DECADE/DWR-BDO_NAVD/",
+        "midr_install": "/HIST+GATE/MID_R/INSTALL//IR-DECADE/DWR-BDO/",
+        "midr_pipeopdown": "/HIST+GATE/MID_R/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/",
+        "oldr_install": "/HIST+GATE/OLD_R/INSTALL//IR-DECADE/DWR-BDO/",
+        "oldr_pipeop": "/HIST+GATE/OLD_R/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/"
+      },
+      "states": {
+        "glc": {
+          "confirmed_absent": true,
+          "proposed": 0,
+          "rules": [
+            [
+              "glc_install_in",
+              "SET gate_install(gate=grant_line_barrier) TO 1.0",
+              "ts(name=glc_install) >= 1.0"
+            ],
+            [
+              "glc_install_out",
+              "SET gate_install(gate=grant_line_barrier) TO 0.0",
+              "ts(name=glc_install) <= 0.0"
+            ]
+          ]
+        },
+        "midr": {
+          "confirmed_absent": true,
+          "proposed": 1,
+          "rules": [
+            [
+              "mid_r_barrier_install_in",
+              "SET gate_install(gate=middle_r_barrier) TO 1.0",
+              "ts(name=midr_install) >= 1.0"
+            ],
+            [
+              "mid_r_barrier_install_out",
+              "SET gate_install(gate=middle_r_barrier) TO 0.0",
+              "ts(name=midr_install) <= 0.0"
+            ]
+          ]
+        },
+        "oldr": {
+          "confirmed_absent": true,
+          "proposed": 1,
+          "rules": [
+            [
+              "old_r_barrier_install_in",
+              "SET gate_install(gate=old_r@tracy_barrier) TO 1.0",
+              "ts(name=oldr_install) >= 1.0"
+            ],
+            [
+              "old_r_barrier_install_out",
+              "SET gate_install(gate=old_r@tracy_barrier) TO 0.0",
+              "ts(name=oldr_install) <= 0.0"
+            ]
+          ]
+        }
+      },
+      "t0": 1785744000,
+      "tide_record": "/FILL+CHAN/RSAC054/STAGE//15MIN/FDMR-LIVE/"
+    },
+    "nov19-frozen": {
+      "barrier": "497022684ae95c8d1486e724acb770c355817972d35b8333d25cb9a0140215a6",
+      "changes": {
+        "glc_elev": [
+          [
+            1784707200,
+            3.313648
+          ],
+          [
+            1793638800,
+            -8.661418
+          ]
+        ],
+        "glc_install": [
+          [
+            1784707200,
+            1.0
+          ],
+          [
+            1793638800,
+            0.0
+          ]
+        ],
+        "glc_pipeopdown": [
+          [
+            1784707200,
+            0.0
+          ],
+          [
+            1793638800,
+            1.0
+          ]
+        ],
+        "glc_width": [
+          [
+            1784707200,
+            125.0
+          ],
+          [
+            1793638800,
+            150.0
+          ]
+        ],
+        "mid_elev": [
+          [
+            1784707200,
+            3.28084
+          ],
+          [
+            1786653000,
+            4.265092
+          ]
+        ],
+        "midr_install": [
+          [
+            1784707200,
+            1.0
+          ],
+          [
+            1795195800,
+            0.0
+          ]
+        ],
+        "midr_pipeopdown": [
+          [
+            1784707200,
+            0.0
+          ],
+          [
+            1795195800,
+            1.0
+          ]
+        ],
+        "oldr_install": [
+          [
+            1784707200,
+            1.0
+          ],
+          [
+            1793297700,
+            0.0
+          ]
+        ],
+        "oldr_pipeop": [
+          [
+            1784707200,
+            0.0
+          ],
+          [
+            1793290500,
+            1.0
+          ]
+        ]
+      },
+      "dt": 300,
+      "end": 1796284800,
+      "forcing": "fa0a919ac22dafb43cf5b5f8385b887b7aa5c82d4e72fc474d98a87e4a132a57",
+      "initial_ft": {
+        "dss": 3.05,
+        "hydro": 5.0
+      },
+      "max_forcing_error_ft": 2.5260416665062735e-06,
+      "max_surface_error_ft": 1.9073486328125e-06,
+      "paths": {
+        "glc_elev": "/HIST+GATE/GL_CN/WEIRELEVATION//IR-DECADE/DWR-BDO_NAVD/",
+        "glc_install": "/HIST+GATE/GL_CN/INSTALL//IR-DECADE/DWR-BDO/",
+        "glc_pipeopdown": "/HIST+GATE/GL_CN/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/",
+        "glc_width": "/HIST+GATE/GL_CN/WEIRWIDTH//IR-DECADE/DWR-BDO/",
+        "mid_elev": "/HIST+GATE/MID_R/WEIRELEVATION//IR-DECADE/DWR-BDO_NAVD/",
+        "midr_install": "/HIST+GATE/MID_R/INSTALL//IR-DECADE/DWR-BDO/",
+        "midr_pipeopdown": "/HIST+GATE/MID_R/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/",
+        "oldr_install": "/HIST+GATE/OLD_R/INSTALL//IR-DECADE/DWR-BDO/",
+        "oldr_pipeop": "/HIST+GATE/OLD_R/PIPE_OP_DOWN//IR-DECADE/DWR-BDO/"
+      },
+      "states": {
+        "glc": {
+          "confirmed_absent": true,
+          "proposed": 0,
+          "rules": [
+            [
+              "glc_install_in",
+              "SET gate_install(gate=grant_line_barrier) TO 1.0",
+              "ts(name=glc_install) >= 1.0"
+            ],
+            [
+              "glc_install_out",
+              "SET gate_install(gate=grant_line_barrier) TO 0.0",
+              "ts(name=glc_install) <= 0.0"
+            ]
+          ]
+        },
+        "midr": {
+          "confirmed_absent": true,
+          "proposed": 1,
+          "rules": [
+            [
+              "mid_r_barrier_install_in",
+              "SET gate_install(gate=middle_r_barrier) TO 1.0",
+              "ts(name=midr_install) >= 1.0"
+            ],
+            [
+              "mid_r_barrier_install_out",
+              "SET gate_install(gate=middle_r_barrier) TO 0.0",
+              "ts(name=midr_install) <= 0.0"
+            ]
+          ]
+        },
+        "oldr": {
+          "confirmed_absent": true,
+          "proposed": 1,
+          "rules": [
+            [
+              "old_r_barrier_install_in",
+              "SET gate_install(gate=old_r@tracy_barrier) TO 1.0",
+              "ts(name=oldr_install) >= 1.0"
+            ],
+            [
+              "old_r_barrier_install_out",
+              "SET gate_install(gate=old_r@tracy_barrier) TO 0.0",
+              "ts(name=oldr_install) <= 0.0"
+            ]
+          ]
+        }
+      },
+      "t0": 1784707200,
+      "tide_record": "/FILL+CHAN/RSAC054/STAGE//15MIN/FDMR-LIVE/"
+    }
+  }
+}

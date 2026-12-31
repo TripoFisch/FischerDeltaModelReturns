@@ -2,9 +2,9 @@
   "id": "feather-forward-20261231",
   "title": "Does the river join improve a new Feather forecast?",
   "date": "2026-12-31",
-  "status": "running",
+  "status": "blocked",
   "phase": "Forecast scoring",
-  "summary": "A separate forecast tests the observed flow offset at Gridley and three ways to estimate discharge above Star Bend. A two-run dry test reproduced one older launch. Fresh readings are pending.",
+  "summary": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374.",
   "question": "Do the predeclared river join and Star Bend timing treatments improve a forecast frozen before its verification window?",
   "method": [
     "Capture the deterministic CNRFC guidance and the preceding Thermalito Afterbay releases before the nominal issue. Require agreement with the first paired public receipt and recover the other pre-start inputs from its original station snapshots. No later issue can substitute for a missed lock.",
@@ -14,7 +14,8 @@
     "Root mean square, absolute and signed discharge errors in m³/s with common target counts. Score only completed half days after publication and exclude periods before the private forecast was sealed. Require at least 75% of eligible matches per day."
   ],
   "results": [
-    "On the 30 December 01:15 UTC rehearsal, two runs produced the same digest. Both rejected overwriting the forecast. Three synthetic checks of the verification gates passed. This gives no forecast score."
+    "On the 30 December 01:15 UTC rehearsal, two runs produced the same digest. Both rejected overwriting the forecast. Three synthetic checks of the verification gates passed. This gives no forecast score.",
+    "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374."
   ],
   "limitations": [
     "The live issue remains unverified pending the independent lock and later measurements. The private horizon starts after the public forecast and ends on the nominal clock. One event cannot prove release-season performance.",
@@ -23,10 +24,10 @@
   "reproduction": [
     "See README.md for the two rehearsal commands and immutable forward and verification commands. Keep the original private data outside the repository."
   ],
-  "physics": "The experiment separates the initial level of flow from movement of a pulse downstream and tests the consequence of using the past outlet reading.",
-  "prediction": "No future measurements have been scored.",
-  "decision": "Keep the existing public model unchanged. Report a blocked study if the matching forward lock is unavailable.",
-  "physics_verdict": "diagnostic",
+  "physics": "The clock and availability checks left no eligible comparison.",
+  "prediction": "No valid prospective score for this registration.",
+  "decision": "Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.",
+  "physics_verdict": "withheld",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "followup",
   "history": [
@@ -37,6 +38,10 @@
     {
       "date": "2026-12-31",
       "note": "Frozen methods passed rehearsal. No new measured outcome is available."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374."
     }
   ],
   "evidence": [

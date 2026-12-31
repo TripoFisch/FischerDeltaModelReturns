@@ -241,7 +241,13 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
                              f" moved by {shift:+.2f} (their mean difference over the day before)")
         if now is not None and quantity == "discharge" and rows and rows[-1][0] < times[-1]:
             last_t, last_v = rows[-1]
-            rows = rows + [(int(times[-1]), last_v)]
+            # A long constant forecast is not a gap between observations.
+            # Preserve the original gap limit up to the issue and every observed interval.
+            if now - last_t > GAP_S[quantity]:
+                raise ValueError(f"{src['site']}: last flow is too old to hold")
+            end = int(times[-1])
+            rows = rows + [(t, last_v) for t in range(max(last_t, now), end, 86_400) if t > last_t]
+            rows.append((end, last_v))
             notes.append(f"{src['site']} discharge: held at its last value ({last_v:.0f} m3/s) after {stamp(last_t)}")
         read[(src["site"], quantity)] = rows
         return on_steps(times, rows, f"{src['site']} {quantity}", GAP_S[quantity])

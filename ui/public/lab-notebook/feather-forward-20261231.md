@@ -1,8 +1,8 @@
 # Does the river join improve a new Feather forecast?
 
-[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/feather-forward-20261231.html) · Forecast scoring · 2026-12-31 · running
+[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/feather-forward-20261231.html) · Forecast scoring · 2026-12-31 · blocked
 
-A separate forecast tests the observed flow offset at Gridley and three ways to estimate discharge above Star Bend. A two-run dry test reproduced one older launch. Fresh readings are pending.
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374.
 
 ## Question
 
@@ -22,17 +22,19 @@ Root mean square, absolute and signed discharge errors in m³/s with common targ
 
 On the 30 December 01:15 UTC rehearsal, two runs produced the same digest. Both rejected overwriting the forecast. Three synthetic checks of the verification gates passed. This gives no forecast score.
 
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374.
+
 ## Physics
 
-The experiment separates the initial level of flow from movement of a pulse downstream and tests the consequence of using the past outlet reading.
+The clock and availability checks left no eligible comparison.
 
 ## Prediction
 
-No future measurements have been scored.
+No valid prospective score for this registration.
 
 ## Decision
 
-Keep the existing public model unchanged. Report a blocked study if the matching forward lock is unavailable.
+Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.
 
 ## Limitations
 
@@ -48,5 +50,6 @@ See README.md for the two rehearsal commands and immutable forward and verificat
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Frozen methods passed rehearsal. No new measured outcome is available.
+- 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The Feather input was sealed at 06:13:01 UTC. This was later than the nominal forecast origin. The recorded input digest was 63d3ddbe9898e1851295f3ff31fa6ef7f592ac152c08e1e75d691c864ef29374.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/feather-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/feather-forward-20261231.json)

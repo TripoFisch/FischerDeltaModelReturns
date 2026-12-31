@@ -1,0 +1,306 @@
+{
+  "code": {
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "operate.py": "3d6238f7fe715c23271dead766f40d46a6aa3e45e1b09e68a9c62b2e45dff0c6",
+    "qual_driver.py": "506543c22aedea5569c7bacd7370fb7e1104a2c251ef4a9d8fcbf71aa89bf6ce",
+    "shadow.py": "703603261ee78a612487d1485d9982beda9a2a28910dd5691876a52a580c2e9f",
+    "state.py": "e2aff006619e3af6c409356fc309cdd4732552ec7b1e176be9f856ecbe643572"
+  },
+  "native": "bbe66b6114f4f7d1691a551716a0af36b20d783024273be9f518ce261e118761",
+  "positions": {
+    "DGL": {
+      "assignment_m": 21.003371891254975,
+      "channel": 205,
+      "down": 171,
+      "fraction": 0.49058024375425574,
+      "index": 188,
+      "length_m": 1318.26,
+      "offset_m": 16.135241620900032,
+      "projected_m": 646.7123121314852,
+      "up": 56
+    },
+    "GLE": {
+      "assignment_m": 40.41256022338326,
+      "channel": 206,
+      "down": 172,
+      "fraction": 0.2734449566639167,
+      "index": 189,
+      "length_m": 1727.3016,
+      "offset_m": 40.30807067338764,
+      "projected_m": 472.321911157514,
+      "up": 171
+    },
+    "OLD": {
+      "assignment_m": 18.372749874521308,
+      "channel": 71,
+      "down": 61,
+      "fraction": 0.39336972042353174,
+      "index": 68,
+      "length_m": 1709.928,
+      "offset_m": 18.006793155493224,
+      "projected_m": 672.6338993043688,
+      "up": 60
+    },
+    "ORX": {
+      "assignment_m": 16.078318605247098,
+      "channel": 60,
+      "down": 54,
+      "fraction": 0.7743371510499923,
+      "index": 59,
+      "length_m": 1790.7,
+      "offset_m": 16.04740896812308,
+      "projected_m": 1386.6055363852213,
+      "up": 53
+    },
+    "SGA": {
+      "approach": [
+        194,
+        820
+      ],
+      "channel": 183,
+      "down": 58,
+      "field": "244807555b135abbde28f75175c58c4054aa0a8bfc1ead752955ff66f5d9ffa8",
+      "fraction": 0.17195215257235666,
+      "length_m": 1183.2336,
+      "nearby": [
+        [
+          183,
+          19.96407464558264
+        ],
+        [
+          194,
+          188.9431297509419
+        ],
+        [
+          820,
+          188.9431297509419
+        ],
+        [
+          822,
+          511.97630995908696
+        ]
+      ],
+      "offset_m": 19.96407464558264,
+      "up": 149
+    },
+    "TPP": {
+      "assignment_m": 37.99775284910116,
+      "channel": 185,
+      "down": 152,
+      "fraction": 0.013758037754321436,
+      "index": 172,
+      "length_m": 1376.172,
+      "offset_m": 15.303418727518302,
+      "projected_m": 18.93342633244004,
+      "up": 151
+    }
+  },
+  "previous": "10b9cc89800d2582d662f6de4024127e34775ea5faa6fa8295886a1641e8deba",
+  "runs": {
+    "aug19": {
+      "case": "aug19",
+      "end": 1788336000,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 4.76837158203125e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 3.5762786865234375e-07,
+        "TPP": 4.76837158203125e-07
+      },
+      "input": "df99306e3d819bbbe31588de4492798bf5b24397fdf836eb986529cf2d9924de",
+      "issue": 1787126400,
+      "package": "frozen-20261204",
+      "received": 1798698721,
+      "sha256": "35993168454c9b0cd91718f88e320e5e196f3ace933433323628be4480814ff9",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1344,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "b3c82ba29250e352dd175f77c63f3bd8a4de6363a18151ca421e628b0cb19304",
+        "opening_flow": "481401af390aabcf209a1e6dd8ade222320d72c400dafff176633475ab6b29f8",
+        "pool_volume": "aa8974c2a0e2b6e2e0b1cbda395d0713d9b276e56cec24d6abd332904c523c38",
+        "qext": "ed5e81bd3a1dd254e2e5e39919f97b26f6246d18b3656b0e0fea78266167c1f2",
+        "volume": "ee2db00ba7a41cc3f5614150bb188f80e0c7b33042008012d3173f9d2a3a9ab6"
+      }
+    },
+    "nov02": {
+      "case": "nov02",
+      "end": 1794816000,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 9.5367431640625e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 5.960464477539062e-07,
+        "TPP": 9.5367431640625e-07
+      },
+      "input": "4428578626868d05ec1c5867e89e0f953e627f77fab072fc02a1222260ba5a4d",
+      "issue": 1793606400,
+      "package": "frozen-20261204",
+      "received": 1798698575,
+      "sha256": "0594d4e87006674ae46aaf95e36a05bb99d0c2f9a33c5ce5dde52bdcf59e0862",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1344,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "d6cc169cb350a0328fe1e07c6ff07af651e3fd455b2b675d0fc3040eaadf7abd",
+        "opening_flow": "96c863cf3a41ea8263f56b1440c9a2e36d928f66dc21b29d3d841a2b31b596c1",
+        "pool_volume": "2cd3de7db3ec35eb38caebd629f5f4912cdc22943f94874f857c184d2188cb91",
+        "qext": "7fa4e7862a78b83a3e985036071923732f72ffb0331866dd424d40f2bff52dbf",
+        "volume": "ecd3ac6469b0871acc9bbe70830d07ff156049102b00401946f0fb714483a6ab"
+      }
+    },
+    "nov19": {
+      "case": "nov19",
+      "end": 1796284800,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 9.5367431640625e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 5.960464477539062e-07,
+        "TPP": 9.5367431640625e-07
+      },
+      "input": "beff0ee722351b56a993a4ad62a91b46e06a81db6e6a85900fcdfec36733028e",
+      "issue": 1795089600,
+      "package": "nov19-frozen",
+      "received": 1798698659,
+      "sha256": "c711a509f696e4452976813392a114f70d58673f81c8446f528cd714b68a0529",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1328,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "7c46c57100d7eacc84debb0b16c54c12099336db7de2dd7e14a2c7b4088dff7e",
+        "opening_flow": "63e8b1e5e317d86b61ae6bf3bc1891d6f5cf3228c49506943cae04e25f550e22",
+        "pool_volume": "956262f9867080384574002d4b2fcfedfadccf3c56ea4e5386147e22f95414b4",
+        "qext": "269a10d99b754c9d4a09fb52cc0191831527be0d22641ee4d1177d93c6143bd5",
+        "volume": "8e6dad49a92c020d2dc850ab48e0e200bd02bad13944f29cf6893b138948119d"
+      }
+    },
+    "oct03": {
+      "case": "oct03",
+      "end": 1792224000,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 9.5367431640625e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 3.5762786865234375e-07,
+        "TPP": 4.76837158203125e-07
+      },
+      "input": "6c9014693d995662d1d2ede4ea6957cf161f130bf891c510a3d51004ae2845f1",
+      "issue": 1791014400,
+      "package": "frozen-20261204",
+      "received": 1798698778,
+      "sha256": "8855d18eed246a1c973f24bedad4666931c1856858f686feb5cc011fa465108f",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1344,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "88026d9dd6902c0b81d7910b668f9365d82c8eba3e86b1429bae2eee1a470bbe",
+        "opening_flow": "91a46e93764cf14ac0193ab84a0852984d5172947846ddf67170e0a79845e3f8",
+        "pool_volume": "c61ee1c10342e17046dfde0ee5068959683cf33e0acc450af5ee60388633f76a",
+        "qext": "2554ae81be5892c88f977eeebdd151704c3fe9f15c35ed865f91b735312d0a9e",
+        "volume": "fa38a747a424c2645289119045c0425255f2cf04a2a8de77089d0d2718658d1f"
+      }
+    },
+    "oct18": {
+      "case": "oct18",
+      "end": 1793520000,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 9.5367431640625e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 5.960464477539062e-07,
+        "TPP": 9.5367431640625e-07
+      },
+      "input": "614d03841662b3202e7be225e6a013342a25b2b89cb2547bb707aaf700695b47",
+      "issue": 1792310400,
+      "package": "frozen-20261204",
+      "received": 1798698658,
+      "sha256": "0f1351b1c557237c36284dfbfe11db82b9acaa7a5fb53479227fc49fabdae90b",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1344,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "5a7b7a0c6ea13b17cb5c44cdd5d3aec339f14f224c1e6afc2d6360d5ae7d3ac2",
+        "opening_flow": "2c07aecacc4b5ee300df549fcf82f1add7df0b2d2e236971bd46791c28645227",
+        "pool_volume": "726421e141f73e26d756fd23cdda3a25663f783d31f4b5886f014cbd854c3f49",
+        "qext": "8ae7a78dee15e15574a9e6786b8daafa931c6bdedd0ae4c0d15c93e83c161768",
+        "volume": "3ae93d16e60b7d56ae102733002c7fbbbf97366d78eece732f8ff21ae5bf879e"
+      }
+    },
+    "sep03": {
+      "case": "sep03",
+      "end": 1789632000,
+      "height_error_ft": {
+        "DGL": 9.5367431640625e-07,
+        "GLE": 9.5367431640625e-07,
+        "OLD": 9.5367431640625e-07,
+        "ORX": 9.5367431640625e-07,
+        "SGA": 3.5762786865234375e-07,
+        "TPP": 4.76837158203125e-07
+      },
+      "input": "93ccf39ab6108512baf84d9fe38aa07cc70b727df1adb379f4a03a175e030689",
+      "issue": 1788422400,
+      "package": "frozen-20261204",
+      "received": 1798698721,
+      "sha256": "bda5ca159f1159a25f5c5aeedc6c6f4a3fe27fcae0e7f7e0454f5bab81af529d",
+      "source": "4cfb558e8a8aeeaf5d7ef4f2125155fdb53731826c2d4713bc1890829ba6a71f",
+      "targets": 1344,
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "ad336a16b42ed74c0e2225b1e343f3255d3b2f236f92ae2bb2b15acdbcaac855",
+        "opening_flow": "abab9217cd149df9fdc77c15379f6e73e94af158d2fbd75239318416cf884e6a",
+        "pool_volume": "9c82e4682ec182e87d0d677c3bcd7b088a5501ad0876bebdcfd249ef7f94b4cb",
+        "qext": "ccd84c1104c617f32cc57c39446d08f0fdc53aa8eabe4fa5b67757172bf507eb",
+        "volume": "49958cd38cf1ed5b94463c870e0ac72616f398b08a67393699d14520d84dea5b"
+      }
+    }
+  },
+  "sealed": 1798698791
+}

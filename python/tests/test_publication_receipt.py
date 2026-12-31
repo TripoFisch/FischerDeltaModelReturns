@@ -76,3 +76,28 @@ def test_first_changed_version_is_retained_without_replacing_published_issue(tmp
     assert not ledger._keep_issue(db, 100, "live", "b", 3600, current)
     assert not ledger._keep_issue(db, 200, "live", "b", 3600, previous["model_version"])
     db.close()
+
+
+def test_close_nominal_clocks_keep_both_issued_versions_once(tmp_path, monkeypatch):
+    # A release followed by the scheduled cycle advanced only 01:15 -> 04:45.
+    path = tmp_path / "delayed.sqlite"
+    db = ledger.connect(path)
+    monkeypatch.setattr(ledger, "check_points", lambda *args: [])
+    previous = {"now": 4500, "publication_token": "release", "reaches": []}
+    current = dict(previous, now=17100, publication_token="scheduled")
+    try:
+        for index in (previous, current):
+            for kind in ("live", "live:ours"):
+                ledger.record_issued(db, tmp_path, tmp_path, index, None, kind=kind)
+            ledger.mark_published(path, index, index["now"] + 7200)
+        for kind in ("live", "live:ours"):
+            retry = dict(current, publication_token="late-retry")
+            ledger.record_issued(db, tmp_path, tmp_path, retry, None, kind=kind)
+            found = db.execute("SELECT made FROM cycles WHERE kind=? ORDER BY cycle", (kind,))
+            assert [ledger._made(row[0])["publication_token"] for row in found] == ["release", "scheduled"]
+            sampled = dict(retry, now=18000)
+            ledger.record(db, tmp_path, tmp_path, sampled, None, kind=kind, every_s=ledger.EVERY_S)
+        assert db.execute("SELECT count(*) FROM cycles").fetchone() == (4,)
+        assert db.execute("SELECT count(*) FROM publication_receipts").fetchone() == (4,)
+    finally:
+        db.close()

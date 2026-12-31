@@ -2,9 +2,9 @@
   "id": "delta-salt-forward-20261231",
   "title": "Will the simulated trend help as a new Delta forecast ages?",
   "date": "2026-12-31",
-  "status": "running",
+  "status": "blocked",
   "phase": "Forecast scoring",
-  "summary": "This study will lock the next Delta forecast before scoring against later salinity and conductivity readings.",
+  "summary": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted.",
   "question": "Can a gradual transition from local tide to simulated change improve the next real 14-day salt forecast?",
   "method": [
     "Use only the first paired release in the registered interval and its archived gauge histories. Preserve strict nominal-start and as-published station histories as separate groups.",
@@ -15,7 +15,8 @@
   ],
   "results": [
     "Four synthetic checks passed. On the earlier issue used for rehearsal the private forecast digest matched on an independent pass. The scorer refused a rehearsal and duplicate writes were blocked.",
-    "The prospective comparison remains open. A successful rehearsal is not a skill result."
+    "The prospective comparison remains open. A successful rehearsal is not a skill result.",
+    "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted."
   ],
   "limitations": [
     "The experiment is prospective for a single paired issue. Selection of these methods used older dates. The stricter station cutoff does not establish the vintage of all other model inputs."
@@ -23,10 +24,10 @@
   "reproduction": [
     "Follow the attached lock and verification guide. The numerical input and output archives stay private. The dated receipt anchors the digest for later checks."
   ],
-  "physics": "This is an adjustment evaluated at gauges. The issued water and salt balance is unchanged.",
-  "prediction": "Awaiting genuine future targets.",
-  "decision": "Do not change the model or scorecard from a single issue.",
-  "physics_verdict": "diagnostic",
+  "physics": "The clock and availability checks left no eligible comparison.",
+  "prediction": "No valid prospective score for this registration.",
+  "decision": "Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.",
+  "physics_verdict": "withheld",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "followup",
   "history": [
@@ -37,6 +38,10 @@
     {
       "date": "2026-12-31",
       "note": "Four synthetic tests and two identical historical rehearsal digests verified the lock procedure before selection of the prospective issue."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted."
     }
   ],
   "evidence": [
@@ -59,6 +64,10 @@
     {
       "label": "test_controls.py",
       "path": "tools/validation/delta_salt_forward_20261231/test_controls.py"
+    },
+    {
+      "path": "tools/validation/delta_salt_forward_20261231/lock-receipt.json",
+      "label": "Sealed support and forecast digest"
     }
   ],
   "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"

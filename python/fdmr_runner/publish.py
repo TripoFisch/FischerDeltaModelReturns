@@ -536,11 +536,11 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     try:
                         vindex["version"] = vid  # its record of how it was made says which version it is
                         kind = _version_series(vid, own)
-                        kept = ledger.record(db, region_dir, vdir, vindex, store, kind=kind, only=mine)
+                        kept = ledger.record_issued(db, region_dir, vdir, vindex, store, kind=kind, only=mine)
                         if kept:
                             # A variant's cadence may initially differ. Keep its
                             # actual default counterpart at the identical issue.
-                            ledger.record(db, region_dir, cdir, index, store, every_s=0)
+                            ledger.record_issued(db, region_dir, cdir, index, store)
                     finally:
                         db.close()
                     print(f"ledger: kept {kept} values of version {vid}", flush=True)

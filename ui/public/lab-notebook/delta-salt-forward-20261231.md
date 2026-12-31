@@ -1,8 +1,8 @@
 # Will the simulated trend help as a new Delta forecast ages?
 
-[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · Forecast scoring · 2026-12-31 · running
+[Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · Forecast scoring · 2026-12-31 · blocked
 
-This study will lock the next Delta forecast before scoring against later salinity and conductivity readings.
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted.
 
 ## Question
 
@@ -24,17 +24,19 @@ Four synthetic checks passed. On the earlier issue used for rehearsal the privat
 
 The prospective comparison remains open. A successful rehearsal is not a skill result.
 
+The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted.
+
 ## Physics
 
-This is an adjustment evaluated at gauges. The issued water and salt balance is unchanged.
+The clock and availability checks left no eligible comparison.
 
 ## Prediction
 
-Awaiting genuine future targets.
+No valid prospective score for this registration.
 
 ## Decision
 
-Do not change the model or scorecard from a single issue.
+Keep the eligibility rules and the original inputs. No forecast was replaced. A new, independently registered issue is required.
 
 ## Limitations
 
@@ -48,5 +50,6 @@ Follow the attached lock and verification guide. The numerical input and output 
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Four synthetic tests and two identical historical rehearsal digests verified the lock procedure before selection of the prospective issue.
+- 2026-12-31 · The December 31 run was published at 06:37:35 UTC, but the nominal forecast clock was 04:45 UTC. The original published forecast contained the two model trajectories, but the earlier archive sampling rule had skipped all new station histories. Both salinity and 23 conductivity points lacked the required sealed histories. The lock preserved zero eligible targets. No later station snapshot was substituted.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/delta-salt-forward-20261231.json)

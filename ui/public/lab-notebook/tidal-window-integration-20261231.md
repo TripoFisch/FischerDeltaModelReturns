@@ -2,7 +2,7 @@
 
 [Sturgeon lab notebook](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html) · Forecast verification · 2026-12-31 · running
 
-Use the previously tested timing and precision rules in an isolated copy of the operating network, with the published code as a control.
+The extended runs preserved the tested fields through the station readers. Browser and release verification are still open.
 
 ## Question
 
@@ -20,15 +20,21 @@ Release and study water fields, timing, packet size, branch support, field archi
 
 ## Results
 
-Measurement pending.
+In an isolated worker round trip, all 4,367,008 decoded numerical values agreed exactly with the previously registered long runs. Fields included channel-end flows, water level, depth, area and salinity where modeled.
+
+Seven domains reached 15 days from the marine origin, allowing for issue lag. The Bosporus stopped at the supported four-day boundary. For the three longer dedicated station archives all 1,344 quarter-hour samples per gauge survived an off-grid publication. Each other general ledger reader reached its actual last field.
+
+The largest response was 28,782,323 bytes. Rhine–Meuse took 46.27 seconds locally through the worker protocol, below its 90-second limit. These times exclude network latency.
+
+Six detached worker tests passed, including timeout fallback, invalid clock and corrupt field rejection. The first isolated harness missed the transport dependency in a child process and was corrected before rerunning all six.
 
 ## Physics
 
-Diagnosis pending.
+Numerical agreement tests transfer and reading only. Astronomical continuation cannot predict unobserved atmospheric forcing.
 
 ## Prediction
 
-Evaluation pending.
+The extended forecast period has not yet been verified against future observations.
 
 ## Decision
 
@@ -40,11 +46,14 @@ A transfer rehearsal is not a live publication. The new future days require late
 
 ## Reproduction
 
-Use the registered cutoffs and the retained, timestamped inputs.
+Run python tools/validation/tidal_window_integration_20261231/checks.py for the saved endpoint, field and archive audit.
+
+For a new measurement, use the tidal-endpoint-guard inputs and compare every decoded day file against its extended control. Test the station archive with publication 3,667 seconds after the boundary origin. The private worker uses the same serialization with network communication replaced by a local invocation.
 
 ## Record history
 
 - 2026-12-31 · Recorded the comparison, prior inputs and decision criteria before evaluating outcomes.
 - 2026-12-31 · The private production candidate loaded the 15-day clocks for seven regions and the four-day source forecast for the Bosporus. The first harness selected the old installation and a later partial test copy lacked two prior validation fixtures. Verified the package path and restored the original network_salt_units and network_weather fixtures. All 161 targeted regression tests passed. Whole-run worker, archive and browser checks remain.
+- 2026-12-31 · All eight worker round trips and the isolated guard tests passed. Browser verification remains open.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/tidal-window-integration-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/tidal-window-integration-20261231.json)

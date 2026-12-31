@@ -8,7 +8,7 @@ measured once the time has come.
   every network flow check that names its channel (dsm2.toml [[checks]] with
   `channel`: the channel's flow, the mean of its two ends). Optional network conductance
   checks require the assigned channel to agree with the gauge location.
-- Recorded: from a published cycle at least EVERY_S after the last one kept,
+- Recorded: from each distinct issued cycle, irrespective of sensor lag,
   each point's predicted value at the cycle's time and ahead of it, hourly to
   48 hours and six-hourly after (LEADS_S), read from the published files
   themselves, as the map shows them. Beside them, the cycle's own description
@@ -45,7 +45,7 @@ from .baselines import persistence as _persistence, related_values as _related_v
 from .region import load_region
 
 HOUR = 3600
-EVERY_S = 6 * HOUR - 15 * 60  # a cycle is kept when the last kept is this old (four a day)
+EVERY_S = 6 * HOUR - 15 * 60  # optional sampling outside the scheduled publisher
 LEADS_S = [h * HOUR for h in range(0, 48)] + [h * HOUR for h in range(48, 15 * 24 + 1, 6)]
 MATCH_S = 30 * 60  # a reading counts for a prediction within this of its time
 WINDOW_DAYS = 30  # scores cover the last 30 days of kept cycles (FDMR's choice)
@@ -813,11 +813,24 @@ def station_series(db: sqlite3.Connection, store: Store, now: int, days: int = W
             "start": int(start), "step": HOUR, "hours": int(hours), "leads_h": LEADS_H, "points": points}
 
 
+def record_issued(db: sqlite3.Connection, region_dir: Path, cdir: Path, index: dict, store: Store,
+                  kind: str = "live", only: set[str] | None = None) -> int:
+    """Archive each distinct publication, including alternate model outputs.
+
+    The scheduler controls issue frequency. A delayed gauge can make two
+    nominal origins look closer together than the interval between runs.
+    Keep the transaction, retry history and same-issue protections of record.
+    """
+    if not (kind == "live" or kind.startswith("live:")):
+        raise ValueError("Expected a live forecast")
+    return record(db, region_dir, cdir, index, store, every_s=0, kind=kind, only=only)
+
+
 def run(region_dir: Path, cdir: Path, index: dict, store: Store, ledger_path: Path, now: int) -> dict:
-    """Keep this cycle (when due) and score the ledger: the cycle's skill.json."""
+    """Keep this issued cycle and score the ledger: the cycle's skill.json."""
     db = connect(ledger_path)
     try:
-        kept = record(db, region_dir, cdir, index, store)
+        kept = record_issued(db, region_dir, cdir, index, store)
         out = score(db, store, now)
         out["kept_this_cycle"] = kept
         return out
