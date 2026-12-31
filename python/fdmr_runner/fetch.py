@@ -617,17 +617,27 @@ def plan_reports(r: Run) -> None:
 
 
 def plan_delta_feeds(r: Run) -> None:
-    """What the Delta's DSM2 run reads or is checked against (dsm2.toml; delta.feeds)."""
+    """Model series and optional observation-only checks from the regional catalogs."""
     if not r.gauges_too:
         return
-    for f in delta.feeds(r.region_dir):
+    # Use ordinary freshness rules, then group only the additional checks.
+    # A newly enabled meter must not trigger a full backfill of warm stations.
+    observations: dict[bool, dict[str, float]] = {}
+    mapped = None
+    for f in delta.feeds(r.region_dir, r.overlays):
         src, site, p = f["source"], f["site"], f["parameter"]
         cov = r.store.time_bounds(src, site, p)
         if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
             print(f"{site} {p:31s} held    {f.get('name', f.get('path', ''))}", flush=True)
             continue
         f0 = window(cov, r.start)
-        if src == USGS and f.get("duration") == "D":
+        if f.get("verification_only"):
+            if mapped is None:
+                mapped = {s for dur, stations, ps in cdec_groups(r.overlays)
+                          if dur == "E" and "specific_conductance" in ps for s in stations}
+            if site not in mapped:
+                observations.setdefault(f0 == r.start, {})[site] = f0
+        elif src == USGS and f.get("duration") == "D":
             r.attempt(f"{site} {p} (daily)", lambda site=site, p=p, f0=f0: r.usgs.fetch_daily(site, p, f"{iso(f0 - DAY)}/{iso(r.now)}"))
         elif src == USGS:
             base, sensor = _sensor(p)
@@ -635,6 +645,11 @@ def plan_delta_feeds(r: Run) -> None:
         elif src == CDEC:
             dur = f.get("duration", "H")
             r.attempt(f"cdec {site} {p}", lambda site=site, p=p, f0=f0, dur=dur: r.cdec.fetch_values(site, p, int(f0), int(r.now), duration=dur))
+    for group in observations.values():
+        sites, start = sorted(group), int(min(group.values()))
+        r.attempt(f"cdec {len(sites)} verification stations (E)",
+                  lambda sites=sites, start=start: sum(r.cdec.fetch_many(
+                      sites, ["specific_conductance"], start, int(r.now), "E").values()))
 
 
 def plan_weather(r: Run) -> None:

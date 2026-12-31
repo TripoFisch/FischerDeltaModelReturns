@@ -1,5 +1,11 @@
 # Reproduce and verify the independent branch lock
 
+## Replaying this registration after the station catalog change
+
+Run `python tools/validation/river_source_integrity_20261231/replay.py feather` from the repository root with the model dependencies and pytest installed. The helper exports the registered revision to a temporary directory and checks each recorded hash. A direct run against the later station reader deliberately fails the integrity check.
+
+For an actual historical scoring run, make a separate checkout with `git worktree add --detach ../river-replay 4f1bd0c0d79e63fe02743f35cab918ae3843e292` and use the instructions below in that directory. Keep the input archive and receipts read-only.
+
 This protocol adds a separate prediction for the same hydrologic event as feather_forward_20261231. It does not replace or rescore that earlier study. Require a private immutable copy of the original inputs, first issuance and first forecast. The verification window starts only after this additional lock. Work from the repository root with PYTHONPATH set as in the first study. Never commit any raw archive or numerical forecast.
 
 ```sh

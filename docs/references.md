@@ -20,7 +20,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:217`: "Delta sediment parameters (ref:achete2015) and shear erosion (ref:partheniades1965)",
 - `python/fdmr_plugins/registry.py:224`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
 - `python/fdmr_plugins/registry.py:251`: "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
-- `python/fdmr_runner/delta.py:201`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `python/fdmr_runner/delta.py:234`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:858`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
@@ -2614,7 +2614,7 @@ Used in:
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
 - `python/fdmr_plugins/registry.py:339`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `python/fdmr_plugins/registry.py:356`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `python/fdmr_runner/delta.py:349`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
+- `python/fdmr_runner/delta.py:382`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:69`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
@@ -3013,6 +3013,16 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
+- `docs/lab-notebook/snapshots/delta-spatial-air-20261230/regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `docs/lab-notebook/snapshots/delta-spatial-air-20261230/regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+- `docs/lab-notebook/snapshots/heat216-chainage-20261230/regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `docs/lab-notebook/snapshots/heat216-chainage-20261230/regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+- `docs/lab-notebook/snapshots/heat216-pondchannels-20261230/regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `docs/lab-notebook/snapshots/heat216-pondchannels-20261230/regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+- `docs/lab-notebook/snapshots/heat216-rri-20261230/regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `docs/lab-notebook/snapshots/heat216-rri-20261230/regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+- `docs/lab-notebook/snapshots/montezuma-gauge-20261226/regions/sf-bay-delta/overlays.toml:14`: estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+- `docs/lab-notebook/snapshots/montezuma-gauge-20261226/regions/sf-bay-delta/overlays.toml:43`: X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
 - `docs/specification.md:163`: The X2 line ("Where fresh water meets salt (X2)" in the menu): a standard Delta measure of how far the sea reaches inland. Jassby et al. (1995, ref:jassby1995) define it at 2 psu near the bed; the lin
 - `python/fdmr_plugins/registry.py:355`: "Jassby et al. 1995, X2 as a habitat indicator (ref:jassby1995); D-1641's X2 objective as 2.64 mmhos/cm "
 - `python/fdmr_runner/isohaline.py:167`: define it, ref:jassby1995): the field in one layer at the nodes along the
@@ -3857,6 +3867,11 @@ Checked: EPA's PDF, first page read, 26 Nov 2026
 
 Used in:
 
+- `docs/lab-notebook/snapshots/delta-spatial-air-20261230/regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
+- `docs/lab-notebook/snapshots/heat216-chainage-20261230/regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
+- `docs/lab-notebook/snapshots/heat216-pondchannels-20261230/regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
+- `docs/lab-notebook/snapshots/heat216-rri-20261230/regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
+- `docs/lab-notebook/snapshots/montezuma-gauge-20261226/regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
 - `regions/sf-bay-delta/overlays.toml:16`: records CDEC's CX2 method and these station distances. ref:muellersolger2012
 
 ## munger2025
@@ -5774,7 +5789,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3456)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3467)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6908,7 +6923,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3456)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3467)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

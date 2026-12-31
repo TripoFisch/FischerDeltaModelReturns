@@ -1,0 +1,96 @@
+{
+  "id": "fork-work-20261231",
+  "title": "Can a faster arm return work to a slower one at a tidal junction?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Whole-system quality assessment",
+  "summary": "Allowing faster water to transfer energy to a slower arm cut Sutter flow error by 0.80% and improved level at all five paired stage gauges. It also weakened Steamboat discharge and left Sutter behind DSM2.",
+  "question": "Can a shared mixing region exchange mechanical work without creating it or failing at slack water?",
+  "method": [
+    "Calculate discharge-weighted velocity differences for each communicating group. Test a common region, separate supplying and receiving groups, merging currents only and a limit where the banks rotate the water reversibly. Permit a receiving arm to gain work only when all arms jointly dissipate the prescribed velocity variance.",
+    "Keep the original graph, measurement screens, shoulder periods and launch dates unchanged. Repeat the mapped turn, fixed-area and two-fork checks. Ensure the signed arm work closes against the variance before examining forecast quantities."
+  ],
+  "measured": [
+    "Root mean square error against observed discharge in m³/s and centered water level in metres. Retain the seven-site control and an additional set with new Sacramento measurements. Strong slough signs require paired level, discharge above 5 m³/s in magnitude and matching index velocity above 0.05 m/s in magnitude. Report unresolved conflicts and the same previous 25-hour means at the original times."
+  ],
+  "results": [
+    "The shared junction reduced Sutter discharge RMSE from 37.052 to 36.757 m³/s and strong direction errors from 545 to 541. September fell from 11.016 to 10.722, October from 38.605 to 38.224 and November from 50.666 to 50.370. DSM2 pooled at 33.249 with 500 direction conflicts.",
+    "Steamboat worsened from 22.471 to 22.780 m³/s. Sacramento below Georgiana improved from 48.327 to 47.388 and Georgiana Slough from 13.358 to 12.619. The public main river discharge checks improved at Freeport and below Georgiana while above the gate the error rose from 35.063 to 35.624.",
+    "At the original October conflicts, Sutter's rolling deficit eased from 13.09 to 12.75 m³/s but Steamboat's grew from 2.77 to 3.67 m³/s. The main river excess increased from 16.05 to 16.65. The angular sensitivity tests scored 36.715 to 36.830 m³/s at Sutter and both hurt Steamboat.",
+    "Separating current groups scored 36.744 at Sutter and 22.610 at Steamboat. Incoming-only exchange reached 36.922 and 22.221. Reversible turning scored 36.939 and 22.125 but raised Sacramento error above the gate from 35.100 to 35.930. Sutter's error stayed above DSM2 in every case."
+  ],
+  "limitations": [
+    "These linear pressure responses use the existing three open development periods and share observed targets. The model provides endpoint flows but only one water volume per channel. Time-varying means approximate local section areas, as documented in the geometry amendment. The Steamboat November series has only 350 quarters and is excluded from pooling.",
+    "The selected geometries describe only three junctions. The proof bounds energy transfer at a junction and cannot verify that a particular grouping of velocity vectors is present in nature."
+  ],
+  "reproduction": [
+    "Apply the instructions and private inputs from fork_inflow_20261231. Include fork_heads_20261231, fork_blend_20261231 and fork_work_20261231 on PYTHONPATH. FORKS and METER are the original lab216/forks and lab216/meter, SOURCE holds the six public input pages and OUT is a new output directory. Keep the three dated open inputs from lab48 and lab49. Generate before grading.",
+    "Run test_work.py, work.py FORKS OUT and grade_work.py OUT SOURCE FORKS METER. See decision.json for every joint check. Compare prior work-distribution assumptions with the separately registered fork_blend_20261231 trials."
+  ],
+  "physics": "Mechanical exchange can improve the two stage signals while making a neighboring branch carry less of its measured flow. No physically measured work exchange was available to select the grouping.",
+  "prediction": "Better level and flow at Sutter cannot compensate for an error increase in Steamboat. Incoming-only and speed-only variants preserved the immediate neighbor but missed the competitor test.",
+  "decision": "Reject the new junction closures for operational use. Preserve the recovered upstream measurements and seek direct observations of the downstream pathway before selecting an exchange rule.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reject the new junction closures for operational use. Preserve the recovered upstream measurements and seek direct observations of the downstream pathway before selecting an exchange rule."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "decision.json",
+      "path": "tools/validation/fork_work_20261231/decision.json"
+    },
+    {
+      "label": "directions.csv",
+      "path": "tools/validation/fork_work_20261231/directions.csv"
+    },
+    {
+      "label": "grade work.py",
+      "path": "tools/validation/fork_work_20261231/grade_work.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/fork_work_20261231/plan.md"
+    },
+    {
+      "label": "pooled.csv",
+      "path": "tools/validation/fork_work_20261231/pooled.csv"
+    },
+    {
+      "label": "public.csv",
+      "path": "tools/validation/fork_work_20261231/public.csv"
+    },
+    {
+      "label": "public pooled.csv",
+      "path": "tools/validation/fork_work_20261231/public_pooled.csv"
+    },
+    {
+      "label": "receipt.json",
+      "path": "tools/validation/fork_work_20261231/receipt.json"
+    },
+    {
+      "label": "starts.csv",
+      "path": "tools/validation/fork_work_20261231/starts.csv"
+    },
+    {
+      "label": "test work.py",
+      "path": "tools/validation/fork_work_20261231/test_work.py"
+    },
+    {
+      "label": "windows.csv",
+      "path": "tools/validation/fork_work_20261231/windows.csv"
+    },
+    {
+      "label": "work.py",
+      "path": "tools/validation/fork_work_20261231/work.py"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Do fast and slow branches exchange work as they reverse?
+
+Register on 31 December 2026 before solving the extension. The preceding two studies in fork_heads_20261231 and fork_blend_20261231 show a tradeoff. Charging every branch a share of irreversible mixing reduces errors elsewhere at the expense of Sutter. At a real junction a faster arm can give energy to a slower one. [Experiments on flow at a right-angle junction](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9429%281998%29124%3A2%28186%29) and [two-dimensional diversion hydraulics](https://www.mdpi.com/2073-4441/11/9/1863) motivate distinguishing deflection from velocity mixing. The calculation below is an independent limiting hypothesis. It does not copy an empirical coefficient from those studies.
+
+## Test
+
+Retain the three mapped junctions and every pressure, input, section, angle, sign, convergence, observation and retention rule from fork_heads_20261231 and its geometry amendment. Reuse the public station checks from fork_inflow_20261231. Do not combine different mechanisms by station.
+
+Let each incident arm have flux magnitude w and directed velocity u. For each communicating group compute U, the mean of u weighted by w. Use u dot (u minus U) divided by twice gravity as the specific loss at that arm. The signed total-head correction is minus this loss for receiving arms and plus the loss for supplying arms. An individual contribution can be negative. Its magnitude vanishes as the arm passes slack. The sum of w times that loss must equal the nonnegative sum of w times the squared norm of (u minus U) divided by twice gravity. This follows by expanding and cancelling the weighted mean. Thus the closure allows transfer of mechanical work between the branches and cannot create net energy. Momentum differences are defined relative to those same moving groups, with no preferred geographic orientation. Treat a zero-weight group as inactive.
+
+- Common is the primary limit. The three arms share a single mixing region. Also check 100 m and 400 m tangents, fixed areas and only the first two Sacramento junctions with the same closure.
+- Groups separates supplying from receiving arms. The banks can turn the two means without irreversible loss. Mixing is confined to the difference within each moving group.
+- Merge applies only the supplying group. Compare with the same total merging power distributed using speed from fork_blend_20261231.
+- Speed uses one group and speed magnitudes in the local channel frames. Banks turn moving water reversibly without contributing to the mixing loss.
+
+Test exact zero-flow behavior, mirror invariance, one faster stream doing work on a slower stream, and equality of total power to the weighted variance. Preserve nonconvergence without grading partial cases. Each candidate must cut pooled Sutter discharge error below DSM2, improve its discharge in all three starts, cut strong conflicts, and avoid any pooled flow or stage loss at Steamboat or Sacramento below Georgiana. Also report all adjacent stations, sensitivity, moving averages on unchanged baseline conflicts, and paired sign counts. Preserve the unsuccessful limits. A tradeoff cannot promote a forecast and no withheld start may be opened.

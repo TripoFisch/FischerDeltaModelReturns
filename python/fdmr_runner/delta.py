@@ -42,6 +42,7 @@ from pathlib import Path
 from statistics import mean
 
 from fdmr_adapters import cnrfc, ndbc, noaa_tides
+from fdmr_adapters.cdec import SOURCE as CDEC
 from fdmr_adapters.noaa_tides import PARAMETER as TIDE
 from fdmr_adapters.units import CFS, FT
 from fdmr_plugins import measures
@@ -76,10 +77,35 @@ def load(region_dir: Path) -> dict | None:
     return cfg
 
 
-def feeds(region_dir: Path) -> list[dict]:
-    """Every series the Delta's DSM2 run reads or is checked against, for fetching."""
+def conductance_checks(cfg: dict, observations: dict) -> list[dict]:
+    """Observation-only locations, explicitly enabled independently of analysis.
+
+    Reuse the catalog's channel and upstream distance. A new station, stale
+    ID or ambiguous definition never enables another sensor implicitly.
+    """
+    locations = observations.get("conductance_verification", {})
+    if not locations:
+        return []
+    catalog = cfg.get("assimilation", {})
+    rows = [*catalog.get("stations", []), *catalog.get("held_out", [])]
+    checks = []
+    for site, point in locations.items():
+        matches = [row for row in rows if row["site"] == site]
+        if len(matches) != 1:
+            continue
+        row = matches[0]
+        if (row.get("source") == CDEC and row.get("parameter") == "specific_conductance"
+                and row.get("duration") == "E" and "channel" in row and "distance" in row
+                and isinstance(point, list) and len(point) == 2
+                and all(type(v) in (int, float) and abs(v) <= limit for v, limit in zip(point, (180, 90)))):
+            checks.append({**row, "point": point})
+    return checks
+
+
+def feeds(region_dir: Path, observations: dict | None = None) -> list[dict]:
+    """Series for the Delta run and any additional gauges in a supplied observation catalog."""
     cfg = load(region_dir) or {}
-    return [
+    rows = [
         *cfg.get("live", []), *cfg.get("live_gate", []), *cfg.get("checks", []), *cfg.get("ec_checks", []), *cfg.get("net_checks", []),
         *cfg.get("temperature", {}).get("water", []), *cfg.get("temp_checks", []),
         *cfg.get("sediment", {}).get("water", []), *cfg.get("sediment_checks", []),
@@ -87,6 +113,13 @@ def feeds(region_dir: Path) -> list[dict]:
         # The gauges a forecast starts from, and those held out to judge it, once it does (#192).
         *(a.get("stations", []) + a.get("held_out", []) if (a := cfg.get("assimilation", {})).get("use") else []),
     ]
+    if not observations or not observations.get("conductance_verification"):
+        return rows
+    covered = {(r["source"], r["site"], r["parameter"]) for r in rows}
+    for check in conductance_checks(cfg, observations):
+        if (check["source"], check["site"], check["parameter"]) not in covered:
+            rows.append({**check, "verification_only": True})
+    return rows
 
 
 def forecasts(region_dir: Path) -> list[dict]:

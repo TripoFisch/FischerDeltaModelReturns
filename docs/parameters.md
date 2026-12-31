@@ -3363,6 +3363,24 @@ Every number the model is set with: in each region's settings and among the mode
 | [947](../regions/sf-bay-delta/overlays.toml#L947) | `water_extent`<br>`min_patch_km2` | `0.5` |  |
 | [948](../regions/sf-bay-delta/overlays.toml#L948) | `water_extent`<br>`baseline_years` | `2` |  |
 | [949](../regions/sf-bay-delta/overlays.toml#L949) | `water_extent`<br>`baseline_window_days` | `30` |  |
+| | **`conductance_verification`** | | Additional observations for future conductance scores. The dsm2.toml catalog supplies each channel and distance in feet. These coordinates (DWR CDEC, sensor 100, event frequency) verify the assigned location in each field. Collection is independent of the disabled assimilation setting. Source and checks in tools/validation/delta_cross_site_20261231. |
+| [962](../regions/sf-bay-delta/overlays.toml#L962) | `conductance_verification`<br>`DGL` | `[-121.425, 37.815]` |  |
+| [963](../regions/sf-bay-delta/overlays.toml#L963) | `conductance_verification`<br>`GLE` | `[-121.434856, 37.820258]` |  |
+| [964](../regions/sf-bay-delta/overlays.toml#L964) | `conductance_verification`<br>`MRU` | `[-121.386, 37.8339]` |  |
+| [965](../regions/sf-bay-delta/overlays.toml#L965) | `conductance_verification`<br>`MTB` | `[-121.456, 37.881]` |  |
+| [966](../regions/sf-bay-delta/overlays.toml#L966) | `conductance_verification`<br>`NSL` | `[-121.8881, 38.1221]` |  |
+| [967](../regions/sf-bay-delta/overlays.toml#L967) | `conductance_verification`<br>`ORI` | `[-121.5526, 37.828]` |  |
+| [968](../regions/sf-bay-delta/overlays.toml#L968) | `conductance_verification`<br>`ORM` | `[-121.51738, 37.79384]` |  |
+| [969](../regions/sf-bay-delta/overlays.toml#L969) | `conductance_verification`<br>`ORX` | `[-121.386576, 37.810997]` |  |
+| [970](../regions/sf-bay-delta/overlays.toml#L970) | `conductance_verification`<br>`RRI` | `[-121.365, 37.963]` |  |
+| [971](../regions/sf-bay-delta/overlays.toml#L971) | `conductance_verification`<br>`SJG` | `[-121.329, 37.935]` |  |
+| [972](../regions/sf-bay-delta/overlays.toml#L972) | `conductance_verification`<br>`SSI` | `[-121.761736, 38.074097]` |  |
+| [973](../regions/sf-bay-delta/overlays.toml#L973) | `conductance_verification`<br>`TPP` | `[-121.351028, 37.767284]` |  |
+| [974](../regions/sf-bay-delta/overlays.toml#L974) | `conductance_verification`<br>`TSL` | `[-121.6861, 38.1033]` |  |
+| [975](../regions/sf-bay-delta/overlays.toml#L975) | `conductance_verification`<br>`TWA` | `[-121.4574, 37.8028]` |  |
+| [976](../regions/sf-bay-delta/overlays.toml#L976) | `conductance_verification`<br>`UNI` | `[-121.37499, 37.822101]` |  |
+| [977](../regions/sf-bay-delta/overlays.toml#L977) | `conductance_verification`<br>`VIC` | `[-121.488324, 37.890763]` |  |
+| [978](../regions/sf-bay-delta/overlays.toml#L978) | `conductance_verification`<br>`WCI` | `[-121.554, 37.8316]` |  |
 
 ### places.toml
 
@@ -3966,9 +3984,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/compute_remote.py:26](../python/fdmr_runner/compute_remote.py#L26) | `MAX_REPLY_BYTES` | `64 * 1024` |  |
 | [python/fdmr_runner/compute_river_operations.py:26](../python/fdmr_runner/compute_river_operations.py#L26) | `ORIGIN` | `1775631600` |  |
 | [python/fdmr_runner/compute_river_operations.py:27](../python/fdmr_runner/compute_river_operations.py#L27) | `GEOMETRY_CUTOFF` | `1775026800` |  |
-| [python/fdmr_runner/delta.py:56](../python/fdmr_runner/delta.py#L56) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:60](../python/fdmr_runner/delta.py#L60) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:58](../python/fdmr_runner/delta.py#L58) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:61](../python/fdmr_runner/delta.py#L61) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/emulator.py:108](../python/fdmr_runner/emulator.py#L108) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/emulator.py:109](../python/fdmr_runner/emulator.py#L109) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
 | [python/fdmr_runner/emulator.py:110](../python/fdmr_runner/emulator.py#L110) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
@@ -4037,14 +4055,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
 | [python/fdmr_runner/land.py:44](../python/fdmr_runner/land.py#L44) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
-| [python/fdmr_runner/ledger.py:46](../python/fdmr_runner/ledger.py#L46) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
-| [python/fdmr_runner/ledger.py:50](../python/fdmr_runner/ledger.py#L50) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:52](../python/fdmr_runner/ledger.py#L52) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:517](../python/fdmr_runner/ledger.py#L517) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:518](../python/fdmr_runner/ledger.py#L518) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
-| [python/fdmr_runner/ledger.py:519](../python/fdmr_runner/ledger.py#L519) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
-| [python/fdmr_runner/ledger.py:677](../python/fdmr_runner/ledger.py#L677) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:47](../python/fdmr_runner/ledger.py#L47) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/ledger.py:50](../python/fdmr_runner/ledger.py#L50) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
+| [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:53](../python/fdmr_runner/ledger.py#L53) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:567](../python/fdmr_runner/ledger.py#L567) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:568](../python/fdmr_runner/ledger.py#L568) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:569](../python/fdmr_runner/ledger.py#L569) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:727](../python/fdmr_runner/ledger.py#L727) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |

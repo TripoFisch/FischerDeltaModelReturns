@@ -6,7 +6,8 @@ measured once the time has come.
   quality fields: temperature, salinity, conductance), every river gauge
   below a release (region.toml `role = "main"`: flow at its element), and
   every network flow check that names its channel (dsm2.toml [[checks]] with
-  `channel`: the channel's flow, the mean of its two ends).
+  `channel`: the channel's flow, the mean of its two ends). Optional network conductance
+  checks require the assigned channel to agree with the gauge location.
 - Recorded: from a published cycle at least EVERY_S after the last one kept,
   each point's predicted value at the cycle's time and ahead of it, hourly to
   48 hours and six-hourly after (LEADS_S), read from the published files
@@ -193,6 +194,52 @@ def _station_element(gauge, overlay, geometry) -> int | None:
     return element if distance <= MAX_SNAP_M else None
 
 
+def _channel_conductance(checks: list[dict], net: str, geometry: dict, store: Store, now: int,
+                         points: list[dict]) -> list[dict]:
+    """Keep the specified channel and position. Never snap a gauge to an adjacent waterway."""
+    from collections import Counter
+
+    import fdmr_geo
+
+    from .geometry import MAX_SNAP_M
+
+    elements, lines = geometry["elements"], geometry.get("lines", [])
+    if len(lines) != len(elements):
+        return []
+    indices = {e["id"]: i for i, e in enumerate(elements)}
+    occurrences = Counter(e["id"] for e in elements)
+    nodes = {n["id"]: [n["lon"], n["lat"]] for n in geometry.get("nodes", [])}
+    existing = {(p["source"], p["site"], p["parameter"]) for p in points}
+    accepted = []
+    for c in checks:
+        key = (c["source"], c["site"], c["parameter"])
+        if key in existing or occurrences[c["channel"]] != 1 or store.unit(*key) != "uS/cm":
+            continue
+        i = indices[c["channel"]]
+        e, line = elements[i], lines[i]
+        if (len(line) < 2 or e["up"] == e["down"] or nodes.get(e["up"]) != line[0]
+                or nodes.get(e["down"]) != line[-1]):
+            continue
+        # The catalog uses hydraulic feet from the upstream end. Map its
+        # fraction along the actual polyline, whose surveyed length differs.
+        length, at = e["end_m"] - e["start_m"], c["distance"] * 0.3048
+        if not (length > 0 and 0 <= at <= length):
+            continue
+        distances = fdmr_geo.along(line)
+        if not distances[-1] > 0:
+            continue
+        xy = tuple(np.interp(at / length * distances[-1], distances, axis) for axis in zip(*line))
+        if not fdmr_geo.distance_m(c["point"], xy) <= MAX_SNAP_M:
+            continue
+        # A missing or later-only series must not enlist a new check point.
+        if store.last_value(*key, now - WINDOW_DAYS * 86400, now + 1) is None:
+            continue
+        accepted.append({"reach": net, "source": c["source"], "site": c["site"], "parameter": c["parameter"],
+                         "field": "ec", "element": i, "name": c["name"]})
+        existing.add(key)
+    return accepted
+
+
 def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> list[dict]:
     """Where predictions can be checked, each {reach, source, site, parameter,
     field, element, name}: `field` is the published field (`flow` meaning the
@@ -245,7 +292,8 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
     dcfg = delta.load(region_dir) or {}
     net = dcfg.get("reach")
     if net in reaches and (cdir / "geometry" / f"{net}.json").exists():
-        ids = {e["id"]: i for i, e in enumerate(json.loads((cdir / "geometry" / f"{net}.json").read_text(encoding="utf-8"))["elements"])}
+        geometry = json.loads((cdir / "geometry" / f"{net}.json").read_text(encoding="utf-8"))
+        ids = {e["id"]: i for i, e in enumerate(geometry["elements"])}
         for c in dcfg.get("checks", []):
             if "channel" in c and c["channel"] in ids:
                 points.append({"reach": net, "source": c["source"], "site": c["site"], "parameter": c.get("parameter", "discharge"),
@@ -259,6 +307,8 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
                     points.append({"reach": net, "source": c["source"], "site": c["site"], "parameter": c["parameter"],
                                    "field": "ssc", "element": ids[c["channel"]], "name": c["name"],
                                    "relation": json.dumps({"a": c["relation"]["a"], "b": c["relation"]["b"]})})
+        if "ec" in reaches[net].get("quality_fields", []) and (checks := delta.conductance_checks(dcfg, ocfg)):
+            points.extend(_channel_conductance(checks, net, geometry, store, stamp(index["now"]), points))
     return points
 
 

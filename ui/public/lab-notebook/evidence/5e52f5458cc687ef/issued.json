@@ -1,0 +1,132 @@
+{
+  "cycle":"2026-12-31T01:15Z",
+  "created":"2026-12-31T02:23Z",
+  "through":"2027-01-01T21:00Z",
+  "source_start":"2026-12-31T00:00Z",
+  "methods":[
+    "node_hold",
+    "node_repeat",
+    "box_hold",
+    "box_repeat",
+    "storage",
+    "counterflow",
+    "projected"
+  ],
+  "fields":[
+    "temperature",
+    "salinity"
+  ],
+  "grid_sha256":"ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de",
+  "index_sha256":"8cec7760c6cf3bbd9e2f178d67b9daae992e93838264ae81574c835b4d342df6",
+  "stations":{
+    "9414750":{
+      "node":2552,
+      "source":"noaa-tides",
+      "name":"Alameda (NOAA)",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "9414863":{
+      "node":1434,
+      "source":"noaa-tides",
+      "name":"Richmond (NOAA)",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "9415144":{
+      "node":3023,
+      "source":"noaa-tides",
+      "name":"Port Chicago (NOAA)",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "BDL":{
+      "node":3158,
+      "source":"cdec",
+      "name":"Beldon Landing",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "CLL":{
+      "node":1699,
+      "source":"cdec",
+      "name":"Collinsville",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "GZL":{
+      "node":6818,
+      "source":"cdec",
+      "name":"Grizzly Bay",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "HUN":{
+      "node":2331,
+      "source":"cdec",
+      "name":"Hunter Cut at Montezuma Slough",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "MAL":{
+      "node":2815,
+      "source":"cdec",
+      "name":"Sacramento River at Mallard Island",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "MRZ":{
+      "node":1915,
+      "source":"cdec",
+      "name":"Martinez",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "PCT":{
+      "node":2163,
+      "source":"cdec",
+      "name":"Port Chicago",
+      "fields":[
+        "temperature"
+      ]
+    },
+    "SCQC1":{
+      "node":1495,
+      "source":"ndbc",
+      "name":"China Camp (SF Bay estuarine reserve)",
+      "fields":[
+        "salinity",
+        "temperature"
+      ]
+    },
+    "exploratorium-seabird":{
+      "node":1023,
+      "source":"erddap:erddap.cencoos.org",
+      "name":"Exploratorium, Pier 15 (CeNCOOS)",
+      "fields":[
+        "salinity",
+        "temperature"
+      ]
+    }
+  },
+  "input":"noaa-ofs:sfbofs cycle 20261230T2100Z",
+  "excluded":[],
+  "withhold_hour":"2027-01-01T01:00:00+00:00",
+  "last_flow":"2027-01-14T01:15:00+00:00",
+  "sealed":"2026-12-31T05:29:47+00:00",
+  "n":{
+    "withhold":33,
+    "prospective":33,
+    "prospective_corrected":33
+  },
+  "sha256":"3e4427193ed9a7e03329ab6964105e191b9acb6b1c6fedfe897d505552f83fd2"
+}

@@ -952,3 +952,27 @@ areas = [
   { name = "yolo bypass", box = [-121.70, 38.25, -121.52, 38.78] },
   { name = "sutter bypass", box = [-121.82, 38.78, -121.60, 39.15] },
 ]
+
+# Additional observations for future conductance scores. The dsm2.toml catalog
+# supplies each channel and distance in feet. These coordinates (DWR CDEC,
+# sensor 100, event frequency) verify the assigned location in each field.
+# Collection is independent of the disabled assimilation setting.
+# Source and checks in tools/validation/delta_cross_site_20261231.
+[conductance_verification]
+DGL = [-121.425, 37.815]
+GLE = [-121.434856, 37.820258]
+MRU = [-121.386, 37.8339]
+MTB = [-121.456, 37.881]
+NSL = [-121.8881, 38.1221]
+ORI = [-121.5526, 37.828]
+ORM = [-121.51738, 37.79384]
+ORX = [-121.386576, 37.810997]
+RRI = [-121.365, 37.963]
+SJG = [-121.329, 37.935]
+SSI = [-121.761736, 38.074097]
+TPP = [-121.351028, 37.767284]
+TSL = [-121.6861, 38.1033]
+TWA = [-121.4574, 37.8028]
+UNI = [-121.37499, 37.822101]
+VIC = [-121.488324, 37.890763]
+WCI = [-121.554, 37.8316]

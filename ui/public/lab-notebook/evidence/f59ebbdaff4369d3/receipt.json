@@ -1,0 +1,511 @@
+{
+  "cases": {
+    "sep03": {
+      "source": "aad3a2ba5924c2f56ec8fc3d2badd3ba4e2a05e9898c004fd9dbce44e656787e",
+      "field": "66e04ef275e43da89ac70c2102e8482076769cf43a0fe293f915149374b92d6e",
+      "water": "47eed268c6ea6ed1f431057a8cdd95d3d9f9d2432d35c20b9a491b6384de3100",
+      "predictions": "b70e7d42f28e3d2d923e3d4e460550dde5897b43837423bf0b01ed6eacae429e",
+      "node_pairs": [
+        [
+          296,
+          297
+        ],
+        [
+          297,
+          298
+        ],
+        [
+          298,
+          299
+        ],
+        [
+          299,
+          300
+        ],
+        [
+          339,
+          300
+        ],
+        [
+          300,
+          301
+        ]
+      ],
+      "checks": {
+        "identity": {
+          "node": 5.639867945112341e-14,
+          "internal": 2.3092638912203256e-14,
+          "pressure": 2.0816681711721685e-16,
+          "work": 52177.2066705454,
+          "resistance": 52132.327754253325,
+          "implicit_damping": 50.61342143778318,
+          "end_minus_start": -5.734505145859089,
+          "balance": 2.853353579540282e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2346,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "flood": {
+              "steps": 1686,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "peak_exchange": 0.0
+          },
+          "max_abs_change": [
+            5.688754295136361e-14,
+            1.9618964993154262e-17
+          ]
+        },
+        "mouth": {
+          "node": 8.702890838541144e-15,
+          "internal": 0.0,
+          "pressure": 5.854691731421724e-17,
+          "work": 125.09218902931583,
+          "resistance": 117.69225392479926,
+          "implicit_damping": 7.363512589118952,
+          "end_minus_start": 0.036422515397276256,
+          "balance": 2.7522114898443234e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2346,
+              "surface_against": 51,
+              "bed_against": 40
+            },
+            "flood": {
+              "steps": 1686,
+              "surface_against": 29,
+              "bed_against": 63
+            },
+            "peak_exchange": 1.7924777972060384
+          },
+          "max_abs_change": [
+            0.11229886834745813,
+            6.667837538120095e-05
+          ]
+        },
+        "blind": {
+          "node": 9.600772867685015e-15,
+          "internal": 0.0,
+          "pressure": 6.591949208711867e-17,
+          "work": 217.15414255784935,
+          "resistance": 201.7718135465621,
+          "implicit_damping": 15.312350728793472,
+          "end_minus_start": 0.06997828249332771,
+          "balance": 2.0920773434270945e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2342,
+              "surface_against": 48,
+              "bed_against": 39
+            },
+            "flood": {
+              "steps": 1690,
+              "surface_against": 30,
+              "bed_against": 66
+            },
+            "peak_exchange": 1.8372864265056577
+          },
+          "max_abs_change": [
+            0.2250172261638082,
+            0.00014144939883382023
+          ]
+        },
+        "junction": {
+          "node": 5.3654997111962643e-14,
+          "internal": 2.842170943040401e-14,
+          "pressure": 3.7470027081099033e-16,
+          "work": 52279.10303444094,
+          "resistance": 52222.72241052815,
+          "implicit_damping": 56.757217032707956,
+          "end_minus_start": -0.37659311985600397,
+          "balance": 1.223355947856127e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2344,
+              "surface_against": 31,
+              "bed_against": 44
+            },
+            "flood": {
+              "steps": 1688,
+              "surface_against": 32,
+              "bed_against": 41
+            },
+            "peak_exchange": 1.451998905230813
+          },
+          "max_abs_change": [
+            3.5119109868095775,
+            0.0014099033432997956
+          ]
+        },
+        "bed": {
+          "node": 5.6777499368720896e-14,
+          "internal": 2.842170943040401e-14,
+          "pressure": 3.885780586188048e-16,
+          "work": 52302.8846296071,
+          "resistance": 52244.91838892504,
+          "implicit_damping": 57.63138712425195,
+          "end_minus_start": 0.3348535579451237,
+          "balance": 2.6761394616875378e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2344,
+              "surface_against": 56,
+              "bed_against": 5
+            },
+            "flood": {
+              "steps": 1688,
+              "surface_against": 6,
+              "bed_against": 72
+            },
+            "peak_exchange": 1.8365649440485345
+          },
+          "max_abs_change": [
+            4.357237772461008,
+            0.001821295111359809
+          ]
+        }
+      }
+    },
+    "oct03": {
+      "source": "cde1137aaec72df35f948b9ad6784e4a71058cff1680e229039c72fc235f5a5d",
+      "field": "8b3b9038682bc70997da75b5e04fce8a10abd4d71083c4a74cc078491e4fd9d6",
+      "water": "9d03e40e80b3c4babd669abf275950eb2e54a26669fc4c072d7cbfcd8e21f71b",
+      "predictions": "2955729d35677181b4ab2cc87a5726fcadabd40f9133c81da667bcf718fceb8a",
+      "node_pairs": [
+        [
+          296,
+          297
+        ],
+        [
+          297,
+          298
+        ],
+        [
+          298,
+          299
+        ],
+        [
+          299,
+          300
+        ],
+        [
+          339,
+          300
+        ],
+        [
+          300,
+          301
+        ]
+      ],
+      "checks": {
+        "identity": {
+          "node": 5.122630805658758e-14,
+          "internal": 2.1316282072803006e-14,
+          "pressure": 1.942890293094024e-16,
+          "work": 26520.23203336811,
+          "resistance": 26440.22803600433,
+          "implicit_damping": 93.12755509795042,
+          "end_minus_start": -13.123557734181652,
+          "balance": 4.042984944147259e-16,
+          "elk": {
+            "ebb": {
+              "steps": 2286,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "flood": {
+              "steps": 1746,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "peak_exchange": 0.0
+          },
+          "max_abs_change": [
+            5.642420983862013e-14,
+            1.9980143941136836e-17
+          ]
+        },
+        "mouth": {
+          "node": 1.0915313791715064e-14,
+          "internal": 0.0,
+          "pressure": 7.632783294297951e-17,
+          "work": 173.70015500121386,
+          "resistance": 163.68017772852758,
+          "implicit_damping": 10.257137864342212,
+          "end_minus_start": -0.2371605916569136,
+          "balance": 5.627809446546659e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2287,
+              "surface_against": 35,
+              "bed_against": 43
+            },
+            "flood": {
+              "steps": 1745,
+              "surface_against": 27,
+              "bed_against": 53
+            },
+            "peak_exchange": 1.7906673237346848
+          },
+          "max_abs_change": [
+            0.21553824385830392,
+            0.00011857289971273205
+          ]
+        },
+        "blind": {
+          "node": 8.489736691430494e-15,
+          "internal": 0.0,
+          "pressure": 7.41594285980085e-17,
+          "work": 301.9609143576372,
+          "resistance": 280.9947940761708,
+          "implicit_damping": 21.473867938676644,
+          "end_minus_start": -0.5077476572108717,
+          "balance": 1.991306694166449e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2286,
+              "surface_against": 34,
+              "bed_against": 43
+            },
+            "flood": {
+              "steps": 1746,
+              "surface_against": 29,
+              "bed_against": 53
+            },
+            "peak_exchange": 1.7741761093947643
+          },
+          "max_abs_change": [
+            0.4492040887510869,
+            0.00024365075128441842
+          ]
+        },
+        "junction": {
+          "node": 5.5609163107650517e-14,
+          "internal": 2.842170943040401e-14,
+          "pressure": 2.220446049250313e-16,
+          "work": 26625.622680637753,
+          "resistance": 26532.56506707513,
+          "implicit_damping": 102.1590326787865,
+          "end_minus_start": -9.101419116066808,
+          "balance": 3.685929296014283e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2288,
+              "surface_against": 29,
+              "bed_against": 32
+            },
+            "flood": {
+              "steps": 1744,
+              "surface_against": 23,
+              "bed_against": 37
+            },
+            "peak_exchange": 1.2088511939620268
+          },
+          "max_abs_change": [
+            3.568106960270463,
+            0.0012606537924370787
+          ]
+        },
+        "bed": {
+          "node": 5.828931087803468e-14,
+          "internal": 2.842170943040401e-14,
+          "pressure": 3.191891195797325e-16,
+          "work": 26636.563512771332,
+          "resistance": 26541.701244623895,
+          "implicit_damping": 103.41862060944406,
+          "end_minus_start": -8.556352462093727,
+          "balance": 3.2586748872029312e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2287,
+              "surface_against": 29,
+              "bed_against": 18
+            },
+            "flood": {
+              "steps": 1745,
+              "surface_against": 9,
+              "bed_against": 43
+            },
+            "peak_exchange": 1.436672806718009
+          },
+          "max_abs_change": [
+            4.3233728929187345,
+            0.0015895828225213023
+          ]
+        }
+      }
+    },
+    "nov02": {
+      "source": "b914345d5a101557b11935e57efc983a06335617b21bd01eb1c903971499199e",
+      "field": "d4f2c4e26dfc9eb85641ba508c688de4f7b7c4c72ab38cd225a6c868566ac3b9",
+      "water": "eada0dec80c8da8e2033bc7d4cb1c9857a9979b31009021e7a39bc7f497000dd",
+      "predictions": "b74b9fdfa4ef7252a33836ffc61e6f96638e399cdf0978e18a9b58377c4b7f41",
+      "node_pairs": [
+        [
+          296,
+          297
+        ],
+        [
+          297,
+          298
+        ],
+        [
+          298,
+          299
+        ],
+        [
+          299,
+          300
+        ],
+        [
+          339,
+          300
+        ],
+        [
+          300,
+          301
+        ]
+      ],
+      "checks": {
+        "identity": {
+          "node": 4.474371567477972e-14,
+          "internal": 1.5987211554602254e-14,
+          "pressure": 1.942890293094024e-16,
+          "work": 19930.98764457044,
+          "resistance": 19806.39918082872,
+          "implicit_damping": 117.81286139860039,
+          "end_minus_start": 6.775602343174064,
+          "balance": 2.810301469191237e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2185,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "flood": {
+              "steps": 1847,
+              "surface_against": 0,
+              "bed_against": 0
+            },
+            "peak_exchange": 0.0
+          },
+          "max_abs_change": [
+            2.912307961227406e-14,
+            1.7693412557221122e-17
+          ]
+        },
+        "mouth": {
+          "node": 1.0259154636926837e-14,
+          "internal": 0.0,
+          "pressure": 6.765421556309548e-17,
+          "work": 185.87433735033653,
+          "resistance": 174.42681602129866,
+          "implicit_damping": 11.190681209428849,
+          "end_minus_start": 0.25684011960903713,
+          "balance": 9.228248490338256e-17,
+          "elk": {
+            "ebb": {
+              "steps": 2186,
+              "surface_against": 34,
+              "bed_against": 39
+            },
+            "flood": {
+              "steps": 1846,
+              "surface_against": 25,
+              "bed_against": 59
+            },
+            "peak_exchange": 1.429748536291965
+          },
+          "max_abs_change": [
+            0.29779779628962777,
+            0.0001576273573850209
+          ]
+        },
+        "blind": {
+          "node": 1.106753577673203e-14,
+          "internal": 0.0,
+          "pressure": 7.41594285980085e-17,
+          "work": 324.10590516968193,
+          "resistance": 299.80876957912255,
+          "implicit_damping": 23.757845419842464,
+          "end_minus_start": 0.5392901707189393,
+          "balance": 6.249472329316904e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2186,
+              "surface_against": 34,
+              "bed_against": 39
+            },
+            "flood": {
+              "steps": 1846,
+              "surface_against": 25,
+              "bed_against": 57
+            },
+            "peak_exchange": 1.453586469766829
+          },
+          "max_abs_change": [
+            0.6093768518179923,
+            0.0003270103842705272
+          ]
+        },
+        "junction": {
+          "node": 5.075107001317747e-14,
+          "internal": 2.1316282072803006e-14,
+          "pressure": 3.5388358909926865e-16,
+          "work": 20032.103359376077,
+          "resistance": 19892.760516602735,
+          "implicit_damping": 128.40629270291635,
+          "end_minus_start": 10.936550070478084,
+          "balance": 2.6400470721348877e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2187,
+              "surface_against": 28,
+              "bed_against": 27
+            },
+            "flood": {
+              "steps": 1845,
+              "surface_against": 21,
+              "bed_against": 41
+            },
+            "peak_exchange": 1.0925706165390032
+          },
+          "max_abs_change": [
+            3.0111485366251864,
+            0.0010450596525705864
+          ]
+        },
+        "bed": {
+          "node": 4.9855952699573436e-14,
+          "internal": 2.842170943040401e-14,
+          "pressure": 2.7755575615628914e-16,
+          "work": 20036.640767357534,
+          "resistance": 19895.292453325066,
+          "implicit_damping": 129.84629787803107,
+          "end_minus_start": 11.502016154416246,
+          "balance": 1.0273390282319669e-15,
+          "elk": {
+            "ebb": {
+              "steps": 2186,
+              "surface_against": 26,
+              "bed_against": 16
+            },
+            "flood": {
+              "steps": 1846,
+              "surface_against": 13,
+              "bed_against": 37
+            },
+            "peak_exchange": 0.9350729525761758
+          },
+          "max_abs_change": [
+            3.6324719680216537,
+            0.001400126977923321
+          ]
+        }
+      }
+    }
+  }
+}
