@@ -1,0 +1,44 @@
+# A better tide can still put the water surface at the wrong height
+
+The linked channel and marsh network reduced the error in water-level variations at ten stations in these historical replays. Taking out the average difference over the period being scored makes that a test of shape. To test the water level itself we also retained every reported difference, then tried a correction fixed on two earlier launches. The ranking changed. None of the corrections is an independently surveyed elevation conversion.
+
+## What survives the change in scoring?
+
+The table gives median station RMS error in centimetres on the same 34,329 measured pairs at seven later-period sites. Each site counts once. Values below are rounded only for display. The three sensitivity runs that changed river supply are reported separately.
+
+| Correction | Sturgeon control | DSM2 | Prospect split | Linked network |
+|---|---:|---:|---:|---:|
+| None | 17.46 | 17.49 | 17.08 | 16.92 |
+| Mean of each launch being scored | 11.01 | 11.02 | 9.22 | 8.08 |
+| Common earlier Sturgeon offset | 15.89 | 15.90 | 15.31 | 14.26 |
+| Each method's own earlier offset | 15.89 | 15.92 | 15.34 | 14.70 |
+
+- With the common earlier offset, both experiments improved all seven later-period station scores against both controls. The split kept all seven improvements over Sturgeon when any one later launch was omitted. The linked case retained six when dropping 19 November. Freeport then rose from 8.92 to 9.61 cm. In the two **earlier** launches the linked network improved only two of seven raw scores, and four of seven after subtracting the launch mean.
+- The unadjusted comparison covers ten later-period sites with 45,015 measured pairs. The split improved nine and the linked network eight. Both lost at Freeport and the linked case also lost at Sutter. On the same ten sites, subtracting the launch mean made both appear better at all ten.
+- At all seven Sutter placements, linked unadjusted error increased by 0.14 to 0.19 cm. It fell by 1.49 to 1.52 cm with a common earlier offset. At Steamboat, linked error fell by 0.84 to 0.94 cm unadjusted and by 1.29 to 1.37 cm with that offset. These are sensitivity ranges across proposed instrument locations. They are not confidence intervals.
+- Sturgeon had the lower full-launch error than DSM2 at five of seven sites without adjustment, four using a launch mean, three using the shared earlier correction and four using separate earlier corrections. The difference between their median errors stayed below 0.03 cm in every row of the table. Counting numerical wins can exaggerate the evidence.
+- Retaining the first week's control offset for week two gives 12.38 cm for Sturgeon, 12.38 for DSM2, 10.14 for the split and 9.07 for the linked network over 17,191 later pairs at the seven sites. This diagnostic requires observations from the current launch. It cannot be claimed as a forecast made on day zero.
+- The three conditional changes to upstream supply lowered full-launch stage error at all seven sites with either earlier correction. **With 19 November omitted, all three changes worsened the score at all seven sites.** With the shared correction, the 12-hour transition after day seven went from 14.48 against 15.89 cm to 10.64 against 9.59 cm. Its first-week predictions were identical to the control throughout. The shared correction preserves that equality. Using each method's own earlier full-launch correction can change even those first-week scores, because the training offsets differ.
+
+## What the archive can establish
+
+Only previously inspected development tables enter the calculation. They contain no receipt timestamps for the readings or proof of which values were visible to a public user at issue time. The untouched model-minus-gauge score retains the archived reporting references. It is not a verified as-issued score. The comparison is conditional on the archived hydraulic histories and original gauge masks. The underlying experiments and dates have already been examined. Choosing an adjustment after seeing them is not prospective validation.
+
+The earlier Sturgeon mean residual is −29.84 m at Freeport and −1.36 m at Ryer Ferry. Neither of those large discrepancies establishes a flood-depth error. See the [Freeport metadata](../freeport_metadata_20261231/evidence.md) and [Ryer instrument study](../ryer_meter_20261231/plan.md). A current survey tie to the modeled level was unavailable. The seven control residuals moved by just 1.2 to 2.1 cm between the first two launches, but the signed means on 19 November were 18.6 to 30.0 cm above those earlier offsets. No unit conversion, manual offset, outlier removal or gauge replacement is inferred from that pattern.
+
+The common subset requires both 19 August and 3 September 2026 with at least 1,008 valid quarter-hours and data in both weeks of **each** launch. DLC and GSS had no second launch for training. SGG had 639 pairs. The remaining sites are FPT, GES, MIR, RYF, SDC, SSS and SUT. The launches end by 17 September 08 UTC. Assessment uses 3 and 18 October and 2 and 19 November, starting at 08 UTC except the last, which starts at 12 UTC and ends 332 hours later. The same support filter applies to assessment. Steamboat contributes only 3 October and 19 November. The earlier and later totals count measured quarter-hours, which are correlated and vary by gauge.
+
+## Reproduce without any model runs or gauge downloads
+
+From this directory with Python 3.11 or newer, run `python verify_offsets.py`. It rebuilds every table in a temporary directory, checks the date and support guards, and independently derives 12,180 pooled errors from the original full-launch-centered scores and signed means. Use `python stage_offsets.py NEW_DIRECTORY` to retain a separate copy. Use normal Python with assertions enabled. All inputs are hashed after normalizing line endings to LF.
+
+The source [station study](../freeport_transition_20261231/reproduction.md) verified synchronized clocks and gauge masks directly against its model records. Here we require its exact tables, matching sample counts and flags, the original [event windows](../cross_channel_risk_20261231/events.csv), and the shorter final week. Individual timestamps cannot be independently recovered from summary moments. There are no new forecasts in this study.
+
+The archived signed mean error is model minus measurement. For any fixed correction, squared RMS equals the within-period error variance plus (signed mean − correction)². Pool by adding the sample count times each squared RMS, dividing by the total count and taking the square root. Historical launch means are specific to a solver and station. A shared correction always uses the original Sturgeon control. An individual correction uses the corresponding model. Earlier offsets weight the two prior signed means by paired counts. The midpoint correction uses only the first 672 quarter-hour slots of its own launch and never the eventual support flag to choose a value. Support for scoring is checked separately.
+
+- `coverage.csv` reports eligible and missing launches, signed means in metres, counts and the frozen earlier offsets by station, position and method. No offset is filled for incomplete training.
+- `errors.csv` reports the RMS values in metres. `raw` keeps the direct difference. `launch` subtracts the entire launch's mean and `within` subtracts the mean over each period scored, so these agree for full launches. Both use future measurements. `prior_base` and `prior_own` are the shared and individual earlier corrections. `mid_base` and `mid_own` are the corresponding first-week corrections for a second-week check. Blank entries are unavailable.
+- `summary.csv` uses the Bureau position at Sutter and Steamboat and a single position everywhere else. The broad group covers all eligible sites for each rule. The common group requires both training launches even for unadjusted scores. Lower error means better, with differences within 0.00000000001 m treated as numerical ties. The median paired change differs from the change in medians. Omission tests keep a station unchanged if that date was already absent.
+- Methods `base`, `dsm`, `paired` and `coupled` are the original Sturgeon, matched DSM2, Prospect split and linked network of the [station projections](../steamboat_projection_20261231/reproduction.md). The `week_half`, `week_day` and `ten_day` cases are the earlier supply substitutions. They alter the river input, so their errors do not represent matched-forcing victories over DSM2.
+
+No operational change follows. Retain both unadjusted and explicitly labeled tidal-shape scores. Verify station references and freeze any correction on receipted earlier inputs before a future test. The network's earlier flow losses and the sensitivity to the November start still apply.

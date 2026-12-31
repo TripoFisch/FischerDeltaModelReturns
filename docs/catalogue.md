@@ -2131,6 +2131,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_port_20261227/port-chicago-match-plan.md`](../tools/validation/bay_port_20261227/port-chicago-match-plan.md)
 - [`tools/validation/bay_port_20261227/port-chicago-position-plan.md`](../tools/validation/bay_port_20261227/port-chicago-position-plan.md)
 
+## Validation archive / bay_pressure_heat_20261231
+
+- [`tools/validation/bay_pressure_heat_20261231/PLAN.md`](../tools/validation/bay_pressure_heat_20261231/PLAN.md)
+- [`tools/validation/bay_pressure_heat_20261231/README.md`](../tools/validation/bay_pressure_heat_20261231/README.md)
+
 ## Validation archive / bay_pressure_march_20261231
 
 - [`tools/validation/bay_pressure_march_20261231/CLOCK.md`](../tools/validation/bay_pressure_march_20261231/CLOCK.md)
@@ -4930,6 +4935,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_river_forward_20261231/README.md`](../tools/validation/delta_river_forward_20261231/README.md)
 - [`tools/validation/delta_river_forward_20261231/plan.md`](../tools/validation/delta_river_forward_20261231/plan.md)
 
+## Validation archive / delta_river_margin_20261231
+
+- [`tools/validation/delta_river_margin_20261231/README.md`](../tools/validation/delta_river_margin_20261231/README.md)
+- [`tools/validation/delta_river_margin_20261231/plan.md`](../tools/validation/delta_river_margin_20261231/plan.md)
+
 ## Validation archive / delta_river_network_20261231
 
 - [`tools/validation/delta_river_network_20261231/README.md`](../tools/validation/delta_river_network_20261231/README.md)
@@ -5392,6 +5402,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/fork_response_20261231/plan.md`](../tools/validation/fork_response_20261231/plan.md)
 - [`tools/validation/fork_response_20261231/reproduction.md`](../tools/validation/fork_response_20261231/reproduction.md)
 
+## Validation archive / fork_stage_offsets_20261231
+
+- [`tools/validation/fork_stage_offsets_20261231/plan.md`](../tools/validation/fork_stage_offsets_20261231/plan.md)
+- [`tools/validation/fork_stage_offsets_20261231/reproduction.md`](../tools/validation/fork_stage_offsets_20261231/reproduction.md)
+
 ## Validation archive / fork_supply_20261231
 
 - [`tools/validation/fork_supply_20261231/plan.md`](../tools/validation/fork_supply_20261231/plan.md)
@@ -5433,6 +5448,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/freeport_routing_20261231/plan.md`](../tools/validation/freeport_routing_20261231/plan.md)
 - [`tools/validation/freeport_routing_20261231/reproduction.md`](../tools/validation/freeport_routing_20261231/reproduction.md)
+
+## Validation archive / freeport_stage_reference_20261231
+
+- [`tools/validation/freeport_stage_reference_20261231/README.md`](../tools/validation/freeport_stage_reference_20261231/README.md)
+- [`tools/validation/freeport_stage_reference_20261231/plan.md`](../tools/validation/freeport_stage_reference_20261231/plan.md)
 
 ## Validation archive / freeport_tail_20261231
 

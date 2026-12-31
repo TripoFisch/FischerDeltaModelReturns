@@ -124,6 +124,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Should the Golden Gate keep its original water transport and separate depths?](https://tripofisch.com/sturgeon/lab-notebook/gate-resolved-faces-20261231.html) · 2026-12-31 · completed
 - [Can a gradual fallback after the first week protect short-term skill?](https://tripofisch.com/sturgeon/lab-notebook/freeport-transition-20261231.html) · 2026-12-31 · completed
 - [How much of the late Freeport miss predates the constant input?](https://tripofisch.com/sturgeon/lab-notebook/freeport-tail-20261231.html) · 2026-12-31 · completed
+- [Is the apparent thirty-metre water level error at Freeport a difference in height references?](https://tripofisch.com/sturgeon/lab-notebook/freeport-stage-reference-20261231.html) · 2026-12-31 · completed
 - [How far does an error in the Sacramento supply travel?](https://tripofisch.com/sturgeon/lab-notebook/freeport-routing-20261231.html) · 2026-12-31 · completed
 - [Which river forecast, if any, explains the repeated Freeport rate?](https://tripofisch.com/sturgeon/lab-notebook/freeport-origin-20261231.html) · 2026-12-31 · completed
 - [Does Freeport have an independent flow gauge for checking our forecasts?](https://tripofisch.com/sturgeon/lab-notebook/freeport-metadata-20261231.html) · 2026-12-31 · completed
@@ -131,6 +132,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a faster arm return work to a slower one at a tidal junction?](https://tripofisch.com/sturgeon/lab-notebook/fork-work-20261231.html) · 2026-12-31 · completed
 - [Does deep-channel momentum transfer from the northern forks to other Delta channels?](https://tripofisch.com/sturgeon/lab-notebook/fork-transfer-20261231.html) · 2026-12-31 · completed
 - [Do Sutter Slough’s false current reversals follow the real gate schedule?](https://tripofisch.com/sturgeon/lab-notebook/fork-supply-20261231.html) · 2026-12-31 · completed
+- [Which water-level gains survive a fixed gauge offset?](https://tripofisch.com/sturgeon/lab-notebook/fork-stage-offsets-20261231.html) · 2026-12-31 · completed
 - [Does the tide arrive late, or does local flow respond differently?](https://tripofisch.com/sturgeon/lab-notebook/fork-response-20261231.html) · 2026-12-31 · completed
 - [Could bottom currents returning from Elk Slough change Sutter’s false reversals?](https://tripofisch.com/sturgeon/lab-notebook/fork-network-20261231.html) · 2026-12-31 · completed
 - [Does the tidal reversal persist with enough water from Freeport?](https://tripofisch.com/sturgeon/lab-notebook/fork-inflow-20261231.html) · 2026-12-31 · completed
@@ -160,6 +162,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can we preserve local water until the upstream signal arrives?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-turnover-20261231.html) · 2026-12-31 · completed
 - [Can the upstream river tell us when the salt at Mossdale or Freeport will change?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-signal-20261231.html) · 2026-12-31 · completed
 - [Will the same salt forecast beat DSM2 across the whole Delta network on a new issue?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-network-20261231.html) · 2026-12-31 · running
+- [How easily could the apparent 23 wins against DSM2 disappear?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-margin-20261231.html) · 2026-12-31 · completed
 - [Can a large shared change in upstream flow improve a future Delta salt estimate?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-forward-20261231.html) · 2026-12-31 · running
 - [Can Railroad Cut alone explain the rise in salt at Middle River?](https://tripofisch.com/sturgeon/lab-notebook/delta-railroad-excursion-20261231.html) · 2026-12-31 · completed
 - [How long should an observed conductivity departure persist?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-20261231.html) · 2026-12-31 · completed
@@ -227,6 +230,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can returning tidewater explain the warm shallows in San Pablo?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-storage-20261231.html) · 2026-12-31 · completed
 - [Can pressure and salt be forecast with only the readings already received?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-receipts-20261231.html) · 2026-12-31 · running
 - [Can a smaller water model carry salt and temperature through the next twelve hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-march-20261231.html) · 2026-12-31 · completed
+- [How much can surface heat explain in the shallows?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-heat-20261231.html) · 2026-12-31 · completed
 - [Can an earlier tide tell us more than a neighboring sensor?](https://tripofisch.com/sturgeon/lab-notebook/bay-pier-salt-20261231.html) · 2026-12-31 · completed
 - [Why do the Bay and offshore winds disagree at the same place?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-axes-20261231.html) · 2026-12-31 · completed
 - [Can timely weather forecasts fill the missing Bay wind for floating objects?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-20261231.html) · 2026-12-31 · completed
