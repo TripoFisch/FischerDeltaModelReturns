@@ -1,0 +1,9 @@
+# Qualify the sequential archive correction in the actual runner
+
+The half-percent sequential approximation passed direct comparison under the condition-number limit of 16. It needed 269 direct solves in 2,160 frames. Freeze it for the candidate. The capacity is twelve pressure profiles, the energy threshold is 0.5%, and a reaction total outside 98–102% or any appreciably negative ocean reaction requires the direct solution. Use the reference solver for any possible drying or connectivity change, keeping all interpolation and station input choices unchanged.
+
+Introduce one correction instance per historical reconstruction. Use the public runner's existing pressure solution and boundary trace. The pressure library starts empty on every new mesh. Fit only after solving the current time or a previous time. No library is retained in a file. Do not change the public forecast correction, command line, input schema, output schema, standard salinity calculations, forecast horizon or the definition of an archived current observation.
+
+Check every written day against the imposed flow and rerun the paired age comparison at seeds 110 and 220. Compare the candidate directly with 2,160 full finite-element solutions using independent pressure energy, all boundary fluxes, current observations and interior cuts. Test fresh channel depths, changing tides, missing prior frames, dry disconnections, one-record startup, future-tail invariance and broad adjacent Python tests. Report failures at any stage. Require the original discharge tolerances at both openings, at most 0.5% energy error on projected frames, smaller cost than full wet solves, and no material change from the direct wet solution at independently measured current nodes.
+
+Re-evaluate meter errors relative to raw coarsened NOAA, to the current historical result and to the full wet answer. Quantify any remaining limitations. A direct historical reconstruction cannot validate a forward forecast.

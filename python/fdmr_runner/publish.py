@@ -1127,6 +1127,25 @@ def channel_places(geometry: dict, ids: list[int]) -> tuple[list[int], list[int]
     return [at[c] for c in ids if c in at], [c for c in ids if c not in at]
 
 
+def _finish_cycle(build: Path, final: Path, *, native_fields: bool) -> None:
+    """Prepare the complete issue before the caller moves its public pointer.
+
+    A native pass has no experimental replacements. Its field values therefore
+    match the forecasts already recorded in the ledger. Never give a failed
+    conversion a publication receipt, even if the previous issue is available.
+    """
+    if not native_fields:
+        os.rename(build, final)
+        return
+
+    from .native import stage
+
+    stage(build, final, link_unchanged=True)
+    # Only the disposable build tree is retired. Fresh index files and links
+    # to the original field data are already installed in the new directory.
+    shutil.rmtree(build, ignore_errors=True)
+
+
 def publish(
     region_dir: Path,
     store: Store,
@@ -1140,6 +1159,7 @@ def publish(
     trial: dict | None = None,
     whatif: dict | None = None,
     versions: dict[str, list[Path]] | None = None,
+    native_fields: bool = False,
 ) -> Path:
     """Publish a cycle. With `as_of` (a hindcast), the cycle's "now" is that
     time: nothing measured after it is read; river forecasts are the issue in
@@ -1154,7 +1174,8 @@ def publish(
     `whatif`), and nothing is kept in the prediction ledger. With `versions`
     (version id: the folders of the reaches it publishes itself, #172), the
     region's other model versions are published beside the default
-    (publish_versions)."""
+    (publish_versions). With native_fields the assembled cycle passes through
+    the prescribed cell rules before publication. All numerical data stay fixed."""
     region = load_region(region_dir)
     from . import display_water
 
@@ -1444,7 +1465,7 @@ def publish(
         final = out_dir / f"{cycle}.r{k}"
     index["cycle"] = final.name
     (cdir / "index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
-    os.rename(cdir, final)
+    _finish_cycle(cdir, final, native_fields=native_fields)
     writer.swap_link(out_dir, final.name, "current")
     if beside and not hindcast and not whatif and not trial:
         try:
@@ -1536,6 +1557,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ahead", type=int, default=14)
     ap.add_argument("--keep", type=int, default=3, help="cycles to keep, the newest first")
     ap.add_argument("--calibration", help="the calibration file written by fdmr_runner.calibrate")
+    ap.add_argument("--native-fields", action="store_true",
+                    help="validate and publish each version through the native prescribed cell interface")
     ap.add_argument("--with-reach", action="append", default=[], help="a reach published on its own schedule, to include (repeatable)")
     ap.add_argument("--as-of", help="a hindcast: publish as of this past time (UTC, 2026-11-21T00:00)")
     ap.add_argument("--version", action="append", default=[], metavar="ID=DIR",
@@ -1556,7 +1579,7 @@ def main(argv: list[str] | None = None) -> int:
     calibration = json.loads(cal_path.read_text(encoding="utf-8")) if cal_path and cal_path.exists() else None
     extra = [Path(p) for p in args.with_reach]  # one not there is a problem the cycle reports (#55)
     cdir = publish(Path(args.region), store, out, args.days, datums=datums, ahead=args.ahead,
-                   calibration=calibration, extra_reaches=extra, versions=versions,
+                   calibration=calibration, extra_reaches=extra, versions=versions, native_fields=args.native_fields,
                    as_of=int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp()) if args.as_of else None)
     # Each file once: a version's folder hard-links the default's.
     size = sum({(s.st_dev, s.st_ino): s.st_size for s in (f.stat() for f in cdir.rglob("*") if f.is_file())}.values())

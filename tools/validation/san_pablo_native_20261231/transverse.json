@@ -1,0 +1,5165 @@
+{
+  "transects": {
+    "seven": {
+      "relative_error": 0.0,
+      "transverse_m": [],
+      "links": 21
+    },
+    "along": {
+      "relative_error": 2.065890244984257e-16,
+      "transverse_m": [],
+      "links": 28
+    },
+    "across": {
+      "relative_error": 2.3827936239800957e-16,
+      "transverse_m": [
+        10.0,
+        420.0,
+        360.0,
+        849.9999999999999,
+        2280.0,
+        1820.0,
+        3050.0,
+        420.0,
+        2350.0,
+        740.0,
+        2630.0,
+        490.0
+      ],
+      "links": 33
+    },
+    "deeper": {
+      "relative_error": 2.7280628208401143e-16,
+      "transverse_m": [
+        340.0,
+        800.0,
+        2280.0,
+        2480.0,
+        5780.0,
+        3060.0,
+        9730.0,
+        2950.0,
+        10430.0,
+        3059.9999999999995,
+        7060.0,
+        790.0,
+        29.999999999999996
+      ],
+      "links": 34
+    },
+    "shared": {
+      "relative_error": 2.2112412310788818e-16,
+      "transverse_m": [
+        10.0,
+        420.0,
+        360.0,
+        849.9999999999999,
+        2280.0,
+        1820.0,
+        3050.0,
+        420.0,
+        2350.0,
+        740.0,
+        2630.0,
+        490.0
+      ],
+      "links": 40
+    },
+    "fine": {
+      "relative_error": 2.3827936239800957e-16,
+      "transverse_m": [
+        10.0,
+        420.0,
+        360.0,
+        849.9999999999999,
+        2280.0,
+        1820.0,
+        3050.0,
+        420.0,
+        2350.0,
+        740.0,
+        2630.0,
+        490.0
+      ],
+      "links": 33
+    }
+  },
+  "develop": {
+    "pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "pablo_ramp": 8.532521916010642,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "pablo_ramp": 12.608053994456359,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "pablo_ramp": 6.960322305274098,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "pablo_ramp": 11.374582181553961,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "pablo_ramp": 7.479947276134384,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "pablo_ramp": 11.77070471187939,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 39.32326647417378,
+                "opposite_hours": 36,
+                "peak_cm_s": 82.5072718344097
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 14.847816027066745,
+                "opposite_hours": 6,
+                "peak_cm_s": 81.61434216507621
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 13.574834666767238,
+                "opposite_hours": 4,
+                "peak_cm_s": 81.61434216507621
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "full_pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "full_pablo_ramp": 13.584488705406208,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "full_pablo_ramp": 19.584746015472934,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "full_pablo_ramp": 12.795449449515944,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "full_pablo_ramp": 18.991940769542616,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "full_pablo_ramp": 13.081477451844295,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "full_pablo_ramp": 19.325047299659616,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 44.152241544485406,
+                "opposite_hours": 37,
+                "peak_cm_s": 65.94624794881618
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 14.521156482814925,
+                "opposite_hours": 6,
+                "peak_cm_s": 74.65246009189124
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 15.922597965169782,
+                "opposite_hours": 4,
+                "peak_cm_s": 74.65246009189124
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "banks": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "banks": 11.160724067438286,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "banks": 14.583393818760204,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "banks": 10.088416658685189,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "banks": 13.635275190656824,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "banks": 10.204574864014537,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "banks": 13.696560012853265,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "banks": {
+                "vector_rmse_cm_s": 35.81431043083334,
+                "opposite_hours": 28,
+                "peak_cm_s": 89.60371436460244
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "banks": {
+                "vector_rmse_cm_s": 16.637235914529228,
+                "opposite_hours": 6,
+                "peak_cm_s": 87.71454033111708
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "banks": {
+                "vector_rmse_cm_s": 13.707023339791396,
+                "opposite_hours": 4,
+                "peak_cm_s": 87.71454033111708
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "seven": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "seven": 9.2630523561732,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "seven": 11.773364034248912,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "seven": 7.963811550757007,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "seven": 10.407091074229353,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "seven": 8.326391897825145,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "seven": 10.804239307360495,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "seven": {
+                "vector_rmse_cm_s": 36.84016583858274,
+                "opposite_hours": 30,
+                "peak_cm_s": 81.95050327598307
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "seven": {
+                "vector_rmse_cm_s": 15.09668865353272,
+                "opposite_hours": 6,
+                "peak_cm_s": 87.37905955541189
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "seven": {
+                "vector_rmse_cm_s": 13.796756869847501,
+                "opposite_hours": 4,
+                "peak_cm_s": 87.37905955541189
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "along": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "along": 10.298079756276177,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "along": 13.645360020998273,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "along": 9.058998322054022,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "along": 12.46755121591479,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "along": 9.421436373118475,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "along": 12.807186492297875,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "along": {
+                "vector_rmse_cm_s": 36.84606296325283,
+                "opposite_hours": 30,
+                "peak_cm_s": 85.40842209595624
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "along": {
+                "vector_rmse_cm_s": 15.571294686196103,
+                "opposite_hours": 7,
+                "peak_cm_s": 89.68448857613477
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "along": {
+                "vector_rmse_cm_s": 14.058954265402319,
+                "opposite_hours": 5,
+                "peak_cm_s": 89.68448857613477
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "across": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "across": 10.289166712856556,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "across": 13.480547810714857,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "across": 9.050592250599877,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "across": 12.289650568327588,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "across": 9.41164112726894,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "across": 12.628192152636075,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "across": {
+                "vector_rmse_cm_s": 36.533975772455534,
+                "opposite_hours": 30,
+                "peak_cm_s": 85.48825066460621
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "across": {
+                "vector_rmse_cm_s": 15.507344850276095,
+                "opposite_hours": 7,
+                "peak_cm_s": 89.36728141487148
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "across": {
+                "vector_rmse_cm_s": 13.940172726044105,
+                "opposite_hours": 5,
+                "peak_cm_s": 89.36728141487148
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "deeper": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "deeper": 13.074345937298638,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "deeper": 14.69569070152364,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "deeper": 12.231764926817073,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "deeper": 13.72457140791467,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "deeper": 12.372741394569124,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "deeper": 13.844232635290215,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 32.68295319272079,
+                "opposite_hours": 21,
+                "peak_cm_s": 87.72739449598417
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 15.836318374764613,
+                "opposite_hours": 7,
+                "peak_cm_s": 88.64474339407397
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 13.258346860243753,
+                "opposite_hours": 5,
+                "peak_cm_s": 88.64474339407397
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "shared": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "shared": 10.291539470818366,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "shared": 13.564195121861289,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "shared": 9.052275822742207,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "shared": 12.379970061185029,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "shared": 9.414116258797087,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "shared": 12.719075527125954,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "shared": {
+                "vector_rmse_cm_s": 36.69254621621383,
+                "opposite_hours": 30,
+                "peak_cm_s": 85.44927794054608
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "shared": {
+                "vector_rmse_cm_s": 15.539420088200801,
+                "opposite_hours": 7,
+                "peak_cm_s": 89.53058347143254
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "shared": {
+                "vector_rmse_cm_s": 14.000299889209009,
+                "opposite_hours": 5,
+                "peak_cm_s": 89.53058347143254
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "fine": {
+      "14d": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 4031,
+          "centered_cm": {
+            "single": 9.342989746360585,
+            "fine": 10.520741977286962,
+            "local": 6.758014938299758
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 4032,
+          "centered_cm": {
+            "single": 10.75643243921853,
+            "fine": 13.753716527223766,
+            "local": 6.910285010866691
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 8.240245139147245,
+            "fine": 9.314111834517725,
+            "local": 4.995502216975687
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 288,
+          "centered_cm": {
+            "single": 9.344034386606205,
+            "fine": 12.589964895079378,
+            "local": 4.408316364658427
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 8.442764951949126,
+            "fine": 9.667292642739172,
+            "local": 5.462530438022243
+          }
+        },
+        "Port Chicago": {
+          "starts": 12,
+          "hours": 576,
+          "centered_cm": {
+            "single": 9.67745824541082,
+            "fine": 12.926875689750972,
+            "local": 5.298717736495969
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 5,
+            "hours": 239,
+            "observed_peak_cm_s": 136.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 20.523923211895337,
+                "opposite_hours": 7,
+                "peak_cm_s": 123.534
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.28677790730505,
+                "opposite_hours": 27,
+                "peak_cm_s": 80.30489654694195
+              },
+              "fine": {
+                "vector_rmse_cm_s": 36.6129073602921,
+                "opposite_hours": 30,
+                "peak_cm_s": 85.87632105104271
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 80.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 12.868814715245033,
+                "opposite_hours": 3,
+                "peak_cm_s": 77.214
+              },
+              "single": {
+                "vector_rmse_cm_s": 14.899940045308474,
+                "opposite_hours": 7,
+                "peak_cm_s": 81.84296251559482
+              },
+              "fine": {
+                "vector_rmse_cm_s": 15.557502917191066,
+                "opposite_hours": 7,
+                "peak_cm_s": 89.44169932020782
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 1,
+            "hours": 48,
+            "observed_peak_cm_s": 92.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.717488387796045,
+                "opposite_hours": 1,
+                "peak_cm_s": 86.90600000000002
+              },
+              "single": {
+                "vector_rmse_cm_s": 13.498220067990783,
+                "opposite_hours": 5,
+                "peak_cm_s": 81.84296251559482
+              },
+              "fine": {
+                "vector_rmse_cm_s": 14.017831382220225,
+                "opposite_hours": 5,
+                "peak_cm_s": 89.44169932020782
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        }
+      }
+    },
+    "clock": {
+      "starts": 12,
+      "rms_cm": 0.36301685206308654
+    },
+    "excluded": {},
+    "checks": {
+      "single": {
+        "success": 12,
+        "depth_m": 7.669099556187742,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "pablo_ramp": {
+        "success": 12,
+        "depth_m": 0.2405459569089221,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "full_pablo_ramp": {
+        "success": 12,
+        "depth_m": 0.21013157715613406,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "banks": {
+        "success": 12,
+        "depth_m": 2.6700848015718353,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "seven": {
+        "success": 12,
+        "depth_m": 7.646776592058982,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "along": {
+        "success": 12,
+        "depth_m": 0.22158863740133583,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.318767317570746e-11
+      },
+      "across": {
+        "success": 12,
+        "depth_m": 0.2221708691788309,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "deeper": {
+        "success": 12,
+        "depth_m": 2.617547405225513,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.73070496506989e-12
+      },
+      "shared": {
+        "success": 12,
+        "depth_m": 0.22184167877003347,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.3415046851150692e-11
+      },
+      "fine": {
+        "success": 12,
+        "depth_m": 0.22436969487629455,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.219114195322618e-12
+      }
+    }
+  },
+  "transfer": {
+    "pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "pablo_ramp": 7.164919588780092,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "pablo_ramp": 10.951610371283579,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "pablo_ramp": 6.3522862924672046,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "pablo_ramp": 9.983985805045698,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "pablo_ramp": 7.216939442848726,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "pablo_ramp": 11.334778571271341,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 35.93166404809362,
+                "opposite_hours": 15,
+                "peak_cm_s": 74.01293259822069
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 18.396975515389418,
+                "opposite_hours": 8,
+                "peak_cm_s": 100.61413424889662
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 18.396975515389418,
+                "opposite_hours": 8,
+                "peak_cm_s": 100.61413424889662
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 16.596138978947327,
+                "opposite_hours": 4,
+                "peak_cm_s": 100.61413424889662
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 16.596138978947327,
+                "opposite_hours": 4,
+                "peak_cm_s": 100.61413424889662
+              }
+            }
+          }
+        }
+      }
+    },
+    "full_pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "full_pablo_ramp": 12.35923745346829,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "full_pablo_ramp": 18.477117571717006,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "full_pablo_ramp": 10.531436653100153,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "full_pablo_ramp": 16.438015802260566,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "full_pablo_ramp": 13.985924898869062,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "full_pablo_ramp": 20.088164781718174,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 41.149596380088134,
+                "opposite_hours": 17,
+                "peak_cm_s": 58.517797711195655
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 17.80489395073766,
+                "opposite_hours": 12,
+                "peak_cm_s": 98.9347157211121
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 17.80489395073766,
+                "opposite_hours": 12,
+                "peak_cm_s": 98.9347157211121
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 17.470700176441824,
+                "opposite_hours": 8,
+                "peak_cm_s": 98.9347157211121
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 17.470700176441824,
+                "opposite_hours": 8,
+                "peak_cm_s": 98.9347157211121
+              }
+            }
+          }
+        }
+      }
+    },
+    "banks": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "banks": 10.196690417384724,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "banks": 12.886299911321528,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "banks": 9.81364732392485,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "banks": 12.476471505113592,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "banks": 9.967462026166938,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "banks": 12.765467959442574,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "banks": {
+                "vector_rmse_cm_s": 32.278027693008546,
+                "opposite_hours": 14,
+                "peak_cm_s": 78.44147771996481
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "banks": {
+                "vector_rmse_cm_s": 21.949645072323154,
+                "opposite_hours": 10,
+                "peak_cm_s": 108.71342525515648
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "banks": {
+                "vector_rmse_cm_s": 21.949645072323154,
+                "opposite_hours": 10,
+                "peak_cm_s": 108.71342525515648
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "banks": {
+                "vector_rmse_cm_s": 18.178572034069944,
+                "opposite_hours": 4,
+                "peak_cm_s": 108.71342525515648
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "banks": {
+                "vector_rmse_cm_s": 18.178572034069944,
+                "opposite_hours": 4,
+                "peak_cm_s": 108.71342525515648
+              }
+            }
+          }
+        }
+      }
+    },
+    "seven": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "seven": 7.834667893908604,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "seven": 9.987155930068381,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "seven": 7.53483139107963,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "seven": 9.448377557416157,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "seven": 7.578754784604571,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "seven": 10.103934164309901,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "seven": {
+                "vector_rmse_cm_s": 33.492694394719216,
+                "opposite_hours": 14,
+                "peak_cm_s": 73.05235880121029
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "seven": {
+                "vector_rmse_cm_s": 18.54703035366546,
+                "opposite_hours": 10,
+                "peak_cm_s": 112.56821533905492
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "seven": {
+                "vector_rmse_cm_s": 18.54703035366546,
+                "opposite_hours": 10,
+                "peak_cm_s": 112.56821533905492
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "seven": {
+                "vector_rmse_cm_s": 15.274214330033875,
+                "opposite_hours": 6,
+                "peak_cm_s": 112.56821533905492
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "seven": {
+                "vector_rmse_cm_s": 15.274214330033875,
+                "opposite_hours": 6,
+                "peak_cm_s": 112.56821533905492
+              }
+            }
+          }
+        }
+      }
+    },
+    "along": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "along": 8.900981131753305,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "along": 11.873193118560364,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "along": 8.360376054264798,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "along": 11.171541970436008,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "along": 8.997420070241782,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "along": 12.139119514604966,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "along": {
+                "vector_rmse_cm_s": 33.573714899277704,
+                "opposite_hours": 15,
+                "peak_cm_s": 75.85878677344039
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "along": {
+                "vector_rmse_cm_s": 19.332190639862386,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.90429232547676
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "along": {
+                "vector_rmse_cm_s": 19.332190639862386,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.90429232547676
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "along": {
+                "vector_rmse_cm_s": 15.435414850503083,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.90429232547676
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "along": {
+                "vector_rmse_cm_s": 15.435414850503083,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.90429232547676
+              }
+            }
+          }
+        }
+      }
+    },
+    "across": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "across": 8.896643697419025,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "across": 11.703424391230694,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "across": 8.424589818756072,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "across": 11.062071555550437,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "across": 8.942431649712848,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "across": 11.937630451988849,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "across": {
+                "vector_rmse_cm_s": 33.27493676952124,
+                "opposite_hours": 14,
+                "peak_cm_s": 75.47855930068691
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "across": {
+                "vector_rmse_cm_s": 19.21561249898728,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.55785343000613
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "across": {
+                "vector_rmse_cm_s": 19.21561249898728,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.55785343000613
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "across": {
+                "vector_rmse_cm_s": 15.36795173916247,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.55785343000613
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "across": {
+                "vector_rmse_cm_s": 15.36795173916247,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.55785343000613
+              }
+            }
+          }
+        }
+      }
+    },
+    "deeper": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "deeper": 12.068525109997175,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "deeper": 13.133000717919671,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "deeper": 12.125331798245712,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "deeper": 13.114945824140984,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "deeper": 12.12958155763551,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "deeper": 13.208566049949669,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 29.04600123238687,
+                "opposite_hours": 11,
+                "peak_cm_s": 77.4981184469458
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 19.730643453279566,
+                "opposite_hours": 9,
+                "peak_cm_s": 114.13949186063842
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 19.730643453279566,
+                "opposite_hours": 9,
+                "peak_cm_s": 114.13949186063842
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 15.74881592406056,
+                "opposite_hours": 5,
+                "peak_cm_s": 114.13949186063842
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 15.74881592406056,
+                "opposite_hours": 5,
+                "peak_cm_s": 114.13949186063842
+              }
+            }
+          }
+        }
+      }
+    },
+    "shared": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "shared": 8.896460686513603,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "shared": 11.789381549908374,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "shared": 8.389216709443557,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "shared": 11.116826530080225,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "shared": 8.96789804390935,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "shared": 12.03991931053135,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "shared": {
+                "vector_rmse_cm_s": 33.42688552697419,
+                "opposite_hours": 14,
+                "peak_cm_s": 75.6773492498708
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "shared": {
+                "vector_rmse_cm_s": 19.27520224924269,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.7376788123037
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "shared": {
+                "vector_rmse_cm_s": 19.27520224924269,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.7376788123037
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "shared": {
+                "vector_rmse_cm_s": 15.401573485783562,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.7376788123037
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "shared": {
+                "vector_rmse_cm_s": 15.401573485783562,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.7376788123037
+              }
+            }
+          }
+        }
+      }
+    },
+    "fine": {
+      "14d": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 1007,
+          "centered_cm": {
+            "single": 8.145770214425395,
+            "fine": 9.113961659192569,
+            "local": 6.020084966473899
+          }
+        },
+        "Port Chicago": {
+          "starts": 2,
+          "hours": 672,
+          "centered_cm": {
+            "single": 9.02014052731527,
+            "fine": 11.969556470820192,
+            "local": 6.17594408506047
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.127844674852936,
+            "fine": 8.64842015036496,
+            "local": 5.0469921130873034
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 72,
+          "centered_cm": {
+            "single": 8.767309643035585,
+            "fine": 11.325346526963996,
+            "local": 5.400156487774266
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 7.635663397686255,
+            "fine": 9.197025739631274,
+            "local": 5.410368060095597
+          }
+        },
+        "Port Chicago": {
+          "starts": 3,
+          "hours": 144,
+          "centered_cm": {
+            "single": 8.9953832518111,
+            "fine": 12.247313333130974,
+            "local": 5.84590983422974
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 2,
+            "hours": 96,
+            "observed_peak_cm_s": 112.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.523202769883307,
+                "opposite_hours": 3,
+                "peak_cm_s": 119.608
+              },
+              "single": {
+                "vector_rmse_cm_s": 32.783579858042145,
+                "opposite_hours": 13,
+                "peak_cm_s": 71.49648534366142
+              },
+              "fine": {
+                "vector_rmse_cm_s": 33.356469659383826,
+                "opposite_hours": 14,
+                "peak_cm_s": 76.11617764382494
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "fine": {
+                "vector_rmse_cm_s": 19.28666778658025,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.6245409095281
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 102.2,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.32378414733584,
+                "opposite_hours": 10,
+                "peak_cm_s": 101.317
+              },
+              "single": {
+                "vector_rmse_cm_s": 18.49486138935859,
+                "opposite_hours": 10,
+                "peak_cm_s": 102.99309590386088
+              },
+              "fine": {
+                "vector_rmse_cm_s": 19.28666778658025,
+                "opposite_hours": 10,
+                "peak_cm_s": 115.6245409095281
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "fine": {
+                "vector_rmse_cm_s": 15.400113227241748,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.6245409095281
+              }
+            }
+          },
+          "depth": {
+            "starts": 3,
+            "hours": 144,
+            "observed_peak_cm_s": 105.1,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 14.516440601581435,
+                "opposite_hours": 4,
+                "peak_cm_s": 110.18100000000001
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.015669876387296,
+                "opposite_hours": 6,
+                "peak_cm_s": 102.99309590386088
+              },
+              "fine": {
+                "vector_rmse_cm_s": 15.400113227241748,
+                "opposite_hours": 6,
+                "peak_cm_s": 115.6245409095281
+              }
+            }
+          }
+        }
+      }
+    },
+    "clock": {
+      "starts": 3,
+      "rms_cm": 0.34842438940347376
+    },
+    "excluded": {
+      "20240402": "coastal history",
+      "20240420": "coastal history",
+      "20240508": "coastal history",
+      "20240526": "coastal history",
+      "20240613": "coastal history",
+      "20240701": "coastal history",
+      "20240719": "coastal history",
+      "20240806": "not enough values to unpack (expected 1, got 0)",
+      "20240824": "not enough values to unpack (expected 1, got 0)",
+      "20240911": "not enough values to unpack (expected 1, got 0)"
+    },
+    "checks": {
+      "single": {
+        "success": 3,
+        "depth_m": 7.581772705291821,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "pablo_ramp": {
+        "success": 3,
+        "depth_m": 0.31709790033439234,
+        "boundary_m": 0.0,
+        "closure_m3s": 6.934897101018578e-12
+      },
+      "full_pablo_ramp": {
+        "success": 3,
+        "depth_m": 0.30882953381467226,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.048583938740194e-12
+      },
+      "banks": {
+        "success": 3,
+        "depth_m": 2.5972905630272143,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "seven": {
+        "success": 3,
+        "depth_m": 7.56946171563647,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "along": {
+        "success": 3,
+        "depth_m": 0.1398832798826255,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.3216094885137863e-11
+      },
+      "across": {
+        "success": 3,
+        "depth_m": 0.14393580535768336,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.16227077646181e-12
+      },
+      "deeper": {
+        "success": 3,
+        "depth_m": 2.5339915403931594,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.16227077646181e-12
+      },
+      "shared": {
+        "success": 3,
+        "depth_m": 0.1402355947552254,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.3301360013429075e-11
+      },
+      "fine": {
+        "success": 3,
+        "depth_m": 0.1392814946754226,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.219114195322618e-12
+      }
+    }
+  },
+  "archive": {
+    "pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "pablo_ramp": 10.125393002828458,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "pablo_ramp": 14.235628045612023,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "pablo_ramp": 6.712308177648879,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "pablo_ramp": 10.25464514987898,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "pablo_ramp": 8.927086782676673,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "pablo_ramp": 13.565855262268078,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "pablo_ramp": 8.915075080339221,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "pablo_ramp": 13.518301573994174,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 40.197090151744234,
+                "opposite_hours": 71,
+                "peak_cm_s": 90.5785708503992
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 19.495840458373262,
+                "opposite_hours": 25,
+                "peak_cm_s": 103.67278861814904
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 19.495840458373262,
+                "opposite_hours": 25,
+                "peak_cm_s": 103.67278861814904
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 17.40298952490604,
+                "opposite_hours": 16,
+                "peak_cm_s": 103.67278861814904
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "pablo_ramp": {
+                "vector_rmse_cm_s": 17.40298952490604,
+                "opposite_hours": 16,
+                "peak_cm_s": 103.67278861814904
+              }
+            }
+          }
+        }
+      }
+    },
+    "full_pablo_ramp": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "full_pablo_ramp": 14.950921499621755,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "full_pablo_ramp": 21.196481002912886,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "full_pablo_ramp": 12.11734499033983,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "full_pablo_ramp": 17.52928608964184,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "full_pablo_ramp": 14.577503955849574,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "full_pablo_ramp": 21.64329114982356,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "full_pablo_ramp": 14.472968892570865,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "full_pablo_ramp": 21.486988683779902,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 44.81938671349005,
+                "opposite_hours": 86,
+                "peak_cm_s": 73.22657735919395
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 18.73847163724117,
+                "opposite_hours": 32,
+                "peak_cm_s": 99.71379758749306
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 18.73847163724117,
+                "opposite_hours": 32,
+                "peak_cm_s": 99.71379758749306
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 18.01815469529136,
+                "opposite_hours": 23,
+                "peak_cm_s": 99.71379758749306
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "full_pablo_ramp": {
+                "vector_rmse_cm_s": 18.01815469529136,
+                "opposite_hours": 23,
+                "peak_cm_s": 99.71379758749306
+              }
+            }
+          }
+        }
+      }
+    },
+    "banks": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "banks": 13.082922538699925,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "banks": 16.728453386836286,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "banks": 9.662801205457079,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "banks": 12.41150755173272,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "banks": 12.053214682284878,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "banks": 15.911893317347946,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "banks": 12.081994379433159,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "banks": 15.898862767758756,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "banks": {
+                "vector_rmse_cm_s": 37.14751580765523,
+                "opposite_hours": 63,
+                "peak_cm_s": 99.04676128816189
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "banks": {
+                "vector_rmse_cm_s": 22.914305910479232,
+                "opposite_hours": 34,
+                "peak_cm_s": 113.52040866858104
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "banks": {
+                "vector_rmse_cm_s": 22.914305910479232,
+                "opposite_hours": 34,
+                "peak_cm_s": 113.52040866858104
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "banks": {
+                "vector_rmse_cm_s": 18.995882174853357,
+                "opposite_hours": 25,
+                "peak_cm_s": 113.52040866858104
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "banks": {
+                "vector_rmse_cm_s": 18.995882174853357,
+                "opposite_hours": 25,
+                "peak_cm_s": 113.52040866858104
+              }
+            }
+          }
+        }
+      }
+    },
+    "seven": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "seven": 10.694731493844962,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "seven": 13.114922761005326,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "seven": 7.504827866915377,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "seven": 9.544799171080001,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "seven": 9.568642442448663,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "seven": 12.268473972371115,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "seven": 9.577015430012006,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "seven": 12.260935658172258,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "seven": {
+                "vector_rmse_cm_s": 37.45202536929018,
+                "opposite_hours": 63,
+                "peak_cm_s": 90.04482090135664
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "seven": {
+                "vector_rmse_cm_s": 19.38866105837037,
+                "opposite_hours": 27,
+                "peak_cm_s": 113.44852468204142
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "seven": {
+                "vector_rmse_cm_s": 19.38866105837037,
+                "opposite_hours": 27,
+                "peak_cm_s": 113.44852468204142
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "seven": {
+                "vector_rmse_cm_s": 15.848063063334466,
+                "opposite_hours": 18,
+                "peak_cm_s": 113.44852468204142
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "seven": {
+                "vector_rmse_cm_s": 15.848063063334466,
+                "opposite_hours": 18,
+                "peak_cm_s": 113.44852468204142
+              }
+            }
+          }
+        }
+      }
+    },
+    "along": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "along": 11.460371657667414,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "along": 14.790904300378719,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "along": 8.601763232162309,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "along": 11.382670250134998,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "along": 10.43291455682349,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "along": 14.13763544077894,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "along": 10.428142749758692,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "along": 14.117002073969937,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "along": {
+                "vector_rmse_cm_s": 37.51635259780305,
+                "opposite_hours": 63,
+                "peak_cm_s": 93.31633841261619
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "along": {
+                "vector_rmse_cm_s": 20.06232525066432,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.53235917665397
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "along": {
+                "vector_rmse_cm_s": 20.06232525066432,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.53235917665397
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "along": {
+                "vector_rmse_cm_s": 15.99573926667515,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.53235917665397
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "along": {
+                "vector_rmse_cm_s": 15.99573926667515,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.53235917665397
+              }
+            }
+          }
+        }
+      }
+    },
+    "across": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "across": 11.467438936497619,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "across": 14.66091950693033,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "across": 8.600779199409885,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "across": 11.22800836457694,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "across": 10.443399482213414,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "across": 13.986175872168522,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "across": 10.441558780309947,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "across": 13.968894748017863,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "across": {
+                "vector_rmse_cm_s": 37.271256114938836,
+                "opposite_hours": 63,
+                "peak_cm_s": 93.37186384052076
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "across": {
+                "vector_rmse_cm_s": 19.987833637248517,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.21631274410316
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "across": {
+                "vector_rmse_cm_s": 19.987833637248517,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.21631274410316
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "across": {
+                "vector_rmse_cm_s": 15.983275318789723,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.21631274410316
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "across": {
+                "vector_rmse_cm_s": 15.983275318789723,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.21631274410316
+              }
+            }
+          }
+        }
+      }
+    },
+    "deeper": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "deeper": 14.43783758420222,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "deeper": 16.277447136159818,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "deeper": 11.442078472879981,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "deeper": 12.511313740871646,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "deeper": 13.748551372987563,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "deeper": 15.616426550795984,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "deeper": 13.783872205462389,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "deeper": 15.647224459998613,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 33.590469783726526,
+                "opposite_hours": 47,
+                "peak_cm_s": 95.83261719785142
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 20.76690296349668,
+                "opposite_hours": 24,
+                "peak_cm_s": 116.24026709561916
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 20.76690296349668,
+                "opposite_hours": 24,
+                "peak_cm_s": 116.24026709561916
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 16.65344035228616,
+                "opposite_hours": 15,
+                "peak_cm_s": 116.24026709561916
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "deeper": {
+                "vector_rmse_cm_s": 16.65344035228616,
+                "opposite_hours": 15,
+                "peak_cm_s": 116.24026709561916
+              }
+            }
+          }
+        }
+      }
+    },
+    "shared": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "shared": 11.46167101344578,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "shared": 14.726617728324811,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "shared": 8.599302059905378,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "shared": 11.306446578939983,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "shared": 10.43531590569323,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "shared": 14.062709107450821,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "shared": 10.43195557906746,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "shared": 14.043708845320015,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "shared": {
+                "vector_rmse_cm_s": 37.39543748272338,
+                "opposite_hours": 63,
+                "peak_cm_s": 93.34547870571967
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "shared": {
+                "vector_rmse_cm_s": 20.025541531804176,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.37869942184722
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "shared": {
+                "vector_rmse_cm_s": 20.025541531804176,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.37869942184722
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "shared": {
+                "vector_rmse_cm_s": 15.98859182195545,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.37869942184722
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "shared": {
+                "vector_rmse_cm_s": 15.98859182195545,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.37869942184722
+              }
+            }
+          }
+        }
+      }
+    },
+    "fine": {
+      "14d": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 3360,
+          "centered_cm": {
+            "single": 11.139625681892802,
+            "fine": 11.657537892393515,
+            "local": 9.467116575193584
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 3251,
+          "centered_cm": {
+            "single": 12.485683147661657,
+            "fine": 14.899450161818601,
+            "local": 9.980490867176538
+          }
+        }
+      },
+      "day14": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 240,
+          "centered_cm": {
+            "single": 7.576527418963865,
+            "fine": 8.835885705976134,
+            "local": 4.560869681083699
+          }
+        },
+        "Port Chicago": {
+          "starts": 10,
+          "hours": 233,
+          "centered_cm": {
+            "single": 8.540544283414578,
+            "fine": 11.501124514288312,
+            "local": 4.351907951306757
+          }
+        }
+      },
+      "posted": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 470,
+          "centered_cm": {
+            "single": 10.140011094674101,
+            "fine": 10.654947725428467,
+            "local": 7.881706559570224,
+            "noaa": 7.351439761928494
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 423,
+          "centered_cm": {
+            "single": 11.569093134506787,
+            "fine": 14.23979659364744,
+            "local": 8.496030597607236,
+            "noaa": 8.017997465476725
+          }
+        }
+      },
+      "48h": {
+        "Martinez": {
+          "starts": 10,
+          "hours": 480,
+          "centered_cm": {
+            "single": 10.15722496683202,
+            "fine": 10.652338277073389,
+            "local": 7.914945028757775,
+            "noaa": 7.337704054229137
+          }
+        },
+        "Port Chicago": {
+          "starts": 9,
+          "hours": 432,
+          "centered_cm": {
+            "single": 11.570268184969418,
+            "fine": 14.222954311374227,
+            "local": 8.505749810529368,
+            "noaa": 8.028338788361989
+          }
+        }
+      },
+      "current": {
+        "s06010": {
+          "all": {
+            "starts": 10,
+            "hours": 480,
+            "observed_peak_cm_s": 134.5,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.743392556486022,
+                "opposite_hours": 32,
+                "peak_cm_s": 124.684
+              },
+              "single": {
+                "vector_rmse_cm_s": 36.72662064014642,
+                "opposite_hours": 58,
+                "peak_cm_s": 87.77339437744801
+              },
+              "fine": {
+                "vector_rmse_cm_s": 37.33931715990536,
+                "opposite_hours": 65,
+                "peak_cm_s": 93.68203424749143
+              }
+            }
+          },
+          "depth": {
+            "starts": 0,
+            "hours": 0
+          }
+        },
+        "s08010": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "fine": {
+                "vector_rmse_cm_s": 20.03036499569513,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.26155110163717
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 112.4,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.627341556816853,
+                "opposite_hours": 17,
+                "peak_cm_s": 117.61699999999999
+              },
+              "single": {
+                "vector_rmse_cm_s": 19.60001491601769,
+                "opposite_hours": 26,
+                "peak_cm_s": 104.99029303623288
+              },
+              "fine": {
+                "vector_rmse_cm_s": 20.03036499569513,
+                "opposite_hours": 27,
+                "peak_cm_s": 116.26155110163717
+              }
+            }
+          }
+        },
+        "s08010_b2": {
+          "all": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "fine": {
+                "vector_rmse_cm_s": 15.989566954470371,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.26155110163717
+              }
+            }
+          },
+          "depth": {
+            "starts": 10,
+            "hours": 393,
+            "observed_peak_cm_s": 119.7,
+            "models": {
+              "published_current": {
+                "vector_rmse_cm_s": 15.129086763395158,
+                "opposite_hours": 16,
+                "peak_cm_s": 126.83899999999998
+              },
+              "single": {
+                "vector_rmse_cm_s": 16.63645927487611,
+                "opposite_hours": 17,
+                "peak_cm_s": 104.99029303623288
+              },
+              "fine": {
+                "vector_rmse_cm_s": 15.989566954470371,
+                "opposite_hours": 18,
+                "peak_cm_s": 116.26155110163717
+              }
+            }
+          }
+        }
+      }
+    },
+    "clock": {
+      "starts": 10,
+      "rms_cm": 0.36415371342116665
+    },
+    "excluded": {},
+    "checks": {
+      "single": {
+        "success": 10,
+        "depth_m": 7.673401850498325,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "pablo_ramp": {
+        "success": 10,
+        "depth_m": 0.1865671208127948,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "full_pablo_ramp": {
+        "success": 10,
+        "depth_m": 0.16074425471772313,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "banks": {
+        "success": 10,
+        "depth_m": 2.6088170834989493,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "seven": {
+        "success": 10,
+        "depth_m": 7.658861145024858,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.8189894035458565e-12
+      },
+      "along": {
+        "success": 10,
+        "depth_m": 0.1536669253798133,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.2676082405960187e-11
+      },
+      "across": {
+        "success": 10,
+        "depth_m": 0.15647861545494846,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "deeper": {
+        "success": 10,
+        "depth_m": 2.554723665638357,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.275957614183426e-12
+      },
+      "shared": {
+        "success": 10,
+        "depth_m": 0.15399543773504876,
+        "boundary_m": 0.0,
+        "closure_m3s": 1.3443468560581096e-11
+      },
+      "fine": {
+        "success": 10,
+        "depth_m": 0.15168969935617427,
+        "boundary_m": 0.0,
+        "closure_m3s": 7.219114195322618e-12
+      }
+    }
+  }
+}

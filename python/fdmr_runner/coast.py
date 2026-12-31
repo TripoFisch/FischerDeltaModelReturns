@@ -636,6 +636,26 @@ def overlap(m: mesh.Mesh, p: dict, data: dict[int, dict], bay_hours: dict[int, d
 # The fit past the forecast's end: tides and the wind.
 
 
+def mesh_box(cfg: dict, g: grid.Grid, m: mesh.Mesh, path: Path) -> dict[str, np.ndarray]:
+    """Read a source box once. Convert WCOFS winds before spatial averaging."""
+    with np.load(path) as raw:
+        data = dict(raw)
+    if cfg.get("ofs") == "wcofs" and ("wind_u" in data or "wind_v" in data):
+        if "wind_u" not in data or "wind_v" not in data:
+            raise ValueError("incomplete WCOFS wind vector")
+        data["wind_u"], data["wind_v"] = fields.earth_wind(data["wind_u"], data["wind_v"], g.angle)
+    return fields.on_mesh(m, data)
+
+
+def _earth_series(cfg: dict, g: grid.Grid, wi: int | None, wind: np.ndarray) -> np.ndarray:
+    """Use the same axes for raw archive samples, held hours and NWS forecasts."""
+    if wi is None or cfg.get("ofs") != "wcofs":
+        return wind
+    # Only the two raw series enter this conversion. The NWS wind is already
+    # geographic. No stored file changes, so mixed-age archives stay usable.
+    return np.column_stack(fields.earth_wind(wind[:, 0], wind[:, 1], g.angle.ravel()[wi]))
+
+
 def wind_index(cfg: dict, g: grid.Grid) -> int | None:
     """The box's water point nearest the place whose wind drives the extension's wind term."""
     w = cfg.get("extension", {}).get("wind")
@@ -670,7 +690,7 @@ def fit(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, boxes: dict[int, Path
                 stack[k].append(m.at_nodes(d[k]))
             wind.append((float(d["wind_u"].ravel()[wi]), float(d["wind_v"].ravel()[wi])) if wi is not None else (np.nan, np.nan))
     stack = {k: np.stack(v) for k, v in stack.items()}
-    wind = np.array(wind)
+    wind = _earth_series(cfg, g, wi, np.array(wind))
     names = extend.resolvable((ts[-1] - ts[0]) / HOUR, cfg["output_every_h"])
     q = np.zeros(len(ts))
     w = x.get("wind")
@@ -698,7 +718,7 @@ def held_wind(cfg: dict, g: grid.Grid, boxes: dict[int, Path]) -> tuple[np.ndarr
         with np.load(boxes[int(t)]) as d:
             if wi is not None and "wind_u" in d.files:
                 w[i] = (float(d["wind_u"].ravel()[wi]), float(d["wind_v"].ravel()[wi]))
-    return ts, w
+    return ts, _earth_series(cfg, g, wi, w)
 
 
 def extension_hours(cfg: dict, f, held: dict[int, dict], wind_held: tuple[np.ndarray, np.ndarray], end: int,
@@ -1009,6 +1029,8 @@ def publish(cfg: dict, region_dir: Path, m: mesh.Mesh, edge_sets: dict, hours: d
     }
     if wind_days:
         entry["wind"] = {"file": "wind", "fields": ["wind_u", "wind_v"], "days": wind_days}
+        if cfg.get("ofs") == "wcofs":
+            entry["wind"].update(frame="east_north", source_frame="roms_grid")
     if waves_file:
         entry["waves"] = waves_file
     if view_days:
@@ -1122,7 +1144,7 @@ def main(argv: list[str] | None = None) -> int:
         print("no output times held")
         return 1
     ts = np.array(sorted(boxes))
-    at = {int(t): fields.on_mesh(m, dict(np.load(boxes[int(t)]))) for t in ts}
+    at = {int(t): mesh_box(cfg, g, m, boxes[int(t)]) for t in ts}
     hours = fields.between(ts, at, np.arange(ts[0], ts[-1] + 1, HOUR))
     water = f"the top {upper:g} m (or the whole depth where shallower)" if upper else "the whole depth"
     assumed = [{"input": "the coastal model's own forecast", "how": f"its output every {cfg['output_every_h']} hours filled to each hour, "

@@ -1,0 +1,87 @@
+{
+  "id": "river-offset-20261231",
+  "title": "Can a quieter reach retain a real flow offset without missing a surge?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "Keeping a measured offset until inflow guidance departs from its initial value passed the station checks. Over shared starts, the median flow error dropped from 3.114 to 2.970 m³/s. It still needs a routing test.",
+  "question": "Can the previous guidance error distinguish a persistent operating offset from real changes in flow?",
+  "method": [
+    "We tested three ways to join the last reading to the incoming forecast. One learned a persistent difference from earlier agency issues, one removed the starting difference as the forecast changed, and one weighted guidance and persistence by their earlier errors. We froze the rules and estimates before verifying each against identical measured hours.",
+    "The reference join used a documented start-time reading and removed the starting difference over a day. The operational forecast remained a separate control. All 182 archived control errors reproduced. Earlier fits used only station readings both observed and received by each nominal start."
+  ],
+  "measured": [
+    "Median across stations of each station’s root mean square error against measured values in its own units. Each candidate uses the same measured pairs as the control. Summary tables also give overall mean absolute error and station win counts."
+  ],
+  "results": [
+    "On 18,071 paired observations the change-based join gave median error 2.970 against the one-day join at 3.101, published forecast 3.114 and incoming guidance 3.136. It beat incoming guidance at 12 of 14 stations, as did the plain one-day join. Pooled absolute error fell from 3.92 published to 3.33. The same method improved three-day median and absolute errors in both tested periods and passed the protected tails.",
+    "The completed 14-day median over 14 gauges was 3.458 m³/s against the original 3.774 and strict holding at 3.505. At Gridley it moved from 7.167 to 0.716, still above holding at 0.706. Stevinson went from 1.828 to 1.029. Marysville moved from 3.646 to 3.633 but Modesto worsened from 1.643 to 1.712.",
+    "On the 42 newest station starts with a matching pair of numeric input values, the median gain was small, 18.629 to 18.610. Historical offset learning failed the early error and shared win checks. Reliability weighting lost on the later high-flow tail and increased the newer median to 25.244."
+  ],
+  "limitations": [
+    "A station-level proposal has no independent mass-conservation test. A consistent gain over the provider may reflect use of more recent measurements. A persistent sensor error can resemble an operating offset.",
+    "The 14-day starts share targets and involve earlier releases. After provider coverage, the last candidate estimate is held as in the reference. The tests do not cover all hydrologic conditions. No sealed evaluation dates were opened."
+  ],
+  "reproduction": [
+    "Add tools/validation, river_offset, river_guidance, river_response, river_memory, salt_vintage and salt_provenance dated 20261231 to the import path with the repository Python modules. Run offset.py with paired.jsonl, original issue archives, family.jsonl, the ledger file and a fresh output path. Then use score.py with the new directory, the observation snapshot and river_guidance station scores."
+  ],
+  "physics": "When the incoming forecast stays flat far from the latest gauge reading, a clock-based changeover can lose an actual operating offset. Testing departure instead of elapsed time protects that state. It can also preserve a bad reading.",
+  "prediction": "This is a forecast at each input gauge, with no downstream response. The published forecast comparison includes the routing difference. The plain reference join isolates the proposed change at the station.",
+  "decision": "Reject the earlier-error and reliability rules. Advance only the change-based candidate to a routed test of independent gauges and larger operating changes.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Reject the earlier-error and reliability rules. Advance only the change-based candidate to a routed test of independent gauges and larger operating changes."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "pairs.py",
+      "path": "tools/validation/river_guidance_20261231/pairs.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/river_guidance_20261231/verify.py"
+    },
+    {
+      "label": "failed-checks.json",
+      "path": "tools/validation/river_offset_20261231/failed-checks.json"
+    },
+    {
+      "label": "offset.py",
+      "path": "tools/validation/river_offset_20261231/offset.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/river_offset_20261231/plan.md"
+    },
+    {
+      "label": "receipt.json",
+      "path": "tools/validation/river_offset_20261231/receipt.json"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/river_offset_20261231/score.py"
+    },
+    {
+      "label": "stations.csv",
+      "path": "tools/validation/river_offset_20261231/stations.csv"
+    },
+    {
+      "label": "summary.csv",
+      "path": "tools/validation/river_offset_20261231/summary.csv"
+    },
+    {
+      "label": "response.py",
+      "path": "tools/validation/river_response_20261231/response.py"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

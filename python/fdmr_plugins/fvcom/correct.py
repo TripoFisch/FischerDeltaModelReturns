@@ -77,6 +77,11 @@ class _PotentialFlow:
 
     def solve(self, depth, join, inflow):
         """Return projected velocities and FEM discharge reactions at sea nodes."""
+        uv, reaction, _ = self.solve_with_pressure(depth, join, inflow)
+        return uv, reaction
+
+    def solve_with_pressure(self, depth, join, inflow):
+        """Keep the solved potential when building a historical pressure basis."""
         from scipy.sparse import coo_matrix
         from scipy.sparse.csgraph import connected_components
         from scipy.sparse.linalg import spsolve
@@ -108,14 +113,18 @@ class _PotentialFlow:
         if not np.isfinite(phi).all():
             raise ValueError("a potential-flow component has no open sea")
         velocity = -np.einsum("ti,tij->tj", phi[self.tri], gradient)
-        uv = np.stack([np.bincount(self.tri.ravel(), np.repeat(v * area, 3), minlength=self.n)
-                       for v in velocity.T]) / np.where(node_area > 0, node_area, 1)
+        uv = self.nodal_velocity(velocity, area, node_area)
         uv[:, ~wet] = 0
-        return uv, rhs - k @ phi
+        return uv, rhs - k @ phi, phi
+
+    def nodal_velocity(self, velocity, area, node_area):
+        """Project triangle velocities to nodes by contributing water area."""
+        return np.stack([np.bincount(self.tri.ravel(), np.repeat(v * area, 3), minlength=self.n)
+                         for v in velocity.T]) / np.where(node_area > 0, node_area, 1)
 
 
 def unit_outflow(c: Coarse, join: Sequence[Sequence[int]], sea: Sequence[Sequence[int]]) -> tuple[np.ndarray, np.ndarray]:
-    """Static potential velocity of 1 m³/s from the join to the open sea."""
+    """Unconstrained nodal projection of a 1 m³/s steady element solution."""
     join = np.asarray(join, dtype=int)
     a, b = join.T
     area = np.hypot(c.x[a] - c.x[b], c.y[a] - c.y[b]) * np.maximum((c.depth[a] + c.depth[b]) / 2, 0.)

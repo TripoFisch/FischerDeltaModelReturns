@@ -237,10 +237,11 @@ def test_the_mouth_and_the_bays_are_published_for_each_triangle(tmp_path):
     assert (of[~inside] == 0).all()  # past the mouth: in no bay, though the box reaches there
 
 
-def test_the_archive_is_given_the_measured_outflow(tmp_path):
+@pytest.mark.parametrize("stage", [0., 1.25])
+def test_the_archive_is_given_the_measured_outflow(tmp_path, stage):
     # #167: NOAA's net flow across the join upstream is not the river's (bay.toml). The archive of still
     # water, joined to the Delta at its west end, is given the measured 10 m3/s: 10 / (400 m x 10 m) =
-    # 2.5 mm/s toward the sea, everywhere along the channel.
+    # 2.5 mm/s toward the sea at still depth. The openings must still carry 10 m3/s at higher water.
     pub, _, _ = channel_reach(tmp_path, 0.0, 0.0)
     gp = pub / "geometry" / "bay.json"
     g = json.loads(gp.read_text())
@@ -253,14 +254,119 @@ def test_the_archive_is_given_the_measured_outflow(tmp_path):
     n = len(m.x)
     for t in range(T0 - 6 * 86_400, T0, 7200):
         np.savez(tmp_path / "archive" / f"{exchange.utc(t)[:13].replace('-', '').replace(':', '')}00Z.npz",
-                 u=np.zeros(n, np.float32), v=np.zeros(n, np.float32), level=np.zeros(n, np.float32))
+                 u=np.zeros(n, np.float32), v=np.zeros(n, np.float32), level=np.full(n, stage, np.float32))
     days = np.arange(T0 - 8 * 86_400, T0 + 86_400, 86_400, dtype=float)
     paths = exchange.history(m, tmp_path, tmp_path / "h", 6.0, 2.0, 12.0, (days, np.full(len(days), 10.0)))
     assert len(paths) == 6
     _, _, _, _, steps, t0, step, flds = fdmr_py.read_field_file(str(paths[2]))
     assert (steps, step) == (12, 7200)
     u = np.asarray(dict((f[0], f[2]) for f in flds)["u"]).reshape(steps, n)
-    assert float(np.median(u)) == pytest.approx(10 / 4000, rel=0.1)
+    assert float(np.median(u)) == pytest.approx(10 / (400 * (10 + stage)), rel=1e-5)
+    from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+
+    v, z = (np.asarray(next(f[2] for f in flds if f[0] == key)).reshape(steps, n)
+            for key in ("v", "level"))
+    for side, discharge in (("delta", -10.), ("open", 10.)):
+        en = edge_normals(m, m.edges[side])
+        for j in range(steps):
+            assert edge_flux(m, en, u[j], v[j], z[j]).sum() == pytest.approx(discharge, abs=1e-5)
+
+
+def test_historical_flow_preserves_wet_boundary_flux_on_skew_mesh(tmp_path):
+    from fdmr_plugins.fvcom.historical import HistoricalOutflow
+    from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+    from fdmr_plugins.fvcom.mesh import boundary_edges
+
+    m = exchange.Mesh(channel_reach(tmp_path, 0., 0.)[0])
+    m.x += .25 * m.y
+    m.depth = 1. + m.y / 100. + m.x / 1000.
+    join = [[0, 21], [21, 42]]
+    sea = m.edges["open"]
+    shore = [e for e in boundary_edges(m.tri).tolist() if e not in join + sea]
+    mode = HistoricalOutflow(m, join, sea)
+    normal = [edge_normals(m, side) for side in (join, sea, shore)]
+    initial = None
+    for stage, q in ((.5, 37.), (-.4, -9.), (.1, 0.), (.5, 37.)):
+        level = stage + .0003 * m.x
+        uv = mode.velocity(level, q)
+        inland, ocean, land = [edge_flux(m, side, *uv, level) for side in normal]
+        assert -inland.sum() == pytest.approx(q, abs=1e-7)
+        assert ocean.sum() == pytest.approx(q, abs=1e-7)
+        assert np.abs(land).max() < 1e-7
+        if stage == .5:
+            if initial is None:
+                initial = uv.copy()
+            else:
+                np.testing.assert_allclose(uv, initial)
+
+
+def test_historical_flow_cannot_cross_a_dry_bank(tmp_path):
+    from fdmr_plugins.fvcom.historical import HistoricalOutflow
+
+    m = exchange.Mesh(channel_reach(tmp_path, 0., 0.)[0])
+    mode = HistoricalOutflow(m, [[0, 21]], m.edges["open"])
+    blocked = np.where(m.x == 1000., -11., 0.)
+    with pytest.raises(ValueError, match="no wet path"):
+        mode.velocity(blocked, 20.)
+    with pytest.raises(ValueError, match="dry crossing"):
+        mode.velocity(-m.depth, 20.)
+    assert not np.any(mode.velocity(-m.depth, 0.))
+
+
+def test_historical_pressure_reuse_is_local_and_starts_with_a_direct_solve(tmp_path, monkeypatch):
+    from fdmr_plugins.fvcom.historical import HistoricalOutflow
+
+    m = exchange.Mesh(channel_reach(tmp_path, 0., 0.)[0])
+    join = [[j * 21, (j + 1) * 21] for j in range(4)]
+    q = 100.
+
+    def history(tail):
+        mode = HistoricalOutflow(m, join, m.edges["open"])
+        solved = []
+        direct = mode.potential.solve_with_pressure
+
+        def count(*args):
+            solved.append(True)
+            return direct(*args)
+
+        monkeypatch.setattr(mode.potential, "solve_with_pressure", count)
+        out = []
+        for stage in (0., 1., -2., tail):
+            uv = mode.velocity(np.full(len(m.x), stage), q)
+            np.testing.assert_allclose(uv[0], q / (400 * (10 + stage)), atol=1e-9)
+            out.append(uv)
+        return np.array(out), len(solved)
+
+    a, calls = history(0.5)
+    assert calls == 1  # all depths scale uniformly, so one profile spans the solution
+    b, calls = history(35.)
+    assert calls == 2  # depth above four times the reference forces the direct solve
+    np.testing.assert_array_equal(a[:3], b[:3])
+
+    # A new mesh at the same coordinates must use its own hydraulic operator.
+    m.depth[:] = 4.
+    mode = HistoricalOutflow(m, join, m.edges["open"])
+    uv = mode.velocity(np.zeros(len(m.x)), q)
+    np.testing.assert_allclose(uv[0], q / (400 * 4), atol=1e-9)
+
+
+def test_historical_pressure_rejects_an_inadequate_approximation(tmp_path):
+    from fdmr_plugins.fvcom.historical import HistoricalOutflow
+
+    m = exchange.Mesh(channel_reach(tmp_path, 0., 0.)[0])
+    join = [[j * 21, (j + 1) * 21] for j in range(4)]
+    mode = HistoricalOutflow(m, join, m.edges["open"])
+    mode.velocity(np.zeros(len(m.x)), 100.)
+    level = 3. * np.cos(np.pi * m.y / 400) * np.exp(-((m.x - 900.) / 350.)**2)
+    fresh = HistoricalOutflow(m, join, m.edges["open"]).velocity(level, 100.)
+    # The new cross-channel gradient cannot be represented by a single
+    # uniform profile. A direct solve supplies a second independent profile.
+    np.testing.assert_allclose(mode.velocity(level, 100.), fresh, atol=1e-9)
+    assert mode.library.basis.shape[1] == 2
+    np.testing.assert_allclose(mode.velocity(level, -100.), -fresh, atol=1e-9)
+    # A singular reduced matrix must fall back to the physical solution.
+    mode.library.energy.fill(0.)
+    np.testing.assert_allclose(mode.velocity(level, 100.), fresh, atol=1e-9)
 
 
 def test_the_archive_is_taken_at_the_published_nodes_from_another_mesh(tmp_path):

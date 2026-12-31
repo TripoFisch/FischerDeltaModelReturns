@@ -1,0 +1,7 @@
+# Separate outliers from ordinary tides in shallow elements
+
+The factor-of-two range check demanded direct solves for 1,031 of the 2,160 archived frames. An average of 2.66% of the elements triggered the restriction. Even positive depths can double in a genuine shallow flat. The minimum element was still 0.118 times its reference water thickness. In this mesh the maximum ratio was 2.89.
+
+Test a single alternative range with no changes to the independent energy, dry-graph or ocean reaction checks. Accept candidate frames in the closed interval [¼, 4] of reference thickness before the energy test. Then ¼ K₀ ≤ K ≤ 4 K₀, so the reference-preconditioned condition number is at most 16. Refuse reduction outside that range. Compare cold starts, direct fallback count, CPU time, velocity error, energy certification, and flux closure at the same 1% and 0.5% relative energy limits on all 2,160 frames. Repeat the short synthetic tests with a deliberately larger surge above this range. Preserve the observed station checks separately.
+
+An operational candidate needs the original hard boundary checks, a wet-graph fallback, exact first frame and under 1% relative energy error versus fresh pressure solves. Reject the wider range if these gates fail, if the shallows vary sharply beyond the independent wet reference, or if it offers no useful time saving. The restriction on exceptional thickness is an engineering guard specific to the approximation. It does not define a wetting threshold for the hydraulic model.

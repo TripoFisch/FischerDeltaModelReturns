@@ -1,0 +1,79 @@
+{
+  "receipt": {
+    "issued": 1798686000,
+    "saved_at": 1798687522,
+    "sha256": "1740743be900c86350f9200ff3f64d45de7baac476d7b209fd436065a03a1fd3"
+  },
+  "inputs": {
+    "9414290": {
+      "latest": 1798682400,
+      "receipt": 1798683619,
+      "n": 837
+    },
+    "9415102": {
+      "latest": 1798682400,
+      "receipt": 1798683629,
+      "n": 835
+    },
+    "9415144": {
+      "latest": 1798682400,
+      "receipt": 1798683644,
+      "n": 833
+    },
+    "11447650": {
+      "latest": 1798679700,
+      "receipt": 1798683732,
+      "n": 24
+    },
+    "11303500": {
+      "latest": 1798681500,
+      "receipt": 1798683683,
+      "n": 24
+    }
+  },
+  "production": [
+    "sf-bay-delta",
+    "2026-12-31T01:15Z",
+    "ours",
+    "bay",
+    "ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de"
+  ],
+  "through": 1798837200,
+  "arms": [
+    "banks",
+    "full_pablo_ramp",
+    "main",
+    "pablo_ramp",
+    "sections",
+    "single"
+  ],
+  "rejected": {
+    "pablo": "step 12: channel 8 ran dry at point 1",
+    "full_pablo": "step 12: channel 8 ran dry at point 1"
+  },
+  "boundary_max_m": 0.0,
+  "imbalance_m3s": 1.2505552149377763e-11,
+  "shallowest_m": 0.4771259374579595,
+  "locations": {
+    "9415102": {
+      "node": 5957,
+      "separation_m": 293.92548978636285
+    },
+    "9415144": {
+      "node": 3023,
+      "separation_m": 301.8137001093402
+    }
+  },
+  "files": {
+    "tools/validation/san_pablo_native_20261231/pilot.py": "ce76fcb3082be85ef7b922116597050c402acd05070bd69c62009008bb81f7ea",
+    "tools/validation/san_pablo_native_20261231/sweep.py": "606b66449cb05a841b7d6538e33c5a4454e303a2873366da7663026fc7e160e2",
+    "tools/validation/san_pablo_native_20261231/east.py": "9235726d6c49d3da3cc7956fee4ef753868bfac38f19cbaec7a92c13fd60e45d",
+    "tools/validation/san_pablo_native_20261231/fresh.py": "1924c98149718bdae0f31ad979d6e270cc8141eb4d00e6e54a632fafd8727566",
+    "tools/validation/bay_strait_20261229/shore.json": "f6571c4896c556a1e2acc9fc9fffebdc77225c8cb5c175f8a64f384060f91090",
+    "tools/validation/bay_strait_20261229/bed-sections.json": "9d5a93ec1024b7bd35e64a4751a611394a8df25e501f5a59167156bb499a5f5f",
+    "tools/validation/bay_strait_20261229/transects.npz": "f4c26ee18353fcde0341e051120db5d5887bee1b7f8def6f942e3402be9a4255",
+    "tools/validation/bay_strait_20261229/fit-inputs.npz": "57b8f1119da9841a36c7b13ff7e3211e667df094a965f71dcc54316023f6bd79"
+  },
+  "base": "5cd053e6479aef86836969e7e7980d6aa7c16502",
+  "note": "Locked private forecast. Receipt and checks only. No target readings or scores."
+}

@@ -550,13 +550,12 @@ def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: floa
     starts after any longer gap. Written as day files in `out_dir`
     (fdmr_py.write_field_file), oldest first.
 
-    The archive is NOAA's own field, whose net flow across the join to the
-    network upstream is set by its open tidal boundary there and not by the
-    river (bay.toml). With `outflow` (times, m3/s: the measured daily net
-    outflow), each time is given the steady flow that makes its tidally
-    averaged net flow across that join the measured outflow, added as the
-    published hours' correction is (fdmr_plugins.fvcom.correct.unit_outflow:
-    a potential flow from the join to the open sea)."""
+    Where the mesh has an upstream join, the archive's net flow can be
+    controlled by an open tidal boundary. Add the difference between the
+    daily outflow index and that archive's tidal mean. The correction
+    carries that volume rate at both openings using the current wet area.
+    A second tidal mean smooths the result, so it can differ from the daily
+    index during rapid changes. This reconstruction is retrospective."""
     import fdmr_py
     from types import SimpleNamespace
 
@@ -607,9 +606,10 @@ def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: floa
     if outflow is not None and join and sea:
         from fdmr_plugins.fvcom import correct
         from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+        from fdmr_plugins.fvcom.historical import HistoricalOutflow
 
         c = SimpleNamespace(x=m.x, y=m.y, tri=m.tri, depth=m.depth)
-        unit = correct.unit_outflow(c, join, sea)
+        mode = HistoricalOutflow(c, join, sea)
         en = edge_normals(c, join)
         cache: dict = {}
         net = np.empty(len(grid))
@@ -632,7 +632,7 @@ def history(m: Mesh, work: Path, out_dir: Path, record_days: float, step_h: floa
         u, v, lev = [], [], []
         for i in k:
             f = fields_at(int(grid[i]), cache)
-            du, dv = (add[i] * unit[0], add[i] * unit[1]) if add is not None else (0.0, 0.0)
+            du, dv = mode.velocity(f["level"], add[i]) if add is not None else (0.0, 0.0)
             u.append(f["u"] + du)
             v.append(f["v"] + dv)
             lev.append(f["level"])

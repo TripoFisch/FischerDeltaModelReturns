@@ -1,0 +1,13 @@
+# How much water crosses the eastern edge of the Bay mesh?
+
+Registered 31 December 2026, before analyzing the private 21 UTC cycle and the archived fields on Bay. The operations log already showed an average of −1,031 m³/s toward the Delta before correction and 173 m³/s toward the Bay for the daily net outflow index. The runner applies a steady potential flow at each time to bridge this difference. This study asks whether the direction, geometry or temporal sampling can explain it and how far downstream the correction reaches.
+
+## Diagnostic controls
+
+- Use the same mesh boundary, outward normals, coarsened NOAA analysis archive, time interpolation, 24–24–25 h Godin filter and daily CDEC DTO index as the exchange runner. Report available dates, cadence, gaps, extrapolation, signs and units. Reproduce the log to rounding before drawing any operational inference.
+- Independently check triangle orientation, uniform seaward velocity, reversal of edge order, and the potential-flow sign and normalization. Measure the wet cross-section and archive location support. Separate the time-mean transport at still depth, the part from varying stage, and any wetting correction. Keep each channel opening separate where the mesh has multiple openings.
+- Compare midpoint transport with integrating linear velocity times linear depth along each edge, clipping dry portions. Compare original and interpolated hours, independent time offsets of a coarser sample, mean versus Godin-filtered values, and interior windows without filter extension. Use half-record blocks to identify changes across seasons.
+- Compare raw and corrected section flux with the daily outflow index on its covered dates alone. Report mismatch after smoothing the corrected time series. Test a second correction that renormalizes the same potential mode using the instantaneous wet area. Reject it on loss of discharge support, unbounded amplification or degraded residuals. The index drives the correction, so this only measures enforcement of a known constraint.
+- Quantify added velocity at inland and lower Bay sites, in the north Bay deep water and on the shoals. Check how well transport propagates across independent interior cuts before interpreting a coherent shift as meaningful. Quantify tidal storage if the cuts disagree. No gain in predictive skill can be inferred from satisfying the prescribed flow. A public change would require independent, distance- and depth-matched validation.
+
+Only aggregate results enter the lab notebook. The frozen archive, forecasts and station inputs remain read-only on the research host.

@@ -1,0 +1,80 @@
+{
+  "id": "salt-exchange-20261231",
+  "title": "Can a forecast separate salt supply from recurring tidal exchange?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "A tide fitted to past station readings plus slow modeled change cut Delta error. The upper end of salinity in the Bay got worse.",
+  "question": "Do slow supply, a bounded mixing fraction or phase analogues help measured salt more than adjusting only the initial level?",
+  "method": [
+    "We tested a starting correction, separate tides and slow supply, a bounded mixture and station analogues using the same publication histories and verifying measurements as the river trial. The protocol links the Rhine–Meuse and Delaware Bay studies.",
+    "We compared the issued model, a constant reading and DSM2 on common Delta targets. Bay salinity outside the Delta was a separate transfer test."
+  ],
+  "measured": [
+    "Median across stations of each station’s root mean square error against measured values in its own units. Each candidate uses the same measured pairs as the control. Summary tables also give overall mean absolute error and station win counts."
+  ],
+  "results": [
+    "For the 1,890 complete-window pairs at two Delta salinity stations, errors were 2.771 PSU issued, 2.797 DSM2, 0.757 holding steady and 0.516 with the tide and slow trend. That estimate beat holding steady at both stations.",
+    "For 21,267 pairs at 23 conductivity sites, the respective errors were 87.146, 86.234, 51.998 and 26.636 µS/cm. The tide and trend estimate beat a constant reading at 16 sites and DSM2 at 17.",
+    "All four estimates passed the initial Delta screen. At the single Bay salinity transfer station all four failed the high-end check. The tide and trend estimate increased high-end error to 2.36 times the issued value."
+  ],
+  "limitations": [
+    "These forecasts span December 2026 and several software releases. Forecasts share targets. Station error is not a measure of water or salt balance. The dates have been studied before, so this is a development check.",
+    "The raw frozen station snapshots and issue receipts remain private. No sealed evaluation dates were used."
+  ],
+  "reproduction": [
+    "Work from this revision with the repository Python package and NumPy. Put the river_memory_20261231 and salt_provenance_20261231 directories on PYTHONPATH. Use the unmodified Dec 31 midnight UTC station and forecast archive.",
+    "Run predict.py with the ledger directory and an empty output path. Run assess.py with that forecast file, the observation SQLite file and a new results folder. Verify the SHA-256 in support.json before comparing station and summary tables."
+  ],
+  "physics": "The screen does not distinguish a correction to the simulated salt supply from a skilled local gauge baseline. No channel state was updated.",
+  "prediction": "The two-gauge result is encouraging but it uses snapshots captured by publication. The nominal model clock may precede some fetches.",
+  "decision": "Audit collection dates and remove each signal in turn before considering an independent forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered measurements, controls, mechanisms and decision rules before scoring candidates."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Audit collection dates and remove each signal in turn before considering an independent forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "assess.py",
+      "path": "tools/validation/river_memory_20261231/assess.py"
+    },
+    {
+      "label": "memory.py",
+      "path": "tools/validation/river_memory_20261231/memory.py"
+    },
+    {
+      "label": "predict.py",
+      "path": "tools/validation/river_memory_20261231/predict.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/salt_exchange_20261231/plan.md"
+    },
+    {
+      "label": "screen.csv",
+      "path": "tools/validation/salt_exchange_20261231/screen.csv"
+    },
+    {
+      "label": "sites.csv",
+      "path": "tools/validation/salt_exchange_20261231/sites.csv"
+    },
+    {
+      "label": "summary.csv",
+      "path": "tools/validation/salt_exchange_20261231/summary.csv"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/salt_exchange_20261231/support.json"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

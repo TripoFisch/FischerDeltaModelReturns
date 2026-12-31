@@ -106,6 +106,8 @@ def box(g: Grid, raw: Mapping[str, np.ndarray], bounds: np.ndarray | None = None
     else:
         ue, vn = to_rho(g, clean(raw["ubar"]), clean(raw["vbar"]))
     out = {"u": land(ue), "v": land(vn), "level": land(zeta), **views}
+    # Retain source axes in both old and new boxes. WCOFS Uwind and Vwind
+    # are local XI/ETA components. Rotate at the reader, before interpolation.
     if "Uwind" in raw:
         out["wind_u"] = clean(raw["Uwind"])
         out["wind_v"] = clean(raw["Vwind"])
@@ -184,6 +186,17 @@ def levels_grid(g: Grid, s: Mapping[str, np.ndarray], names: Mapping[str, int]) 
            "names": np.asarray(list(names)), "levels": np.asarray(list(names.values()), dtype=np.int32)}
     out.update({k: np.asarray(v) for k, v in s.items() if k in S_COORDINATES})
     return out
+
+
+def earth_wind(u: np.ndarray, v: np.ndarray, angle: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """True east/north from co-located ROMS winds and XI angle in radians.
+
+    NOAA https://tidesandcurrents.noaa.gov/ofs/ofs_faq.html (ROMS wind rotation).
+    Each vector requires both components. Water currents already went through
+    to_rho and must never be rotated here.
+    """
+    c, s = np.cos(angle), np.sin(angle)
+    return u*c - v*s, u*s + v*c
 
 
 def on_mesh(m: Mesh, b: Mapping[str, np.ndarray]) -> dict[str, np.ndarray]:

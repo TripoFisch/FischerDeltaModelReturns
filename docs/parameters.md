@@ -4049,6 +4049,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/lock.py:30](../python/fdmr_runner/lock.py#L30) | `WAIT_S` | `30 * 60` | half an hour: longer than a Delta cycle (about 15 min), shorter than an hour of hourly cycles queueing |
 | [python/fdmr_runner/lock.py:31](../python/fdmr_runner/lock.py#L31) | `POLL_S` | `5.0` |  |
 | [python/fdmr_runner/marsh_build.py:51](../python/fdmr_runner/marsh_build.py#L51) | `STEP_M` | `0.05` | m: the table's rows |
+| [python/fdmr_runner/native/fields.py:15](../python/fdmr_runner/native/fields.py#L15) | `MISSING` | `-32768` |  |
 | [python/fdmr_runner/network_build.py:78](../python/fdmr_runner/network_build.py#L78) | `GAP_M` | `80.0` | unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes) |
 | [python/fdmr_runner/network_build.py:79](../python/fdmr_runner/network_build.py#L79) | `SNAP_M` | `100.0` | the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice) |
 | [python/fdmr_runner/network_build.py:80](../python/fdmr_runner/network_build.py#L80) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |

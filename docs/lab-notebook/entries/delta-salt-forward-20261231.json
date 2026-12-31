@@ -1,0 +1,65 @@
+{
+  "id": "delta-salt-forward-20261231",
+  "title": "Will the simulated trend help as a new Delta forecast ages?",
+  "date": "2026-12-31",
+  "status": "running",
+  "phase": "Forecast scoring",
+  "summary": "This study will lock the next Delta forecast before scoring against later salinity and conductivity readings.",
+  "question": "Can a gradual transition from local tide to simulated change improve the next real 14-day salt forecast?",
+  "method": [
+    "Use only the first paired release in the registered interval and its archived gauge histories. Preserve strict nominal-start and as-published station histories as separate groups.",
+    "Compare a tide-only signal, immediate and gradual admission of the slow modeled trend, a delayed transition and a decaying initial correction. Score every control at identical times."
+  ],
+  "measured": [
+    "Station error and head-to-head wins against the original issue, DSM2 and the last reading. Check the first three days, the last seven, all fourteen and both extremes."
+  ],
+  "results": [
+    "Four synthetic checks passed. On the earlier issue used for rehearsal the private forecast digest matched on an independent pass. The scorer refused a rehearsal and duplicate writes were blocked.",
+    "The prospective comparison remains open. A successful rehearsal is not a skill result."
+  ],
+  "limitations": [
+    "The experiment is prospective for a single paired issue. Selection of these methods used older dates. The stricter station cutoff does not establish the vintage of all other model inputs."
+  ],
+  "reproduction": [
+    "Follow the attached lock and verification guide. The numerical input and output archives stay private. The dated receipt anchors the digest for later checks."
+  ],
+  "physics": "This is an adjustment evaluated at gauges. The issued water and salt balance is unchanged.",
+  "prediction": "Awaiting genuine future targets.",
+  "decision": "Do not change the model or scorecard from a single issue.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Four synthetic tests and two identical historical rehearsal digests verified the lock procedure before selection of the prospective issue."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/delta_salt_forward_20261231/README.md"
+    },
+    {
+      "label": "lock.py",
+      "path": "tools/validation/delta_salt_forward_20261231/lock.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/delta_salt_forward_20261231/plan.md"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/delta_salt_forward_20261231/score.py"
+    },
+    {
+      "label": "test_controls.py",
+      "path": "tools/validation/delta_salt_forward_20261231/test_controls.py"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

@@ -1,0 +1,7 @@
+# The coast outside the Bay cut
+
+Follow-up registered 31 December UTC. Point Reyes was 2,929 m away on the issued Bay grid and 867 m on the adjoining Pacific grid. These distances and the forecast clocks were checked first. No level values, forecast errors or future gauge readings have been examined for this question.
+
+Keep the original Bay test intact. For new captures only, when a configured gauge fails the 2 km Bay rule, try the nearest node on the same published issue's coast grid within 2 km. No search for a better fit among nodes or issues. Compare only the mapped forecast on the chosen grid. Save both original distance and coastal match. If the site has no coastal candidate, or a release lacks hourly forecasts, leave it unavailable. Keep the earlier signed capture immutable. Do not append a forecast to an already frozen issue.
+
+Check that the selected point is on the Pacific side, node identity, coordinates, finite levels and the exact hourly clock in the published files. Require distinct values over the horizon to flag a held level. A source field can be interpolated from three-hour WCOFS output. Use only what the public forecast showed. Keep the seam and vertical reference explicit. No claim of a local tide solver. Score gauges by the same receipt, proof time, exact endpoints and lead-day rules as the original Bay study. Separate offshore results from Bay stations. No height, safety or accuracy claims from structural checks alone. Require 14 elapsed days and measurements on every lead day for a full-window label. No model selection.
