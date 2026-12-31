@@ -1,0 +1,17 @@
+# Can the flux keep local direction as well as total water?
+
+The first two median variants reversed 69 and 68 of 2,018,470 interior half-edge samples for which both active source traces had the same sign. Each also opposed one active coarse edge. This independent extension addresses that safety failure. No data acquisition or new forecast evidence. Use the existing 14 hourly cases and check the 13 interval midpoints independently. Keep the original projected geometry. Orient east and north to the verified projected axes at each fine element centroid. Also retain unrotated legacy controls.
+
+## Boundary
+
+Separate the actual fine mesh outer edges using the existing regional Bay definitions in regions/sf-bay-delta/bay.toml. Open sea requires both vertices west of −122.52° and both deeper than 15 m. Preserve every outer edge possibly east of the regional Delta handoff, −121.802°, and report any ambiguity. The remaining fine exterior is treated as a closed shore only in an alternative, never as measured proof of a bank. Report gross and net exposed transfer before and after this constraint. Retain separate coarse support and compare actual opening widths and numeric pressure. If the closed-shore approximation causes active reversals or worsens the three main closed-area checks, withhold it.
+
+## Alternatives to the unconstrained median reconstruction
+
+A. Give up a spatially constant divergence within each native vertex control volume, keeping its total exactly fixed. Set each internal half-edge to the mean of its two element traces and leave the dual medians unchanged. Recompute sector divergence to recover a conservative normal field once again. This linear alternative puts local directions first.
+
+B. Keep the uniform median solution where safe. Recover a bounded flux with the smallest necessary changes by limiting its departure from between the two opposing source traces on each half-edge. Allow the registered speed tolerance, 0.10 m/s plus ten percent of the smaller trace magnitude. For two agreeing active traces forbid any opposite transfer. Change the shared flux once and recompute the two affected sectors. Check native control-volume conservation, all supported coarse edges and the water residual, and report the number and reasons for rejected changes. Trace the largest new errors to their geometry, without using observations to set limits.
+
+C. A distinct test where needed. Can a divergence-free circulation around a whole vertex preserve its preferred direction without changing its original water residual? At every interior star solve exactly for the interval of constant shifts satisfying the same speed and sign constraints on all its shared half-edges. Choose the solution closest to the original where the interval is feasible. Use alternative B at infeasible or fixed-path boundary stars, preserving the same common flux rule. Report fallback counts explicitly. Do not activate a method that reverses active agreeing traces or reverses an active supported coarse face.
+
+The original broad and central-flow constraints remain in effect. Test every alternative for the three broad water residuals and local speed flags. Revisit exposed-edge coverage in the clipped geometry. Any spatial divergence change within the original dual water volume must be disclosed. A nonlinear limiter cannot be assumed to apply to individual layers independently. Layer additivity requires a separate check.

@@ -27,7 +27,7 @@
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
   import WhatIfMenu from "./WhatIfMenu.svelte";
-  import { deltaQuality, solverOnly, mapFolder, requireSolver, chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
+  import { stationModelLabel, deltaQuality, solverOnly, mapFolder, requireSolver, chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
   import { FramePainter } from "./framePainter";
 
@@ -364,7 +364,7 @@
       return `<tr><td>${esc(key(`reading_${p}`))}</td><td><b>${v(r.v)}</b> ${u}${model}</td><td class="age">${age < 1 ? text.station_just_now : `${age} h`}</td></tr>`;
     });
     const src = key(`source_${s.source}`);  // the station's own source, as published (#66, #89)
-    const model = s.model_reach ? (key(`model_${s.model_reach}`) !== `model_${s.model_reach}` ? key(`model_${s.model_reach}`) : text.model_river) : text.station_no_model;
+    const model = stationModelLabel(region, s.model_reach, text);
     return `<div class="station"><b>${esc(s.name)}</b> <span class="site">${esc(s.site)}</span><table>${rows.join("") || `<tr><td>${text.station_no_readings}</td></tr>`}</table><p>${text.station_measured}: ${esc(src)}. ${text.station_modelled}: ${esc(model)}.</p></div>`;
   }
   // Flood stages (flood.json, #48): channel guides by category, gauges and land lower than water.

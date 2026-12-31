@@ -1,7 +1,7 @@
 // Which model version a page shows (#172): node --experimental-strip-types --test src/ui/versions.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { deltaQuality, forecastKind, mapFolder, requireSolver, chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
+import { stationModelLabel, deltaQuality, forecastKind, mapFolder, requireSolver, chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
 
 test("Delta announces only the layers in this solver run", () => {
   assert.equal(deltaQuality(["ec", "salinity"]), "Temperature and sediment unavailable");
@@ -85,4 +85,17 @@ test("the Delta map and primary forecast scores can only use our water", () => {
   assert.throws(() => requireSolver(bay, {version:"dsm2", reaches}));
   assert.throws(() => requireSolver(bay, {version:"ours", reaches:[{id:"delta", flow_source:"dsm2 run A"}]}));
   assert.throws(() => requireSolver(bay, {reaches:[]}));
+});
+
+test("station popups describe the Delta solution loaded by the map", () => {
+  const labels = {
+    model_delta_solver: "Sturgeon", model_delta: "DSM2", model_bay: "Bay provider",
+    model_river: "River", model_here: "Model", station_no_model: "No model",
+  };
+  assert.equal(stationModelLabel("sf-bay-delta", "delta", labels), "Sturgeon");
+  assert.equal(stationModelLabel("reference", "delta", labels), "DSM2");
+  assert.equal(stationModelLabel("sf-bay-delta", "bay", labels), "Bay provider");
+  assert.equal(stationModelLabel("sf-bay-delta", "river", labels), "River");
+  assert.equal(stationModelLabel("sf-bay-delta", "another", labels), "Model");
+  assert.equal(stationModelLabel("sf-bay-delta", undefined, labels), "No model");
 });

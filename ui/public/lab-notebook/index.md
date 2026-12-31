@@ -119,6 +119,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do Delta branches reverse at different times around junction 121?](https://tripofisch.com/sturgeon/lab-notebook/junction-exchange-20261231.html) · 2026-12-31 · completed
 - [Can a separate tidal compartment improve flow at both sloughs?](https://tripofisch.com/sturgeon/lab-notebook/holland-network-20261231.html) · 2026-12-31 · completed
 - [Can a single observation drive a forecast score?](https://tripofisch.com/sturgeon/lab-notebook/gauge-influence-20261231.html) · 2026-12-31 · completed
+- [Should the Golden Gate keep its original water transport and separate depths?](https://tripofisch.com/sturgeon/lab-notebook/gate-resolved-faces-20261231.html) · 2026-12-31 · completed
 - [Can a faster arm return work to a slower one at a tidal junction?](https://tripofisch.com/sturgeon/lab-notebook/fork-work-20261231.html) · 2026-12-31 · completed
 - [Does deep-channel momentum transfer from the northern forks to other Delta channels?](https://tripofisch.com/sturgeon/lab-notebook/fork-transfer-20261231.html) · 2026-12-31 · completed
 - [Do Sutter Slough’s false current reversals follow the real gate schedule?](https://tripofisch.com/sturgeon/lab-notebook/fork-supply-20261231.html) · 2026-12-31 · completed
@@ -139,6 +140,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the archived DSM2 flow already average two solver steps?](https://tripofisch.com/sturgeon/lab-notebook/endpoint-clock-20261231.html) · 2026-12-31 · completed
 - [Can channel geometry tell us where to delay the tide and where to spread it?](https://tripofisch.com/sturgeon/lab-notebook/delta-width-transfer-20261231.html) · 2026-12-31 · completed
 - [Can the last few tides tell us when to trust the salt forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-trust-20261231.html) · 2026-12-31 · completed
+- [Will salt estimates made from older readings help after noon?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-outlook-20261231.html) · 2026-12-31 · running
 - [What if the last salt reading is six hours and fifteen minutes old?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-age-20261231.html) · 2026-12-31 · completed
 - [Does a later or sharper tide help Grant Line Canal and Rio Vista?](https://tripofisch.com/sturgeon/lab-notebook/delta-tidal-shape-20261231.html) · 2026-12-31 · completed
 - [Can six-hour forecasts recover the timing of a tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-sparse-tide-20261231.html) · 2026-12-31 · completed

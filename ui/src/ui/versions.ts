@@ -83,3 +83,11 @@ export function requireSolver(region: string, index: { version?: string; reaches
     throw new Error("The Sturgeon Delta run is unavailable. DSM2 is reserved for the scorecard.");
   }
 }
+
+/** The overlay belongs to the loaded run. Delta is shared as a reach name
+ * between the public Sturgeon solution and its archived DSM2 reference. */
+export function stationModelLabel(region: string, reach: string | undefined, labels: Record<string, string>) {
+  if (!reach) return labels.station_no_model;
+  if (reach === "delta" && solverOnly(region)) return labels.model_delta_solver;
+  return labels[`model_${reach}`] ?? labels.model_here;
+}

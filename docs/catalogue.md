@@ -5000,6 +5000,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_tide_network_20261231/README.md`](../tools/validation/delta_tide_network_20261231/README.md)
 
+## Validation archive / delta_tide_outlook_20261231
+
+- [`tools/validation/delta_tide_outlook_20261231/README.md`](../tools/validation/delta_tide_outlook_20261231/README.md)
+- [`tools/validation/delta_tide_outlook_20261231/plan.md`](../tools/validation/delta_tide_outlook_20261231/plan.md)
+
 ## Validation archive / delta_tide_tail_20261231
 
 - [`tools/validation/delta_tide_tail_20261231/README.md`](../tools/validation/delta_tide_tail_20261231/README.md)
@@ -5315,6 +5320,19 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/gate_operator_ladder/README.md`](../tools/validation/gate_operator_ladder/README.md)
 - [`tools/validation/gate_operator_ladder/RESULTS.md`](../tools/validation/gate_operator_ladder/RESULTS.md)
+
+## Validation archive / gate_resolved_faces_20261231
+
+- [`tools/validation/gate_resolved_faces_20261231/ACTIVE.md`](../tools/validation/gate_resolved_faces_20261231/ACTIVE.md)
+- [`tools/validation/gate_resolved_faces_20261231/APERTURE.md`](../tools/validation/gate_resolved_faces_20261231/APERTURE.md)
+- [`tools/validation/gate_resolved_faces_20261231/COVERAGE.md`](../tools/validation/gate_resolved_faces_20261231/COVERAGE.md)
+- [`tools/validation/gate_resolved_faces_20261231/DIRECTION.md`](../tools/validation/gate_resolved_faces_20261231/DIRECTION.md)
+- [`tools/validation/gate_resolved_faces_20261231/LAYERS.md`](../tools/validation/gate_resolved_faces_20261231/LAYERS.md)
+- [`tools/validation/gate_resolved_faces_20261231/LIMITER.md`](../tools/validation/gate_resolved_faces_20261231/LIMITER.md)
+- [`tools/validation/gate_resolved_faces_20261231/LIMITS.md`](../tools/validation/gate_resolved_faces_20261231/LIMITS.md)
+- [`tools/validation/gate_resolved_faces_20261231/PLAN.md`](../tools/validation/gate_resolved_faces_20261231/PLAN.md)
+- [`tools/validation/gate_resolved_faces_20261231/README.md`](../tools/validation/gate_resolved_faces_20261231/README.md)
+- [`tools/validation/gate_resolved_faces_20261231/TRANSIT.md`](../tools/validation/gate_resolved_faces_20261231/TRANSIT.md)
 
 ## Validation archive / gate_transport_candidate
 

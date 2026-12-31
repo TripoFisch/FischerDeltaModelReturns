@@ -1,11 +1,18 @@
-# The model runner: setting it up and updating it
+# Installing and updating the model runner
 
-The model runner is one Debian 13 container (on this project, CT 705
-`fdmr-runner`) that fetches the data, runs the models and publishes each
-cycle, and serves the viewer. Everything it needs is in this repository; this
-page is the order to do it in. Commands run as the `fdmr` user unless marked
-**root**. Its data lives under `/srv/fdmr-data` (`FDMR_DATA`), its code in
-`~fdmr/fdmr` (a checkout of this repository), its Python in `~fdmr/venv`.
+## Hosted schedule
+
+The hosted service schedules two forecast rounds per day, staggered across the nine regions. As of 31 December 2026 the rounds begin at 06:00 and 18:00 UTC. The full Bay–Delta runs are scheduled for 06:20 and 18:20 UTC. These are requested start times. The actual time a forecast becomes public determines when its evaluation begins.
+
+The compute server handles available model, assembly and scoring jobs. The publishing host coordinates them, verifies returned files and serves each accepted forecast. A failed remote job can fall back to the publishing host before a new forecast has been issued. Check the active index and receipt before a retry. The maintenance job at 08:20 UTC runs calibration and historical checks separately without replacing the public forecast.
+
+Score processing is scheduled for 07:10 and 19:10 UTC. Each pass uses a completed midnight or noon UTC cutoff and all eligible measurements in the window, including readings between cutoffs. The forecast for an earlier start remains fixed when a newer forecast replaces it on the map. The scorecard can follow it for up to 14 days where both predictions and observations exist. [Extra hourly targets](../python/fdmr_runner/issued_hours.py) stay separate from the published ledger and must agree on every overlap.
+
+The hosted timers and worker dispatch are deployment settings. Check the active timers and receipts when investigating freshness. Legacy job names such as `hourly` describe a work plan. The hosted service can schedule that plan once per day alongside another round using the `nightly` plan. The repository installer below generates the single-host defaults. Running it alone will not reproduce the hosted schedule or provision the production worker.
+
+## Single-host installation
+
+One Debian 13 container can fetch the data, run the models, publish each cycle and serve the viewer. Commands run as the `fdmr` user unless marked **root**. The examples use `/srv/fdmr-data` (`FDMR_DATA`) for data, `~fdmr/fdmr` for the checkout and `~fdmr/venv` for Python.
 
 For a separate Linux machine that runs frozen research jobs while this runner
 keeps publishing live forecasts, use the [compute-worker setup](compute/README.md).
@@ -38,7 +45,7 @@ keeps publishing live forecasts, use the [compute-worker setup](compute/README.m
    ~/venv/bin/pip install './fdmr/python[test]' ./fdmr/crates/fdmr-py
    ```
 
-4. DSM2 (the Delta's model), built from DWR's public sources:
+4. Build DSM2 from DWR’s public sources for the Delta reference run and starting conditions. Use
    `runner/dsm2/build_dsm2.sh` (see `runner/dsm2/README.md`). It needs Intel
    oneAPI 2023.2 and takes about an hour.
 
@@ -59,7 +66,7 @@ keeps publishing live forecasts, use the [compute-worker setup](compute/README.m
    Change public paths in the [website edge configuration](https://github.com/TripoFisch/tripofischwebpage/blob/main/deploy/web-edge.Caddyfile).
    The local `runner/web/edge-route.caddy` is a November snapshot.
 
-## What runs
+## Default cycle plans
 
 Staggered starts reduce contention for the shared cycle lock. A region's
 `region.toml` `[schedule]` says when, in UTC, or in the region's own hours
@@ -162,7 +169,7 @@ What each kind of cycle does (`full` was named `delta` before #180;
   user; never copied anywhere else), and published as the reach `sea`; every
   publish then carries the latest. Without the toolbox the step is left out.
 
-The regions still share one cycle lock, `/srv/fdmr-data/.cycle.lock`: a
+In a single-host installation the regions share one cycle lock, `/srv/fdmr-data/.cycle.lock`: a
 cycle that runs long makes the next wait its turn (for at most 25 minutes)
 rather than run beside it. Each step's time and peak memory go into
 `store/cycle-steps-<region>.json`, and each run's outcome into
@@ -189,7 +196,7 @@ transaction on the live store. The HEFS experiment emits explicit nominal and
 elapsed horizon readiness; incomplete source tails must not be held and labelled
 as a complete probabilistic fourteen-day forecast.
 
-Nightly writes `publish/<region>/validation/contest.json` and logs its group
+The default nightly plan writes `publish/<region>/validation/contest.json` and logs its group
 counts and exclusions. To reproduce an evaluation from a ledger and store
 snapshot, use an explicit UTC cutoff in Unix seconds.
 

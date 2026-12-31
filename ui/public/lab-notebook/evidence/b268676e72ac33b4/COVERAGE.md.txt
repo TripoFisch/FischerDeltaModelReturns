@@ -1,0 +1,7 @@
+# Scope of the resolved comparisons
+
+All 14 archived remaps reproduce exactly. The source reports every sampled vertex and element wet and the minimum depth exceeds 0.39 m. The verified mesh exposes three physical edges crossed by the Gate partition. All three are fully covered by the source mesh. Their mean still depths, weighted by the intercepted lengths, are 18.18, 32.85 and 88.24 m. Define deep as strictly above the median and keep the two others as the shallower pair. Report every edge separately. The centers are not inferred from observed velocity.
+
+A coarse cell must have its entire area and all three edges covered to the declared geometric tolerances. The area tolerance is 1e-7 of its footprint. The edge tolerance is 1e-8 of length. A genuine uncovered gap excludes the cell. This retains 11,740 of 12,656 cells including five of six Gate-adjacent cells. The excluded area is a discrepancy of the two numerical representations, not proof of a real shoreline error. Report any mismatch with raw datum or geographic orientation. Keep all signs positive out of the Bay across the Gate.
+
+Use the true layer-wise gross exchange on each face as the numerical comparison. Also calculate how much cancellation occurs when opposite directions within a single fine segment are averaged vertically, and separately when opposite neighboring water columns are pooled across an entire coarse edge. Salinity and temperature fluxes reference four profiles only. Do not use absolute temperature as a heat-content reference. Explicitly label the units of every diagnostic.
