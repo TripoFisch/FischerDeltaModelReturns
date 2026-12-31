@@ -2144,6 +2144,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_pressure_march_20261231/README.md`](../tools/validation/bay_pressure_march_20261231/README.md)
 - [`tools/validation/bay_pressure_march_20261231/REPRODUCE.md`](../tools/validation/bay_pressure_march_20261231/REPRODUCE.md)
 
+## Validation archive / bay_pressure_penetration_20261231
+
+- [`tools/validation/bay_pressure_penetration_20261231/PLAN.md`](../tools/validation/bay_pressure_penetration_20261231/PLAN.md)
+- [`tools/validation/bay_pressure_penetration_20261231/README.md`](../tools/validation/bay_pressure_penetration_20261231/README.md)
+
 ## Validation archive / bay_pressure_receipts_20261231
 
 - [`tools/validation/bay_pressure_receipts_20261231/CURRENT.md`](../tools/validation/bay_pressure_receipts_20261231/CURRENT.md)

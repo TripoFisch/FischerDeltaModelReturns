@@ -229,6 +229,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the local water history correct the salt supply without losing the tide?](https://tripofisch.com/sturgeon/lab-notebook/bay-quality-inheritance-20261231.html) · 2026-12-31 · completed
 - [Can returning tidewater explain the warm shallows in San Pablo?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-storage-20261231.html) · 2026-12-31 · completed
 - [Can pressure and salt be forecast with only the readings already received?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-receipts-20261231.html) · 2026-12-31 · running
+- [Can wind and stratification direct heat to the right depth?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-penetration-20261231.html) · 2026-12-31 · completed
 - [Can a smaller water model carry salt and temperature through the next twelve hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-march-20261231.html) · 2026-12-31 · completed
 - [How much can surface heat explain in the shallows?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-heat-20261231.html) · 2026-12-31 · completed
 - [Can an earlier tide tell us more than a neighboring sensor?](https://tripofisch.com/sturgeon/lab-notebook/bay-pier-salt-20261231.html) · 2026-12-31 · completed
