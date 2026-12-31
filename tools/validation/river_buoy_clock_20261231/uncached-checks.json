@@ -1,0 +1,90 @@
+{
+  "original": "2edc4c7a49d1b19713fd5b608499eddd021a977d280c641591f112ed70fb491e",
+  "candidate": "6060672e65330a0275d79dc320f403a4f045f7e88ea5388ac5a7f19ea4d15624",
+  "snapshots": [
+    "9968f4604ab5b879b5546f0c7b774d4ff79c67be213b96dd333779985788a3b9",
+    "ce19cf132cb6bb338bc5cd8034ca95ada120305c417ddcaddb09fc17a1736ef5"
+  ],
+  "start": 1797837300,
+  "issue": 1798692300,
+  "capture": 1798701300,
+  "refreshed": 32251,
+  "counts": {
+    "original": {
+      "series": 33,
+      "samples": 32286,
+      "eligible": 31871,
+      "visible": 35,
+      "full_series": 0,
+      "persistence": 33,
+      "old_persistence": 0
+    },
+    "proposed": {
+      "series": 33,
+      "samples": 32286,
+      "eligible": 31871,
+      "visible": 31871,
+      "full_series": 33,
+      "persistence": 33,
+      "old_persistence": 32
+    }
+  },
+  "salt": {
+    "OH4": 25,
+    "VCU": 100,
+    "381142122015801": 99,
+    "ANH": 46,
+    "EMM": 96,
+    "DSJ": 98,
+    "FAL": 99,
+    "PPT": 23,
+    "DLC": 98,
+    "LIB": 98,
+    "MSD": 25,
+    "GZL": 100,
+    "SRH": 25,
+    "SDC": 98,
+    "GSS": 98,
+    "TRN": 100
+  },
+  "times": {
+    "memory": {
+      "original": {
+        "writes": 32251.0,
+        "transactions": 33.0,
+        "elapsed_ms": 52.830698,
+        "cpu_ms": 52.8359655
+      },
+      "proposed": {
+        "writes": 448.0,
+        "transactions": 16.0,
+        "elapsed_ms": 44.021932,
+        "cpu_ms": 44.0278265
+      }
+    },
+    "file": {
+      "original": {
+        "writes": 32251.0,
+        "transactions": 33.0,
+        "elapsed_ms": 791.007935,
+        "cpu_ms": 73.213032
+      },
+      "proposed": {
+        "writes": 448.0,
+        "transactions": 16.0,
+        "elapsed_ms": 403.208387,
+        "cpu_ms": 57.008463
+      }
+    }
+  },
+  "gates": {
+    "memory": {
+      "writes": true,
+      "elapsed": true
+    },
+    "file": {
+      "writes": true,
+      "elapsed": true
+    }
+  }
+}

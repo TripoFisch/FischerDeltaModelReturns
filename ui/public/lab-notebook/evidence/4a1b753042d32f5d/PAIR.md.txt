@@ -1,0 +1,5 @@
+# A separate Sturgeon control
+
+The authenticated later capture contains the 04:45 Sturgeon Delta forecast, its original Bay and Delta quality fields and the raw remapped 03:00 SFBOFS cycle. No matching DSM2-issued network was available for this later issue. Test 04:45 as a second test of the transport rule with the *matching* Sturgeon channel targets and raw NOAA control. The original 01:15 trial stays independent, paired to its own reference network. Do not mix targets. Require identical channel and edge ownership or resolve uniquely within each matching issue. Never use the second replay to alter the first.
+
+Use every common full hour strictly after the public receipt through the native NOAA endpoint. Verify the original level, geometry, mapped nodes, archive identity and hashes. Compare the unchanged raw and published current fields to the same supplied discharges and report the published changes relative to the raw control. A mismatched issue, unsupported wet face, missing direction or altered receipt is a reason to withhold. This is a controlled attribution check with model output on both sides. Neither issue is a blind comparison with ocean observations.

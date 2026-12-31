@@ -60,5 +60,6 @@ Run control.py BASE PRIOR OUT 08-19 09-03 10-03 10-18 11-02 11-19, then common_w
 
 - 2026-12-31 · Registered the protocol before opening new results.
 - 2026-12-31 · Use the matched historical reference for this fork comparison. Annotate the affected earlier studies and preserve their original calculations. Reject live deployment of either restoration treatment. Continue to a fully nonlinear comparison.
+- 2026-12-31 · The endpoint-clock-20261231 check corrected the description of the November 19 archive. The primary DSM2 channel flow already uses 60% of the current flow and 40% of the previous flow, matching Sturgeon’s five-minute convention. The additional weighted series averages it a second time. It tests extra smoothing. The primary results and decision stand.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/prospect-reference-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/prospect-reference-20261231.json)

@@ -1,0 +1,2498 @@
+{
+  "reference": {
+    "uniform": {
+      "unserved": 0,
+      "accepted": 8400,
+      "per_mouth": {
+        "mean": 1.5225198127707025e-16,
+        "rms": 9.606867801371753e-14,
+        "max_abs": 1.8189894035458565e-12
+      },
+      "accepted_residual": {
+        "mean": 1.5225198127707025e-16,
+        "rms": 9.606867801371753e-14,
+        "max_abs": 1.8189894035458565e-12
+      },
+      "net": {
+        "mean": 3.806299531926756e-15,
+        "rms": 4.956818974806794e-13,
+        "max_abs": 2.064792781197866e-12
+      },
+      "failed_mouth_hours": 0,
+      "failed_net_hours": 0,
+      "requested_change_at_inlet": {
+        "mean": -38.55950854485737,
+        "rms": 134.85159263552484,
+        "max_abs": 270.7889531393592
+      },
+      "wrong_way": 0,
+      "channel_sign_changes": 288,
+      "opposed_face_hours": 0,
+      "reversed_q_m3_s": {
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_abs": 0.0
+      },
+      "max_speed": 0.9693487597058738,
+      "max_speed_ratio": 0.980242535453687,
+      "suspected_new_critical": 0,
+      "rms_delta_speed": 0.006022453801961334,
+      "largest_sampled_normal_edit": 0.052705822825363235,
+      "energy_ratio": 0.9872922873190607,
+      "midpoint_shift_m_s": {
+        "mean": -0.0002057362112028473,
+        "rms": 0.0033238765013538906,
+        "max_abs": 0.021654366717278162
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0003804476313249746,
+        "rms": 0.005953730676110676,
+        "max_abs": 0.053773499516579754
+      },
+      "midpoint_net": {
+        "mean": -34.215577782841486,
+        "rms": 102.31303028203003,
+        "max_abs": 209.60781322064443
+      },
+      "legacy_shift_net": {
+        "mean": -33.17335806423122,
+        "rms": 100.46826770594791,
+        "max_abs": 206.29545074390194
+      },
+      "nominal_input_water": {
+        "mean": 179.19281949107568,
+        "rms": 674.691388943212,
+        "max_abs": 5521.629203320313
+      },
+      "nominal_output_water": {
+        "mean": 120.83940994326494,
+        "rms": 453.2709565596196,
+        "max_abs": 4053.4646428710944
+      },
+      "unsupported_by_channel": {},
+      "opposed_by_channel": {},
+      "candidates_no_comparison_support": [],
+      "bay_salinity": {
+        "total_net": {
+          "mean": 872.4409359713985,
+          "rms": 5560.221658094559,
+          "max_abs": 18005.070669237448
+        },
+        "net_added": {
+          "mean": 2.326599642896195,
+          "rms": 82.75780288426212,
+          "max_abs": 290.51677916748775
+        },
+        "excess_over_uniform": {
+          "mean": -0.01611875708986887,
+          "rms": 0.8624359470159129,
+          "max_abs": 18.945175173059766
+        },
+        "into_bay": {
+          "mean": 9.31458555142075e-18,
+          "rms": 4.1132215865321776e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -5.130035820599699e-18,
+          "rms": 4.526541730617756e-16,
+          "max_abs": 3.552713678800501e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -750.1760000187636,
+          "rms": 3955.257746497906,
+          "max_abs": 14365.143365597058
+        },
+        "inbound_boundary_difference": {
+          "mean": 64.9046774396065,
+          "rms": 385.1897288241299,
+          "max_abs": 3704.7608146740104
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 13936.612953195228,
+          "rms": 62853.21406020859,
+          "max_abs": 106687.97378187273
+        },
+        "net_added": {
+          "mean": -382.30061789809974,
+          "rms": 1304.3255901867133,
+          "max_abs": 2657.6348430623116
+        },
+        "excess_over_uniform": {
+          "mean": -0.052423388840410104,
+          "rms": 0.5124678972274791,
+          "max_abs": 13.290673502848307
+        },
+        "into_bay": {
+          "mean": 3.848815916655172e-18,
+          "rms": 1.6009106302971206e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -1.3214131642722373e-17,
+          "rms": 1.6280461658859287e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 14128.636976685924,
+          "rms": 62699.843327852235,
+          "max_abs": 106251.39314158016
+        },
+        "inbound_boundary_difference": {
+          "mean": -7.6809609396276795,
+          "rms": 72.50565213496131,
+          "max_abs": 590.0174235826016
+        }
+      },
+      "source_salinity": {
+        "total_net": {
+          "mean": 2819.447140209274,
+          "rms": 24811.414508903435,
+          "max_abs": 43390.46117105679
+        },
+        "net_added": {
+          "mean": 68.49998691060594,
+          "rms": 322.6276571222243,
+          "max_abs": 654.0498020544145
+        },
+        "excess_over_uniform": {
+          "mean": -0.2834350745160761,
+          "rms": 3.131891104005395,
+          "max_abs": 70.84087391722869
+        },
+        "into_bay": {
+          "mean": 2.700485605271883e-17,
+          "rms": 2.9671732330479935e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -3.0459711132758083e-17,
+          "rms": 2.974536194316596e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -13470.352384222384,
+          "rms": 18977.244705874717,
+          "max_abs": 40526.01491150303
+        },
+        "inbound_boundary_difference": {
+          "mean": 651.5919809772664,
+          "rms": 2151.747343576381,
+          "max_abs": 16892.527028466753
+        }
+      },
+      "source_temperature": {
+        "total_net": {
+          "mean": 15491.464069839547,
+          "rms": 71421.59983529373,
+          "max_abs": 119455.79476572789
+        },
+        "net_added": {
+          "mean": -416.2950762717978,
+          "rms": 1462.5733231814302,
+          "max_abs": 2946.32756509669
+        },
+        "excess_over_uniform": {
+          "mean": -0.09106437062064823,
+          "rms": 0.7895483700538831,
+          "max_abs": 16.51512000594977
+        },
+        "into_bay": {
+          "mean": 1.0006921383303447e-17,
+          "rms": 1.7313982235593913e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.6428263285444747e-17,
+          "rms": 1.7526013326392123e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 10216.558678879272,
+          "rms": 65731.11346274114,
+          "max_abs": 105825.60366085643
+        },
+        "inbound_boundary_difference": {
+          "mean": 210.99621563841092,
+          "rms": 841.2351795968075,
+          "max_abs": 7119.319734332101
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": true,
+      "unexplained_reversals": 0,
+      "exceptions": [],
+      "conditional_face_pass": true
+    },
+    "reverse": {
+      "unserved": 0,
+      "accepted": 8400,
+      "per_mouth": {
+        "mean": 1.5225198127707025e-16,
+        "rms": 9.606867801371753e-14,
+        "max_abs": 1.8189894035458565e-12
+      },
+      "accepted_residual": {
+        "mean": 1.5225198127707025e-16,
+        "rms": 9.606867801371753e-14,
+        "max_abs": 1.8189894035458565e-12
+      },
+      "net": {
+        "mean": 3.806299531926756e-15,
+        "rms": 4.956818974806794e-13,
+        "max_abs": 2.064792781197866e-12
+      },
+      "failed_mouth_hours": 0,
+      "failed_net_hours": 0,
+      "requested_change_at_inlet": {
+        "mean": -38.55950854485737,
+        "rms": 134.85159263552484,
+        "max_abs": 270.7889531393592
+      },
+      "wrong_way": 0,
+      "channel_sign_changes": 288,
+      "opposed_face_hours": 0,
+      "reversed_q_m3_s": {
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_abs": 0.0
+      },
+      "max_speed": 0.9693487597058738,
+      "max_speed_ratio": 0.980242535453687,
+      "suspected_new_critical": 0,
+      "rms_delta_speed": 0.006022453801961334,
+      "largest_sampled_normal_edit": 0.052705822825363235,
+      "energy_ratio": 0.9872922873190607,
+      "midpoint_shift_m_s": {
+        "mean": -0.0002057362112028473,
+        "rms": 0.0033238765013538906,
+        "max_abs": 0.021654366717278162
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0003804476313249746,
+        "rms": 0.005953730676110676,
+        "max_abs": 0.053773499516579754
+      },
+      "midpoint_net": {
+        "mean": -34.215577782841486,
+        "rms": 102.31303028203003,
+        "max_abs": 209.60781322064443
+      },
+      "legacy_shift_net": {
+        "mean": -33.17335806423122,
+        "rms": 100.46826770594791,
+        "max_abs": 206.29545074390194
+      },
+      "nominal_input_water": {
+        "mean": 179.19281949107568,
+        "rms": 674.691388943212,
+        "max_abs": 5521.629203320313
+      },
+      "nominal_output_water": {
+        "mean": 120.83940994326494,
+        "rms": 453.2709565596196,
+        "max_abs": 4053.4646428710944
+      },
+      "unsupported_by_channel": {},
+      "opposed_by_channel": {},
+      "candidates_no_comparison_support": [],
+      "bay_salinity": {
+        "total_net": {
+          "mean": 872.4409359713985,
+          "rms": 5560.221658094559,
+          "max_abs": 18005.070669237448
+        },
+        "net_added": {
+          "mean": 2.326599642896195,
+          "rms": 82.75780288426212,
+          "max_abs": 290.51677916748775
+        },
+        "excess_over_uniform": {
+          "mean": -0.01611875708986887,
+          "rms": 0.8624359470159129,
+          "max_abs": 18.945175173059766
+        },
+        "into_bay": {
+          "mean": 9.31458555142075e-18,
+          "rms": 4.1132215865321776e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -5.130035820599699e-18,
+          "rms": 4.526541730617756e-16,
+          "max_abs": 3.552713678800501e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -750.1760000187636,
+          "rms": 3955.257746497906,
+          "max_abs": 14365.143365597058
+        },
+        "inbound_boundary_difference": {
+          "mean": 64.9046774396065,
+          "rms": 385.1897288241299,
+          "max_abs": 3704.7608146740104
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 13936.612953195228,
+          "rms": 62853.21406020859,
+          "max_abs": 106687.97378187273
+        },
+        "net_added": {
+          "mean": -382.30061789809974,
+          "rms": 1304.3255901867133,
+          "max_abs": 2657.6348430623116
+        },
+        "excess_over_uniform": {
+          "mean": -0.052423388840410104,
+          "rms": 0.5124678972274791,
+          "max_abs": 13.290673502848307
+        },
+        "into_bay": {
+          "mean": 3.848815916655172e-18,
+          "rms": 1.6009106302971206e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -1.3214131642722373e-17,
+          "rms": 1.6280461658859287e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 14128.636976685924,
+          "rms": 62699.843327852235,
+          "max_abs": 106251.39314158016
+        },
+        "inbound_boundary_difference": {
+          "mean": -7.6809609396276795,
+          "rms": 72.50565213496131,
+          "max_abs": 590.0174235826016
+        }
+      },
+      "source_salinity": {
+        "total_net": {
+          "mean": 2819.447140209274,
+          "rms": 24811.414508903435,
+          "max_abs": 43390.46117105679
+        },
+        "net_added": {
+          "mean": 68.49998691060594,
+          "rms": 322.6276571222243,
+          "max_abs": 654.0498020544145
+        },
+        "excess_over_uniform": {
+          "mean": -0.2834350745160761,
+          "rms": 3.131891104005395,
+          "max_abs": 70.84087391722869
+        },
+        "into_bay": {
+          "mean": 2.700485605271883e-17,
+          "rms": 2.9671732330479935e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -3.0459711132758083e-17,
+          "rms": 2.974536194316596e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -13470.352384222384,
+          "rms": 18977.244705874717,
+          "max_abs": 40526.01491150303
+        },
+        "inbound_boundary_difference": {
+          "mean": 651.5919809772664,
+          "rms": 2151.747343576381,
+          "max_abs": 16892.527028466753
+        }
+      },
+      "source_temperature": {
+        "total_net": {
+          "mean": 15491.464069839547,
+          "rms": 71421.59983529373,
+          "max_abs": 119455.79476572789
+        },
+        "net_added": {
+          "mean": -416.2950762717978,
+          "rms": 1462.5733231814302,
+          "max_abs": 2946.32756509669
+        },
+        "excess_over_uniform": {
+          "mean": -0.09106437062064823,
+          "rms": 0.7895483700538831,
+          "max_abs": 16.51512000594977
+        },
+        "into_bay": {
+          "mean": 1.0006921383303447e-17,
+          "rms": 1.7313982235593913e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6923,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.6428263285444747e-17,
+          "rms": 1.7526013326392123e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 6587,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 10216.558678879272,
+          "rms": 65731.11346274114,
+          "max_abs": 105825.60366085643
+        },
+        "inbound_boundary_difference": {
+          "mean": 210.99621563841092,
+          "rms": 841.2351795968075,
+          "max_abs": 7119.319734332101
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": true,
+      "unexplained_reversals": 0,
+      "exceptions": [],
+      "conditional_face_pass": true
+    }
+  },
+  "issued_sturgeon": {
+    "uniform": {
+      "unserved": 0,
+      "accepted": 1125,
+      "per_mouth": {
+        "mean": 3.561466900713227e-15,
+        "rms": 1.1520042509890316e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "accepted_residual": {
+        "mean": 3.561466900713227e-15,
+        "rms": 1.1520042509890316e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "net": {
+        "mean": 8.903667251783067e-14,
+        "rms": 5.372022685831855e-13,
+        "max_abs": 1.3625212069712234e-12
+      },
+      "failed_mouth_hours": 0,
+      "failed_net_hours": 0,
+      "requested_change_at_inlet": {
+        "mean": -92.3696168334699,
+        "rms": 154.6199987282971,
+        "max_abs": 293.6252523352334
+      },
+      "wrong_way": 0,
+      "channel_sign_changes": 36,
+      "opposed_face_hours": 1,
+      "reversed_q_m3_s": {
+        "mean": 1.1423377924495276e-05,
+        "rms": 0.0003831517435776285,
+        "max_abs": 0.012851300165057186
+      },
+      "max_speed": 0.9567170098184005,
+      "max_speed_ratio": 0.9784304456236423,
+      "suspected_new_critical": 0,
+      "rms_delta_speed": 0.007027486774357717,
+      "largest_sampled_normal_edit": 0.040930817268417685,
+      "energy_ratio": 0.9865936078506783,
+      "midpoint_shift_m_s": {
+        "mean": -0.0007027512267241049,
+        "rms": 0.0040950048863224765,
+        "max_abs": 0.022440265204620613
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0008135363767821865,
+        "rms": 0.006188777141486686,
+        "max_abs": 0.041759964357055895
+      },
+      "midpoint_net": {
+        "mean": -50.59192896350769,
+        "rms": 99.54936560248277,
+        "max_abs": 178.00852527063896
+      },
+      "legacy_shift_net": {
+        "mean": -90.46360804415471,
+        "rms": 130.21356806181564,
+        "max_abs": 270.37759564578613
+      },
+      "nominal_input_water": {
+        "mean": 210.28802288791917,
+        "rms": 742.2105093550235,
+        "max_abs": 5355.27025114051
+      },
+      "nominal_output_water": {
+        "mean": 127.3665731450743,
+        "rms": 470.84938022598425,
+        "max_abs": 3991.593906835938
+      },
+      "unsupported_by_channel": {},
+      "opposed_by_channel": {
+        "459": 1
+      },
+      "candidates_no_comparison_support": [],
+      "bay_salinity": {
+        "total_net": {
+          "mean": 2398.3617599989225,
+          "rms": 8566.262858027581,
+          "max_abs": 16306.194225651263
+        },
+        "net_added": {
+          "mean": -74.78638331120487,
+          "rms": 188.21668609431615,
+          "max_abs": 522.0671094548812
+        },
+        "excess_over_uniform": {
+          "mean": -0.003263167261414303,
+          "rms": 0.9369711269310753,
+          "max_abs": 14.877577910786997
+        },
+        "into_bay": {
+          "mean": -2.7904478918287865e-17,
+          "rms": 5.647387589794505e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.0945883460206266e-17,
+          "rms": 5.6376368237889165e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 2182.5221272358717,
+          "rms": 7281.2314975680165,
+          "max_abs": 13449.886770479656
+        },
+        "inbound_boundary_difference": {
+          "mean": 8.633585310522049,
+          "rms": 354.95716246714585,
+          "max_abs": 3468.1751468023867
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 19534.754149580545,
+          "rms": 62853.3322727554,
+          "max_abs": 97808.03903536785
+        },
+        "net_added": {
+          "mean": -887.310907227776,
+          "rms": 1463.4244466011448,
+          "max_abs": 2721.9769350685997
+        },
+        "excess_over_uniform": {
+          "mean": -0.01603024963428446,
+          "rms": 0.43484552788446784,
+          "max_abs": 7.483487724316035
+        },
+        "into_bay": {
+          "mean": -1.3532332145645685e-16,
+          "rms": 1.6135611405030336e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.140188963132832e-17,
+          "rms": 1.6323828099521824e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 18896.536188369762,
+          "rms": 61948.410695910046,
+          "max_abs": 95965.42755461477
+        },
+        "inbound_boundary_difference": {
+          "mean": 25.528718448431462,
+          "rms": 138.6953294780435,
+          "max_abs": 1229.8984056059053
+        }
+      },
+      "source_salinity": {
+        "total_net": {
+          "mean": 1665.0976940126743,
+          "rms": 20621.29465402743,
+          "max_abs": 39214.98258618619
+        },
+        "net_added": {
+          "mean": -61.43978703323482,
+          "rms": 359.2679316388756,
+          "max_abs": 1251.1442238425677
+        },
+        "excess_over_uniform": {
+          "mean": -0.1349123791425497,
+          "rms": 3.2415026283516357,
+          "max_abs": 75.24327431603035
+        },
+        "into_bay": {
+          "mean": -1.477641923936124e-16,
+          "rms": 2.868355081906798e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -4.461260374144078e-18,
+          "rms": 2.9363199332094443e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -7607.434084628815,
+          "rms": 17038.72136662042,
+          "max_abs": 40605.28601083107
+        },
+        "inbound_boundary_difference": {
+          "mean": 370.9012711456597,
+          "rms": 1298.3081894350373,
+          "max_abs": 12103.873273226642
+        }
+      },
+      "source_temperature": {
+        "total_net": {
+          "mean": 21747.80862012216,
+          "rms": 72320.25509618805,
+          "max_abs": 111069.16155507539
+        },
+        "net_added": {
+          "mean": -990.3582468381205,
+          "rms": 1659.4441768995418,
+          "max_abs": 3200.720923431263
+        },
+        "excess_over_uniform": {
+          "mean": -0.04504158147909865,
+          "rms": 0.798777881719569,
+          "max_abs": 14.06475834453829
+        },
+        "into_bay": {
+          "mean": -1.5819486874487208e-16,
+          "rms": 1.7290303160873601e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -1.556501064096605e-17,
+          "rms": 1.6627992394579004e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 14376.793617156578,
+          "rms": 65261.065875677916,
+          "max_abs": 97704.66691664585
+        },
+        "inbound_boundary_difference": {
+          "mean": 294.84060011862334,
+          "rms": 1069.532093490325,
+          "max_abs": 7376.869225763345
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": false,
+      "unexplained_reversals": 0,
+      "exceptions": [
+        {
+          "id": 459,
+          "at": "2027-01-01T11:00:00Z",
+          "network_m3_s": [
+            9.84885329246521,
+            -0.012851300165057186,
+            -41.555373420715334
+          ],
+          "before_m3_s": [
+            9.74716426667371,
+            0.0596200797284554,
+            -41.12100013659071
+          ],
+          "area_m2": 511.7547290674625,
+          "normal_before_m_s": [
+            [
+              5.6818268811374504e-05,
+              0.00018651546314556015
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -2.511222551567873e-05,
+              -2.511222551567873e-05
+            ]
+          ],
+          "network_crossing_offset_s": -4.691347237147966,
+          "bay_crossing_offset_s": 5.2119731537550855,
+          "bay_salinity": {
+            "shape_shift": -0.0008467388190267489,
+            "original_conditional": 1.4100603961110414,
+            "corrected_conditional": 1.4092136572920146,
+            "earlier_upwind": 3.1085259914398193,
+            "corrected_upwind": 1.4092136572920146,
+            "upwind_change": -0.2034407951541756
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0003802291141372649,
+            "original_conditional": 9.184051787981028,
+            "corrected_conditional": 9.184432017095165,
+            "earlier_upwind": 9.235672950744629,
+            "corrected_upwind": 9.184432017095165,
+            "upwind_change": -0.6686634503665853
+          },
+          "raw_salinity": {
+            "shape_shift": -0.00013973268061562294,
+            "original_conditional": 18.919818303250207,
+            "corrected_conditional": 18.91967857056959,
+            "earlier_upwind": 3.1085259914398193,
+            "corrected_upwind": 18.91967857056959,
+            "upwind_change": -0.42847303578440776
+          },
+          "raw_temperature": {
+            "shape_shift": 0.00014546085261102348,
+            "original_conditional": 9.771100258903308,
+            "corrected_conditional": 9.77124571975592,
+            "earlier_upwind": 9.235672950744629,
+            "corrected_upwind": 9.77124571975592,
+            "upwind_change": -0.6762047694004473
+          }
+        }
+      ],
+      "conditional_face_pass": false
+    },
+    "reverse": {
+      "unserved": 0,
+      "accepted": 1125,
+      "per_mouth": {
+        "mean": 3.561463816760381e-15,
+        "rms": 1.1520042509894958e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "accepted_residual": {
+        "mean": 3.561463816760381e-15,
+        "rms": 1.1520042509894958e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "net": {
+        "mean": 8.903659541900952e-14,
+        "rms": 5.37202270560723e-13,
+        "max_abs": 1.3625212069712234e-12
+      },
+      "failed_mouth_hours": 0,
+      "failed_net_hours": 0,
+      "requested_change_at_inlet": {
+        "mean": -92.3696168334699,
+        "rms": 154.6199987282971,
+        "max_abs": 293.6252523352334
+      },
+      "wrong_way": 0,
+      "channel_sign_changes": 36,
+      "opposed_face_hours": 1,
+      "reversed_q_m3_s": {
+        "mean": 1.142337792449528e-05,
+        "rms": 0.0003831517435776286,
+        "max_abs": 0.01285130016505719
+      },
+      "max_speed": 0.9567170098184005,
+      "max_speed_ratio": 0.9784304456236423,
+      "suspected_new_critical": 0,
+      "rms_delta_speed": 0.007027486783770672,
+      "largest_sampled_normal_edit": 0.040930817268417685,
+      "energy_ratio": 0.986593607850788,
+      "midpoint_shift_m_s": {
+        "mean": -0.0007027519140446106,
+        "rms": 0.0040950049110518565,
+        "max_abs": 0.022440265204620613
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0008135370641026921,
+        "rms": 0.006188777258008228,
+        "max_abs": 0.041759964357055895
+      },
+      "midpoint_net": {
+        "mean": -50.591941626130385,
+        "rms": 99.54937831332454,
+        "max_abs": 178.00852527063896
+      },
+      "legacy_shift_net": {
+        "mean": -90.4636207067774,
+        "rms": 130.21358023759555,
+        "max_abs": 270.37759564578613
+      },
+      "nominal_input_water": {
+        "mean": 210.28802288791917,
+        "rms": 742.2105093550235,
+        "max_abs": 5355.27025114051
+      },
+      "nominal_output_water": {
+        "mean": 127.3665731450743,
+        "rms": 470.84938022598425,
+        "max_abs": 3991.593906835938
+      },
+      "unsupported_by_channel": {},
+      "opposed_by_channel": {
+        "459": 1
+      },
+      "candidates_no_comparison_support": [],
+      "bay_salinity": {
+        "total_net": {
+          "mean": 2398.3617597571074,
+          "rms": 8566.262857862814,
+          "max_abs": 16306.194225651263
+        },
+        "net_added": {
+          "mean": -74.7863835530203,
+          "rms": 188.21668623740644,
+          "max_abs": 522.0671094548812
+        },
+        "excess_over_uniform": {
+          "mean": -0.0032631769340318354,
+          "rms": 0.9369711269316526,
+          "max_abs": 14.877577910786997
+        },
+        "into_bay": {
+          "mean": -2.7904478918287865e-17,
+          "rms": 5.647387589794505e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.0945883460206266e-17,
+          "rms": 5.6376368237889165e-16,
+          "max_abs": 2.6645352591003757e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 2182.5221269940566,
+          "rms": 7281.23149741618,
+          "max_abs": 13449.886770479656
+        },
+        "inbound_boundary_difference": {
+          "mean": 8.633585310522049,
+          "rms": 354.95716246714585,
+          "max_abs": 3468.1751468023867
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 19534.754149689135,
+          "rms": 62853.33227286406,
+          "max_abs": 97808.03903536785
+        },
+        "net_added": {
+          "mean": -887.3109071191886,
+          "rms": 1463.4244464933872,
+          "max_abs": 2721.9769350685997
+        },
+        "excess_over_uniform": {
+          "mean": -0.016030245290783587,
+          "rms": 0.43484552788471864,
+          "max_abs": 7.483487724316035
+        },
+        "into_bay": {
+          "mean": -1.3532332145645685e-16,
+          "rms": 1.6135611405030336e-15,
+          "max_abs": 7.105427357601002e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -2.140188963132832e-17,
+          "rms": 1.6323828099521824e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 18896.536188478352,
+          "rms": 61948.410696018094,
+          "max_abs": 95965.42755461477
+        },
+        "inbound_boundary_difference": {
+          "mean": 25.528718448431462,
+          "rms": 138.6953294780435,
+          "max_abs": 1229.8984056059053
+        }
+      },
+      "source_salinity": {
+        "total_net": {
+          "mean": 1665.0976939727689,
+          "rms": 20621.294654009205,
+          "max_abs": 39214.98258618619
+        },
+        "net_added": {
+          "mean": -61.43978707314032,
+          "rms": 359.2679316456805,
+          "max_abs": 1251.1442238425677
+        },
+        "excess_over_uniform": {
+          "mean": -0.1349123807387689,
+          "rms": 3.24150262835164,
+          "max_abs": 75.24327431603035
+        },
+        "into_bay": {
+          "mean": -1.477641923936124e-16,
+          "rms": 2.868355081906798e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -4.461260374144078e-18,
+          "rms": 2.9363199332094443e-15,
+          "max_abs": 1.4210854715202004e-14,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -7607.434084668721,
+          "rms": 17038.72136661077,
+          "max_abs": 40605.28601083107
+        },
+        "inbound_boundary_difference": {
+          "mean": 370.9012711456597,
+          "rms": 1298.3081894350373,
+          "max_abs": 12103.873273226642
+        }
+      },
+      "source_temperature": {
+        "total_net": {
+          "mean": 21747.8086201637,
+          "rms": 72320.25509622919,
+          "max_abs": 111069.16155507539
+        },
+        "net_added": {
+          "mean": -990.358246796579,
+          "rms": 1659.4441768589973,
+          "max_abs": 3200.720923431263
+        },
+        "excess_over_uniform": {
+          "mean": -0.04504157981744435,
+          "rms": 0.798777881719589,
+          "max_abs": 14.06475834453829
+        },
+        "into_bay": {
+          "mean": -1.5819486874487208e-16,
+          "rms": 1.7290303160873601e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 932,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -1.556501064096605e-17,
+          "rms": 1.6627992394579004e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 913,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 14376.79361719812,
+          "rms": 65261.06587571667,
+          "max_abs": 97704.66691664585
+        },
+        "inbound_boundary_difference": {
+          "mean": 294.84060011862334,
+          "rms": 1069.532093490325,
+          "max_abs": 7376.869225763345
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": false,
+      "unexplained_reversals": 0,
+      "exceptions": [
+        {
+          "id": 459,
+          "at": "2027-01-01T11:00:00Z",
+          "network_m3_s": [
+            9.84885329246521,
+            -0.012851300165057186,
+            -41.555373420715334
+          ],
+          "before_m3_s": [
+            9.74716426667371,
+            0.0596200797284554,
+            -41.12100013659071
+          ],
+          "area_m2": 511.7547290674625,
+          "normal_before_m_s": [
+            [
+              5.6818268811374504e-05,
+              0.00018651546314556015
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -1.2247360799911464e-05,
+              -4.020400866998897e-05
+            ]
+          ],
+          "network_crossing_offset_s": -4.691347237147966,
+          "bay_crossing_offset_s": 5.2119731537550855,
+          "bay_salinity": {
+            "shape_shift": -4.440892098500626e-16,
+            "original_conditional": 1.4100603961110414,
+            "corrected_conditional": 1.410060396111041,
+            "earlier_upwind": 3.1085259914398193,
+            "corrected_upwind": 1.410060396111041,
+            "upwind_change": -0.2034516768489003
+          },
+          "bay_temperature": {
+            "shape_shift": -1.7763568394002505e-15,
+            "original_conditional": 9.184051787981028,
+            "corrected_conditional": 9.184051787981026,
+            "earlier_upwind": 9.235672950744629,
+            "corrected_upwind": 9.184051787981026,
+            "upwind_change": -0.668658563928108
+          },
+          "raw_salinity": {
+            "shape_shift": -3.552713678800501e-15,
+            "original_conditional": 18.919818303250207,
+            "corrected_conditional": 18.919818303250203,
+            "earlier_upwind": 3.1085259914398193,
+            "corrected_upwind": 18.919818303250203,
+            "upwind_change": -0.42847483153102917
+          },
+          "raw_temperature": {
+            "shape_shift": -3.552713678800501e-15,
+            "original_conditional": 9.771100258903308,
+            "corrected_conditional": 9.771100258903305,
+            "earlier_upwind": 9.235672950744629,
+            "corrected_upwind": 9.771100258903305,
+            "upwind_change": -0.6762029000393681
+          }
+        }
+      ],
+      "conditional_face_pass": true
+    }
+  },
+  "remapped_sfbofs": {
+    "uniform": {
+      "unserved": 351,
+      "accepted": 774,
+      "per_mouth": {
+        "mean": -27.81485166538504,
+        "rms": 323.35663493683205,
+        "max_abs": 4006.688873269279
+      },
+      "accepted_residual": {
+        "mean": -3.8920196514028416e-16,
+        "rms": 1.4035563383768505e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "net": {
+        "mean": -695.3712916346259,
+        "rms": 1890.7429452945469,
+        "max_abs": 7305.260749169744
+      },
+      "failed_mouth_hours": 351,
+      "failed_net_hours": 45,
+      "requested_change_at_inlet": {
+        "mean": 882.9202422527466,
+        "rms": 1733.8298701390297,
+        "max_abs": 4604.410837127896
+      },
+      "wrong_way": 306,
+      "channel_sign_changes": 305,
+      "opposed_face_hours": 13,
+      "reversed_q_m3_s": {
+        "mean": 1.9412701000388648,
+        "rms": 44.38702125797276,
+        "max_abs": 1167.9433563964844
+      },
+      "max_speed": 11.63540040066152,
+      "max_speed_ratio": 6.586405487179091,
+      "suspected_new_critical": 3,
+      "rms_delta_speed": 0.3003687847638365,
+      "largest_sampled_normal_edit": 11.378830221448359,
+      "energy_ratio": 0.6373573434193156,
+      "midpoint_shift_m_s": {
+        "mean": 0.014067130035917912,
+        "rms": 0.2031103949914181,
+        "max_abs": 1.7927938820735925
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0028124508068531626,
+        "rms": 0.5811635118477112,
+        "max_abs": 11.60933438872039
+      },
+      "midpoint_net": {
+        "mean": -953.4315837260098,
+        "rms": 2056.9582275292696,
+        "max_abs": 7140.03027386596
+      },
+      "legacy_shift_net": {
+        "mean": 716.5372344904912,
+        "rms": 1798.034792801037,
+        "max_abs": 5110.225064485199
+      },
+      "nominal_input_water": {
+        "mean": 177.60200686589312,
+        "rms": 698.5989395530984,
+        "max_abs": 5311.5916973703515
+      },
+      "nominal_output_water": {
+        "mean": 122.4954087884333,
+        "rms": 490.65355526160687,
+        "max_abs": 4001.1604707319225
+      },
+      "unsupported_by_channel": {
+        "51": 10,
+        "281": 11,
+        "295": 13,
+        "296": 27,
+        "300": 2,
+        "301": 38,
+        "459": 45,
+        "462": 43,
+        "471": 43,
+        "473": 21,
+        "484": 42,
+        "485": 43,
+        "489": 1,
+        "511": 3,
+        "542": 9
+      },
+      "opposed_by_channel": {
+        "51": 1,
+        "300": 3,
+        "470": 3,
+        "478": 3,
+        "489": 2,
+        "511": 1
+      },
+      "candidates_no_comparison_support": [
+        "source"
+      ],
+      "bay_salinity": {
+        "total_net": {
+          "mean": -2434.714308381527,
+          "rms": 18215.641072459373,
+          "max_abs": 51106.05715704659
+        },
+        "net_added": {
+          "mean": 21306.522714474155,
+          "rms": 29608.49491755218,
+          "max_abs": 86187.65990579792
+        },
+        "excess_over_uniform": {
+          "mean": 38.83062501483942,
+          "rms": 501.0796274700189,
+          "max_abs": 9270.256643634806
+        },
+        "into_bay": {
+          "mean": -7.751760574001993e-17,
+          "rms": 2.8612280126551466e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 799,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -5.976712268113544e-17,
+          "rms": 2.785771005779454e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 794,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -8875.072216020431,
+          "rms": 17262.32448149761,
+          "max_abs": 54993.04328945972
+        },
+        "inbound_boundary_difference": {
+          "mean": 257.6143163055561,
+          "rms": 1160.969486517295,
+          "max_abs": 12098.47585364603
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 14350.397358883216,
+          "rms": 68201.96002715704,
+          "max_abs": 109108.34285084912
+        },
+        "net_added": {
+          "mean": 10735.211963973785,
+          "rms": 19913.494815080914,
+          "max_abs": 53044.563776487594
+        },
+        "excess_over_uniform": {
+          "mean": 12.965580276363678,
+          "rms": 121.87244153163077,
+          "max_abs": 1852.30268802739
+        },
+        "into_bay": {
+          "mean": -2.0009025725409578e-17,
+          "rms": 1.5785978334813882e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 799,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": 8.948900954157433e-18,
+          "rms": 1.5722266503394568e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 794,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 7908.308385893818,
+          "rms": 61989.696011472115,
+          "max_abs": 93657.92687978737
+        },
+        "inbound_boundary_difference": {
+          "mean": 257.6835589195761,
+          "rms": 1009.828624012117,
+          "max_abs": 7184.458604883788
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": false,
+      "unexplained_reversals": 0,
+      "exceptions": [
+        {
+          "id": 470,
+          "at": "2026-12-31T10:00:00Z",
+          "network_m3_s": [
+            17.666591259384155,
+            5.297024172973633,
+            -21.41058968925476
+          ],
+          "before_m3_s": [
+            0.11860216407960683,
+            -0.19818692953619998,
+            -0.49147364528288773
+          ],
+          "area_m2": 971.6486603480755,
+          "normal_before_m_s": [
+            [
+              -0.00020396974505702825,
+              -0.00020396974505702825
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.005451583879173024,
+              0.005451583879173024
+            ]
+          ],
+          "network_crossing_offset_s": 714.0018992739025,
+          "bay_crossing_offset_s": -2252.2017351885243,
+          "bay_salinity": {
+            "shape_shift": 7.105427357601002e-15,
+            "original_conditional": 22.440969974868533,
+            "corrected_conditional": 22.44096997486854,
+            "earlier_upwind": 22.440969974868533,
+            "corrected_upwind": 2.8560781478881836,
+            "upwind_change": 19.576221924398723
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 10.275754929571125,
+            "corrected_conditional": 10.275754929571127,
+            "earlier_upwind": 10.275754929571125,
+            "corrected_upwind": 9.139153480529785,
+            "upwind_change": 50.44683722504056
+          }
+        },
+        {
+          "id": 478,
+          "at": "2026-12-31T10:00:00Z",
+          "network_m3_s": [
+            8.187152897787094,
+            2.6626011191368106,
+            -9.705948594856263
+          ],
+          "before_m3_s": [
+            0.05600265329190755,
+            -0.06819647862317701,
+            -0.1988451288183703
+          ],
+          "area_m2": 827.1487660442908,
+          "normal_before_m_s": [
+            [
+              -8.244765805468825e-05,
+              -8.244765805468825e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.003219011172404068,
+              0.003219011172404068
+            ]
+          ],
+          "network_crossing_offset_s": 774.978817285925,
+          "bay_crossing_offset_s": -1976.7233414424472,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 20.447238498502294,
+            "corrected_conditional": 20.447238498502298,
+            "earlier_upwind": 20.447238498502294,
+            "corrected_upwind": 3.1294379234313965,
+            "upwind_change": 9.726874580363727
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 9.779417305088803,
+            "corrected_conditional": 9.779417305088804,
+            "earlier_upwind": 9.779417305088803,
+            "corrected_upwind": 9.46741008758545,
+            "upwind_change": 25.874858517725762
+          }
+        },
+        {
+          "id": 489,
+          "at": "2026-12-31T16:00:00Z",
+          "network_m3_s": [
+            -10.272678035354614,
+            -6.32685175075531,
+            4.855040832710266
+          ],
+          "before_m3_s": [
+            -2.8784149167074338,
+            2.612420325778065,
+            15.262353422628134
+          ],
+          "area_m2": 1997.990488260628,
+          "normal_before_m_s": [
+            [
+              0.0022707119048458258,
+              0.00026492375337509
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.0031666075428933693,
+              -0.0031666075428933693
+            ]
+          ],
+          "network_crossing_offset_s": 2036.9240835311261,
+          "bay_crossing_offset_s": -1712.8019249297067,
+          "bay_salinity": {
+            "shape_shift": -0.0024418641788948037,
+            "original_conditional": 19.411242341803618,
+            "corrected_conditional": 19.408800477624723,
+            "earlier_upwind": 5.3099284172058105,
+            "corrected_upwind": 19.408800477624723,
+            "upwind_change": -136.66836820745547
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0016995005808855268,
+            "original_conditional": 9.751257596242175,
+            "corrected_conditional": 9.75295709682306,
+            "earlier_upwind": 8.984935760498047,
+            "corrected_upwind": 9.75295709682306,
+            "upwind_change": -85.1779424896117
+          }
+        },
+        {
+          "id": 51,
+          "at": "2026-12-31T20:00:00Z",
+          "network_m3_s": [
+            -307.30264509277345,
+            1167.9433563964844,
+            1920.156840234375
+          ],
+          "before_m3_s": [
+            -3463.610202414533,
+            -831.3708226827522,
+            1045.1896894936986
+          ],
+          "area_m2": 3700.8726569321743,
+          "normal_before_m_s": [
+            [
+              -0.3986125575847893,
+              -0.06426163324178558
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.3155859346332243,
+              0.3155859346332243
+            ]
+          ],
+          "network_crossing_offset_s": -2850.098274310056,
+          "bay_crossing_offset_s": 1594.9045832722318,
+          "bay_salinity": {
+            "shape_shift": -0.05468118480977324,
+            "original_conditional": 12.801904462515864,
+            "corrected_conditional": 12.747223277706091,
+            "earlier_upwind": 12.801904462515864,
+            "corrected_upwind": 2.388436794281006,
+            "upwind_change": 13432.688730961228
+          },
+          "bay_temperature": {
+            "shape_shift": -0.0006123878398245353,
+            "original_conditional": 11.322312250878047,
+            "corrected_conditional": 11.321699863038223,
+            "earlier_upwind": 11.322312250878047,
+            "corrected_upwind": 9.141339302062988,
+            "upwind_change": 20089.60655709403
+          }
+        },
+        {
+          "id": 470,
+          "at": "2027-01-01T00:00:00Z",
+          "network_m3_s": [
+            21.216079094696045,
+            2.718415967988968,
+            -28.03324540939331
+          ],
+          "before_m3_s": [
+            0.1283121998798658,
+            -0.04308792272145076,
+            -0.44150183365421025
+          ],
+          "area_m2": 975.4148216332769,
+          "normal_before_m_s": [
+            [
+              -4.4173947089816076e-05,
+              -4.4173947089816076e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.0027869332182559356,
+              0.0027869332182559356
+            ]
+          ],
+          "network_crossing_offset_s": 318.23638289533415,
+          "bay_crossing_offset_s": -904.9965626805874,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 22.71601426527534,
+            "corrected_conditional": 22.716014265275344,
+            "earlier_upwind": 22.71601426527534,
+            "corrected_upwind": 2.8197567462921143,
+            "upwind_change": 8.644057632166657
+          },
+          "bay_temperature": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 10.398900648166357,
+            "corrected_conditional": 10.39890064816636,
+            "earlier_upwind": 10.398900648166357,
+            "corrected_upwind": 9.400612831115723,
+            "upwind_change": 26.002843056503195
+          }
+        },
+        {
+          "id": 478,
+          "at": "2027-01-01T00:00:00Z",
+          "network_m3_s": [
+            9.955024843311309,
+            1.8367111033082009,
+            -12.801121493911744
+          ],
+          "before_m3_s": [
+            0.05650447504164219,
+            -0.006464011232329899,
+            -0.1826252722226774
+          ],
+          "area_m2": 834.3231854837204,
+          "normal_before_m_s": [
+            [
+              -7.747610691871427e-06,
+              -7.747610691871427e-06
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.002201438405722023,
+              0.002201438405722023
+            ]
+          ],
+          "network_crossing_offset_s": 451.717146510155,
+          "bay_crossing_offset_s": -369.556929400198,
+          "bay_salinity": {
+            "shape_shift": -7.105427357601002e-15,
+            "original_conditional": 20.461588527968647,
+            "corrected_conditional": 20.46158852796864,
+            "earlier_upwind": 20.461588527968647,
+            "corrected_upwind": 3.960956573486328,
+            "upwind_change": 7.407396856320046
+          },
+          "bay_temperature": {
+            "shape_shift": -1.7763568394002505e-15,
+            "original_conditional": 9.893201186144493,
+            "corrected_conditional": 9.893201186144491,
+            "earlier_upwind": 9.893201186144493,
+            "corrected_upwind": 9.81688117980957,
+            "upwind_change": 18.094724426404486
+          }
+        },
+        {
+          "id": 300,
+          "at": "2027-01-01T02:00:00Z",
+          "network_m3_s": [
+            1612.1713756835939,
+            920.1351662231446,
+            -149.06234419937135
+          ],
+          "before_m3_s": [
+            357.22853727444095,
+            -2237.493659350726,
+            -3778.3665698348386
+          ],
+          "area_m2": 5082.874752521599,
+          "normal_before_m_s": [
+            [
+              -0.012661009707182412,
+              -0.006323563003760151
+            ],
+            [
+              -0.3944990118494868,
+              -0.38649011380584
+            ],
+            [
+              -0.39438908336175654,
+              -0.6640129820809244
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.18102652751116252,
+              0.18102652751116252
+            ],
+            [
+              0.18102652751116252,
+              0.18102652751116252
+            ],
+            [
+              0.18102652751116252,
+              0.18102652751116252
+            ]
+          ],
+          "network_crossing_offset_s": 3098.1054165514483,
+          "bay_crossing_offset_s": -3104.3697796008155,
+          "bay_salinity": {
+            "shape_shift": -0.8332090800304819,
+            "original_conditional": 5.946615383160771,
+            "corrected_conditional": 5.113406303130289,
+            "earlier_upwind": 5.946615383160771,
+            "corrected_upwind": 1.2115923166275024,
+            "upwind_change": 14420.342912074444
+          },
+          "bay_temperature": {
+            "shape_shift": -0.1872043102440344,
+            "original_conditional": 11.085796267616356,
+            "corrected_conditional": 10.898591957372322,
+            "earlier_upwind": 11.085796267616356,
+            "corrected_upwind": 9.216538429260254,
+            "upwind_change": 33284.85997725492
+          }
+        },
+        {
+          "id": 470,
+          "at": "2027-01-01T05:00:00Z",
+          "network_m3_s": [
+            -27.567440836715697,
+            -0.04061248161159452,
+            23.03996655845642
+          ],
+          "before_m3_s": [
+            -0.09698686018976366,
+            0.07394029683951057,
+            0.29973242560777735
+          ],
+          "area_m2": 1122.6364459654496,
+          "normal_before_m_s": [
+            [
+              6.586308248341527e-05,
+              6.586308248341527e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -3.617598712169764e-05,
+              -3.617598712169764e-05
+            ]
+          ],
+          "network_crossing_offset_s": 6.334543580900967,
+          "bay_crossing_offset_s": -1557.3012109284032,
+          "bay_salinity": {
+            "shape_shift": 0.0,
+            "original_conditional": 24.333933110362732,
+            "corrected_conditional": 24.333933110362732,
+            "earlier_upwind": 5.095548152923584,
+            "corrected_upwind": 24.333933110362732,
+            "upwind_change": -1.365027753969567
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0,
+            "original_conditional": 10.866458049163649,
+            "corrected_conditional": 10.866458049163649,
+            "earlier_upwind": 9.494893074035645,
+            "corrected_upwind": 10.866458049163649,
+            "upwind_change": -1.1433690400584304
+          }
+        },
+        {
+          "id": 478,
+          "at": "2027-01-01T05:00:00Z",
+          "network_m3_s": [
+            -14.61078977689743,
+            -0.36520970434248445,
+            10.145903362941741
+          ],
+          "before_m3_s": [
+            -0.03667060940298124,
+            0.03096905841199127,
+            0.11665621561003657
+          ],
+          "area_m2": 989.3403002154193,
+          "normal_before_m_s": [
+            [
+              3.130273618212869e-05,
+              3.130273618212869e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.0003691446757631965,
+              -0.0003691446757631965
+            ]
+          ],
+          "network_crossing_offset_s": 125.08237017496373,
+          "bay_crossing_offset_s": -1648.2725874429827,
+          "bay_salinity": {
+            "shape_shift": 7.105427357601002e-15,
+            "original_conditional": 20.845590268009335,
+            "corrected_conditional": 20.845590268009342,
+            "earlier_upwind": 6.15745210647583,
+            "corrected_upwind": 20.845590268009342,
+            "upwind_change": -7.803702352578752
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 9.90216004576317,
+            "corrected_conditional": 9.902160045763171,
+            "earlier_upwind": 9.287403106689453,
+            "corrected_upwind": 9.902160045763171,
+            "upwind_change": -3.903987071971905
+          }
+        },
+        {
+          "id": 511,
+          "at": "2027-01-01T14:00:00Z",
+          "network_m3_s": [
+            -171.40489343261717,
+            -75.20082559204101,
+            13.21293281173706
+          ],
+          "before_m3_s": [
+            -46.122221858243044,
+            171.79584842183223,
+            222.97389272966242
+          ],
+          "area_m2": 2395.4804171659807,
+          "normal_before_m_s": [
+            [
+              0.1128611345931232,
+              0.0228591503009507
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.0313927949705424,
+              -0.0313927949705424
+            ]
+          ],
+          "network_crossing_offset_s": 3062.0004965175103,
+          "bay_crossing_offset_s": -2838.0622750730354,
+          "bay_salinity": {
+            "shape_shift": -0.009976896304876248,
+            "original_conditional": 0.11323343867061024,
+            "corrected_conditional": 0.10325654236573399,
+            "earlier_upwind": 0.9529996514320374,
+            "corrected_upwind": 0.10325654236573399,
+            "upwind_change": -171.48636089715998
+          },
+          "bay_temperature": {
+            "shape_shift": -0.000737584710796213,
+            "original_conditional": 10.66939586585933,
+            "corrected_conditional": 10.668658281148534,
+            "earlier_upwind": 9.184097290039062,
+            "corrected_upwind": 10.668658281148534,
+            "upwind_change": -2380.081696632646
+          }
+        },
+        {
+          "id": 489,
+          "at": "2027-01-01T17:00:00Z",
+          "network_m3_s": [
+            -10.426449726104735,
+            -1.4020880319356919,
+            7.424172320747376
+          ],
+          "before_m3_s": [
+            -0.14212019812209026,
+            6.004382132787119,
+            14.603594141677005
+          ],
+          "area_m2": 2003.0075490274835,
+          "normal_before_m_s": [
+            [
+              0.005696550604319308,
+              7.689867840335318e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.0006999913867605966,
+              -0.0006999913867605966
+            ]
+          ],
+          "network_crossing_offset_s": 571.874917946887,
+          "bay_crossing_offset_s": -3516.7603482932636,
+          "bay_salinity": {
+            "shape_shift": -0.011649505345882716,
+            "original_conditional": 19.56674627185894,
+            "corrected_conditional": 19.555096766513056,
+            "earlier_upwind": 5.501499176025391,
+            "corrected_upwind": 19.555096766513056,
+            "upwind_change": -60.451070495742215
+          },
+          "bay_temperature": {
+            "shape_shift": -0.0012254520389287649,
+            "original_conditional": 9.777371549755866,
+            "corrected_conditional": 9.776146097716937,
+            "earlier_upwind": 8.997289657592773,
+            "corrected_upwind": 9.776146097716937,
+            "upwind_change": -67.73018270562412
+          }
+        }
+      ],
+      "conditional_face_pass": false
+    },
+    "reverse": {
+      "unserved": 351,
+      "accepted": 774,
+      "per_mouth": {
+        "mean": -27.81485166538504,
+        "rms": 323.35663493683205,
+        "max_abs": 4006.688873269279
+      },
+      "accepted_residual": {
+        "mean": -2.7782106350960795e-16,
+        "rms": 1.402961454515774e-13,
+        "max_abs": 1.3642420526593924e-12
+      },
+      "net": {
+        "mean": -695.3712916346259,
+        "rms": 1890.7429452945469,
+        "max_abs": 7305.260749169744
+      },
+      "failed_mouth_hours": 351,
+      "failed_net_hours": 45,
+      "requested_change_at_inlet": {
+        "mean": 882.9202422527466,
+        "rms": 1733.8298701390297,
+        "max_abs": 4604.410837127896
+      },
+      "wrong_way": 306,
+      "channel_sign_changes": 305,
+      "opposed_face_hours": 13,
+      "reversed_q_m3_s": {
+        "mean": 1.9412701000388648,
+        "rms": 44.38702125797276,
+        "max_abs": 1167.9433563964844
+      },
+      "max_speed": 11.63540040066152,
+      "max_speed_ratio": 6.586405487179091,
+      "suspected_new_critical": 3,
+      "rms_delta_speed": 0.30058914535090464,
+      "largest_sampled_normal_edit": 11.378830221448359,
+      "energy_ratio": 0.6375488904938919,
+      "midpoint_shift_m_s": {
+        "mean": 0.013974778941968897,
+        "rms": 0.20311717736445986,
+        "max_abs": 1.7927938820735925
+      },
+      "endpoint_shift_m_s": {
+        "mean": -0.0029048019008021775,
+        "rms": 0.5812476107308641,
+        "max_abs": 11.60933438872039
+      },
+      "midpoint_net": {
+        "mean": -952.7794781767506,
+        "rms": 2057.1332340419017,
+        "max_abs": 7140.03027386596
+      },
+      "legacy_shift_net": {
+        "mean": 717.1893400397505,
+        "rms": 1798.1988516584806,
+        "max_abs": 5110.225064485199
+      },
+      "nominal_input_water": {
+        "mean": 177.60200686589312,
+        "rms": 698.5989395530984,
+        "max_abs": 5311.5916973703515
+      },
+      "nominal_output_water": {
+        "mean": 122.4954087884333,
+        "rms": 490.65355526160687,
+        "max_abs": 4001.1604707319225
+      },
+      "unsupported_by_channel": {
+        "51": 10,
+        "281": 11,
+        "295": 13,
+        "296": 27,
+        "300": 2,
+        "301": 38,
+        "459": 45,
+        "462": 43,
+        "471": 43,
+        "473": 21,
+        "484": 42,
+        "485": 43,
+        "489": 1,
+        "511": 3,
+        "542": 9
+      },
+      "opposed_by_channel": {
+        "51": 1,
+        "300": 3,
+        "470": 3,
+        "478": 3,
+        "489": 2,
+        "511": 1
+      },
+      "candidates_no_comparison_support": [
+        "source"
+      ],
+      "bay_salinity": {
+        "total_net": {
+          "mean": -2416.2754762018094,
+          "rms": 18204.753974880285,
+          "max_abs": 51106.05715704659
+        },
+        "net_added": {
+          "mean": 21324.96154665387,
+          "rms": 29618.07130105444,
+          "max_abs": 86187.65990579792
+        },
+        "excess_over_uniform": {
+          "mean": 39.56817830202812,
+          "rms": 504.13591014371576,
+          "max_abs": 9270.256643634806
+        },
+        "into_bay": {
+          "mean": -7.751760574001993e-17,
+          "rms": 2.8612280126551466e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 799,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": -5.976712268113544e-17,
+          "rms": 2.785771005779454e-15,
+          "max_abs": 1.0658141036401503e-14,
+          "supported": 794,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": -8875.089594993402,
+          "rms": 17262.340416552,
+          "max_abs": 54993.04328945972
+        },
+        "inbound_boundary_difference": {
+          "mean": 258.3525647516636,
+          "rms": 1163.8913860682599,
+          "max_abs": 12162.34038016449
+        }
+      },
+      "bay_temperature": {
+        "total_net": {
+          "mean": 14354.24007156656,
+          "rms": 68202.1189222335,
+          "max_abs": 109108.34285084912
+        },
+        "net_added": {
+          "mean": 10739.05467665713,
+          "rms": 19915.870216447616,
+          "max_abs": 53044.563776487594
+        },
+        "excess_over_uniform": {
+          "mean": 13.119288783697483,
+          "rms": 122.50525203650034,
+          "max_abs": 1852.30268802739
+        },
+        "into_bay": {
+          "mean": -2.0009025725409578e-17,
+          "rms": 1.5785978334813882e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 799,
+          "over_tolerance": 0
+        },
+        "into_delta": {
+          "mean": 8.948900954157433e-18,
+          "rms": 1.5722266503394568e-15,
+          "max_abs": 5.329070518200751e-15,
+          "supported": 794,
+          "over_tolerance": 0
+        },
+        "donor_flux_net": {
+          "mean": 7908.3073540564255,
+          "rms": 61989.69653101182,
+          "max_abs": 93657.92687978737
+        },
+        "inbound_boundary_difference": {
+          "mean": 257.8373087004056,
+          "rms": 1010.077926164297,
+          "max_abs": 7184.458604883788
+        }
+      },
+      "scalar_shape_pass": true,
+      "face_pass": false,
+      "unexplained_reversals": 0,
+      "exceptions": [
+        {
+          "id": 470,
+          "at": "2026-12-31T10:00:00Z",
+          "network_m3_s": [
+            17.666591259384155,
+            5.297024172973633,
+            -21.41058968925476
+          ],
+          "before_m3_s": [
+            0.11860216407960683,
+            -0.19818692953619998,
+            -0.49147364528288773
+          ],
+          "area_m2": 971.6486603480755,
+          "normal_before_m_s": [
+            [
+              -0.00020396974505702825,
+              -0.00020396974505702825
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.005451583879173024,
+              0.005451583879173024
+            ]
+          ],
+          "network_crossing_offset_s": 714.0018992739025,
+          "bay_crossing_offset_s": -2252.2017351885243,
+          "bay_salinity": {
+            "shape_shift": 7.105427357601002e-15,
+            "original_conditional": 22.440969974868533,
+            "corrected_conditional": 22.44096997486854,
+            "earlier_upwind": 22.440969974868533,
+            "corrected_upwind": 2.8560781478881836,
+            "upwind_change": 19.576221924398723
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 10.275754929571125,
+            "corrected_conditional": 10.275754929571127,
+            "earlier_upwind": 10.275754929571125,
+            "corrected_upwind": 9.139153480529785,
+            "upwind_change": 50.44683722504056
+          }
+        },
+        {
+          "id": 478,
+          "at": "2026-12-31T10:00:00Z",
+          "network_m3_s": [
+            8.187152897787094,
+            2.6626011191368106,
+            -9.705948594856263
+          ],
+          "before_m3_s": [
+            0.05600265329190755,
+            -0.06819647862317701,
+            -0.1988451288183703
+          ],
+          "area_m2": 827.1487660442908,
+          "normal_before_m_s": [
+            [
+              -8.244765805468825e-05,
+              -8.244765805468825e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.003219011172404068,
+              0.003219011172404068
+            ]
+          ],
+          "network_crossing_offset_s": 774.978817285925,
+          "bay_crossing_offset_s": -1976.7233414424472,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 20.447238498502294,
+            "corrected_conditional": 20.447238498502298,
+            "earlier_upwind": 20.447238498502294,
+            "corrected_upwind": 3.1294379234313965,
+            "upwind_change": 9.726874580363727
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 9.779417305088803,
+            "corrected_conditional": 9.779417305088804,
+            "earlier_upwind": 9.779417305088803,
+            "corrected_upwind": 9.46741008758545,
+            "upwind_change": 25.874858517725762
+          }
+        },
+        {
+          "id": 489,
+          "at": "2026-12-31T16:00:00Z",
+          "network_m3_s": [
+            -10.272678035354614,
+            -6.32685175075531,
+            4.855040832710266
+          ],
+          "before_m3_s": [
+            -2.8784149167074338,
+            2.612420325778065,
+            15.262353422628134
+          ],
+          "area_m2": 1997.990488260628,
+          "normal_before_m_s": [
+            [
+              0.0022707119048458258,
+              0.00026492375337509
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.005499290236289189,
+              -0.0006416016964493062
+            ]
+          ],
+          "network_crossing_offset_s": 2036.9240835311261,
+          "bay_crossing_offset_s": -1712.8019249297067,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 19.411242341803618,
+            "corrected_conditional": 19.41124234180362,
+            "earlier_upwind": 5.3099284172058105,
+            "corrected_upwind": 19.41124234180362,
+            "upwind_change": -136.68381752011086
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 9.751257596242175,
+            "corrected_conditional": 9.751257596242176,
+            "earlier_upwind": 8.984935760498047,
+            "corrected_upwind": 9.751257596242176,
+            "upwind_change": -85.16719000138612
+          }
+        },
+        {
+          "id": 51,
+          "at": "2026-12-31T20:00:00Z",
+          "network_m3_s": [
+            -307.30264509277345,
+            1167.9433563964844,
+            1920.156840234375
+          ],
+          "before_m3_s": [
+            -3463.610202414533,
+            -831.3708226827522,
+            1045.1896894936986
+          ],
+          "area_m2": 3700.8726569321743,
+          "normal_before_m_s": [
+            [
+              -0.3986125575847893,
+              -0.06426163324178558
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.5599870427314965,
+              0.09027734143199687
+            ]
+          ],
+          "network_crossing_offset_s": -2850.098274310056,
+          "bay_crossing_offset_s": 1594.9045832722318,
+          "bay_salinity": {
+            "shape_shift": -1.7763568394002505e-15,
+            "original_conditional": 12.801904462515864,
+            "corrected_conditional": 12.801904462515862,
+            "earlier_upwind": 12.801904462515864,
+            "corrected_upwind": 2.388436794281006,
+            "upwind_change": 13432.688730961228
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0,
+            "original_conditional": 11.322312250878047,
+            "corrected_conditional": 11.322312250878047,
+            "earlier_upwind": 11.322312250878047,
+            "corrected_upwind": 9.141339302062988,
+            "upwind_change": 20089.60655709403
+          }
+        },
+        {
+          "id": 470,
+          "at": "2027-01-01T00:00:00Z",
+          "network_m3_s": [
+            21.216079094696045,
+            2.718415967988968,
+            -28.03324540939331
+          ],
+          "before_m3_s": [
+            0.1283121998798658,
+            -0.04308792272145076,
+            -0.44150183365421025
+          ],
+          "area_m2": 975.4148216332769,
+          "normal_before_m_s": [
+            [
+              -4.4173947089816076e-05,
+              -4.4173947089816076e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.0027869332182559356,
+              0.0027869332182559356
+            ]
+          ],
+          "network_crossing_offset_s": 318.23638289533415,
+          "bay_crossing_offset_s": -904.9965626805874,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 22.71601426527534,
+            "corrected_conditional": 22.716014265275344,
+            "earlier_upwind": 22.71601426527534,
+            "corrected_upwind": 2.8197567462921143,
+            "upwind_change": 8.644057632166657
+          },
+          "bay_temperature": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 10.398900648166357,
+            "corrected_conditional": 10.39890064816636,
+            "earlier_upwind": 10.398900648166357,
+            "corrected_upwind": 9.400612831115723,
+            "upwind_change": 26.002843056503195
+          }
+        },
+        {
+          "id": 478,
+          "at": "2027-01-01T00:00:00Z",
+          "network_m3_s": [
+            9.955024843311309,
+            1.8367111033082009,
+            -12.801121493911744
+          ],
+          "before_m3_s": [
+            0.05650447504164219,
+            -0.006464011232329899,
+            -0.1826252722226774
+          ],
+          "area_m2": 834.3231854837204,
+          "normal_before_m_s": [
+            [
+              -7.747610691871427e-06,
+              -7.747610691871427e-06
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.002201438405722023,
+              0.002201438405722023
+            ]
+          ],
+          "network_crossing_offset_s": 451.717146510155,
+          "bay_crossing_offset_s": -369.556929400198,
+          "bay_salinity": {
+            "shape_shift": -7.105427357601002e-15,
+            "original_conditional": 20.461588527968647,
+            "corrected_conditional": 20.46158852796864,
+            "earlier_upwind": 20.461588527968647,
+            "corrected_upwind": 3.960956573486328,
+            "upwind_change": 7.407396856320046
+          },
+          "bay_temperature": {
+            "shape_shift": -1.7763568394002505e-15,
+            "original_conditional": 9.893201186144493,
+            "corrected_conditional": 9.893201186144491,
+            "earlier_upwind": 9.893201186144493,
+            "corrected_upwind": 9.81688117980957,
+            "upwind_change": 18.094724426404486
+          }
+        },
+        {
+          "id": 300,
+          "at": "2027-01-01T02:00:00Z",
+          "network_m3_s": [
+            1612.1713756835939,
+            920.1351662231446,
+            -149.06234419937135
+          ],
+          "before_m3_s": [
+            357.22853727444095,
+            -2237.493659350726,
+            -3778.3665698348386
+          ],
+          "area_m2": 5082.874752521599,
+          "normal_before_m_s": [
+            [
+              -0.012661009707182412,
+              -0.006323563003760151
+            ],
+            [
+              -0.3944990118494868,
+              -0.38649011380584
+            ],
+            [
+              -0.39438908336175654,
+              -0.6640129820809244
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              0.005206647278210244,
+              0.0026004689091614188
+            ],
+            [
+              0.16223170614406418,
+              0.15893816888559723
+            ],
+            [
+              0.1621864997288828,
+              0.2730652187942519
+            ]
+          ],
+          "network_crossing_offset_s": 3098.1054165514483,
+          "bay_crossing_offset_s": -3104.3697796008155,
+          "bay_salinity": {
+            "shape_shift": -8.881784197001252e-16,
+            "original_conditional": 5.946615383160771,
+            "corrected_conditional": 5.94661538316077,
+            "earlier_upwind": 5.946615383160771,
+            "corrected_upwind": 1.2115923166275024,
+            "upwind_change": 14420.342912074444
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 11.085796267616356,
+            "corrected_conditional": 11.085796267616358,
+            "earlier_upwind": 11.085796267616356,
+            "corrected_upwind": 9.216538429260254,
+            "upwind_change": 33284.85997725492
+          }
+        },
+        {
+          "id": 470,
+          "at": "2027-01-01T05:00:00Z",
+          "network_m3_s": [
+            -27.567440836715697,
+            -0.04061248161159452,
+            23.03996655845642
+          ],
+          "before_m3_s": [
+            -0.09698686018976366,
+            0.07394029683951057,
+            0.29973242560777735
+          ],
+          "area_m2": 1122.6364459654496,
+          "normal_before_m_s": [
+            [
+              6.586308248341527e-05,
+              6.586308248341527e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -3.617598712169764e-05,
+              -3.617598712169764e-05
+            ]
+          ],
+          "network_crossing_offset_s": 6.334543580900967,
+          "bay_crossing_offset_s": -1557.3012109284032,
+          "bay_salinity": {
+            "shape_shift": 0.0,
+            "original_conditional": 24.333933110362732,
+            "corrected_conditional": 24.333933110362732,
+            "earlier_upwind": 5.095548152923584,
+            "corrected_upwind": 24.333933110362732,
+            "upwind_change": -1.365027753969567
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0,
+            "original_conditional": 10.866458049163649,
+            "corrected_conditional": 10.866458049163649,
+            "earlier_upwind": 9.494893074035645,
+            "corrected_upwind": 10.866458049163649,
+            "upwind_change": -1.1433690400584304
+          }
+        },
+        {
+          "id": 478,
+          "at": "2027-01-01T05:00:00Z",
+          "network_m3_s": [
+            -14.61078977689743,
+            -0.36520970434248445,
+            10.145903362941741
+          ],
+          "before_m3_s": [
+            -0.03667060940298124,
+            0.03096905841199127,
+            0.11665621561003657
+          ],
+          "area_m2": 989.3403002154193,
+          "normal_before_m_s": [
+            [
+              3.130273618212869e-05,
+              3.130273618212869e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.00036914467576319645,
+              -0.00036914467576319645
+            ]
+          ],
+          "network_crossing_offset_s": 125.08237017496373,
+          "bay_crossing_offset_s": -1648.2725874429827,
+          "bay_salinity": {
+            "shape_shift": 3.552713678800501e-15,
+            "original_conditional": 20.845590268009335,
+            "corrected_conditional": 20.84559026800934,
+            "earlier_upwind": 6.15745210647583,
+            "corrected_upwind": 20.84559026800934,
+            "upwind_change": -7.803702352578751
+          },
+          "bay_temperature": {
+            "shape_shift": 0.0,
+            "original_conditional": 9.90216004576317,
+            "corrected_conditional": 9.90216004576317,
+            "earlier_upwind": 9.287403106689453,
+            "corrected_upwind": 9.90216004576317,
+            "upwind_change": -3.9039870719719043
+          }
+        },
+        {
+          "id": 511,
+          "at": "2027-01-01T14:00:00Z",
+          "network_m3_s": [
+            -171.40489343261717,
+            -75.20082559204101,
+            13.21293281173706
+          ],
+          "before_m3_s": [
+            -46.122221858243044,
+            171.79584842183223,
+            222.97389272966242
+          ],
+          "area_m2": 2395.4804171659807,
+          "normal_before_m_s": [
+            [
+              0.1128611345931232,
+              0.0228591503009507
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.04940311757602837,
+              -0.010006219537640394
+            ]
+          ],
+          "network_crossing_offset_s": 3062.0004965175103,
+          "bay_crossing_offset_s": -2838.0622750730354,
+          "bay_salinity": {
+            "shape_shift": -2.7755575615628914e-17,
+            "original_conditional": 0.11323343867061024,
+            "corrected_conditional": 0.11323343867061021,
+            "earlier_upwind": 0.9529996514320374,
+            "corrected_upwind": 0.11323343867061021,
+            "upwind_change": -172.23663173613286
+          },
+          "bay_temperature": {
+            "shape_shift": -1.7763568394002505e-15,
+            "original_conditional": 10.66939586585933,
+            "corrected_conditional": 10.669395865859329,
+            "earlier_upwind": 9.184097290039062,
+            "corrected_upwind": 10.669395865859329,
+            "upwind_change": -2380.137163611842
+          }
+        },
+        {
+          "id": 489,
+          "at": "2027-01-01T17:00:00Z",
+          "network_m3_s": [
+            -10.426449726104735,
+            -1.4020880319356919,
+            7.424172320747376
+          ],
+          "before_m3_s": [
+            -0.14212019812209026,
+            6.004382132787119,
+            14.603594141677005
+          ],
+          "area_m2": 2003.0075490274835,
+          "normal_before_m_s": [
+            [
+              0.005696550604319308,
+              7.689867840335318e-05
+            ]
+          ],
+          "normal_after_m_s": [
+            [
+              -0.0013302060476828267,
+              -1.7956671357118602e-05
+            ]
+          ],
+          "network_crossing_offset_s": 571.874917946887,
+          "bay_crossing_offset_s": -3516.7603482932636,
+          "bay_salinity": {
+            "shape_shift": 0.0,
+            "original_conditional": 19.56674627185894,
+            "corrected_conditional": 19.56674627185894,
+            "earlier_upwind": 5.501499176025391,
+            "corrected_upwind": 19.56674627185894,
+            "upwind_change": -60.46740412776565
+          },
+          "bay_temperature": {
+            "shape_shift": 1.7763568394002505e-15,
+            "original_conditional": 9.777371549755866,
+            "corrected_conditional": 9.777371549755868,
+            "earlier_upwind": 8.997289657592773,
+            "corrected_upwind": 9.777371549755868,
+            "upwind_change": -67.73190089726161
+          }
+        }
+      ],
+      "conditional_face_pass": false
+    }
+  }
+}

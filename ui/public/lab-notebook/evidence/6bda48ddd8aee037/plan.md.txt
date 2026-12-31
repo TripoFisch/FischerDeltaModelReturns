@@ -1,0 +1,26 @@
+# Does terrain-based Liberty storage preserve the earlier flow and timing improvement?
+
+A central question for the earlier Ryer result is whether its improvement depends on placing too much of Liberty Island in a northern compartment. The independently derived terrain experiment gives much smaller areas. The following network comparison is registered before opening any station outcomes from ryer-sections. No changes to operating parameters or live geometry are proposed.
+
+## Boundary, controls and clock
+
+Use only the six authorized development starts from prospect-reference, the same pre-start initialization, five-minute water steps, ordered gate operations, supported measured pairs and 15-minute projection as ryer-network. Keep each source receipt, the shorter November 19 support and prior timing masks. Do not read or evaluate any new time period or any reserved data. Require the preceding ryer-sections control hashes before scoring. No fit to stations.
+
+Retain both distributed and equivalent versions of the DWR cross sections regardless of relative performance. Compare against the sealed corresponding one-third geometry, same-geometry channel alone, split only, split plus mapped Prospect, base and matching same-source DSM2. Do not transfer a cross-section option if the geometry eligibility screen rejects it. No changes to contact coefficients, channel roughness, exchange length, other pools, Prospect connection, solver or flow law. In particular, retain the original two connections in series for north–south exchange and unchanged contact conductance. Keep the earlier separately rejected overflow out. This is a storage perturbation only.
+
+## Three independent hypotheses and their limitations
+
+Use the registered central four-neighbor partitions in liberty-surface. For each of the two eligible cross-section representations run all six starts with the conserved total Liberty area redistributed, then with Lookout and Lower Yolo marshes added, then with the mapped Prospect connection included. Use three hypotheses irrespective of outcome, for a total of 108 new starts.
+
+* **third**. Partition each area increment using the upper third by distance along map north. These pools represent a geographic allocation.
+* **depth**. Partition by the first arrival of a depth-dependent shallow-water signal over the connected grid. At low tide this can create a very small upper pool. A small compartment can be stiff numerically.
+* **distance**. Use uniform wave speed along wet paths. This separates connection geometry from a simple depth effect.
+
+The first arrival of a wave does not define a tidal watershed in a reversing flow. The alternatives bound the response to very different geographic assumptions. Only incremental area is used. The preceding terrain study showed that changing the absolute area could duplicate or discard storage from other domains. Freeze that total and its full area–stage relationship.
+
+## Required evidence
+
+* Verify exact table identity and initial level, verify separate monotone positive areas and cumulative volume at all stage knots and at the initial level. Check the same physical stages for all three partitions. Verify the same conductances and two-way exchange paths are used. Require the original water-volume, pressure-sign, opposition, link-residual and transfer-cancellation checks on every new realization. Record stage ranges, gross bidirectional volumes into each of the two main compartments and between them, maximum discharge, net storage changes and integrated mass discrepancy. A stiff or failed calculation is a rejection. Do not replace, relax or selectively drop starts.
+* Preflight and seal predictions and receipts before opening measured outcomes. Use ryer-network support, projection, strong sign, high-water where applicable and harmonic decomposition without any fitted lag. Keep separate evaluations for both published Shag positions and all ten original station locations. Benchmark the same earlier two and later four periods, each week and pooled. Use prospective language only for future independent checks.
+* Use the full local and joint ryer-network tests against split and original controls and the corresponding later-period mapped controls. Add a direct comparison to the one-third geometry. Require reductions in Shag and Ryer flow errors against the corresponding one-third control at every supported Shag position and a non-increase in each local stage error for both cross-section representations. Require timing at Ryer and amplitude at Shag to hold up against the corresponding one-third case. Retain an additional deterministic test deleting one start at a time wherever a remaining pair exists. Require both Shag locations and Ryer to improve against the one-third case on every relevant leave-one-out pool. For the combined Prospect geometry rate improvements on the later four windows only and the earlier pair as a falsification check.
+* Keep any Sutter, Steamboat, Miner, non-local, direction or high-water loss visible. Discharge loss at any of these three priority sites or more strong-current reversals against the one-third case also bars a joint lead. The other stations and weakly sampled periods remain explicit. No operational adoption or independent validation here even after a complete pass.

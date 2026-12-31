@@ -1,0 +1,5 @@
+# Can we keep one receipt for a complete station download?
+
+The first untagged writer passed the data checks and reduced row changes. File-backed median time rose from 772 to 893 milliseconds, exceeding the ten percent limit. Keep those measurements as the unsuccessful first trial. The next test will write each decoded buoy file in one transaction so a bad field leaves the whole earlier file intact.
+
+Reuse the fixed clocks, series, eight alternating pairs per storage method and all original criteria. In the replay, allow grouping only for the same buoy and exact receipt second. Group the weather instruments present in that second together. Keep salinity separate and put water temperature alone because it can appear in either file. Actual adapter tests must also cover atomic rollback across parameters, repeated queries before and after a file refresh, missing readings, missing station columns and an unmodified salt initialization. The published measurement times, values, units and first receipts must survive reopening. Keep every other source on the original writer.

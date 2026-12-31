@@ -1,0 +1,25 @@
+# Can an inherited boundary carry what the reference network actually supplies?
+
+## Evidence before trying alternatives
+
+The preceding signed audit of 20261231T0115Z found that integrating depth times velocity gives 134.852 m³/s net RMS difference between the delivered reference Bay and the matching Delta. The historical midpoint convention gives 1.929 m³/s. The profile in that study preserved only the change between two network editions. These are internal agreement metrics, not sensor errors.
+
+## Frozen controls
+
+1. Keep the complete original published reference unmodified. Match all 25 mouths of the reference network and 36 exposed edges using the same geometric identities, clocks and signs as the previous audit. Evaluate only the 336 hourly anchors after delivery, split at the actual native-source horizon. Keep the Sturgeon pressure change out of the main experiment. The delivered Bay values already incorporate a pressure correction and are not a raw NOAA forecast.
+2. Keep the original remapped SFBOFS depth-mean vector from the separate issued 04:45 pair with its matched published water level and mesh as a separate control. Check provenance, delivery clocks, shape, source horizon, hashes and wet support before use. Compare only the exact shared clocks of that later episode. Do not import a later issue or realization into the 01:15 calculations. If there is no corresponding 04:45 network, use only the paired 04:45 published midpoint as a labeled shape check. Do not report that as a network test.
+3. No held-out observations, archived future outcomes or outside tuning. Compare original quality and source columns only where present. Include salinity and temperature in the same physical support as the water. Temperature times volume flow is a transport proxy in degree Celsius m³/s relative to 0°C, not energy. Salinity times volume flow is a proxy in PSU m³/s, not salt mass. Do not reconstruct missing layer velocities, measurements or Delta transport.
+
+## Candidates before results
+
+Measure rates in m³/s into the Bay. Use the actual linearly interpolated depth, projected normal velocity and physical face length. Count the signed and opposing branches of a reversing flow separately.
+
+1. Scale every normal velocity within a mouth by its required signed discharge divided by the original integral. This preserves the normalized shape where finite and positive. Record every sign change, singular case and excessive amplification.
+2. Correct a physical face’s depth-integrated flow while retaining both end velocities and the midpoint. First try a smooth quartic disturbance with equal coefficients across the wet area of a mouth. Then try the nonnegative degree-six profile proportional to s²(1−s²)² with s twice fractional position minus one. Its mean, first and second moments match a uniform correction. Test whether the integrated scalar change equals a volume-weighted concentration times the added discharge. Track any new local or face direction reversals even when the mean is correct.
+3. Give the positive and negative branches separate conservative weights. Match total signed discharge exactly while preserving normalized water and scalar shapes within each direction. First try a reciprocal pair of positive factors, then the least squared velocity change subject to one factor per direction and unchanged sign. A solution may be impossible in a one-way flow with an opposing target. Record any loss of support or scientifically inadmissible shape. This is a native face-transport hypothesis. An independent normal transport must not be misrepresented as a change in the nodal display vectors.
+
+## Criteria and controls
+
+Require a per-mouth and net residual no larger than 0.01 m³/s plus two parts per million of target at every supported anchor. Check the network sign outside the same residual tolerance. Reject a sign-preserving claim if a segment of positive length crosses zero or new counterflow appears. Check the two scalar proxies independently, including conditional concentration before and after in both directions, and distinguish a physically required freight change due to water transfer from a new concentration bias. Require direction-conditioned concentration shifts below 0.0001 in their original units for a shape-preserving claim on supported directional flows. Check changes to tangential, dry and history support, induced critical velocity, maximum added normal speed, and net change at the Bay–coast outlet implied by any inlet adjustment.
+
+Report perturbation energy, RMS and maximum velocity changes and geometry by channel without fitting thresholds from the outcomes. Reject maximum speed or integrated kinetic energy increases above one percent relative to the control. Guard the paired-field source identity. Any incomplete, inconsistent, nonfinite, dry or unsupported case must explicitly withhold the candidate and leave the original arrays byte-identical. An unbalanced single-sided addition is a diagnostic, not a deployable result. No runtime changes. Future full pressure and receiving-water transport require separate assessment even if a face test passes.

@@ -19,6 +19,14 @@ from collections.abc import Iterable
 from dataclasses import astuple, dataclass
 from pathlib import Path
 
+_UPSERT = (
+    "INSERT INTO obs (series_id, t, value, qualifier, fetched_at) VALUES (?,?,?,?,?) "
+    "ON CONFLICT (series_id, t) DO UPDATE SET value=excluded.value, "
+    "qualifier=excluded.qualifier, fetched_at=excluded.fetched_at"
+)
+# Compare NULLs too. A correction back to a previous value starts a new receipt.
+_UPSERT_CHANGED = _UPSERT + " WHERE obs.value IS NOT excluded.value OR obs.qualifier IS NOT excluded.qualifier"
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS series (
     id        INTEGER PRIMARY KEY,
@@ -147,6 +155,7 @@ class Store:
         self._lock = threading.RLock()
         self._db = sqlite3.connect(str(path), check_same_thread=False)
         self._db.executescript(SCHEMA)
+        self._refresh_known = False
 
     @property
     def folder(self) -> Path | None:
@@ -183,13 +192,45 @@ class Store:
         now = int(time.time())
         rows = [(sid, v.t, v.value, v.qualifier, now) for v in values]
         with self._db:
-            self._db.executemany(
-                "INSERT INTO obs (series_id, t, value, qualifier, fetched_at) VALUES (?,?,?,?,?) "
-                "ON CONFLICT (series_id, t) DO UPDATE SET value=excluded.value, "
-                "qualifier=excluded.qualifier, fetched_at=excluded.fetched_at",
-                rows,
-            )
+            self._db.executemany(_UPSERT, rows)
         return len(rows)
+
+    @_locked
+    def put_rolling(self, source: str, site: str, fields: dict[str, tuple[str, Iterable[Value]]]) -> int:
+        """Store one untagged station file atomically. Return samples accepted, including repeats.
+
+        Each field supplies its unit and readings. Retain a reading's first receipt
+        until it changes. Keep a separate refresh clock for the newest target.
+        Tagged forecasts and other feeds continue to use put_values.
+        """
+        batch = {p: (unit, list(vs)) for p, (unit, vs) in fields.items()}
+        if any(v.qualifier is not None for _, vs in batch.values() for v in vs):
+            raise ValueError("rolling files require untagged samples")
+        endpoints = []
+        count = 0
+        now = int(time.time())
+        with self._db:
+            for p, (unit, values) in batch.items():
+                if not values:
+                    continue
+                sid = self._series_id(source, site, p, unit)
+                rows = [(sid, v.t, v.value, None, now) for v in values]
+                self._db.executemany(_UPSERT_CHANGED, rows)
+                endpoints.append((sid, max(v.t for v in values), now))
+                count += len(rows)
+            if endpoints:
+                # Leave old archives alone on open. Install this table only on
+                # the first rolling write and commit both clocks together.
+                self._db.execute(
+                    "CREATE TABLE IF NOT EXISTS obs_refresh (series_id INTEGER PRIMARY KEY REFERENCES series(id), "
+                    "t INTEGER NOT NULL, refreshed_at INTEGER NOT NULL)"
+                )
+                self._db.executemany(
+                    "INSERT INTO obs_refresh (series_id, t, refreshed_at) VALUES (?,?,?) "
+                    "ON CONFLICT (series_id) DO UPDATE SET t=excluded.t, refreshed_at=excluded.refreshed_at "
+                    "WHERE excluded.t>=obs_refresh.t", endpoints,
+                )
+        return count
 
     @_locked
     def values(self, source: str, site: str, parameter: str, start: int, end: int, present: bool = False) -> list[Value]:
@@ -208,7 +249,7 @@ class Store:
     @_locked
     def snapshot_values(self, source: str, site: str, parameter: str, start: int,
                         end: int, available_by: int) -> list[tuple[int, float, str | None, int]]:
-        """Current stored versions with their write times, for an issuance snapshot.
+        """Current stored versions with their receipt times, for an issuance snapshot.
 
         This does not reconstruct overwritten history. Call while recording a
         new forecast, then retain the returned values independently of revisions.
@@ -254,12 +295,27 @@ class Store:
 
     @_locked
     def latest(self, source: str, site: str, parameter: str, *, qualifier: str | None = None) -> tuple[int, int] | None:
-        """(latest target, fetch time), optionally within one tagged issue."""
+        """(latest target, last refresh of that target), optionally within one tagged issue.
+
+        A repeat fetch can advance this clock. Only the observation's receipt
+        is evidence of availability in snapshot_values.
+        """
         match = " AND o.qualifier=?" if qualifier is not None else ""
         args = (source, site, parameter)
+        contact = ""
+        timestamp = "o.fetched_at"
+        # Only a positive result is stable. Another connection may install
+        # the optional table after this reader opens a legacy store.
+        if qualifier is None and not self._refresh_known:
+            self._refresh_known = self._db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='obs_refresh'"
+            ).fetchone() is not None
+        if qualifier is None and self._refresh_known:
+            contact = "LEFT JOIN obs_refresh c ON c.series_id=o.series_id AND c.t=o.t AND o.qualifier IS NULL "
+            timestamp = "max(o.fetched_at,coalesce(c.refreshed_at,o.fetched_at))"
         row = self._db.execute(
-            "SELECT o.t, o.fetched_at FROM obs o JOIN series s ON s.id = o.series_id "
-            "WHERE s.source=? AND s.site=? AND s.parameter=?" + match + " ORDER BY o.t DESC LIMIT 1",
+            f"SELECT o.t, {timestamp} FROM obs o JOIN series s ON s.id = o.series_id "
+            + contact + "WHERE s.source=? AND s.site=? AND s.parameter=?" + match + " ORDER BY o.t DESC LIMIT 1",
             (*args, qualifier) if match else args,
         ).fetchone()
         return (row[0], row[1]) if row else None

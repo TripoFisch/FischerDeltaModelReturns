@@ -1,0 +1,115 @@
+{
+  "terrain": "6cdda568e4d5ecd7d42d3c425a1e108fe487417eb8ca6b13319e967df3c7d06a",
+  "geometry": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+  "frame": "ee5b98d9a16e95040d10f4c825329d0e10ddbe989710e6d453ee7159e43b81be",
+  "inputs": {
+    "SSS-state.html": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=SSS",
+      "sha256": "7ecf1b33de2ff36703d1138213748e000885ab02ceecce655bf131975a0edb1a",
+      "size": 76121
+    },
+    "SSS-federal.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-11447850?f=json",
+      "sha256": "3ebea807e657708ecde6031df4502f73ceaf29f7ce7c716be0809bf1ed7efe06",
+      "size": 2639
+    },
+    "SUT-state.html": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=SUT",
+      "sha256": "daaebb03dfd0882f9cc6bd0f00e5d3c27d3364548eb6edc361b78cacb6219c44",
+      "size": 76872
+    },
+    "SUT-federal.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-11447830?f=json",
+      "sha256": "a56372f035ecceed018f3f5b7cb8d5a2668adba0dc891fb99343fdd5588fb6b4",
+      "size": 2533
+    },
+    "stream.jpg": {
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2016/ImageServer/exportImage?bbox=620000%2C4233500%2C627500%2C4246000&bboxSR=26910&imageSR=26910&size=1500%2C2500&format=jpg&f=image",
+      "sha256": "ee5b98d9a16e95040d10f4c825329d0e10ddbe989710e6d453ee7159e43b81be",
+      "size": 625232
+    }
+  },
+  "datum": {
+    "grid": "NAVD88",
+    "ft_to_m": 0.3048,
+    "version": "v8.5.1",
+    "stage": "/FILL+CHAN/RSAC054/STAGE//15MIN/FDMR-LIVE/",
+    "design_m": 2.1336
+  },
+  "catalog": {
+    "SUT": {
+      "operator_date": "12/19/2025",
+      "legacy_site": "USGS-11447830",
+      "vertical": "NAVD88",
+      "zero_ft": 0.0,
+      "legacy_accuracy": "Accurate to + or - 1 sec.",
+      "location_method": "Interpolated from map",
+      "state_datum": "NAVD88",
+      "trace_m": 949.8652772730554,
+      "line_m": 966.1557243914509,
+      "model_m": 856.7928,
+      "segments": 1,
+      "max_line_difference_m": 17.24295121836476,
+      "neighbors": {
+        "378": 2.0620628915409425,
+        "380": 0.49360945259137545,
+        "418": 5.228426313723115,
+        "419": 6.089074429912058
+      },
+      "upstream": 339,
+      "downstream": 300,
+      "roughness": 0.029,
+      "secondary": {
+        "available": true,
+        "title": "i06_Bathy_NCRO_20080710_SutterSlough",
+        "rows": 2367,
+        "cells": 52,
+        "truncated": false,
+        "declared_feet_mae_m": 2.3469150551798297,
+        "alternative_metres_mae_m": 1.445337218696681,
+        "declared_feet_nonzero": 52,
+        "files": {
+          "SUT-layer.json": "e4376f18cb4c1aadb20b606c79d9e0aa2ae23fd25f2aa06895b6572740da2b4f",
+          "SUT-point.json": "b0312adafcaf637aecf8e09573b908da9b6508a57359c1fb5ea65287595ef74e",
+          "SUT-extra1.json": "694ccee38a8e03e5b0cefe2242ea1c985eb28851663c064613d2872b25be7ddd"
+        }
+      }
+    },
+    "SSS": {
+      "operator_date": "12/10/2025",
+      "legacy_site": "USGS-11447850",
+      "vertical": "NAVD88",
+      "zero_ft": 0.0,
+      "legacy_accuracy": "Accurate to + or - .5 sec (PLGR/PPS GPS).",
+      "location_method": "Global positioning system (GPS), Standard Positioning Service (SPS) or Precise Positioning Service (PPS)",
+      "state_datum": "unconfirmed",
+      "trace_m": 3877.3449006321744,
+      "line_m": 3863.9981748711443,
+      "model_m": 3802.9896000000003,
+      "segments": 2,
+      "max_line_difference_m": 21.349584293839342,
+      "neighbors": {
+        "384": 0.0,
+        "419": 0.10513328230927152,
+        "420": 0.0
+      },
+      "upstream": 340,
+      "downstream": 303,
+      "roughness": 0.025,
+      "secondary": {
+        "available": true,
+        "title": "i06_Bathy_NCRO_20080709_SteamBoatSlough",
+        "rows": 404,
+        "cells": 32,
+        "truncated": false,
+        "declared_feet_mae_m": 1.3067121445572674,
+        "alternative_metres_mae_m": 1.7229922084696592,
+        "declared_feet_nonzero": 31,
+        "files": {
+          "SSS-layer.json": "09d0f61bfc965f1e5560cd4ba27d5bc443aa2528ca1df89d5a7e523db2d6e2b9",
+          "SSS-point.json": "f7b14a46e413923123fac0c9f5f538a54a4afb62a669daa49ec062f606d2bd8f"
+        }
+      }
+    }
+  }
+}

@@ -341,3 +341,23 @@ def test_nightly_publishes_contest_and_logs_coverage(history, tmp_path, monkeypa
     [log] = (published / "nightly").glob("????-??-??.json")
     [step] = [s for s in json.loads(log.read_text())["steps"] if s["step"] == "matched contest"]
     assert step["ok"] and step["groups"] == 1
+
+
+def test_reach_window_uses_actual_publication_and_same_matching(history):
+    from fdmr_runner import contest
+    db, store, ledger_path, store_path = history
+    now = ISSUE + 15*DAY
+    issue(db, ISSUE, recorded=ISSUE+HOUR)
+    issue(db, ISSUE+DAY, recorded=ISSUE+DAY+10)
+    predict(db, [(ISSUE+HOUR,1,None),(ISSUE+2*HOUR,2,None)])
+    predict(db, [(ISSUE+DAY+2*HOUR,3,None)], cycle=ISSUE+DAY)
+    observe(store, [(ISSUE+HOUR,1),(ISSUE+2*HOUR,2),(ISSUE+DAY+2*HOUR,3)])
+    db.commit()
+    matches = contest.prospective_matches(ledger_path, store_path, now, "test-reach")
+    assert len(matches["live"]) == 1
+    key, pair = next(iter(matches["live"].items()))
+    assert key[0] == ISSUE and key[1] == ISSUE+2*HOUR
+    assert pair.model == pair.observation == 2.
+    assert not contest.prospective_matches(ledger_path, store_path, now, "other")
+    with pytest.raises(ValueError):
+        contest.prospective_matches(ledger_path, store_path, now, "test-reach", window_days=1)

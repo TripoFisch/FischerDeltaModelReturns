@@ -275,10 +275,37 @@ def _readiness(groups: dict) -> list[dict]:
     return result
 
 
-def _score(db: sqlite3.Connection, observations: _Observations, start: int, now: int) -> dict:
+@dataclass(frozen=True)
+class _MatchWindow:
+    reach: str
+    start: int
+    last_start: int
+
+
+def prospective_matches(ledger_path: Path, store_path: Path, now: int, reach: str, *,
+                        window_days: int = 30, maturity_days: int = 14) -> dict:
+    """Return the contest's matched forecast keys for one reach, without summary tables.
+
+    Maturity is measured from publication. The caller still checks lead coverage
+    and the reference version. Only the ordinary contest builds diagnostics for
+    excluded and retrospective rows. Both paths use the same observation matcher.
+    """
+    if not reach or not 0 <= maturity_days <= window_days or window_days <= 0:
+        raise ValueError("invalid forecast reach or maturity window")
+    start = now - window_days * DAY
+    selection = _MatchWindow(reach, start, now - maturity_days * DAY)
+    with closing(_read_only(ledger_path)) as db, closing(_read_only(store_path)) as measurements:
+        return _score(db, _Observations(measurements), start, now, selection=selection)
+
+
+def _score(db: sqlite3.Connection, observations: _Observations, start: int, now: int,
+           *, selection: _MatchWindow | None = None) -> dict:
     # Predictions are stored by nominal issue and the ledger samples through
     # 15 days. Include issues before the target window that can verify in it.
     first_issue = start - ledger.LEADS_S[-1]
+    # The comparison needs mature starts only. Keep the observation lookback
+    # unchanged so that the matched readings and reconstructed controls agree.
+    left, right = (first_issue, now) if selection is None else (selection.start, selection.last_start)
     cycle_kind = "kind" if "kind" in _columns(db, "cycles") else "'live'"
     prediction_columns = _columns(db, "predictions")
     prediction_kind = "kind" if "kind" in prediction_columns else "'live'"
@@ -287,13 +314,13 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
     tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     receipts = {(c, k): t for c, k, t in db.execute("SELECT cycle,kind,published FROM publication_receipts")} if "publication_receipts" in tables else {}
     snapshots = {(c, k, p): state for c, k, p, state in db.execute(
-        "SELECT cycle,kind,point,state FROM baseline_snapshots WHERE cycle BETWEEN ? AND ?", (first_issue, now))
+        "SELECT cycle,kind,point,state FROM baseline_snapshots WHERE cycle BETWEEN ? AND ?", (left, right))
     } if "baseline_snapshots" in tables else {}
     cycles = {
         (issue, kind): _Cycle(issue, kind, recorded, ledger._made(made) or {}, receipts.get((issue, kind)))
         for issue, kind, recorded, made in db.execute(
             f"SELECT cycle, {cycle_kind}, recorded, made FROM cycles WHERE cycle BETWEEN ? AND ?",
-            (first_issue, now),
+            (left, right),
         )
     }
     reaches = {k: {r["id"]: r for r in c.made.get("reaches", [])} for k, c in cycles.items()}
@@ -308,7 +335,7 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
     for issue, kind, point_id, target, model, source in db.execute(
         f"SELECT cycle, {prediction_kind}, point, t, value, {source_value} FROM predictions "
         "WHERE cycle BETWEEN ? AND ? AND t BETWEEN ? AND ? ORDER BY cycle, point, t",
-        (first_issue, now, start, now),
+        (left, right, start, now),
     ):
         cycle = cycles.get((issue, kind))
         if cycle is None:
@@ -316,6 +343,10 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
             continue
         if cycle.recorded > now or (cycle.published is not None and cycle.published > now):
             excluded["recorded_after_cutoff"] += 1
+            continue
+        if selection is not None and (
+                raw_points[point_id][0] != selection.reach or not cycle.live
+                or cycle.published is None or not issue <= cycle.published <= selection.last_start):
             continue
         lead_band = ledger._band(target - issue)
         if lead_band is None or target - issue > ledger.LEADS_S[-1] or not np.isfinite(model):
@@ -357,6 +388,8 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
         elif observed_at <= cycle.published:
             classification = "retrospective_live"
             not_prospective["observation_at_or_before_recording"] += 1
+        if selection is not None and classification != "prospective":
+            continue
         entry = reaches[(issue, kind)].get(point.reach, {})
         tidal = entry.get("kind") in TIDAL_REACHES and point.parameter in TIDAL_QUANTITIES
         harmonic = harmonic_residual = None
@@ -403,11 +436,14 @@ def _score(db: sqlite3.Connection, observations: _Observations, start: int, now:
         pair = _Pair(cycle, target, observed_at, float(mv[i]), model, source,
                      persistence, harmonic, harmonic_residual, tidal, baseline_kind)
         source_field = (entry.get("source_fields") or {}).get(point.field)
-        groups[(classification, point_id, kind, cycle.version, source_field, lead_band, baseline_kind)].append(pair)
+        if selection is None:
+            groups[(classification, point_id, kind, cycle.version, source_field, lead_band, baseline_kind)].append(pair)
         if classification == "prospective":
             rival_key = issue, target, point.physical, observed_at
             index = matches[kind]
             index[rival_key] = None if rival_key in index else pair
+    if selection is not None:
+        return dict(matches)
     summaries = []
     for (classification, point_id, kind, version, source_field, band, baseline_kind), pairs in sorted(groups.items(), key=lambda item: str(item[0])):
         summaries.append({

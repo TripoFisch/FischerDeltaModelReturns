@@ -71,12 +71,15 @@ class NdbcAdapter:
         self.store = store
         self.get_lines = get_lines
 
+    def _store(self, station: str, url: str, columns: dict) -> int:
+        data = parse(self.get_lines(url.format(station=station)), columns)
+        fields = {p: (columns[p][1], vs) for p, vs in data.items() if vs}
+        return self.store.put_rolling(SOURCE, station, fields)
+
     def fetch(self, station: str) -> int:
-        """Store a station's last 45 days; returns how many readings."""
-        data = parse(self.get_lines(URL.format(station=station)))
-        return sum(self.store.put_values(SOURCE, station, p, COLUMNS[p][1], vs) for p, vs in data.items() if vs)
+        """Store a station's last 45 days and count readings, including repeats."""
+        return self._store(station, URL, COLUMNS)
 
     def fetch_met(self, station: str) -> int:
-        """Store a station's last 45 days of weather; returns how many readings."""
-        data = parse(self.get_lines(MET_URL.format(station=station)), MET_COLUMNS)
-        return sum(self.store.put_values(SOURCE, station, p, MET_COLUMNS[p][1], vs) for p, vs in data.items() if vs)
+        """Store a station's last 45 days of weather and count readings, including repeats."""
+        return self._store(station, MET_URL, MET_COLUMNS)

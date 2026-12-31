@@ -1,0 +1,7 @@
+# Distinguish a failed solver from an impossible physical correction
+
+The unrestricted perturbation changed direction within 418,283 face-hours. Reciprocal reweighting after that solve failed in 168 hours. The constrained dual solve met the water and shape gates in 328 hours but failed to converge in eight more. Its largest interior change was 0.849 m/s, too large to interpret as a minor shape correction even though the original global maximum did not increase.
+
+Test the same convex problem in the primal signed branch flows with explicit sparse incidence constraints, support inequalities and a quadratic kinetic objective. Remove absent branches, never add a synthetic current. Report the independent failures. For the speed sensitivity test, cap the velocity change on each interior and offshore edge at the largest inlet velocity correction at that hour in addition to the previously registered total-speed gate. Where this stronger condition cannot hold, quantify the least required peak increment independently. Retain the declared active-set trial that leaves vulnerable slow faces unchanged.
+
+A numerical solver limit is distinct from verified physical infeasibility. Confirm restrictive capacity failures independently with the cell-equation residual or a certified wet cut, as applicable. No physically infeasible state may be silently replaced or counted as a successful hour. No scientific change to the target.
