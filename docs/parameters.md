@@ -4037,10 +4037,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
 | [python/fdmr_runner/ledger.py:50](../python/fdmr_runner/ledger.py#L50) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
 | [python/fdmr_runner/ledger.py:52](../python/fdmr_runner/ledger.py#L52) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:513](../python/fdmr_runner/ledger.py#L513) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:514](../python/fdmr_runner/ledger.py#L514) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
-| [python/fdmr_runner/ledger.py:515](../python/fdmr_runner/ledger.py#L515) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
-| [python/fdmr_runner/ledger.py:673](../python/fdmr_runner/ledger.py#L673) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:517](../python/fdmr_runner/ledger.py#L517) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:518](../python/fdmr_runner/ledger.py#L518) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:519](../python/fdmr_runner/ledger.py#L519) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:677](../python/fdmr_runner/ledger.py#L677) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
