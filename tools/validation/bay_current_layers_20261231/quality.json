@@ -1,0 +1,402 @@
+{
+  "sources": {
+    "BH44G5D7": {
+      "source": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH44G5D7/BlueTopo_BH44G5D7_20261218.tiff.aux.xml",
+      "bytes": 75041,
+      "sha256": "22cb7d9e59bbc247301402a94a614212d8fe2fbd3f8b555375713a326f088940",
+      "retrieved_utc": "2026-12-31T04:21:11.724703+00:00"
+    },
+    "BH44H5D5": {
+      "source": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH44H5D5/BlueTopo_BH44H5D5_20261218.tiff.aux.xml",
+      "bytes": 46056,
+      "sha256": "16524c678d8969039002d1e58fbbbce27bc6fc5a4b4715fd94eabb85e540d62a",
+      "retrieved_utc": "2026-12-31T04:21:12.810675+00:00"
+    },
+    "BH44H5D6": {
+      "source": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH44H5D6/BlueTopo_BH44H5D6_20261218.tiff.aux.xml",
+      "bytes": 43475,
+      "sha256": "0cee73fd55a01d99a88637f8d0d2b83b24755d2447544ea438ad6b9df23649a0",
+      "retrieved_utc": "2026-12-31T04:21:13.903922+00:00"
+    },
+    "BH44L5D9": {
+      "source": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH44L5D9/BlueTopo_BH44L5D9_20261218.tiff.aux.xml",
+      "bytes": 31629,
+      "sha256": "246bb9c451db3d75107b16a72a629f8b91b8c70700cb82305ed6aec68b9f687b",
+      "retrieved_utc": "2026-12-31T04:21:14.985366+00:00"
+    }
+  },
+  "results": {
+    "s06010": {
+      "vertices": [
+        {
+          "node": 6715,
+          "weight": 0.06691747305261538,
+          "mesh_m": 9.45,
+          "chart_m": 11.9089995803833,
+          "uncertainty_m": 1.2300000190734863,
+          "bathy_coverage": "0",
+          "source": "H10896.interpolated",
+          "date": "2000-01-01"
+        },
+        {
+          "node": 5957,
+          "weight": 0.6357083567416058,
+          "mesh_m": 13.43,
+          "chart_m": 16.09900011444092,
+          "uncertainty_m": 1.309999942779541,
+          "bathy_coverage": "1",
+          "source": "SF_28_SBC_20260609_CS",
+          "date": "2026-06-09"
+        },
+        {
+          "node": 2576,
+          "weight": 0.2973741702057787,
+          "mesh_m": 3.08,
+          "chart_m": 0.9789999997764826,
+          "uncertainty_m": 5.929999828338623,
+          "bathy_coverage": "0",
+          "source": "NBS Generalization",
+          "date": "1807-02-10"
+        }
+      ],
+      "sections": {
+        "1": {
+          "measured": 0.43708609271523174,
+          "interpolated": 0.5629139072847684,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-05-17",
+            "2026-06-09"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "2": {
+          "measured": 0.5125448028673834,
+          "interpolated": 0.4874551971326164,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "1989-01-01",
+            "2026-06-09"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "elements": {
+        "32": {
+          "measured": 0.21772796683350365,
+          "interpolated": 0.7822720331664962,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "1949-01-01",
+            "2026-06-09"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "64": {
+          "measured": 0.21942428265112845,
+          "interpolated": 0.7805757173488717,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "1949-01-01",
+            "2026-06-09"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "centre": {
+        "source_survey_id": "H10896.interpolated",
+        "bathy_coverage": "0",
+        "horizontal_uncert_fixed": "5",
+        "vertical_uncert_fixed": "1",
+        "survey_date_end": "2000-01-01"
+      }
+    },
+    "s08010": {
+      "vertices": [
+        {
+          "node": 5069,
+          "weight": 0.03398663485841438,
+          "mesh_m": 11.07,
+          "chart_m": 10.4089995803833,
+          "uncertainty_m": 0.3100000023841858,
+          "bathy_coverage": "1",
+          "source": "H11641_MB_50cm_MLLW_1of3",
+          "date": "2011-01-12"
+        },
+        {
+          "node": 5851,
+          "weight": 0.13139514316350737,
+          "mesh_m": 10.54,
+          "chart_m": 11.229000228881835,
+          "uncertainty_m": 0.3100000023841858,
+          "bathy_coverage": "1",
+          "source": "H11641_MB_50cm_MLLW_1of3",
+          "date": "2011-01-12"
+        },
+        {
+          "node": 4594,
+          "weight": 0.8346182219780782,
+          "mesh_m": 12.11,
+          "chart_m": 14.548999923706054,
+          "uncertainty_m": 1.2799999713897705,
+          "bathy_coverage": "1",
+          "source": "SF_07_ROH_20260618_AD_LW",
+          "date": "2026-06-18"
+        }
+      ],
+      "sections": {
+        "1": {
+          "measured": 0.974193548387097,
+          "interpolated": 0.025806451612903226,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2011-01-12",
+            "2026-06-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "2": {
+          "measured": 0.8553054662379421,
+          "interpolated": 0.14469453376205785,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2011-01-12",
+            "2026-06-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "elements": {
+        "32": {
+          "measured": 0.9486616567800014,
+          "interpolated": 0.05133834321999838,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2011-01-12",
+            "2026-06-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "64": {
+          "measured": 0.9508911941532525,
+          "interpolated": 0.04910880584674765,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2011-01-12",
+            "2026-06-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "centre": {
+        "source_survey_id": "SF_07_ROH_20260618_AD_LW",
+        "bathy_coverage": "1",
+        "horizontal_uncert_fixed": "5",
+        "vertical_uncert_fixed": "1",
+        "survey_date_end": "2026-06-18"
+      }
+    },
+    "s09010": {
+      "vertices": [
+        {
+          "node": 4673,
+          "weight": 0.5642206787352535,
+          "mesh_m": 8.35,
+          "chart_m": 5.289000171661377,
+          "uncertainty_m": 0.029999999329447746,
+          "bathy_coverage": "1",
+          "source": "H13541_MB_VR_MLLW_1of1",
+          "date": "2022-03-04"
+        },
+        {
+          "node": 4376,
+          "weight": 0.33254759419898156,
+          "mesh_m": 13.04,
+          "chart_m": 16.09900011444092,
+          "uncertainty_m": 1.309999942779541,
+          "bathy_coverage": "1",
+          "source": "SF_21_OIH_20260916_CS",
+          "date": "2026-09-16"
+        },
+        {
+          "node": 1981,
+          "weight": 0.10323172706576507,
+          "mesh_m": 12.91,
+          "chart_m": 16.208999771118165,
+          "uncertainty_m": 1.309999942779541,
+          "bathy_coverage": "0",
+          "source": "SF_21_OOH_20260514_CS.interpolated",
+          "date": "2026-05-14"
+        }
+      ],
+      "sections": {
+        "1": {
+          "measured": 1.0,
+          "interpolated": 0.0,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-10-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "2": {
+          "measured": 1.0,
+          "interpolated": 0.0,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-10-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "elements": {
+        "32": {
+          "measured": 0.9978193132501983,
+          "interpolated": 0.0021806867498015683,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-10-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "64": {
+          "measured": 0.9984983178196281,
+          "interpolated": 0.0015016821803720821,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-10-18"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "centre": {
+        "source_survey_id": "SF_21_OOH_20261018_AD_R7",
+        "bathy_coverage": "1",
+        "horizontal_uncert_fixed": "5",
+        "vertical_uncert_fixed": "1",
+        "survey_date_end": "2026-10-18"
+      }
+    },
+    "s10010": {
+      "vertices": [
+        {
+          "node": 4560,
+          "weight": 0.5786725600795946,
+          "mesh_m": 10.86,
+          "chart_m": 10.288999694824218,
+          "uncertainty_m": 1.2100000381469727,
+          "bathy_coverage": "1",
+          "source": "SF_21_OIH_20190128_AD_R1_SORTED15",
+          "date": "2019-01-28"
+        },
+        {
+          "node": 4659,
+          "weight": 0.2770744883655593,
+          "mesh_m": 14.71,
+          "chart_m": 16.118999618530275,
+          "uncertainty_m": 1.309999942779541,
+          "bathy_coverage": "1",
+          "source": "SF_21_OIH_20260916_CS",
+          "date": "2026-09-16"
+        },
+        {
+          "node": 4713,
+          "weight": 0.14425295155484597,
+          "mesh_m": 9.44,
+          "chart_m": 8.99899973297119,
+          "uncertainty_m": 0.05999999865889549,
+          "bathy_coverage": "1",
+          "source": "H13542_MB_VR_MLLW_1of1",
+          "date": "2022-03-04"
+        }
+      ],
+      "sections": {
+        "1": {
+          "measured": 1.0,
+          "interpolated": 0.0,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-09-16"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "2": {
+          "measured": 0.9999999999999999,
+          "interpolated": 0.0,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2022-03-04",
+            "2026-09-16"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "elements": {
+        "32": {
+          "measured": 0.9754218245938902,
+          "interpolated": 0.024578175406109633,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2010-02-17",
+            "2026-09-16"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        },
+        "64": {
+          "measured": 0.973745709392863,
+          "interpolated": 0.02625429060713709,
+          "unknown": 0.0,
+          "measured_date_range": [
+            "2010-02-17",
+            "2026-09-16"
+          ],
+          "licenses": [
+            "cc0-1.0"
+          ]
+        }
+      },
+      "centre": {
+        "source_survey_id": "SF_21_OIH_20260916_CS",
+        "bathy_coverage": "1",
+        "horizontal_uncert_fixed": "5",
+        "vertical_uncert_fixed": "1",
+        "survey_date_end": "2026-09-16"
+      }
+    }
+  }
+}

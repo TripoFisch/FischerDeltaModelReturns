@@ -535,6 +535,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_current_diagnosis/RESULTS.md`](../tools/validation/bay_current_diagnosis/RESULTS.md)
 - [`tools/validation/bay_current_diagnosis/basis-followup.md`](../tools/validation/bay_current_diagnosis/basis-followup.md)
 
+## Validation archive / bay_current_layers_20261231
+
+- [`tools/validation/bay_current_layers_20261231/AUDIT.md`](../tools/validation/bay_current_layers_20261231/AUDIT.md)
+- [`tools/validation/bay_current_layers_20261231/LATERAL.md`](../tools/validation/bay_current_layers_20261231/LATERAL.md)
+- [`tools/validation/bay_current_layers_20261231/LAYERS.md`](../tools/validation/bay_current_layers_20261231/LAYERS.md)
+- [`tools/validation/bay_current_layers_20261231/PATCH.md`](../tools/validation/bay_current_layers_20261231/PATCH.md)
+- [`tools/validation/bay_current_layers_20261231/PROFILE.md`](../tools/validation/bay_current_layers_20261231/PROFILE.md)
+- [`tools/validation/bay_current_layers_20261231/QUALITY.md`](../tools/validation/bay_current_layers_20261231/QUALITY.md)
+- [`tools/validation/bay_current_layers_20261231/README.md`](../tools/validation/bay_current_layers_20261231/README.md)
+- [`tools/validation/bay_current_layers_20261231/SPLIT.md`](../tools/validation/bay_current_layers_20261231/SPLIT.md)
+- [`tools/validation/bay_current_layers_20261231/WIND.md`](../tools/validation/bay_current_layers_20261231/WIND.md)
+
 ## Validation archive / bay_current_transfer_20261229
 
 - [`tools/validation/bay_current_transfer_20261229/current-transfer-axes-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-axes-plan.md)
@@ -873,6 +885,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_forecast_layers_20261229/forecast-layers-sky-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-sky-plan.md)
 - [`tools/validation/bay_forecast_layers_20261229/reproduce.md`](../tools/validation/bay_forecast_layers_20261229/reproduce.md)
 
+## Validation archive / bay_forecast_sampling_20261231
+
+- [`tools/validation/bay_forecast_sampling_20261231/plan.md`](../tools/validation/bay_forecast_sampling_20261231/plan.md)
+
 ## Validation archive / bay_fork_pressure_20261228
 
 - [`tools/validation/bay_fork_pressure_20261228/README.md`](../tools/validation/bay_fork_pressure_20261228/README.md)
@@ -1162,6 +1178,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_heldout_20261229/heldout-channels-plan.md`](../tools/validation/bay_heldout_20261229/heldout-channels-plan.md)
 - [`tools/validation/bay_heldout_20261229/heldout-flats-plan.md`](../tools/validation/bay_heldout_20261229/heldout-flats-plan.md)
 - [`tools/validation/bay_heldout_20261229/reproduce.md`](../tools/validation/bay_heldout_20261229/reproduce.md)
+
+## Validation archive / bay_hourly_archive_20261231
+
+- [`tools/validation/bay_hourly_archive_20261231/plan.md`](../tools/validation/bay_hourly_archive_20261231/plan.md)
+
+## Validation archive / bay_hourly_verification_20261231
+
+- [`tools/validation/bay_hourly_verification_20261231/plan.md`](../tools/validation/bay_hourly_verification_20261231/plan.md)
 
 ## Validation archive / bay_hybrid_20261228
 
@@ -3542,6 +3566,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_wilkins_20261227/wilkins-wave-operator-plan.md`](../tools/validation/bay_wilkins_20261227/wilkins-wave-operator-plan.md)
 - [`tools/validation/bay_wilkins_20261227/wilkins-wave-transfer-plan.md`](../tools/validation/bay_wilkins_20261227/wilkins-wave-transfer-plan.md)
 
+## Validation archive / bay_wind_holdout_20261231
+
+- [`tools/validation/bay_wind_holdout_20261231/README.md`](../tools/validation/bay_wind_holdout_20261231/README.md)
+
 ## Validation archive / bay_zeeland_20261229
 
 - [`tools/validation/bay_zeeland_20261229/README.md`](../tools/validation/bay_zeeland_20261229/README.md)
@@ -4208,6 +4236,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_franks_width_20261230/README.md`](../tools/validation/delta_franks_width_20261230/README.md)
 - [`tools/validation/delta_franks_width_20261230/plan.md`](../tools/validation/delta_franks_width_20261230/plan.md)
 
+## Validation archive / delta_front_clock_20261231
+
+- [`tools/validation/delta_front_clock_20261231/older-period.md`](../tools/validation/delta_front_clock_20261231/older-period.md)
+- [`tools/validation/delta_front_clock_20261231/plan.md`](../tools/validation/delta_front_clock_20261231/plan.md)
+
+## Validation archive / delta_front_forward_20261231
+
+- [`tools/validation/delta_front_forward_20261231/plan.md`](../tools/validation/delta_front_forward_20261231/plan.md)
+
 ## Validation archive / delta_gap_checks_20261230
 
 - [`tools/validation/delta_gap_checks_20261230/README.md`](../tools/validation/delta_gap_checks_20261230/README.md)
@@ -4663,6 +4700,26 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / extension_velocity_spindown
 
 - [`tools/validation/extension_velocity_spindown/RESULTS.md`](../tools/validation/extension_velocity_spindown/RESULTS.md)
+
+## Validation archive / feather_arrival_20261231
+
+- [`tools/validation/feather_arrival_20261231/README.md`](../tools/validation/feather_arrival_20261231/README.md)
+- [`tools/validation/feather_arrival_20261231/plan.md`](../tools/validation/feather_arrival_20261231/plan.md)
+
+## Validation archive / feather_branch_20261231
+
+- [`tools/validation/feather_branch_20261231/README.md`](../tools/validation/feather_branch_20261231/README.md)
+- [`tools/validation/feather_branch_20261231/plan.md`](../tools/validation/feather_branch_20261231/plan.md)
+
+## Validation archive / feather_forward_20261231
+
+- [`tools/validation/feather_forward_20261231/README.md`](../tools/validation/feather_forward_20261231/README.md)
+- [`tools/validation/feather_forward_20261231/plan.md`](../tools/validation/feather_forward_20261231/plan.md)
+
+## Validation archive / feather_transit_20261231
+
+- [`tools/validation/feather_transit_20261231/README.md`](../tools/validation/feather_transit_20261231/README.md)
+- [`tools/validation/feather_transit_20261231/plan.md`](../tools/validation/feather_transit_20261231/plan.md)
 
 ## Validation archive / field_outlook_20261227
 
@@ -5596,6 +5653,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_passage_20261231/plan.md`](../tools/validation/river_passage_20261231/plan.md)
 
+## Validation archive / river_residual_20261231
+
+- [`tools/validation/river_residual_20261231/README.md`](../tools/validation/river_residual_20261231/README.md)
+- [`tools/validation/river_residual_20261231/plan.md`](../tools/validation/river_residual_20261231/plan.md)
+
 ## Validation archive / river_response_20261231
 
 - [`tools/validation/river_response_20261231/plan.md`](../tools/validation/river_response_20261231/plan.md)
@@ -6368,6 +6430,28 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/v190_dev_46experiment_elucidation_20261210/REVIEW_SUMMARY_V19_DEV.md`](../tools/validation/v190_dev_46experiment_elucidation_20261210/REVIEW_SUMMARY_V19_DEV.md)
 
+## Validation archive / vernalis_columns_20261231
+
+- [`tools/validation/vernalis_columns_20261231/plan.md`](../tools/validation/vernalis_columns_20261231/plan.md)
+
+## Validation archive / vernalis_forward_20261231
+
+- [`tools/validation/vernalis_forward_20261231/README.md`](../tools/validation/vernalis_forward_20261231/README.md)
+- [`tools/validation/vernalis_forward_20261231/plan.md`](../tools/validation/vernalis_forward_20261231/plan.md)
+
+## Validation archive / vernalis_gap_20261231
+
+- [`tools/validation/vernalis_gap_20261231/plan.md`](../tools/validation/vernalis_gap_20261231/plan.md)
+
+## Validation archive / vernalis_trace_20261231
+
+- [`tools/validation/vernalis_trace_20261231/plan.md`](../tools/validation/vernalis_trace_20261231/plan.md)
+
+## Validation archive / vernalis_transfer_20261231
+
+- [`tools/validation/vernalis_transfer_20261231/README.md`](../tools/validation/vernalis_transfer_20261231/README.md)
+- [`tools/validation/vernalis_transfer_20261231/plan.md`](../tools/validation/vernalis_transfer_20261231/plan.md)
+
 ## Validation archive / viewer_audit
 
 - [`tools/validation/viewer_audit/README.md`](../tools/validation/viewer_audit/README.md)
@@ -6410,6 +6494,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/watershed_flow_20261227/sacramento-fork-balance-plan.md`](../tools/validation/watershed_flow_20261227/sacramento-fork-balance-plan.md)
 - [`tools/validation/watershed_flow_20261227/sutter-fork-memory-plan.md`](../tools/validation/watershed_flow_20261227/sutter-fork-memory-plan.md)
 - [`tools/validation/watershed_flow_20261227/sutter-tidal-flow-plan.md`](../tools/validation/watershed_flow_20261227/sutter-tidal-flow-plan.md)
+
+## Validation archive / watershed_support_20261231
+
+- [`tools/validation/watershed_support_20261231/README.md`](../tools/validation/watershed_support_20261231/README.md)
 
 ## Validation archive / wave10_to_wave13_math_review_and_holdouts_20261209
 

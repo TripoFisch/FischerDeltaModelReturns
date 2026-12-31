@@ -143,21 +143,55 @@ class NetworkValues:
         return None if not np.isfinite(x) else float(x)
 
 
+def _measured_front(distances, hourly, threshold):
+    """Use an uninterrupted path to the first crossing and a common tidal sample.
+
+    A failed station cannot be removed from the axis and silently replaced by
+    a much longer interpolation. Two daily means alone do not guarantee that
+    their gauges covered the same phases of the tide.
+    """
+    for i, values in enumerate(hourly):
+        if len(values) < MIN_DAY_HOURS:
+            return None, "missing"
+        if float(np.mean(list(values.values()))) >= threshold:
+            continue
+        if i == 0:
+            return None, "seaward"
+        previous = hourly[i - 1]
+        hours = sorted(previous.keys() & values.keys())
+        if len(hours) < MIN_DAY_HOURS:
+            return None, "missing"
+        levels = np.array([np.mean([series[h] for h in hours]) for series in (previous, values)])
+        if not levels[0] >= threshold > levels[1]:
+            return None, "missing"
+        return isohaline.crossing(distances[i - 1:i + 1], levels, threshold)
+    return (None, "landward") if hourly else (None, "missing")
+
+
+def _hour_means(readings, day):
+    """Give each represented hour equal weight even when the reporting rate changes."""
+    values = {}
+    for reading in readings:
+        if reading.value is not None and math.isfinite(reading.value):
+            hour = (reading.t - day) // 3600
+            values.setdefault(hour, []).append(reading.value)
+    return {hour: float(np.mean(bucket)) for hour, bucket in values.items()}
+
+
 def measured_crossings(store: Store, source: str, sites: dict[str, float], parameter: str, threshold: float,
                        start: int, end: int) -> list[dict]:
     """Each whole day's (in the source's own time) crossing of the
     threshold from the stations' daily means, walking up the axis: the method
-    of DWR's CX2, over whichever stations are given (`sites`: site -> km);
-    X2 as Jassby et al. 1995 define it (ref:jassby1995)."""
+    of DWR's CX2, on the configured sites. Require 18 shared hours.
+    This is a surface proxy, distinct from the historical near-bed
+    definition of X2 (ref:jassby1995)."""
     order = sorted(sites, key=sites.get)
     off = DAY_OFFSET.get(source, 0)
     out = []
     for d in range((start - off) // 86_400 * 86_400 + 86_400 + off, end - 86_400 + 1, 86_400):
-        means = []
-        for s in order:
-            vs = [v.value for v in store.values(source, s, parameter, d, d + 86_400, present=True)]
-            means.append(float(np.mean(vs)) if len(vs) >= MIN_DAY_HOURS else math.nan)
-        km, why = isohaline.crossing(np.array([sites[s] for s in order]), np.array(means), threshold)
+        hourly = [_hour_means(store.values(source, site, parameter, d, d + 86_400, present=True), d)
+                  for site in order]
+        km, why = _measured_front(np.array([sites[s] for s in order]), hourly, threshold)
         out.append({"day": datetime.fromtimestamp(d - off, timezone.utc).strftime("%Y-%m-%d"),
                     "km": None if km is None else round(km, 2), **({"outside": why} if why else {})})
     return out

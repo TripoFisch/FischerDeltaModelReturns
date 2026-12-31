@@ -1,0 +1,4401 @@
+{
+  "anchor": 1798679700,
+  "end": 1799889300,
+  "matching_files": {
+    "american": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "bay": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "layers": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        },
+        "views": {
+          "days": 1,
+          "equal": 1
+        },
+        "wind": {
+          "days": 2,
+          "equal": 2
+        }
+      },
+      "geometry_equal": true
+    },
+    "bear": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "cache": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "calaveras": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "canals": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "nodes": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "coast": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "layers": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        },
+        "views": {
+          "days": 15,
+          "equal": 15
+        },
+        "wind": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "cosumnes": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "delta": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 0
+        },
+        "links": {
+          "days": 15,
+          "equal": 0
+        },
+        "nodes": {
+          "days": 15,
+          "equal": 0
+        },
+        "quality": {
+          "days": 15,
+          "equal": 0
+        }
+      },
+      "geometry_equal": false
+    },
+    "feather": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "merced": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "mokelumne": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "putah": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "river": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "san_joaquin": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "stanislaus": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "tuolumne": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        },
+        "quality": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "yolo": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    },
+    "yuba": {
+      "counts": {
+        "flow": {
+          "days": 15,
+          "equal": 15
+        }
+      },
+      "geometry_equal": true
+    }
+  },
+  "models": [
+    {
+      "published": "2026-12-31T02:23Z",
+      "reaches": {
+        "american": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0008684632866788888,
+                "relative_rms": 8.740465225702698e-07,
+                "rms_m3_s": 7.751615889208415e-05,
+                "samples": 48384
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2",
+                  "valid": 48384
+                },
+                "dispersion": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2/s",
+                  "valid": 48384
+                },
+                "flow": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m3/s",
+                  "valid": 48384
+                },
+                "lateral_mixing": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2/s",
+                  "valid": 48384
+                },
+                "velocity": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m/s",
+                  "valid": 48384
+                },
+                "volume": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m3",
+                  "valid": 48384
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 36,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "degC",
+                  "valid": 48384
+                },
+                "temperature_source": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "degC",
+                  "valid": 48384
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 36,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "d00c449c81864f4d1483233c5a6bf5e781292a1aae9af5229da74589eb2c5ea8",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "bay": {
+          "extension_from": "2027-01-01T22:00Z",
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "level": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m",
+                  "valid": 2745120
+                },
+                "u": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 2745120
+                },
+                "v": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 2745120
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 8170,
+              "nonpositive_depth": 2,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "layers": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "salinity": {
+                  "complete": 24510,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 24510,
+                  "unit": "psu",
+                  "valid": 8235360
+                },
+                "temperature": {
+                  "complete": 24510,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 24510,
+                  "unit": "degC",
+                  "valid": 8235360
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 3,
+              "nodes": 8170,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "depth": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m",
+                  "valid": 2745120
+                },
+                "salinity": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "psu",
+                  "valid": 2745120
+                },
+                "salinity_source": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "psu",
+                  "valid": 2745120
+                },
+                "temperature": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "degC",
+                  "valid": 2745120
+                },
+                "temperature_source": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "degC",
+                  "valid": 2745120
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 8170,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "views": {
+              "absent": 314,
+              "expected": 336,
+              "fields": {
+                "u": {
+                  "complete": 16340,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 16340,
+                  "unit": "m/s",
+                  "valid": 359480
+                },
+                "v": {
+                  "complete": 16340,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 16340,
+                  "unit": "m/s",
+                  "valid": 359480
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 78300,
+              "layers": 2,
+              "nodes": 8170,
+              "samples": 22,
+              "step_s": 3600
+            },
+            "wind": {
+              "absent": 292,
+              "expected": 336,
+              "fields": {
+                "wind_u": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 359480
+                },
+                "wind_v": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 359480
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 157500,
+              "layers": 1,
+              "nodes": 8170,
+              "samples": 44,
+              "step_s": 3600
+            }
+          },
+          "geometry": "ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de",
+          "kind": "2d-field",
+          "own_now": "2026-12-31T00:00Z",
+          "source": "noaa-ofs:sfbofs cycle 20261230T2100Z"
+        },
+        "bear": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 6.000906182634935e-06,
+                "relative_rms": 2.4567812359089763e-07,
+                "rms_m3_s": 4.282173243151943e-07,
+                "samples": 25536
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2",
+                  "valid": 25536
+                },
+                "dispersion": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2/s",
+                  "valid": 25536
+                },
+                "flow": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m3/s",
+                  "valid": 25536
+                },
+                "lateral_mixing": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2/s",
+                  "valid": 25536
+                },
+                "velocity": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m/s",
+                  "valid": 25536
+                },
+                "volume": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m3",
+                  "valid": 25536
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 19,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "98a2ecefb7d22cf5454b19a754bf46d295ac497ff735d96eea39f38dd74c4341",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "cache": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.004066380379299517,
+                "relative_rms": 1.166839018501884e-05,
+                "rms_m3_s": 0.0005163985881811164,
+                "samples": 182784
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2",
+                  "valid": 182784
+                },
+                "dispersion": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2/s",
+                  "valid": 182784
+                },
+                "flow": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m3/s",
+                  "valid": 182784
+                },
+                "lateral_mixing": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2/s",
+                  "valid": 182784
+                },
+                "velocity": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m/s",
+                  "valid": 182784
+                },
+                "volume": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m3",
+                  "valid": 182784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 136,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "f3c0c3e0b445fd60060bbd7cf1b93d9cb3f8ab783b7620b40cfd18e9a424b5f6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "calaveras": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0064705669865361415,
+                "relative_rms": 6.7922491094851315e-06,
+                "rms_m3_s": 0.0005909033950090725,
+                "samples": 92736
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2",
+                  "valid": 92736
+                },
+                "dispersion": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2/s",
+                  "valid": 92736
+                },
+                "flow": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m3/s",
+                  "valid": 92736
+                },
+                "lateral_mixing": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2/s",
+                  "valid": 92736
+                },
+                "velocity": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m/s",
+                  "valid": 92736
+                },
+                "volume": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m3",
+                  "valid": 92736
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 69,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "degC",
+                  "valid": 92736
+                },
+                "temperature_source": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "degC",
+                  "valid": 92736
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 69,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "5f48f2b71bd3954a0267c7e8c00ffa76e9e90097d4a8491750e0789f898e5f81",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "canals": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "area": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m2",
+                  "valid": 92400
+                },
+                "flow_down": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m3/s",
+                  "valid": 92400
+                },
+                "flow_up": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m3/s",
+                  "valid": 92400
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 275,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "nodes": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "export": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                },
+                "inflow": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                },
+                "volume": {
+                  "complete": 0,
+                  "empty": 279,
+                  "slots": 279,
+                  "unit": "m3",
+                  "valid": 0
+                },
+                "withdrawal": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 279,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "ec": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "uS/cm",
+                  "valid": 92400
+                },
+                "ri_e": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "1",
+                  "valid": 92400
+                },
+                "salinity": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "psu",
+                  "valid": 92400
+                },
+                "ssc": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "mg/L",
+                  "valid": 92400
+                },
+                "temperature": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "degC",
+                  "valid": 92400
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 275,
+              "samples": 336,
+              "step_s": 3600
+            }
+          },
+          "geometry": "f7f598e66d28a1ac547e2ccbc5a7f625066493f70d3710ddd07462116bf13e5d",
+          "kind": "canal-network",
+          "own_now": "2026-12-31T00:15Z",
+          "source": "the delta reach's exports (dsm2 run 20261231T0024Z)"
+        },
+        "coast": {
+          "extension_from": "2027-01-02T04:00Z",
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "level": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m",
+                  "valid": 408912
+                },
+                "u": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                },
+                "v": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "nonpositive_depth": 0,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "layers": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "salinity": {
+                  "complete": 3651,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 3651,
+                  "unit": "psu",
+                  "valid": 1226736
+                },
+                "temperature": {
+                  "complete": 3651,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 3651,
+                  "unit": "degC",
+                  "valid": 1226736
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 3,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "depth": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m",
+                  "valid": 408912
+                },
+                "salinity": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "psu",
+                  "valid": 408912
+                },
+                "temperature": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "degC",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "views": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "u": {
+                  "complete": 2434,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 2434,
+                  "unit": "m/s",
+                  "valid": 817824
+                },
+                "v": {
+                  "complete": 2434,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 2434,
+                  "unit": "m/s",
+                  "valid": 817824
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 2,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "wind": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "wind_u": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                },
+                "wind_v": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            }
+          },
+          "geometry": "a44adae2ed2b050e457b1567ea36ab1dd41e7c81e1fcd1f65dc83dee36afa9b9",
+          "kind": "coastal-field",
+          "own_now": "2026-12-31T00:00Z",
+          "source": "noaa-ofs:wcofs cycle 20261230T0300Z"
+        },
+        "cosumnes": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0024190821932279505,
+                "relative_rms": 5.0248277275856005e-06,
+                "rms_m3_s": 0.00046397619015837516,
+                "samples": 75264
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2",
+                  "valid": 75264
+                },
+                "dispersion": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2/s",
+                  "valid": 75264
+                },
+                "flow": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m3/s",
+                  "valid": 75264
+                },
+                "lateral_mixing": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2/s",
+                  "valid": 75264
+                },
+                "velocity": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m/s",
+                  "valid": 75264
+                },
+                "volume": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m3",
+                  "valid": 75264
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 56,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "a7980f3eb3779d45405cc8e6859e9fca2703b4dc63dad1d982d0ffbd18c4d03b",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "delta": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "m2",
+                  "valid": 740544
+                },
+                "flow_down": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "m3/s",
+                  "valid": 740544
+                },
+                "flow_up": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "m3/s",
+                  "valid": 740544
+                },
+                "level": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "m",
+                  "valid": 740544
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 551,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "links": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "flow": {
+                  "complete": 23,
+                  "empty": 0,
+                  "slots": 23,
+                  "unit": "m3/s",
+                  "valid": 30912
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 23,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "nodes": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "ec": {
+                  "complete": 10,
+                  "empty": 461,
+                  "slots": 471,
+                  "unit": "uS/cm",
+                  "valid": 13440
+                },
+                "export": {
+                  "complete": 471,
+                  "empty": 0,
+                  "slots": 471,
+                  "unit": "m3/s",
+                  "valid": 633024
+                },
+                "inflow": {
+                  "complete": 471,
+                  "empty": 0,
+                  "slots": 471,
+                  "unit": "m3/s",
+                  "valid": 633024
+                },
+                "salinity": {
+                  "complete": 10,
+                  "empty": 461,
+                  "slots": 471,
+                  "unit": "psu",
+                  "valid": 13440
+                },
+                "volume": {
+                  "complete": 10,
+                  "empty": 461,
+                  "slots": 471,
+                  "unit": "m3",
+                  "valid": 13440
+                },
+                "withdrawal": {
+                  "complete": 471,
+                  "empty": 0,
+                  "slots": 471,
+                  "unit": "m3/s",
+                  "valid": 633024
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 471,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "bed_mud": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "kg/m2",
+                  "valid": 740544
+                },
+                "depth": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "m",
+                  "valid": 740544
+                },
+                "ec": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "uS/cm",
+                  "valid": 740544
+                },
+                "erosion": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "kg/m2/s",
+                  "valid": 740544
+                },
+                "ri_e": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "1",
+                  "valid": 740544
+                },
+                "salinity": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "psu",
+                  "valid": 740544
+                },
+                "ssc": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "mg/L",
+                  "valid": 740544
+                },
+                "temperature": {
+                  "complete": 551,
+                  "empty": 0,
+                  "slots": 551,
+                  "unit": "degC",
+                  "valid": 740544
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 551,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "e3ecdc72bb56dc77e2f4a86a2d9b15aa02f24bdd49b90417dbe10fcb74f67108",
+          "kind": "1d-tidal-network",
+          "own_now": "2026-12-31T00:15Z",
+          "source": "dsm2 run 20261231T0024Z"
+        },
+        "feather": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0035130566102452576,
+                "relative_rms": 6.320332720474519e-06,
+                "rms_m3_s": 0.0011571727770680715,
+                "samples": 127680
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2",
+                  "valid": 127680
+                },
+                "dispersion": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2/s",
+                  "valid": 127680
+                },
+                "flow": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m3/s",
+                  "valid": 127680
+                },
+                "lateral_mixing": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2/s",
+                  "valid": 127680
+                },
+                "velocity": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m/s",
+                  "valid": 127680
+                },
+                "volume": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m3",
+                  "valid": 127680
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 95,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "degC",
+                  "valid": 127680
+                },
+                "temperature_source": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "degC",
+                  "valid": 127680
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 95,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "181dc078e55330e34a4ef38ec01a9547a1f9080d25dd94d83650b8eaa418d0c1",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "merced": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.001166302000910946,
+                "relative_rms": 7.124778165656349e-06,
+                "rms_m3_s": 0.0002142200970910112,
+                "samples": 110208
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2",
+                  "valid": 110208
+                },
+                "dispersion": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2/s",
+                  "valid": 110208
+                },
+                "flow": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m3/s",
+                  "valid": 110208
+                },
+                "lateral_mixing": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2/s",
+                  "valid": 110208
+                },
+                "velocity": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m/s",
+                  "valid": 110208
+                },
+                "volume": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m3",
+                  "valid": 110208
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 82,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "56cc72f6a3ec47dc11cc69a19669619df5c9a9025fb3ed5271711050aedcf14c",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "mokelumne": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.003244128882215591,
+                "relative_rms": 6.8774561959275e-06,
+                "rms_m3_s": 0.00012275415669239605,
+                "samples": 81984
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2",
+                  "valid": 81984
+                },
+                "dispersion": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2/s",
+                  "valid": 81984
+                },
+                "flow": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m3/s",
+                  "valid": 81984
+                },
+                "lateral_mixing": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2/s",
+                  "valid": 81984
+                },
+                "velocity": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m/s",
+                  "valid": 81984
+                },
+                "volume": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m3",
+                  "valid": 81984
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 61,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "865bfe1c786ee4398b789cd491dca968af316f630763a4f2d8a30e111ce5bdb6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "putah": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0012376550630506244,
+                "relative_rms": 9.027380820973277e-06,
+                "rms_m3_s": 0.00016580275647453118,
+                "samples": 55104
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2",
+                  "valid": 55104
+                },
+                "dispersion": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2/s",
+                  "valid": 55104
+                },
+                "flow": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m3/s",
+                  "valid": 55104
+                },
+                "lateral_mixing": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2/s",
+                  "valid": 55104
+                },
+                "velocity": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m/s",
+                  "valid": 55104
+                },
+                "volume": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m3",
+                  "valid": 55104
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 41,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "a59fd7550531c533e861933974999ecf3ed5fc5c7488abcb66c326d7c840a5b0",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "river": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.04968049976741895,
+                "relative_rms": 1.7183428327395106e-05,
+                "rms_m3_s": 0.014593194125281364,
+                "samples": 518784
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2",
+                  "valid": 518784
+                },
+                "dispersion": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2/s",
+                  "valid": 518784
+                },
+                "flow": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m3/s",
+                  "valid": 518784
+                },
+                "lateral_mixing": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2/s",
+                  "valid": 518784
+                },
+                "velocity": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m/s",
+                  "valid": 518784
+                },
+                "volume": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m3",
+                  "valid": 518784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 386,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "degC",
+                  "valid": 518784
+                },
+                "temperature_source": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "degC",
+                  "valid": 518784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 386,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "ab0c7ecdc3fd26cdbe24c0f8a97de54f14ceff72baa4d4d6307b723dea1da998",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "san_joaquin": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.002843264755938435,
+                "relative_rms": 4.569074757690352e-06,
+                "rms_m3_s": 0.0006552459341065559,
+                "samples": 102144
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2",
+                  "valid": 102144
+                },
+                "dispersion": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2/s",
+                  "valid": 102144
+                },
+                "flow": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m3/s",
+                  "valid": 102144
+                },
+                "lateral_mixing": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2/s",
+                  "valid": 102144
+                },
+                "velocity": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m/s",
+                  "valid": 102144
+                },
+                "volume": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m3",
+                  "valid": 102144
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 76,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "degC",
+                  "valid": 102144
+                },
+                "temperature_source": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "degC",
+                  "valid": 102144
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 76,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "e83f0eff1102c5d22bd147913e2daed9f2d37a756ac2d071f9d5bddd2c4e3be3",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "stanislaus": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0007008180546108633,
+                "relative_rms": 2.6759762544023774e-06,
+                "rms_m3_s": 0.00010867814365517051,
+                "samples": 122304
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2",
+                  "valid": 122304
+                },
+                "dispersion": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2/s",
+                  "valid": 122304
+                },
+                "flow": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m3/s",
+                  "valid": 122304
+                },
+                "lateral_mixing": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2/s",
+                  "valid": 122304
+                },
+                "velocity": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m/s",
+                  "valid": 122304
+                },
+                "volume": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m3",
+                  "valid": 122304
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 91,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "degC",
+                  "valid": 122304
+                },
+                "temperature_source": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "degC",
+                  "valid": 122304
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 91,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "3b9b45e7d860d833129ec83e964be65d04dcfbaa1272cd8669d36e91bcf3b7c1",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "tuolumne": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0037604159806505777,
+                "relative_rms": 9.423867174273877e-06,
+                "rms_m3_s": 0.0004882367006569908,
+                "samples": 114240
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2",
+                  "valid": 114240
+                },
+                "dispersion": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2/s",
+                  "valid": 114240
+                },
+                "flow": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m3/s",
+                  "valid": 114240
+                },
+                "lateral_mixing": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2/s",
+                  "valid": 114240
+                },
+                "velocity": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m/s",
+                  "valid": 114240
+                },
+                "volume": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m3",
+                  "valid": 114240
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 85,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "degC",
+                  "valid": 114240
+                },
+                "temperature_source": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "degC",
+                  "valid": 114240
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 85,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "6c4a33eefde0ad85a48a92f557db33b873a57a389d161976620178323fed3ad5",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "yolo": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.001095043723580602,
+                "relative_rms": 3.2078150717843133e-06,
+                "rms_m3_s": 0.00017185936444504343,
+                "samples": 32256
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2",
+                  "valid": 32256
+                },
+                "dispersion": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2/s",
+                  "valid": 32256
+                },
+                "flow": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m3/s",
+                  "valid": 32256
+                },
+                "lateral_mixing": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2/s",
+                  "valid": 32256
+                },
+                "velocity": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m/s",
+                  "valid": 32256
+                },
+                "volume": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m3",
+                  "valid": 32256
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 24,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "ab1a7138e063be3fac369a61545e1c284833750157fd1f6d804259489d09800e",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "yuba": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.002390984649537131,
+                "relative_rms": 4.875135074485515e-06,
+                "rms_m3_s": 0.0005512467514220974,
+                "samples": 51072
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2",
+                  "valid": 51072
+                },
+                "dispersion": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2/s",
+                  "valid": 51072
+                },
+                "flow": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m3/s",
+                  "valid": 51072
+                },
+                "lateral_mixing": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2/s",
+                  "valid": 51072
+                },
+                "velocity": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m/s",
+                  "valid": 51072
+                },
+                "volume": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m3",
+                  "valid": 51072
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 38,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "821ebebcea0873ac81c7da1e4ab4757c8c6f1413b0c3180e3a729c5a2ad3a6f6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        }
+      },
+      "routes": {
+        "handoffs": 18,
+        "intake_count": 4,
+        "mesh_pairs": 66,
+        "mouths": [
+          "canals"
+        ],
+        "reaches": 19,
+        "rivers": 15,
+        "rivers_reaching_coast": 15,
+        "routes": {
+          "american": [
+            "american",
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "river"
+          ],
+          "bay": [
+            "bay",
+            "coast"
+          ],
+          "bear": [
+            "bay",
+            "bear",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river"
+          ],
+          "cache": [
+            "bay",
+            "cache",
+            "canals",
+            "coast",
+            "delta",
+            "yolo"
+          ],
+          "calaveras": [
+            "bay",
+            "calaveras",
+            "canals",
+            "coast",
+            "delta"
+          ],
+          "canals": [
+            "canals"
+          ],
+          "coast": [
+            "bay",
+            "coast"
+          ],
+          "cosumnes": [
+            "bay",
+            "canals",
+            "coast",
+            "cosumnes",
+            "delta"
+          ],
+          "delta": [
+            "bay",
+            "canals",
+            "coast",
+            "delta"
+          ],
+          "feather": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river"
+          ],
+          "merced": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "merced",
+            "san_joaquin"
+          ],
+          "mokelumne": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "mokelumne"
+          ],
+          "putah": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "putah",
+            "yolo"
+          ],
+          "river": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "river"
+          ],
+          "san_joaquin": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin"
+          ],
+          "stanislaus": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin",
+            "stanislaus"
+          ],
+          "tuolumne": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin",
+            "tuolumne"
+          ],
+          "yolo": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "yolo"
+          ],
+          "yuba": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river",
+            "yuba"
+          ]
+        },
+        "supported_cuts": 25,
+        "unsupported_cuts": 0
+      },
+      "version": "dsm2"
+    },
+    {
+      "published": "2026-12-31T02:23Z",
+      "reaches": {
+        "american": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0008684632866788888,
+                "relative_rms": 8.740465225702698e-07,
+                "rms_m3_s": 7.751615889208415e-05,
+                "samples": 48384
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2",
+                  "valid": 48384
+                },
+                "dispersion": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2/s",
+                  "valid": 48384
+                },
+                "flow": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m3/s",
+                  "valid": 48384
+                },
+                "lateral_mixing": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m2/s",
+                  "valid": 48384
+                },
+                "velocity": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m/s",
+                  "valid": 48384
+                },
+                "volume": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "m3",
+                  "valid": 48384
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 36,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "degC",
+                  "valid": 48384
+                },
+                "temperature_source": {
+                  "complete": 36,
+                  "empty": 0,
+                  "slots": 36,
+                  "unit": "degC",
+                  "valid": 48384
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 36,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "d00c449c81864f4d1483233c5a6bf5e781292a1aae9af5229da74589eb2c5ea8",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "bay": {
+          "extension_from": "2027-01-01T22:00Z",
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "level": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m",
+                  "valid": 2745120
+                },
+                "u": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 2745120
+                },
+                "v": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 2745120
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 8170,
+              "nonpositive_depth": 2,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "layers": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "salinity": {
+                  "complete": 24510,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 24510,
+                  "unit": "psu",
+                  "valid": 8235360
+                },
+                "temperature": {
+                  "complete": 24510,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 24510,
+                  "unit": "degC",
+                  "valid": 8235360
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 3,
+              "nodes": 8170,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "depth": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "m",
+                  "valid": 2745120
+                },
+                "salinity": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "psu",
+                  "valid": 2745120
+                },
+                "salinity_source": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "psu",
+                  "valid": 2745120
+                },
+                "temperature": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "degC",
+                  "valid": 2745120
+                },
+                "temperature_source": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "slots": 8170,
+                  "unit": "degC",
+                  "valid": 2745120
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 8170,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "views": {
+              "absent": 314,
+              "expected": 336,
+              "fields": {
+                "u": {
+                  "complete": 16340,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 16340,
+                  "unit": "m/s",
+                  "valid": 359480
+                },
+                "v": {
+                  "complete": 16340,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 16340,
+                  "unit": "m/s",
+                  "valid": 359480
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 78300,
+              "layers": 2,
+              "nodes": 8170,
+              "samples": 22,
+              "step_s": 3600
+            },
+            "wind": {
+              "absent": 292,
+              "expected": 336,
+              "fields": {
+                "wind_u": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 359480
+                },
+                "wind_v": {
+                  "complete": 8170,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 8170,
+                  "unit": "m/s",
+                  "valid": 359480
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 157500,
+              "layers": 1,
+              "nodes": 8170,
+              "samples": 44,
+              "step_s": 3600
+            }
+          },
+          "geometry": "ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de",
+          "kind": "2d-field",
+          "own_now": "2026-12-31T00:00Z",
+          "source": "noaa-ofs:sfbofs cycle 20261230T2100Z"
+        },
+        "bear": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 6.000906182634935e-06,
+                "relative_rms": 2.4567812359089763e-07,
+                "rms_m3_s": 4.282173243151943e-07,
+                "samples": 25536
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2",
+                  "valid": 25536
+                },
+                "dispersion": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2/s",
+                  "valid": 25536
+                },
+                "flow": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m3/s",
+                  "valid": 25536
+                },
+                "lateral_mixing": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m2/s",
+                  "valid": 25536
+                },
+                "velocity": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m/s",
+                  "valid": 25536
+                },
+                "volume": {
+                  "complete": 19,
+                  "empty": 0,
+                  "slots": 19,
+                  "unit": "m3",
+                  "valid": 25536
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 19,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "98a2ecefb7d22cf5454b19a754bf46d295ac497ff735d96eea39f38dd74c4341",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "cache": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.004066380379299517,
+                "relative_rms": 1.166839018501884e-05,
+                "rms_m3_s": 0.0005163985881811164,
+                "samples": 182784
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2",
+                  "valid": 182784
+                },
+                "dispersion": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2/s",
+                  "valid": 182784
+                },
+                "flow": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m3/s",
+                  "valid": 182784
+                },
+                "lateral_mixing": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m2/s",
+                  "valid": 182784
+                },
+                "velocity": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m/s",
+                  "valid": 182784
+                },
+                "volume": {
+                  "complete": 136,
+                  "empty": 0,
+                  "slots": 136,
+                  "unit": "m3",
+                  "valid": 182784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 136,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "f3c0c3e0b445fd60060bbd7cf1b93d9cb3f8ab783b7620b40cfd18e9a424b5f6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "calaveras": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0064705669865361415,
+                "relative_rms": 6.7922491094851315e-06,
+                "rms_m3_s": 0.0005909033950090725,
+                "samples": 92736
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2",
+                  "valid": 92736
+                },
+                "dispersion": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2/s",
+                  "valid": 92736
+                },
+                "flow": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m3/s",
+                  "valid": 92736
+                },
+                "lateral_mixing": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m2/s",
+                  "valid": 92736
+                },
+                "velocity": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m/s",
+                  "valid": 92736
+                },
+                "volume": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "m3",
+                  "valid": 92736
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 69,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "degC",
+                  "valid": 92736
+                },
+                "temperature_source": {
+                  "complete": 69,
+                  "empty": 0,
+                  "slots": 69,
+                  "unit": "degC",
+                  "valid": 92736
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 69,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "5f48f2b71bd3954a0267c7e8c00ffa76e9e90097d4a8491750e0789f898e5f81",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "canals": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "area": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m2",
+                  "valid": 92400
+                },
+                "flow_down": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m3/s",
+                  "valid": 92400
+                },
+                "flow_up": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "m3/s",
+                  "valid": 92400
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 275,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "nodes": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "export": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                },
+                "inflow": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                },
+                "volume": {
+                  "complete": 0,
+                  "empty": 279,
+                  "slots": 279,
+                  "unit": "m3",
+                  "valid": 0
+                },
+                "withdrawal": {
+                  "complete": 279,
+                  "empty": 0,
+                  "slots": 279,
+                  "unit": "m3/s",
+                  "valid": 93744
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 279,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "ec": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "uS/cm",
+                  "valid": 92400
+                },
+                "ri_e": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "1",
+                  "valid": 92400
+                },
+                "salinity": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "psu",
+                  "valid": 92400
+                },
+                "ssc": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "mg/L",
+                  "valid": 92400
+                },
+                "temperature": {
+                  "complete": 275,
+                  "empty": 0,
+                  "slots": 275,
+                  "unit": "degC",
+                  "valid": 92400
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 275,
+              "samples": 336,
+              "step_s": 3600
+            }
+          },
+          "geometry": "f7f598e66d28a1ac547e2ccbc5a7f625066493f70d3710ddd07462116bf13e5d",
+          "kind": "canal-network",
+          "own_now": "2026-12-31T00:15Z",
+          "source": "the delta reach's exports (dsm2 run 20261231T0024Z)"
+        },
+        "coast": {
+          "extension_from": "2027-01-02T04:00Z",
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "level": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m",
+                  "valid": 408912
+                },
+                "u": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                },
+                "v": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "nonpositive_depth": 0,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "layers": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "salinity": {
+                  "complete": 3651,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 3651,
+                  "unit": "psu",
+                  "valid": 1226736
+                },
+                "temperature": {
+                  "complete": 3651,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 3651,
+                  "unit": "degC",
+                  "valid": 1226736
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 3,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "depth": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "m",
+                  "valid": 408912
+                },
+                "salinity": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "psu",
+                  "valid": 408912
+                },
+                "temperature": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "slots": 1217,
+                  "unit": "degC",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "views": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "u": {
+                  "complete": 2434,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 2434,
+                  "unit": "m/s",
+                  "valid": 817824
+                },
+                "v": {
+                  "complete": 2434,
+                  "empty": 0,
+                  "same_as_last": 1,
+                  "slots": 2434,
+                  "unit": "m/s",
+                  "valid": 817824
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 2,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            },
+            "wind": {
+              "absent": 0,
+              "expected": 336,
+              "fields": {
+                "wind_u": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                },
+                "wind_v": {
+                  "complete": 1217,
+                  "empty": 0,
+                  "same_as_last": 287,
+                  "slots": 1217,
+                  "unit": "m/s",
+                  "valid": 408912
+                }
+              },
+              "first_s": 2700,
+              "internal_gaps": 0,
+              "last_s": 1208700,
+              "layers": 1,
+              "nodes": 1217,
+              "samples": 336,
+              "step_s": 3600
+            }
+          },
+          "geometry": "a44adae2ed2b050e457b1567ea36ab1dd41e7c81e1fcd1f65dc83dee36afa9b9",
+          "kind": "coastal-field",
+          "own_now": "2026-12-31T00:00Z",
+          "source": "noaa-ofs:wcofs cycle 20261230T0300Z"
+        },
+        "cosumnes": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0024190821932279505,
+                "relative_rms": 5.0248277275856005e-06,
+                "rms_m3_s": 0.00046397619015837516,
+                "samples": 75264
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2",
+                  "valid": 75264
+                },
+                "dispersion": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2/s",
+                  "valid": 75264
+                },
+                "flow": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m3/s",
+                  "valid": 75264
+                },
+                "lateral_mixing": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m2/s",
+                  "valid": 75264
+                },
+                "velocity": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m/s",
+                  "valid": 75264
+                },
+                "volume": {
+                  "complete": 56,
+                  "empty": 0,
+                  "slots": 56,
+                  "unit": "m3",
+                  "valid": 75264
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 56,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "a7980f3eb3779d45405cc8e6859e9fca2703b4dc63dad1d982d0ffbd18c4d03b",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "delta": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "m2",
+                  "valid": 743232
+                },
+                "flow_down": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "m3/s",
+                  "valid": 743232
+                },
+                "flow_up": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "m3/s",
+                  "valid": 743232
+                },
+                "level": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "m",
+                  "valid": 743232
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 553,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "links": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "flow": {
+                  "complete": 12230,
+                  "empty": 0,
+                  "slots": 12230,
+                  "unit": "m3/s",
+                  "valid": 16437120
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 12230,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "nodes": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "ec": {
+                  "complete": 3109,
+                  "empty": 6447,
+                  "slots": 9556,
+                  "unit": "uS/cm",
+                  "valid": 4178496
+                },
+                "export": {
+                  "complete": 9556,
+                  "empty": 0,
+                  "slots": 9556,
+                  "unit": "m3/s",
+                  "valid": 12843264
+                },
+                "inflow": {
+                  "complete": 9556,
+                  "empty": 0,
+                  "slots": 9556,
+                  "unit": "m3/s",
+                  "valid": 12843264
+                },
+                "salinity": {
+                  "complete": 3109,
+                  "empty": 6447,
+                  "slots": 9556,
+                  "unit": "psu",
+                  "valid": 4178496
+                },
+                "ssc": {
+                  "complete": 3109,
+                  "empty": 6447,
+                  "slots": 9556,
+                  "unit": "mg/L",
+                  "valid": 4178496
+                },
+                "temperature": {
+                  "complete": 3109,
+                  "empty": 6447,
+                  "slots": 9556,
+                  "unit": "degC",
+                  "valid": 4178496
+                },
+                "volume": {
+                  "complete": 3109,
+                  "empty": 6447,
+                  "slots": 9556,
+                  "unit": "m3",
+                  "valid": 4178496
+                },
+                "withdrawal": {
+                  "complete": 9556,
+                  "empty": 0,
+                  "slots": 9556,
+                  "unit": "m3/s",
+                  "valid": 12843264
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 9556,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "ec": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "uS/cm",
+                  "valid": 743232
+                },
+                "salinity": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "psu",
+                  "valid": 743232
+                },
+                "ssc": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "mg/L",
+                  "valid": 743232
+                },
+                "temperature": {
+                  "complete": 553,
+                  "empty": 0,
+                  "slots": 553,
+                  "unit": "degC",
+                  "valid": 743232
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 553,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "244807555b135abbde28f75175c58c4054aa0a8bfc1ead752955ff66f5d9ffa8",
+          "kind": "1d-tidal-network",
+          "own_now": "2026-12-31T00:15Z",
+          "source": "our Saint-Venant solver beside reference run 20261231T0024Z"
+        },
+        "feather": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0035130566102452576,
+                "relative_rms": 6.320332720474519e-06,
+                "rms_m3_s": 0.0011571727770680715,
+                "samples": 127680
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2",
+                  "valid": 127680
+                },
+                "dispersion": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2/s",
+                  "valid": 127680
+                },
+                "flow": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m3/s",
+                  "valid": 127680
+                },
+                "lateral_mixing": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m2/s",
+                  "valid": 127680
+                },
+                "velocity": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m/s",
+                  "valid": 127680
+                },
+                "volume": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "m3",
+                  "valid": 127680
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 95,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "degC",
+                  "valid": 127680
+                },
+                "temperature_source": {
+                  "complete": 95,
+                  "empty": 0,
+                  "slots": 95,
+                  "unit": "degC",
+                  "valid": 127680
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 95,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "181dc078e55330e34a4ef38ec01a9547a1f9080d25dd94d83650b8eaa418d0c1",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "merced": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.001166302000910946,
+                "relative_rms": 7.124778165656349e-06,
+                "rms_m3_s": 0.0002142200970910112,
+                "samples": 110208
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2",
+                  "valid": 110208
+                },
+                "dispersion": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2/s",
+                  "valid": 110208
+                },
+                "flow": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m3/s",
+                  "valid": 110208
+                },
+                "lateral_mixing": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m2/s",
+                  "valid": 110208
+                },
+                "velocity": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m/s",
+                  "valid": 110208
+                },
+                "volume": {
+                  "complete": 82,
+                  "empty": 0,
+                  "slots": 82,
+                  "unit": "m3",
+                  "valid": 110208
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 82,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "56cc72f6a3ec47dc11cc69a19669619df5c9a9025fb3ed5271711050aedcf14c",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "mokelumne": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.003244128882215591,
+                "relative_rms": 6.8774561959275e-06,
+                "rms_m3_s": 0.00012275415669239605,
+                "samples": 81984
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2",
+                  "valid": 81984
+                },
+                "dispersion": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2/s",
+                  "valid": 81984
+                },
+                "flow": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m3/s",
+                  "valid": 81984
+                },
+                "lateral_mixing": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m2/s",
+                  "valid": 81984
+                },
+                "velocity": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m/s",
+                  "valid": 81984
+                },
+                "volume": {
+                  "complete": 61,
+                  "empty": 0,
+                  "slots": 61,
+                  "unit": "m3",
+                  "valid": 81984
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 61,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "865bfe1c786ee4398b789cd491dca968af316f630763a4f2d8a30e111ce5bdb6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "putah": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0012376550630506244,
+                "relative_rms": 9.027380820973277e-06,
+                "rms_m3_s": 0.00016580275647453118,
+                "samples": 55104
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2",
+                  "valid": 55104
+                },
+                "dispersion": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2/s",
+                  "valid": 55104
+                },
+                "flow": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m3/s",
+                  "valid": 55104
+                },
+                "lateral_mixing": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m2/s",
+                  "valid": 55104
+                },
+                "velocity": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m/s",
+                  "valid": 55104
+                },
+                "volume": {
+                  "complete": 41,
+                  "empty": 0,
+                  "slots": 41,
+                  "unit": "m3",
+                  "valid": 55104
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 41,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "a59fd7550531c533e861933974999ecf3ed5fc5c7488abcb66c326d7c840a5b0",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "river": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.04968049976741895,
+                "relative_rms": 1.7183428327395106e-05,
+                "rms_m3_s": 0.014593194125281364,
+                "samples": 518784
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2",
+                  "valid": 518784
+                },
+                "dispersion": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2/s",
+                  "valid": 518784
+                },
+                "flow": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m3/s",
+                  "valid": 518784
+                },
+                "lateral_mixing": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m2/s",
+                  "valid": 518784
+                },
+                "velocity": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m/s",
+                  "valid": 518784
+                },
+                "volume": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "m3",
+                  "valid": 518784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 386,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "degC",
+                  "valid": 518784
+                },
+                "temperature_source": {
+                  "complete": 386,
+                  "empty": 0,
+                  "slots": 386,
+                  "unit": "degC",
+                  "valid": 518784
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 386,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "ab0c7ecdc3fd26cdbe24c0f8a97de54f14ceff72baa4d4d6307b723dea1da998",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "san_joaquin": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.002843264755938435,
+                "relative_rms": 4.569074757690352e-06,
+                "rms_m3_s": 0.0006552459341065559,
+                "samples": 102144
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2",
+                  "valid": 102144
+                },
+                "dispersion": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2/s",
+                  "valid": 102144
+                },
+                "flow": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m3/s",
+                  "valid": 102144
+                },
+                "lateral_mixing": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m2/s",
+                  "valid": 102144
+                },
+                "velocity": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m/s",
+                  "valid": 102144
+                },
+                "volume": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "m3",
+                  "valid": 102144
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 76,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "degC",
+                  "valid": 102144
+                },
+                "temperature_source": {
+                  "complete": 76,
+                  "empty": 0,
+                  "slots": 76,
+                  "unit": "degC",
+                  "valid": 102144
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 76,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "e83f0eff1102c5d22bd147913e2daed9f2d37a756ac2d071f9d5bddd2c4e3be3",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "stanislaus": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0007008180546108633,
+                "relative_rms": 2.6759762544023774e-06,
+                "rms_m3_s": 0.00010867814365517051,
+                "samples": 122304
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2",
+                  "valid": 122304
+                },
+                "dispersion": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2/s",
+                  "valid": 122304
+                },
+                "flow": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m3/s",
+                  "valid": 122304
+                },
+                "lateral_mixing": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m2/s",
+                  "valid": 122304
+                },
+                "velocity": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m/s",
+                  "valid": 122304
+                },
+                "volume": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "m3",
+                  "valid": 122304
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 91,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "degC",
+                  "valid": 122304
+                },
+                "temperature_source": {
+                  "complete": 91,
+                  "empty": 0,
+                  "slots": 91,
+                  "unit": "degC",
+                  "valid": 122304
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 91,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "3b9b45e7d860d833129ec83e964be65d04dcfbaa1272cd8669d36e91bcf3b7c1",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "tuolumne": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.0037604159806505777,
+                "relative_rms": 9.423867174273877e-06,
+                "rms_m3_s": 0.0004882367006569908,
+                "samples": 114240
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2",
+                  "valid": 114240
+                },
+                "dispersion": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2/s",
+                  "valid": 114240
+                },
+                "flow": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m3/s",
+                  "valid": 114240
+                },
+                "lateral_mixing": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m2/s",
+                  "valid": 114240
+                },
+                "velocity": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m/s",
+                  "valid": 114240
+                },
+                "volume": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "m3",
+                  "valid": 114240
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 85,
+              "samples": 1344,
+              "step_s": 900
+            },
+            "quality": {
+              "absent": 0,
+              "expected": 1344,
+              "fields": {
+                "temperature": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "degC",
+                  "valid": 114240
+                },
+                "temperature_source": {
+                  "complete": 85,
+                  "empty": 0,
+                  "slots": 85,
+                  "unit": "degC",
+                  "valid": 114240
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 85,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "6c4a33eefde0ad85a48a92f557db33b873a57a389d161976620178323fed3ad5",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "yolo": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.001095043723580602,
+                "relative_rms": 3.2078150717843133e-06,
+                "rms_m3_s": 0.00017185936444504343,
+                "samples": 32256
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2",
+                  "valid": 32256
+                },
+                "dispersion": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2/s",
+                  "valid": 32256
+                },
+                "flow": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m3/s",
+                  "valid": 32256
+                },
+                "lateral_mixing": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m2/s",
+                  "valid": 32256
+                },
+                "velocity": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m/s",
+                  "valid": 32256
+                },
+                "volume": {
+                  "complete": 24,
+                  "empty": 0,
+                  "slots": 24,
+                  "unit": "m3",
+                  "valid": 32256
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 24,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "ab1a7138e063be3fac369a61545e1c284833750157fd1f6d804259489d09800e",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        },
+        "yuba": {
+          "extension_from": null,
+          "families": {
+            "flow": {
+              "absent": 0,
+              "discharge_check": {
+                "excluded": 0,
+                "max_m3_s": 0.002390984649537131,
+                "relative_rms": 4.875135074485515e-06,
+                "rms_m3_s": 0.0005512467514220974,
+                "samples": 51072
+              },
+              "expected": 1344,
+              "fields": {
+                "area": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2",
+                  "valid": 51072
+                },
+                "dispersion": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2/s",
+                  "valid": 51072
+                },
+                "flow": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m3/s",
+                  "valid": 51072
+                },
+                "lateral_mixing": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m2/s",
+                  "valid": 51072
+                },
+                "velocity": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m/s",
+                  "valid": 51072
+                },
+                "volume": {
+                  "complete": 38,
+                  "empty": 0,
+                  "slots": 38,
+                  "unit": "m3",
+                  "valid": 51072
+                }
+              },
+              "first_s": 900,
+              "internal_gaps": 0,
+              "last_s": 1209600,
+              "layers": 1,
+              "nodes": 38,
+              "samples": 1344,
+              "step_s": 900
+            }
+          },
+          "geometry": "821ebebcea0873ac81c7da1e4ab4757c8c6f1413b0c3180e3a729c5a2ad3a6f6",
+          "kind": "river-routing",
+          "own_now": "2026-12-31T01:15Z",
+          "source": "gauge-blend-lag-route"
+        }
+      },
+      "routes": {
+        "handoffs": 18,
+        "intake_count": 4,
+        "mesh_pairs": 66,
+        "mouths": [
+          "canals"
+        ],
+        "reaches": 19,
+        "rivers": 15,
+        "rivers_reaching_coast": 15,
+        "routes": {
+          "american": [
+            "american",
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "river"
+          ],
+          "bay": [
+            "bay",
+            "coast"
+          ],
+          "bear": [
+            "bay",
+            "bear",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river"
+          ],
+          "cache": [
+            "bay",
+            "cache",
+            "canals",
+            "coast",
+            "delta",
+            "yolo"
+          ],
+          "calaveras": [
+            "bay",
+            "calaveras",
+            "canals",
+            "coast",
+            "delta"
+          ],
+          "canals": [
+            "canals"
+          ],
+          "coast": [
+            "bay",
+            "coast"
+          ],
+          "cosumnes": [
+            "bay",
+            "canals",
+            "coast",
+            "cosumnes",
+            "delta"
+          ],
+          "delta": [
+            "bay",
+            "canals",
+            "coast",
+            "delta"
+          ],
+          "feather": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river"
+          ],
+          "merced": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "merced",
+            "san_joaquin"
+          ],
+          "mokelumne": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "mokelumne"
+          ],
+          "putah": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "putah",
+            "yolo"
+          ],
+          "river": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "river"
+          ],
+          "san_joaquin": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin"
+          ],
+          "stanislaus": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin",
+            "stanislaus"
+          ],
+          "tuolumne": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "san_joaquin",
+            "tuolumne"
+          ],
+          "yolo": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "yolo"
+          ],
+          "yuba": [
+            "bay",
+            "canals",
+            "coast",
+            "delta",
+            "feather",
+            "river",
+            "yuba"
+          ]
+        },
+        "supported_cuts": 25,
+        "unsupported_cuts": 0
+      },
+      "version": "ours"
+    }
+  ]
+}

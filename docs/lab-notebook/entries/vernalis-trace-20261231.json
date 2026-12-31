@@ -1,0 +1,66 @@
+{
+  "id": "vernalis-trace-20261231",
+  "title": "How much of the Vernalis error belongs to a single reading?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "Forecast scoring",
+  "summary": "A single December 16 reading supplied 98.87% of day-one squared error for the two-arm route and 99.25% for holding. The first quarter-hour screen missed it. Its removal as a diagnostic did not reverse the loss to holding.",
+  "question": "Could isolated flow excursions or repeating the same target across launches explain much of the squared error at Vernalis?",
+  "method": [
+    "We reproduced all raw errors at Vernalis using the earlier independent trajectories. For each treatment we grouped squared errors by the actual time measured, including observations shared by many starts. We omitted the largest contributor for holding only as a common sensitivity check.",
+    "Separately we searched for an immediate rise and fall, or fall and rise, at exact 15-minute neighbors. Both changes had to exceed twelve times the preceding typical change and return to within ten percent of each other. We required 48 earlier adjacent pairs. Three synthetic tests covered a spike, sustained change, gaps and target reuse."
+  ],
+  "measured": [
+    "Contributions to squared discharge error, distinct measurement times, median and 95th percentile absolute errors and paired sensitivity in m³/s. The trace screen uses unmodified observations and reports timing support."
+  ],
+  "results": [
+    "The largest single epoch was December 16 at 15:45 UTC. In the 14-day cohort that target contributed 12 times. It accounted for 72.50% of the two-arm method’s squared error and 96.33% of holding’s. The first-day median absolute error was 0.512 versus 0.283 m³/s for holding.",
+    "The raw first-day root mean squared errors were 11.451 against 11.426 m³/s. Omitting that one common observation gave 1.215 against 0.989. Removing all 12 uses in the 14-day cohort gave 9.558 against 2.972 instead of 18.218 against 15.503. Neither diagnostic supports adoption.",
+    "The exact-neighbor test flagged a different reversal on December 9 at 03:00 UTC. It found 2,671 ordinary readings and 58 others lacked a required neighboring point. Four long-window pairings contained that separate December 9 time."
+  ],
+  "limitations": [
+    "The previous and next quarter hours are both required by this screen. Irregular observations can defeat it. It must never control a forecast or serve as an instrument tolerance."
+  ],
+  "reproduction": [
+    "Use the original Vernalis imports with this directory on the Python path. Run test_trace.py. Run trace_review.py with the private trajectory directory, vernalis_transfer_20261231/summary.csv, the observation database and a new destination."
+  ],
+  "physics": "Flow at one station can be inferred from measured water level. A matching movement in both recorded quantities may have one cause. A real wave or local disturbance cannot be ruled out by a screening threshold.",
+  "prediction": "This is a retrospective leverage diagnostic. The measured target remains in every primary result.",
+  "decision": "Keep every raw score and the transfer rejection. Inspect the true time intervals between reported measurements around the dominant residual.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Keep every raw score and the transfer rejection. Inspect the true time intervals between reported measurements around the dominant residual."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "plan.md",
+      "path": "tools/validation/vernalis_trace_20261231/plan.md"
+    },
+    {
+      "label": "screen.json",
+      "path": "tools/validation/vernalis_trace_20261231/screen.json"
+    },
+    {
+      "label": "stress.csv",
+      "path": "tools/validation/vernalis_trace_20261231/stress.csv"
+    },
+    {
+      "label": "test trace.py",
+      "path": "tools/validation/vernalis_trace_20261231/test_trace.py"
+    },
+    {
+      "label": "trace review.py",
+      "path": "tools/validation/vernalis_trace_20261231/trace_review.py"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

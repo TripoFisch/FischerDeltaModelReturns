@@ -1,0 +1,63 @@
+{
+  "id": "bay-hourly-archive-20261231",
+  "date": "2026-12-31",
+  "title": "Can we keep every forecast hour without changing the existing scores?",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "One private Bay run kept 36,480 more hourly predictions through day 14. All 14,744 shared values agreed exactly with the original ledger. The extra information needs about 331 KiB per issue.",
+  "question": "Can we recover those predictions directly from one fresh issue and preserve a trustworthy record at modest cost?",
+  "method": [
+    "Rehearse a private Bay issue. Re-extract its station series at hourly targets and check every shared value against the ordinary publication ledger. Retain only extra hours.",
+    "Reject duplicate targets, cross-version values, corrupted data or unverified publication time. Do not combine the resulting series with earlier scores."
+  ],
+  "measured": [
+    "Matched targets, additional predictions, missing hours, bytes per issue and additional CPU time."
+  ],
+  "results": [
+    "The full issue contained 15,010 ordinary predictions. Through hour 336 it contained 9,021 targets at 93 point mappings in the primary variant and 5,723 at 59 in the Sturgeon variant. Mapping counts overlap and are not counts of distinct gauges.",
+    "The extra hours supplied 22,320 and 14,160 values respectively, with 4,320 paired source values. No common targets differed. All nine constructed checks passed.",
+    "Compression reduced 1,116,353 bytes to 338,878. Two such issues daily would add about 662 KiB per day. Extraction, compression and recovery took 4.76 CPU seconds on the compute server."
+  ],
+  "limitations": [
+    "A new snapshot cannot establish past predictions that were never saved. More frequent targets cannot establish better forecast accuracy.",
+    "This was one private rehearsal of the 01:15 UTC issue, not a new public forecast. Interpolation at hourly targets need not imply hourly resolution in its forcing."
+  ],
+  "reproduction": [
+    "Use the ordinary station ledger after both variants of a private Bay publication. Call extra_hours.build with the prepared publication directory, ledger connection, numerical issue and matching token. Check its report and then run the companion tests.",
+    "The digest identifies this private extraction. A fresh publication creates a new token. Compare recovered numeric values rather than expecting a new token to produce the same digest."
+  ],
+  "physics": "The fields themselves are unchanged.",
+  "prediction": "No new forecast skill is being estimated.",
+  "decision": "Accept separate hourly capture for testing on new issues. Keep past scores on their original schedule until long-lead measurements are available.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the numerical identity, provenance and cost checks before the extraction."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Both size and CPU checks passed. No public scores were changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test design and acceptance conditions",
+      "path": "tools/validation/bay_hourly_archive_20261231/plan.md"
+    },
+    {
+      "path": "tools/validation/bay_hourly_archive_20261231/extra_hours.py",
+      "label": "Hourly extraction and checks"
+    },
+    {
+      "path": "tools/validation/bay_hourly_archive_20261231/test_extra_hours.py",
+      "label": "Constructed test cases"
+    },
+    {
+      "path": "tools/validation/bay_hourly_archive_20261231/rehearsal.json",
+      "label": "Counts, CPU time and payload digest"
+    }
+  ]
+}

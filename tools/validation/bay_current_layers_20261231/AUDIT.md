@@ -1,0 +1,5 @@
+# Which vertex supplied the interpolation change?
+
+Registered after the within-triangle trial. The Martinez interpolation uses a corner of only 3.08 m depth. Before attributing any loss to that corner, separate how much each change in velocity contributes to the change in squared error. This is accounting. It cannot prove that an incorrect depth caused a velocity difference.
+
+Hold every input and matched observation fixed. For the uniform profile write the point prediction as nearest-point velocity plus increments from each triangle vertex, each equal to its barycentric weight times its velocity difference from the nearest point. Attribute the exact squared-error change to the vertices by the dot product of their increment with twice the nearest-point error plus the total predicted change. This shares all interaction terms equally between the vertices involved. Check the sum against PATCH.md over all matched times and both halves at both parent fields and all default meters. Record static metadata source hashes and deployment overlap to help assess instrument support. No new fitted estimates or production adjustments.

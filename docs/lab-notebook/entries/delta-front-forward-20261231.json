@@ -1,0 +1,60 @@
+{
+  "id": "delta-front-forward-20261231",
+  "date": "2026-12-31",
+  "title": "How far inland will the surface salt front reach?",
+  "phase": "Forecast verification",
+  "status": "running",
+  "summary": "Retain the delivered surface front from Sturgeon and DSM2 and wait for measurements from the same days.",
+  "question": "Can a direct daily comparison confirm how well the two Delta forecasts place the low-salinity zone?",
+  "method": [
+    "Keep only numeric forecasts from the two specified issues. Require original publication times, matching versions and the same reference run.",
+    "Compare the surface front against pairs of gauges with 18 common hours. Count unavailable days and reserve bottom salinity for an independent comparison."
+  ],
+  "measured": [
+    "Delivery evidence, valid hours, common days and absolute position errors in kilometres."
+  ],
+  "results": [
+    "The 01:15 UTC issue had matching delivery receipts at 02:24:41 UTC. Both variants supplied 313 surface positions and 312 separate near-bed positions among the 335 forecast targets after publication through model hour 336.",
+    "No eligible future day had finished at the first check. Three constructed tests passed for the issue window, vertical support and paired hour requirement."
+  ],
+  "limitations": [
+    "Overlapping starts cannot establish general skill. A surface proxy cannot measure fish behavior or bottom habitat."
+  ],
+  "reproduction": [
+    "Use the original private issues, receipt ledger and the numerical extraction protocol."
+  ],
+  "physics": "Preserve the original channel and near-bed definitions separately.",
+  "prediction": "Only future days with paired readings will contribute.",
+  "decision": "Await measured outcomes before any model decision.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the two starts and comparison of the surface proxy."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The first numerical records were sealed before the first eligible local day had begun. The zero-target verification returned no outcomes."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_front_forward_20261231/plan.md",
+      "label": "Forecast study and measurement support"
+    },
+    {
+      "path": "tools/validation/delta_front_forward_20261231/positions.py",
+      "label": "Numerical lock and day-by-day verification"
+    },
+    {
+      "path": "tools/validation/delta_front_forward_20261231/test_positions.py",
+      "label": "Eligibility tests"
+    },
+    {
+      "path": "tools/validation/delta_front_forward_20261231/lock-0115.json",
+      "label": "First receipt and sealed data digest"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Distinguish chart interpolation from a measured depth
+
+The source product's [BlueTopo specifications](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html) define the third band as an identifier into a raster attribute table. Checking whether that number is zero alone cannot establish whether elevations were measured. Use the source table's bathy_coverage flag and report missing flags separately. Verify the table checksum against the same pinned tile catalog. Summarize the support of both strip widths and both element quadratures. Also compare chart elevations at each instrument triangle's three published vertices with the mesh depths, with the shared +0.969 m reference caveat. Keep all scores unchanged. This is a data-quality check after the interpolation diagnosis.
+
+Data derived from the NOAA Office of Coast Survey BlueTopo product. This is a coarse research proxy for bed relief. The source has mixed survey ages, interpolation and potential positional errors. It is unsuitable for navigation or survey measurement.

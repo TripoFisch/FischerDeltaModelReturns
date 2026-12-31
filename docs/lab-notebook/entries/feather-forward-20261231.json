@@ -1,0 +1,81 @@
+{
+  "id": "feather-forward-20261231",
+  "title": "Does the river join improve a new Feather forecast?",
+  "date": "2026-12-31",
+  "status": "running",
+  "phase": "Forecast scoring",
+  "summary": "A separate forecast tests the observed flow offset at Gridley and three ways to estimate discharge above Star Bend. A two-run dry test reproduced one older launch. Fresh readings are pending.",
+  "question": "Do the predeclared river join and Star Bend timing treatments improve a forecast frozen before its verification window?",
+  "method": [
+    "Capture the deterministic CNRFC guidance and the preceding Thermalito Afterbay releases before the nominal issue. Require agreement with the first paired public receipt and recover the other pre-start inputs from its original station snapshots. No later issue can substitute for a missed lock.",
+    "Keep the identical initial join, change-based join and three predeclared outlet alternatives even after unsuccessful December replays. Lock every forecast value before any target becomes eligible. Require both the archived forecast digest and the original source digests at verification."
+  ],
+  "measured": [
+    "Root mean square, absolute and signed discharge errors in m³/s with common target counts. Score only completed half days after publication and exclude periods before the private forecast was sealed. Require at least 75% of eligible matches per day."
+  ],
+  "results": [
+    "On the 30 December 01:15 UTC rehearsal, two runs produced the same digest. Both rejected overwriting the forecast. Three synthetic checks of the verification gates passed. This gives no forecast score."
+  ],
+  "limitations": [
+    "The live issue remains unverified pending the independent lock and later measurements. The private horizon starts after the public forecast and ends on the nominal clock. One event cannot prove release-season performance.",
+    "Gridley uses CNRFC inputs in the calculation. The comparison uses those inputs interpolated at quarter hours within their published duration. The station above Star Bend has no direct provider comparison."
+  ],
+  "reproduction": [
+    "See README.md for the two rehearsal commands and immutable forward and verification commands. Keep the original private data outside the repository."
+  ],
+  "physics": "The experiment separates the initial level of flow from movement of a pulse downstream and tests the consequence of using the past outlet reading.",
+  "prediction": "No future measurements have been scored.",
+  "decision": "Keep the existing public model unchanged. Report a blocked study if the matching forward lock is unavailable.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Frozen methods passed rehearsal. No new measured outcome is available."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/feather_forward_20261231/README.md"
+    },
+    {
+      "label": "freeze.py",
+      "path": "tools/validation/feather_forward_20261231/freeze.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/feather_forward_20261231/plan.md"
+    },
+    {
+      "label": "rehearsal.json",
+      "path": "tools/validation/feather_forward_20261231/rehearsal.json"
+    },
+    {
+      "label": "rehearsal.py",
+      "path": "tools/validation/feather_forward_20261231/rehearsal.py"
+    },
+    {
+      "label": "test freeze.py",
+      "path": "tools/validation/feather_forward_20261231/test_freeze.py"
+    },
+    {
+      "label": "verify forward.py",
+      "path": "tools/validation/feather_forward_20261231/verify_forward.py"
+    },
+    {
+      "label": "Earlier outlet study arrival.py",
+      "path": "tools/validation/feather_arrival_20261231/arrival.py"
+    },
+    {
+      "label": "Earlier outlet study plan.md",
+      "path": "tools/validation/feather_arrival_20261231/plan.md"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

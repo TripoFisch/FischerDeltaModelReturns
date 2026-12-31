@@ -1,0 +1,85 @@
+{
+  "id": "vernalis-forward-20261231",
+  "title": "Does the measured Vernalis response hold on an unseen start?",
+  "date": "2026-12-31",
+  "status": "running",
+  "phase": "Forecast scoring",
+  "summary": "At Vernalis we are testing whether the earlier direction-agreement result holds on a genuine operational start. The inputs and predictions are separate from the Feather experiment.",
+  "question": "Can the direction-agreement approach beat both the incoming product and holding while protecting later flow accuracy at Vernalis?",
+  "method": [
+    "Freeze only the latest eligible San Joaquin guidance file and already acquired Vernalis observations. Require the first paired publication and pre-start Crows Landing, Modesto and Ripon records. Verify the exact guidance end and two supplied anchors at each upstream station. Use the same static geometry and formulas for all alternatives.",
+    "Hold the original numerical predictions outside the repository. The agency guidance at the outlet is a comparator only if its two duplicate columns agree everywhere. Require exact later measurement support at whole agency hours. Score the unedited outlet quarter hours separately."
+  ],
+  "measured": [
+    "Root mean square, absolute and signed errors of discharge in m³/s, observation availability and start and end times. Score only elapsed intervals using at least 75% of the eligible targets in each covered day."
+  ],
+  "results": [
+    "Two December 30 rehearsals matched all seven frozen research trajectories exactly, yielded the same digest, refused duplicate output and rejected historical verification as prospective. Three synthetic checks of source, timing and coverage passed. No future observation score is available yet."
+  ],
+  "limitations": [
+    "The measured balance and three-clock treatment are outlet estimates. They do not impose channel storage on a full river network. The preceding test lost on the Feather.",
+    "Later 12-hour measurements only become eligible after the original private launch. This allows less than 336 hours of coverage. One new start cannot establish season-wide performance or authorize deployment."
+  ],
+  "reproduction": [
+    "Use README.md, registered.json and the exact original receipts. Keep the prediction file, upstream series and agency archives private."
+  ],
+  "physics": "We test whether the arriving change shared by three wave times is more useful than an absolute flow sum at a confluence. No terminal guidance drives the prediction.",
+  "prediction": "Rehearsals do not establish an independent score.",
+  "decision": "Keep the live model unchanged. Report any unavailable or mismatched issue as blocked and leave the independent Feather methods intact.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Registered immutable inputs and passed two dry runs. Independent results remain pending."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/vernalis_forward_20261231/README.md"
+    },
+    {
+      "label": "historical.py",
+      "path": "tools/validation/vernalis_forward_20261231/historical.py"
+    },
+    {
+      "label": "lock vernalis.py",
+      "path": "tools/validation/vernalis_forward_20261231/lock_vernalis.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/vernalis_forward_20261231/plan.md"
+    },
+    {
+      "label": "registered.json",
+      "path": "tools/validation/vernalis_forward_20261231/registered.json"
+    },
+    {
+      "label": "rehearsal.json",
+      "path": "tools/validation/vernalis_forward_20261231/rehearsal.json"
+    },
+    {
+      "label": "test vlock.py",
+      "path": "tools/validation/vernalis_forward_20261231/test_vlock.py"
+    },
+    {
+      "label": "verify vernalis.py",
+      "path": "tools/validation/vernalis_forward_20261231/verify_vernalis.py"
+    },
+    {
+      "label": "Earlier supply study residual.py",
+      "path": "tools/validation/river_residual_20261231/residual.py"
+    },
+    {
+      "label": "Earlier supply study plan.md",
+      "path": "tools/validation/river_residual_20261231/plan.md"
+    }
+  ],
+  "source_commit": "5cd053e6479aef86836969e7e7980d6aa7c16502"
+}

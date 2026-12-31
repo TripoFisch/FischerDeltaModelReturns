@@ -4029,6 +4029,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/hindcast.py:71](../python/fdmr_runner/hindcast.py#L71) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/hindcast.py:72](../python/fdmr_runner/hindcast.py#L72) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/hindcast.py:73](../python/fdmr_runner/hindcast.py#L73) | `STEP` | `900` | s: the series kept, every 15 minutes |
+| [python/fdmr_runner/issued_hours.py:19](../python/fdmr_runner/issued_hours.py#L19) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/issued_hours.py:20](../python/fdmr_runner/issued_hours.py#L20) | `HOURS` | `336` |  |
+| [python/fdmr_runner/issued_hours.py:21](../python/fdmr_runner/issued_hours.py#L21) | `LIMIT` | `2 * 1024**2` |  |
+| [python/fdmr_runner/issued_hours.py:22](../python/fdmr_runner/issued_hours.py#L22) | `INFLATED` | `16 * 1024**2` |  |
 | [python/fdmr_runner/land.py:36](../python/fdmr_runner/land.py#L36) | `MATCH_S` | `600` | a band and its airport count as the same pass within this |
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
@@ -4077,9 +4081,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:67](../python/fdmr_runner/overlays.py#L67) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:320](../python/fdmr_runner/overlays.py#L320) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:321](../python/fdmr_runner/overlays.py#L321) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:322](../python/fdmr_runner/overlays.py#L322) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:354](../python/fdmr_runner/overlays.py#L354) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:355](../python/fdmr_runner/overlays.py#L355) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
+| [python/fdmr_runner/overlays.py:356](../python/fdmr_runner/overlays.py#L356) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
 | [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:43](../python/fdmr_runner/pool_water.py#L43) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:45](../python/fdmr_runner/pool_water.py#L45) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |

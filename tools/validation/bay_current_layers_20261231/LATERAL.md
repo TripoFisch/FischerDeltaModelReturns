@@ -1,0 +1,18 @@
+# Where does transport go inside a coarse mesh cell?
+
+The field files preserve one average current per mesh point. A fast channel and a shallow margin can share that point. Register a separate test using local bed shape, before inspecting local survey depths or lateral current scores.
+
+## Geometry
+
+Use the [NOAA Office of Coast Survey BlueTopo product](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html) in the same source family as the Bay map. Read the 30 December 2026 tile scheme and obtain only four-metre tiles intersecting the instrument sections. Check source checksums and record retrieval time, elevation, uncertainty, contributor support and omissions. Keep the tiles private, with only summary measurements in the study. The hosted map archive did not permit the requested byte ranges. The original product is available directly from NOAA.
+
+Sample a section normal to the instrument’s published flood direction at 4 m spacing. The representative width is the square root of the mesh point’s area, where one third of each adjacent triangle contributes. Compare the default width and twice this width. For the side-looking Martinez meter use the seaward pier direction of the two transverse options with greater connected wet support. Place the reported default range at the middle and preserve the other bin offsets. At the three downward stations use the instrument position. Different horizontal ranges along a sideways beam provide a check of lateral structure, not vertical depth.
+
+Adopt the Bay survey convention of 0.969 m above NAVD88 for a first estimate of mean water level. Stop at the first nonpositive depth or absent reading. Require at least five connected strips and coverage over at least half the nominal width. Do not bridge missing tiles or include unsupported sites. Report actual instruments, chart depth and coarse mesh depth separately. BlueTopo can contain interpolation and contributions from surveys of different ages. It is a physical proxy for subgrid structure, not a record of the bed in each forecast month.
+
+## Transport and comparison
+
+- Retain the coarse cell's total modeled area. Normalize surveyed strip depths to the mesh mean depth before applying the water-level anomaly. Redistribute any dry area among wet strips without changing total area. Compare a uniform velocity, steady Chezy and Manning conveyance, and a time-dependent quadratic drag law. Test the sensitivity to using the doubled section. Use common geometry for the raw source and repaired historical field.
+- Each static solution gives the same velocity direction to all strips and scales speed by the square root or two-thirds power of local depth. Normalize by section transport. For the dynamic version solve the two momentum components at 10-minute substeps with linearized quadratic drag and one common pressure gradient per component. Compute drag from the same 1 mm roughness as the column study. Constrain the two depth-integrated velocities to the inherited transport at every substep.
+- Compare strip averages and their normalized logarithmic vertical profiles separately. A lateral adjustment must not silently replace a failing vertical test. Report the default bin, all supported bins, side-to-side or vertical contrasts where available, both chronological halves, reversals, and the maximum transport error per unit width. Require below 10⁻⁹ m²/s on the latter.
+- The raw source is a coarsened NOAA analysis. This is a local reconstruction at an instrument. It does not supply a conservative field across adjoining mesh cells. Do not promote any change in response to one meter or to these historical results alone.

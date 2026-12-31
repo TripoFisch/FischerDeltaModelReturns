@@ -1,0 +1,17 @@
+# Do we see the right current inside the triangle?
+
+Register after the strip comparison. The previous matches are 90–288 m from the nearest published node. The four default measurement positions all fall in actual published mesh triangles. Can measured bed relief improve our estimate of the current there without changing the through-flow of any side?
+
+## Controls
+
+- Keep all clocks, profile checks and independent parent archives unchanged. Report default-bin vector errors only. Project the published station position and sideways range into local east and north coordinates, using the existing direction choice. At Martinez also repeat at the pier itself to reveal the effect of the assumed transducer alignment. Compare with the earlier nearest point, then use barycentric weights on the published triangles. Never extrapolate across land. Reconstruct meter depth on the same deployment datum held fixed across the contrasts. Use both vertically uniform and analytically normalized logarithmic profiles.
+- Interpolate water depth and velocity separately in each triangle. Their product is the reference transport. Do not spread a transport error over other cells. Exclude a triangle if a corner dries in the scoring window. Record the actual barycentric weights and vertex depths. No scoring against other instruments or times.
+- Use the same checked four-metre NOAA BlueTopo tiles. Sample the entire mesh element by tensor-product Gauss quadrature mapped from the unit square, 32 by 32 points. Repeat at 64 by 64. Require finite survey elevations at at least 95% of quadrature area. Return zero target correction at unsupported points. Survey depths below zero are dry at the reference stage. Preserve total modeled area. Test against a flat bed control and keep separate summaries of relative depth, missing values, interpolation and survey uncertainty.
+
+## A higher-risk transfer test
+
+Estimate a preferred velocity perturbation from the local ratio of surveyed depth to the mesh depth, taking a square root as in the steady Chezy trial. Where that ratio is constant, the effect must vanish. Normalize the square root by its depth-weighted mean over the triangle. Use depths at the reference state for this shape, and the depth and velocity at each timestamp for transport. Treat this as a subgrid roughness proxy. The chart does not replace the modeled water column or authorize speculation about volume.
+
+Project the preferred change in depth-integrated velocity onto the rotated gradients of functions that vanish on all three sides. Use a basis consisting of the product of all three barycentric coordinates times polynomials of degree zero or at most two. This creates a divergence-free correction that is tangent to each side and has exactly zero area integral. Fit by minimizing squared transport residual divided by water depth, with a fixed reference-state metric and no fitted instrument parameters. Precompute the linear responses to each pair of nodal depth and velocity shape functions. Test both degrees and both quadrature resolutions and retain the same numerical ceiling of 10⁻⁹ m²/s on volume-mean and normal-edge transport error. Test interior divergence on a manufactured triangle as well.
+
+Report paired blocks as in WIND.md. A gain that reverses under resolution, deployment location or at a different meter is insufficient for promotion. Different triangles can still have discontinuous tangential speed. This test cannot resolve missing tidal timing, lateral connections, density or incoming velocities.

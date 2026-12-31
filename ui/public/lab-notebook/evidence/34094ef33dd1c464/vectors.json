@@ -1,0 +1,119 @@
+{
+  "arms": {
+    "bay": {
+      "branches": {
+        "connected": {
+          "first_hour_rms_change_m_s": 1.6834508195549778,
+          "roundtrip_m_s": 0.00019925177933476792,
+          "tail_hours": 297
+        },
+        "control": {
+          "explicit_wind_missing": 297,
+          "tail_hours": 0
+        },
+        "direct": {
+          "first_hour_rms_change_m_s": 2.653367211251479,
+          "roundtrip_m_s": 0.00019134396391385766,
+          "tail_hours": 297
+        }
+      },
+      "nodes": 8170,
+      "supplied_error_m_s": 0.0,
+      "supplied_hours_after_anchor": 39
+    },
+    "coast": {
+      "branches": {
+        "connected": {
+          "first_hour_rms_change_m_s": 1.6324326820573212,
+          "roundtrip_m_s": 0.00023295767194238764,
+          "tail_hours": 291
+        },
+        "control": {
+          "first_hour_rms_change_m_s": 0.00019325873016243125,
+          "roundtrip_m_s": 0.00020502223448162744,
+          "tail_hours": 291
+        },
+        "direct": {
+          "first_hour_rms_change_m_s": 5.094495034422254,
+          "roundtrip_m_s": 0.00023294031570638449,
+          "tail_hours": 291
+        }
+      },
+      "nodes": 1217,
+      "supplied_error_m_s": 0.0002998125008017343,
+      "supplied_hours_after_anchor": 45
+    }
+  },
+  "coast_original_max_m_s": 0.0003077990319904895,
+  "coordinates": {
+    "bay": "ac83c5d972b3f091cee5de8cc04db4921162246bbe13a380866f79457cfe02de",
+    "coast": "a44adae2ed2b050e457b1567ea36ab1dd41e7c81e1fcd1f65dc83dee36afa9b9"
+  },
+  "end": "2027-01-14T06:00:00+00:00",
+  "horizon": 336,
+  "join": {
+    "connected": {
+      "extended": {
+        "counterclockwise_deg": -3.4185789791207867e-06,
+        "max_vector_m_s": 0.0003817619940095308,
+        "mean_abs_deg": 0.0008873186201528859,
+        "moving": 19156,
+        "vector_rmse_m_s": 0.00013773924494774894,
+        "vectors": 19497
+      },
+      "mixed": {
+        "counterclockwise_deg": -9.605560030917074e-05,
+        "max_vector_m_s": 0.00037319019773098076,
+        "mean_abs_deg": 0.0013111051371622491,
+        "moving": 399,
+        "vector_rmse_m_s": 0.0001858529849446764,
+        "vectors": 402
+      },
+      "supplied": {
+        "counterclockwise_deg": -3.769863384155373,
+        "max_vector_m_s": 18.3957514274827,
+        "mean_abs_deg": 49.937913187583185,
+        "moving": 2670,
+        "vector_rmse_m_s": 7.406981510763529,
+        "vectors": 2680
+      }
+    },
+    "control": {
+      "supplied": {
+        "counterclockwise_deg": -3.769863384155373,
+        "max_vector_m_s": 18.3957514274827,
+        "mean_abs_deg": 49.937913187583185,
+        "moving": 2670,
+        "vector_rmse_m_s": 7.406981510763529,
+        "vectors": 2680
+      }
+    },
+    "direct": {
+      "extended": {
+        "counterclockwise_deg": 6.970709661956322e-06,
+        "max_vector_m_s": 0.0003934136477889427,
+        "mean_abs_deg": 0.0008666611334940075,
+        "moving": 19158,
+        "vector_rmse_m_s": 0.00013473496450725321,
+        "vectors": 19497
+      },
+      "mixed": {
+        "counterclockwise_deg": -139.9512496631726,
+        "max_vector_m_s": 15.552279196892178,
+        "mean_abs_deg": 115.15050689006839,
+        "moving": 399,
+        "vector_rmse_m_s": 11.048195656215672,
+        "vectors": 402
+      },
+      "supplied": {
+        "counterclockwise_deg": -3.769863384155373,
+        "max_vector_m_s": 18.3957514274827,
+        "mean_abs_deg": 49.937913187583185,
+        "moving": 2670,
+        "vector_rmse_m_s": 7.406981510763529,
+        "vectors": 2680
+      }
+    }
+  },
+  "last_data": 1798690135
+}

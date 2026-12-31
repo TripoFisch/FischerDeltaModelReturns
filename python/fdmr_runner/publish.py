@@ -470,7 +470,8 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
             if not given.get(vid):
                 raise ValueError("none of its reaches was given this cycle")
             own: list[dict] = []
-            for src in given[vid]:
+            sources = [src.resolve() for src in given[vid]]
+            for src in sources:
                 if not (src / "reach.json").exists():
                     raise ValueError(f"not published: no reach.json in {src}")
                 e = _cycle_entry(src)
@@ -481,6 +482,22 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     raise ValueError(f"its {e['id']} is from {e.get('now')}, the default's from {base.get('now')}")
                 own.append(e)
             mine = {e["id"] for e in own}
+            if len(mine) != len(own):
+                raise ValueError("duplicate version provider")
+            # Canals depend on what the replaced network actually exported.
+            # Build them before linking the remaining shared files or scoring.
+            from . import version_canals
+
+            provider = version_canals.dependency(region, index, mine)
+            if provider is not None:
+                from tempfile import TemporaryDirectory
+
+                donor = next(src for src, e in zip(sources, own, strict=True) if e["id"] == provider)
+                with TemporaryDirectory(dir=cdir.parent) as tmp:
+                    fresh = version_canals.derive(region_dir, donor, Path(tmp), index, vid, provider)
+                    own.append(_cycle_entry(fresh))
+                    mine.add(own[-1]["id"])
+                    _link_reach_files(fresh, vdir)
             # The default's files, all but its index, the other versions and the reaches this one makes itself.
             for f in cdir.rglob("*"):
                 rel = f.relative_to(cdir)
@@ -488,7 +505,7 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                         or rel.parts[0] in mine or (rel.parts[0] == "geometry" and f.stem in mine)):
                     continue
                 _link(f, vdir / rel)
-            for src in given[vid]:
+            for src in sources:
                 _link_reach_files(src, vdir)
             vindex = json.loads(json.dumps(index))
             vproblems = list(problems)  # the cycle's own, so far

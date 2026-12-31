@@ -95,8 +95,6 @@ def _intake(net_geo: dict, export: str) -> tuple[int, list[int]]:
 def publish(region_dir: Path, net_dir: Path, out_root: Path, keep: int = 3) -> Path:
     """Publish the canals for the network run published in `net_dir` (its
     reach.json, geometry and day files): out_root/<stamp>/, and out_root/latest."""
-    import shutil
-
     import fdmr_py
 
     cfg = load(region_dir)
@@ -141,21 +139,47 @@ def publish(region_dir: Path, net_dir: Path, out_root: Path, keep: int = 3) -> P
     q = np.clip(np.concatenate(qs), 0, None)  # [time, canal]
     qual = {f: np.concatenate(v) for f, v in quals.items()}
 
+    return write_reach(net, net_dir.name, out_root, keep, geo, members, area, t, q, qual, units, days)
+
+
+def write_reach(net, stamp, out_root, keep, geo, members, area, t, q, qual, units, days, *, source=None):
+    """Apply one travel calculation and encoding to both sources of water."""
+    import shutil
+
+    import fdmr_py
+
+    net_id = net["id"]
+    qfields = list(qual)
     n = len(geo["elements"])
     flow = np.zeros((len(t), n))
     values = {f: np.full((len(t), n), np.nan) for f in qfields}
     for c, idx in enumerate(members):
         flow[:, idx] = q[:, [c]]
         lengths = np.array([geo["elements"][i]["end_m"] for i in idx])
+        if source is not None:
+            # Water already present at the shorter version's initial time
+            # has no upstream concentration. Keep flow and mask that history.
+            section = area[idx] * lengths
+            moved = np.cumsum(q[:, c] * np.diff(t, prepend=t[0]))
+            missing = moved[:, None] < (section.cumsum() - section / 2)
+            issue = datetime.fromisoformat(net["now"].replace("Z", "+00:00")).timestamp()
+            hourly = t % STEP_S == 0
+            source["unknown_history"][geo["inlets"][c]["export"]] = {
+                "midpoints": int(missing[hourly].sum()),
+                "after_network_issue": int(missing[hourly & (t > issue)].sum()),
+            }
         for f, v in canal.carried(t, q[:, c], {f: qual[f][:, c] for f in qfields}, area[idx], lengths).items():
+            if source is not None:
+                v[missing] = np.nan
             values[f][:, idx] = v
 
     # Junction file: the water comes in at each canal's first junction and is
     # carried on at its last (the reach's named exports).
     node_ix = {nd["id"]: i for i, nd in enumerate(geo["nodes"])}
-    stamp = net_dir.name
     pub = Path(out_root) / stamp
     if pub.exists():
+        if source is not None:
+            raise ValueError("a derived canal requires a fresh output folder")
         shutil.rmtree(pub)
     (pub / "geometry").mkdir(parents=True)
     (pub / REACH).mkdir()
@@ -164,9 +188,13 @@ def publish(region_dir: Path, net_dir: Path, out_root: Path, keep: int = 3) -> P
     names = []
     for d, t0, net_step, net_steps in days:
         every = max(1, STEP_S // net_step)
-        sl = slice(k, k + net_steps, every)
+        offset = (-t0 // net_step) % every if source is not None else 0
+        sl = slice(k + offset, k + net_steps, every)
         k += net_steps
-        step, steps = net_step * every, len(range(0, net_steps, every))
+        if offset >= net_steps:
+            continue
+        t0 += net_step * offset
+        step, steps = net_step * every, len(range(offset, net_steps, every))
         fl = flow[sl]
         fdmr_py.write_field_file(str(pub / REACH / f"{d}.fdf"), REACH, 1, n, 1, steps, t0, step, [
             ("flow_up", "m3/s", True, fl.ravel().tolist()),
@@ -198,6 +226,19 @@ def publish(region_dir: Path, net_dir: Path, out_root: Path, keep: int = 3) -> P
         **({"assumptions": [{"input": f"the {net_id} reach's water quality at each intake", "how": canal.ASSUMED}]}
            if qfields else {}),
     }
+    if source is not None:
+        at = np.flatnonzero(t % STEP_S == 0)
+        if not len(at):
+            raise ValueError("no hourly sample for derived canal")
+        entry["time"]["start"] = datetime.fromtimestamp(int(t[at[0]]), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        entry["certainty"] = [net["certainty"][i] for i in at]
+        entry["canal_source"] = source
+        if qfields:
+            entry["assumptions"].append({
+                "input": "canal intake history",
+                "how": "The connected channels supply the mean intake concentration. "
+                       "Water already in the canal at the source start has unknown quality.",
+            })
     (pub / "reach.json").write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
     writer.swap_link(Path(out_root), stamp)
     writer.prune_folders(Path(out_root), keep, stamp)

@@ -1,0 +1,569 @@
+{
+  "support": {
+    "issue": "20261230T2100Z",
+    "start": "2026-06-20T00:00:00+00:00",
+    "end": "2026-12-16T22:00:00+00:00",
+    "step_s": 7200,
+    "archive_frames": 2160,
+    "grid_frames": 2160,
+    "interpolated": 0,
+    "max_file_gap_h": 2.0,
+    "archive_nodes": {
+      "same": 8170,
+      "inside": 0,
+      "outside": 0,
+      "outside_max_m": 0.0
+    },
+    "join_nodes": 56,
+    "join_vertices_same": 56,
+    "join_depth_change_max_m": 0.004999999999999893,
+    "index_days": 183,
+    "index_start": "2026-06-18T20:00:00+00:00",
+    "index_end": "2026-12-18T20:00:00+00:00",
+    "index_unit": "m3/s",
+    "index_max_gap_days": 2.0,
+    "index_uncovered_frames": 24
+  },
+  "missing": [
+    "s09010_2026-11-20_2026-11-26.json.gz",
+    "s09010_2026-11-27_2026-12-03.json.gz"
+  ],
+  "s06010": {
+    "deployment": {
+      "orientation": "side",
+      "sensor_depth": 4.6,
+      "measured_depth": 12.1,
+      "flood_direction_degrees": 60.0,
+      "height_from_bottom": 7.5,
+      "sample_interval": 360
+    },
+    "bins": [
+      {
+        "num": 1,
+        "distance": 5.0,
+        "depth": null
+      },
+      {
+        "num": 2,
+        "distance": 8.99,
+        "depth": null
+      },
+      {
+        "num": 3,
+        "distance": 13.02,
+        "depth": null
+      },
+      {
+        "num": 4,
+        "distance": 17.01,
+        "depth": null
+      },
+      {
+        "num": 5,
+        "distance": 21.0,
+        "depth": null
+      },
+      {
+        "num": 6,
+        "distance": 24.99,
+        "depth": null
+      },
+      {
+        "num": 7,
+        "distance": 28.99,
+        "depth": null
+      },
+      {
+        "num": 8,
+        "distance": 33.01,
+        "depth": null
+      },
+      {
+        "num": 9,
+        "distance": 37.0,
+        "depth": null
+      },
+      {
+        "num": 10,
+        "distance": 41.0,
+        "depth": null
+      },
+      {
+        "num": 11,
+        "distance": 44.99,
+        "depth": null
+      },
+      {
+        "num": 12,
+        "distance": 49.01,
+        "depth": null
+      },
+      {
+        "num": 13,
+        "distance": 53.01,
+        "depth": null
+      },
+      {
+        "num": 14,
+        "distance": 57.0,
+        "depth": null
+      },
+      {
+        "num": 15,
+        "distance": 60.99,
+        "depth": null
+      },
+      {
+        "num": 16,
+        "distance": 65.01,
+        "depth": null
+      },
+      {
+        "num": 17,
+        "distance": 69.01,
+        "depth": null
+      },
+      {
+        "num": 18,
+        "distance": 73.0,
+        "depth": null
+      },
+      {
+        "num": 19,
+        "distance": 76.99,
+        "depth": null
+      },
+      {
+        "num": 20,
+        "distance": 80.99,
+        "depth": null
+      },
+      {
+        "num": 21,
+        "distance": 85.01,
+        "depth": null
+      },
+      {
+        "num": 22,
+        "distance": 89.0,
+        "depth": null
+      },
+      {
+        "num": 23,
+        "distance": 93.0,
+        "depth": null
+      },
+      {
+        "num": 24,
+        "distance": 96.99,
+        "depth": null
+      },
+      {
+        "num": 25,
+        "distance": 101.01,
+        "depth": null
+      },
+      {
+        "num": 26,
+        "distance": 105.0,
+        "depth": null
+      },
+      {
+        "num": 27,
+        "distance": 109.0,
+        "depth": null
+      },
+      {
+        "num": 28,
+        "distance": 112.99,
+        "depth": null
+      },
+      {
+        "num": 29,
+        "distance": 117.01,
+        "depth": null
+      },
+      {
+        "num": 30,
+        "distance": 121.01,
+        "depth": null
+      },
+      {
+        "num": 31,
+        "distance": 125.0,
+        "depth": null
+      },
+      {
+        "num": 32,
+        "distance": 128.99,
+        "depth": null
+      }
+    ],
+    "realtime": 16,
+    "sources": {
+      "s06010_2026-06-19_2026-06-25.json.gz": "c1de1763eef9513b262f3c948d574d2648ad1fe6e4361dbe239091fb4c04f44c",
+      "s06010_2026-06-26_2026-07-02.json.gz": "91f7a9c238330d75c3528b2830bf2c3b214040d0861178216f95e1a7ef83f079",
+      "s06010_2026-07-03_2026-07-09.json.gz": "f878bffb1a6e94a2e8a7bec7b0d82530c235c6b8e65271caf6ab153e45ee380f",
+      "s06010_2026-07-10_2026-07-16.json.gz": "025a035b8aa57add756910d0920299c58b614777cc7aaa2a1a19fb29d0bca4e8",
+      "s06010_2026-07-17_2026-07-23.json.gz": "80e417ad982177af6449d7f94e995f987340d517881d98231f9d77e8b25b47af",
+      "s06010_2026-07-24_2026-07-30.json.gz": "a2665a31e24d8171ff0c44ccbefa08b94cab005588f891326c34784871e0e667",
+      "s06010_2026-07-31_2026-08-06.json.gz": "3778de31ec56aa3748ad93ba2eda8a247fc7eef4237cc70083c9acd8ac873084",
+      "s06010_2026-08-07_2026-08-13.json.gz": "a58fbe7dd57576ea02bbe0ba1a881b1bcf176b773dfa840a700b5ae433d3e799",
+      "s06010_2026-08-14_2026-08-20.json.gz": "f76c39ef58437eb6dea6c21dfd08db1526eec6da175b465049214b55d5625ca6",
+      "s06010_2026-08-21_2026-08-27.json.gz": "5144c70735355569f65a7a0c7389f39aa7e2ed3d7c76ba2ac432d9646abac414",
+      "s06010_2026-08-28_2026-09-03.json.gz": "fd0555601f95d8fb1818623c4ae8e41edacf6649ba44258ab2a4703dcdbce4c9",
+      "s06010_2026-09-04_2026-09-10.json.gz": "44ffc8eb4fa472444bd042d7b032144446170116d7f77cd79b6b10bc9bef9316",
+      "s06010_2026-09-11_2026-09-17.json.gz": "aa70abf3c5874985a3051b5555964d5ba5ad9e0a081d25fe1b8c51df074b9623",
+      "s06010_2026-09-18_2026-09-24.json.gz": "6dd55a50d886d4081cdf494801b3bb1787fc22530f1e4a8d977a55e1ebf77207",
+      "s06010_2026-09-25_2026-10-01.json.gz": "78060c723b858630f09e4892e03cfd207c7852fecc7d10c2f3d82318bae0d80a",
+      "s06010_2026-10-02_2026-10-08.json.gz": "6e9d77b2ba2509f05b173c76d0562ec4441194350078767ea30028268bd424a7",
+      "s06010_2026-10-09_2026-10-15.json.gz": "6ef4258b8182affca4c2aa6459f41058cb45f1a958c7909989f3ef3a891986ee",
+      "s06010_2026-10-16_2026-10-22.json.gz": "752123a13d6cefade5cf9d62fe05d7b714592e2a0ee72d0a14685cdf803a5430",
+      "s06010_2026-10-23_2026-10-29.json.gz": "75461c351fddca5879e1c6dfdcb1fc80ab8511fbd20a52946ede81bc2d248715",
+      "s06010_2026-10-30_2026-11-05.json.gz": "4585475493ea3ae5c8c2ceb1336a498e7e7ea15a2545ebde6be3a474ed897b78",
+      "s06010_2026-11-06_2026-11-12.json.gz": "086e076a899fdff2c70c2ddaf465f2e1495caf38787cee5e969a821b91f4a961",
+      "s06010_2026-11-13_2026-11-19.json.gz": "e1d7373be2542d90651c5efdc1479e1c630ba48ef54050660cb1cda28ef659a7",
+      "s06010_2026-11-20_2026-11-26.json.gz": "d4d36fbb0cf0c4a3ef113a917bd3c9adb7843023e7a55e15803e6591a3c2d3a6",
+      "s06010_2026-11-27_2026-12-03.json.gz": "90e4145c9a6ea21c69a632efeb24e8a8ecabe1dc08b32c05aa50ff26a93a6c1d",
+      "s06010_2026-12-04_2026-12-10.json.gz": "70a488c8244f28515e6a35ec127194e758ba2dd916a35c41c6419fa877899a26",
+      "s06010_2026-12-11_2026-12-16.json.gz": "90787823d11915f6eebf043cd64eb2b8be5db3a0b98f96f240d4e35089173da6"
+    },
+    "bin_coverage": [
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2150,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149,
+      2149
+    ],
+    "mesh": {
+      "node": 5957,
+      "depth_m": 13.43,
+      "distance_m": 288.2884654957698
+    }
+  },
+  "s08010": {
+    "deployment": {
+      "orientation": "down",
+      "sensor_depth": 1.9,
+      "measured_depth": 15.2,
+      "flood_direction_degrees": 353.0,
+      "height_from_bottom": 13.3,
+      "sample_interval": 360
+    },
+    "bins": [
+      {
+        "num": 1,
+        "distance": null,
+        "depth": 3.69
+      },
+      {
+        "num": 2,
+        "distance": null,
+        "depth": 4.69
+      },
+      {
+        "num": 3,
+        "distance": null,
+        "depth": 5.7
+      },
+      {
+        "num": 4,
+        "distance": null,
+        "depth": 6.71
+      },
+      {
+        "num": 5,
+        "distance": null,
+        "depth": 7.71
+      },
+      {
+        "num": 6,
+        "distance": null,
+        "depth": 8.69
+      },
+      {
+        "num": 7,
+        "distance": null,
+        "depth": 9.69
+      },
+      {
+        "num": 8,
+        "distance": null,
+        "depth": 10.7
+      },
+      {
+        "num": 9,
+        "distance": null,
+        "depth": 11.7
+      },
+      {
+        "num": 10,
+        "distance": null,
+        "depth": 12.71
+      }
+    ],
+    "realtime": 4,
+    "sources": {
+      "s08010_2026-06-19_2026-06-25.json.gz": "81206a04b98b6f762a60f62926ee8e70926d8bfa3cc0f34d6f1e667b9d77e0f8",
+      "s08010_2026-06-26_2026-07-02.json.gz": "278c076aa1a78f617e494b25ed7bee0cd29c9f01bbbcef5c64091ab0f1309df1",
+      "s08010_2026-07-03_2026-07-09.json.gz": "c33c0a50568b154c8ad6f2ff802f1113b832b9081732d61dee454bf6da3c9eb4",
+      "s08010_2026-07-10_2026-07-16.json.gz": "4f64f371288cc10042fe13131c1c877b6615c9600ce951516f9195e0d2757ea0",
+      "s08010_2026-07-17_2026-07-23.json.gz": "b933908c8386d8035394e6641df0281ef67e85cbff6cbc2331cb2f272a9c4d3e",
+      "s08010_2026-07-24_2026-07-30.json.gz": "5523972770e3e71d15d17754c77067995d3baf83b5823cb8bfdbd5bc806dbe69",
+      "s08010_2026-07-31_2026-08-06.json.gz": "fdaa327622597aa86d8ff5f846483012f0a80b15d9abc33fdd5b6fae4bf7d316",
+      "s08010_2026-08-07_2026-08-13.json.gz": "adeb1d726fda1d098b4f694ca690b5a0d89b9ea8c58a09b6cb1286274024edd9",
+      "s08010_2026-08-14_2026-08-20.json.gz": "cb8d8212b09e612ead9b977f2392de85e2155091305103ac94ac3147f21abe76",
+      "s08010_2026-08-21_2026-08-27.json.gz": "6c639272dc4436b4f6dca4b69bf61cb6fac827b249ab2fcb5b8f1a338bd855eb",
+      "s08010_2026-08-28_2026-09-03.json.gz": "b7be052546a4da1eaba8266517133f57162d8bfdfec7bb785e1d297e14ec90fc",
+      "s08010_2026-09-04_2026-09-10.json.gz": "7d516f637fd46a8d041a3e4fa8b30d0dc7589e6a6c5b4431b769c44d2a6e7709",
+      "s08010_2026-09-11_2026-09-17.json.gz": "ef203cccc2b900d2565b660c30e57d7476b369bf1fb9a3df05a61a9440d04f87",
+      "s08010_2026-09-18_2026-09-24.json.gz": "c822ed0ae6fbddde244b6e6051e06d7bb64042b1293f43a6314610bd9b2bbca1",
+      "s08010_2026-09-25_2026-10-01.json.gz": "7831aae19142816585f4a4c8e2f78696694eb28b77ab9b71383dbd9b218ce6fd",
+      "s08010_2026-10-02_2026-10-08.json.gz": "389e45a61902b12a13b1f4e06ad62b36e9fa9aa1c760364b130f574e90b0da5c",
+      "s08010_2026-10-09_2026-10-15.json.gz": "262c774f1f1671a5f8b35ffffcf90be32ff7f18542909f35de431cd9640bd98d",
+      "s08010_2026-10-16_2026-10-22.json.gz": "232ecfd4e17b3f4acab7efb4ee414bbd0986b85eec8cbf7fc3e2ec8ee6418f46",
+      "s08010_2026-10-23_2026-10-29.json.gz": "d187f3191922248252951db5452dd2b2165c3252d2e7268b1e34f28ec5f6817a",
+      "s08010_2026-10-30_2026-11-05.json.gz": "33e1f27b3b2e112d76bd8d57f6d9a953b72b517b8d2ca75ac041c47c173bd4a1",
+      "s08010_2026-11-06_2026-11-12.json.gz": "f88da7f1b7824746727b5d0305560181396d26ac04b7b12d79e1da12c58f7b36",
+      "s08010_2026-11-13_2026-11-19.json.gz": "24d9f8e8594bc652cac9599991da81161414dd6a218f63715f296c76f07cdc18",
+      "s08010_2026-11-20_2026-11-26.json.gz": "3f495752d4e161ef4a73e1f0a859e0e1588bbd10d9ec98b80f5e85c332930cb6",
+      "s08010_2026-11-27_2026-12-03.json.gz": "4a6f9edf5b1dd2a0e2577e458d512c0fc31334ed34b81a53fa4df2130c6b8455",
+      "s08010_2026-12-04_2026-12-10.json.gz": "f06b8fe8376acbeee1ef66ba6599f0825ffdca6266eb5629c0c2f8ae54b860d1",
+      "s08010_2026-12-11_2026-12-16.json.gz": "3551e389358bdc7b6de6159cf7f29fc9359cde88c1175bffbeac0f03920ae13d"
+    },
+    "bin_coverage": [
+      1779,
+      1779,
+      1779,
+      1779,
+      1779,
+      1779,
+      1779,
+      1779,
+      1779,
+      1779
+    ],
+    "mesh": {
+      "node": 4594,
+      "depth_m": 12.11,
+      "distance_m": 90.34180952014205
+    }
+  },
+  "s09010": {
+    "deployment": {
+      "orientation": "down",
+      "sensor_depth": 1.9,
+      "measured_depth": 15.2,
+      "flood_direction_degrees": 175.0,
+      "height_from_bottom": 13.3,
+      "sample_interval": 360
+    },
+    "bins": [
+      {
+        "num": 1,
+        "distance": null,
+        "depth": 3.29
+      },
+      {
+        "num": 2,
+        "distance": null,
+        "depth": 4.3
+      },
+      {
+        "num": 3,
+        "distance": null,
+        "depth": 5.3
+      },
+      {
+        "num": 4,
+        "distance": null,
+        "depth": 6.31
+      },
+      {
+        "num": 5,
+        "distance": null,
+        "depth": 7.32
+      },
+      {
+        "num": 6,
+        "distance": null,
+        "depth": 8.29
+      },
+      {
+        "num": 7,
+        "distance": null,
+        "depth": 9.3
+      },
+      {
+        "num": 8,
+        "distance": null,
+        "depth": 10.3
+      },
+      {
+        "num": 9,
+        "distance": null,
+        "depth": 11.31
+      }
+    ],
+    "realtime": 2,
+    "sources": {
+      "s09010_2026-06-19_2026-06-25.json.gz": "ff67e4031caa488925677056913e4430b3b873b051d2123761c92e411a63b604",
+      "s09010_2026-06-26_2026-07-02.json.gz": "eb69a86e3145d6153ab578c276397dc726a63a82aa3584e0ffc315f05c647185",
+      "s09010_2026-07-03_2026-07-09.json.gz": "08e2ec6fb803aef0c8ee9851cbf0fc6fe4b18b4603faa43be2f47a3ed98a37ab",
+      "s09010_2026-07-10_2026-07-16.json.gz": "36d1bf8879661625800e3e39c895b8e8dc2597e054795b8838b4b01d5db927cb",
+      "s09010_2026-07-17_2026-07-23.json.gz": "2761985e27f1e40ad07c3614fba74a9de321d13dcc9cb9615447d2894e94e233",
+      "s09010_2026-07-24_2026-07-30.json.gz": "d03a3842bb44d0e5bc64462147e21512a05c01c42a17a651e4bcfc04807853a3",
+      "s09010_2026-07-31_2026-08-06.json.gz": "c2fef218fe5234be622dea1e97c9a3ed5367609a5d1b740095d8d686c1daa1fd",
+      "s09010_2026-08-07_2026-08-13.json.gz": "0d1d26641139a1b05c93a7db10f386d28988b38a1506b40f5ace57c9869164da",
+      "s09010_2026-08-14_2026-08-20.json.gz": "a75cc5fe53de95130e37b1a97845bf3487009fde4f228e86fe3af4ccf9326a89",
+      "s09010_2026-08-21_2026-08-27.json.gz": "4917e9b5d88c1db3157cd1a46588e1c67ef4fdf10c0b537456e134799881d51f",
+      "s09010_2026-08-28_2026-09-03.json.gz": "490b2ad46f89a190d07d3199fce65fbe3c4f71f30f735134e3847edf6f842c35",
+      "s09010_2026-09-04_2026-09-10.json.gz": "82c72fdcffe86ab5fb5816fdaa8e675107f63eab4b6d93c49464e7ac5774de1a",
+      "s09010_2026-09-11_2026-09-17.json.gz": "600ee945a4b2069e6aaddfa67cb050a31e72958747312e595ffe436b58e88c96",
+      "s09010_2026-09-18_2026-09-24.json.gz": "e7e5412ff69470d84d75e310d81d0fcad8ee7a2591327ae321186f4a4f43b5b2",
+      "s09010_2026-09-25_2026-10-01.json.gz": "05ad19b299895676947b2a8b5dd5685cf0c7fa0e9f236acfd00e976aef5ded4d",
+      "s09010_2026-10-02_2026-10-08.json.gz": "354b6c49bd1d7dee78dd40d1be44b32993f4e8454042373fe042f48aff247dd0",
+      "s09010_2026-10-09_2026-10-15.json.gz": "546e94d4f5f296508da9fb8c7528243c82b10fe6c3cb9d9c7daeae2a81c8d94b",
+      "s09010_2026-10-16_2026-10-22.json.gz": "f34772a36234d411c7f9c080493efd34af0251212372c941bdb8a17f61a4da02",
+      "s09010_2026-10-23_2026-10-29.json.gz": "cb0a063b3eee21cd1d51e43b13038df4355280f9a62dc72921666264395fa61c",
+      "s09010_2026-10-30_2026-11-05.json.gz": "cd35155c0adcc5f9bb03c33788d5f0fe2faeefd1e254cd4bf184be5628026074",
+      "s09010_2026-11-06_2026-11-12.json.gz": "8e426a9d3ccbebc8e53a0bce5892797fde0705e25b0e3ab9a4205bc18d6ffa4f",
+      "s09010_2026-11-13_2026-11-19.json.gz": "1c4fdbc79d86a83d8419a01f96b97863dd6f26de752d05c724a3ed616bcc1382",
+      "s09010_2026-12-04_2026-12-10.json.gz": "919044ff5446e46992fa83584bd7d514591a0bb897fc7b1d4f041b1890682851",
+      "s09010_2026-12-11_2026-12-16.json.gz": "152872fb5bb33c8a29d0c5a3161e0bc884069167c5d0e65b727a234e282470a0"
+    },
+    "bin_coverage": [
+      362,
+      362,
+      362,
+      362,
+      362,
+      362,
+      362,
+      362,
+      362
+    ],
+    "mesh": {
+      "node": 4673,
+      "depth_m": 8.35,
+      "distance_m": 247.17825101810217
+    }
+  },
+  "s10010": {
+    "deployment": {
+      "orientation": "down",
+      "sensor_depth": 1.9,
+      "measured_depth": 15.24,
+      "flood_direction_degrees": 167.0,
+      "height_from_bottom": 13.34,
+      "sample_interval": 360
+    },
+    "bins": [
+      {
+        "num": 1,
+        "distance": null,
+        "depth": 3.32
+      },
+      {
+        "num": 2,
+        "distance": null,
+        "depth": 4.3
+      },
+      {
+        "num": 3,
+        "distance": null,
+        "depth": 5.3
+      },
+      {
+        "num": 4,
+        "distance": null,
+        "depth": 6.31
+      },
+      {
+        "num": 5,
+        "distance": null,
+        "depth": 7.32
+      },
+      {
+        "num": 6,
+        "distance": null,
+        "depth": 8.32
+      },
+      {
+        "num": 7,
+        "distance": null,
+        "depth": 9.3
+      }
+    ],
+    "realtime": 2,
+    "sources": {
+      "s10010_2026-06-19_2026-06-25.json.gz": "6d66c521454004cf03262496dbbdae65201dd1e016919289f5b09b3896b10ba2",
+      "s10010_2026-06-26_2026-07-02.json.gz": "0b8011a2d0ec7346e83d2ecd1a0a45e147adfd827a2fdb663684ec6e53b31d69",
+      "s10010_2026-07-03_2026-07-09.json.gz": "2ade3befabee9b5d5210c65dc4c9b4aefadb47ad064f39c001f86be89d81b086",
+      "s10010_2026-07-10_2026-07-16.json.gz": "bdb80414cb6f710e37833d53ed1afea3f19c8c8a5d1376a5563819d2ed19b053",
+      "s10010_2026-07-17_2026-07-23.json.gz": "a0d6e9a73d59c24bbeff58cb2c10bee7b079840affff5fe8a29e5b93d1ca916a",
+      "s10010_2026-07-24_2026-07-30.json.gz": "cf860677a6df2014ba332d3bb485b4ad73845acad5cbe194e160a6f9d772a7c7",
+      "s10010_2026-07-31_2026-08-06.json.gz": "86ad2b8b068da280cdc94e6c2f8c8daf3c45aaac686affd70841c5a03e082b55",
+      "s10010_2026-08-07_2026-08-13.json.gz": "33133246ff035d3ca38e47bcd2e2908ab05d7eeffb7ba27dc6158fab50b47af6",
+      "s10010_2026-08-14_2026-08-20.json.gz": "f0a2cc3fdbd36c97e7acc780ef2cd339f569b1b79d51788d9efd7478a7e31dfa",
+      "s10010_2026-08-21_2026-08-27.json.gz": "a5ffca002e7e949438f35fb0e69d6335c6c4ebc0f72011b050b0b3a5fcc5e23e",
+      "s10010_2026-08-28_2026-09-03.json.gz": "4a432cc9a0c8138c49e2e78c4fb96f59a1099072aa16d610ab7c6ccc808b77b5",
+      "s10010_2026-09-04_2026-09-10.json.gz": "2874380eda2e89c5595163f3727f54b6d94033a63ab834558e3d25f9dbeaa191",
+      "s10010_2026-09-11_2026-09-17.json.gz": "455619f2be749ac81699be3fe3fe110d1e6d32734922408f63aa0ff06daf5214",
+      "s10010_2026-09-18_2026-09-24.json.gz": "8bf94d61acfc590fcfc175446cb40af6352385716ab5a6df1fad460e2c3c4b7d",
+      "s10010_2026-09-25_2026-10-01.json.gz": "c46dfa1ae545f4373d486adfab594859055112c54f6a0dbb8c07ca7a7282c713",
+      "s10010_2026-10-02_2026-10-08.json.gz": "0c7e224b653f1561a98349c75bbebd4e6cd1cd65efc5d61aa579553104500063",
+      "s10010_2026-10-09_2026-10-15.json.gz": "282ec7b472cd19dae2ee1a8117ef687dbc3c6b42b5f485ffdaefbb1ba1ee9b4f",
+      "s10010_2026-10-16_2026-10-22.json.gz": "cc5361acf914c32155bb7c7901db4a20569022c614b8326479a04b823943159d",
+      "s10010_2026-10-23_2026-10-29.json.gz": "64df26c16dfdc2d85c89100ea7d42fdc3a69b8bf5a0c53d504d374e7652a21b7",
+      "s10010_2026-10-30_2026-11-05.json.gz": "4aaf232318c30c410a67be33cadf803f918685aa3401aaf415bcad4c5fd84353",
+      "s10010_2026-11-06_2026-11-12.json.gz": "67a19d94de1fc39a4fdfb575cf9dc085fdd5c261aa2352b1bcf08f88773ab27c",
+      "s10010_2026-11-13_2026-11-19.json.gz": "1a5a2ae26521aef821a2809e26c482e261d915f34c36c7c3750cf4d4500e9ba9",
+      "s10010_2026-11-20_2026-11-26.json.gz": "9762a60ca287d58258596e828e18af7025510a597904f3b847e9c57c4dfaa045",
+      "s10010_2026-11-27_2026-12-03.json.gz": "e4fcf83d3c76b0bd3efff04a02d04f5e390487047d820aa53a9dcd36e6f99645",
+      "s10010_2026-12-04_2026-12-10.json.gz": "c925755508826fa46ec4b1225f5639caea49e5d4e2ac0440393e05fc371b2718",
+      "s10010_2026-12-11_2026-12-16.json.gz": "75afc2cfd1a139c1335a8367f18e77121316618206132405faff6b1bf8b198dd"
+    },
+    "bin_coverage": [
+      2137,
+      2137,
+      2137,
+      2137,
+      2137,
+      2137,
+      2137
+    ],
+    "mesh": {
+      "node": 4560,
+      "depth_m": 10.86,
+      "distance_m": 192.75441794316384
+    }
+  }
+}
