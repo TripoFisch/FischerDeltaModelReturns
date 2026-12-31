@@ -53,6 +53,20 @@ export function t(key: string, fill: Record<string, string | number> = {}): stri
 
 /** The same page for another region. */
 export const regionLink = (id: string) => {
+  const m = location.pathname.match(/^(\/sturgeon\/)([a-z0-9-]+)(\/.*)$/);
+  if (m) {
+    const slug = id === "sf-bay-delta" ? "bay-delta" : id;
+    const rest = m[3];
+    const q = new URLSearchParams(location.search);
+    if (rest === "/" || rest === "/index.html") {
+      if (id === "sf-bay-delta") q.delete("region");
+      else q.set("region", id);
+    } else {
+      q.delete("region");
+    }
+    const qs = q.toString();
+    return `${m[1]}${slug}${rest}${qs ? `?${qs}` : ""}`;
+  }
   const q = new URLSearchParams(location.search);
   q.set("region", id);
   return `${location.pathname}?${q}`;

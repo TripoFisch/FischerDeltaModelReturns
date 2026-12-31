@@ -94,6 +94,19 @@ test("regional guides link only supported views and share canonical URLs with se
       assert.equal(subject.url, url);
       assert.equal(crumbs.itemListElement.at(-1).item, url);
       if (!path) assert.ok(head.includes('rel="alternate" type="text/markdown" href="' + base + 'index.md"'));
+      assert.ok(!html.includes("{region}"), `Literal {region} left in ${slug}/${page}`);
+    }
+    const checkHtml = read("check.html");
+    assert.ok(!checkHtml.includes("../../cycle-runs.json"), `${slug}/check.html should not reference ../../cycle-runs.json`);
+    if (id !== "sf-bay-delta") {
+      assert.ok(!checkHtml.includes('href="references.html"'), `${slug}/check.html should link canonical bay-delta references`);
+      assert.ok(checkHtml.includes('href="' + home + 'bay-delta/references.html"'), `${slug}/check.html missing canonical references link`);
+    }
+    if (!existsSync(join(dist, "region-data", id, "blooms.toml"))) {
+      assert.ok(!checkHtml.includes('href="blooms.html"'), `${slug}/check.html should not link noindex blooms.html`);
+    }
+    if (!existsSync(join(dist, "region-data", id, "fishing.toml"))) {
+      assert.ok(!checkHtml.includes('href="fishing.html"'), `${slug}/check.html should not link noindex fishing.html`);
     }
   }
 });

@@ -95,7 +95,15 @@ export function regionalPages(dist) {
     for (const [route, [topic, explain]] of Object.entries(pages)) {
       const path = route.endsWith(".html") ? route : route+"index.html";
       const isApp = path.endsWith("index.html");
-      const original = regionalShell(readFileSync(join(dist,path),"utf8"),id,isApp);
+      let original = regionalShell(readFileSync(join(dist,path),"utf8"),id,isApp)
+        .replaceAll("{region}", encodeURIComponent(id));
+      if (!isApp && id !== "sf-bay-delta" && route !== "references.html") {
+        original = original.replaceAll('href="references.html"', 'href="'+sources+'"');
+      }
+      if (route === "check.html") {
+        if (!supported("blooms")) original = original.replace('<a href="blooms.html">the bloom forecast</a>; ', "");
+        if (!supported("fishing")) original = original.replace('<a href="fishing.html">the sturgeon forecast</a>; ', "");
+      }
       // A reader may have bookmarked a view that has no local data. Keep the
       // view functional but do not list an unsupported forecast in search.
       if ((route==="blooms.html" && !supported("blooms")) ||

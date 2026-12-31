@@ -57,7 +57,8 @@ async function get(name) {
   if (index.reach_age_s) {
     h += `<p>Reaches published on their own schedule, last run: ${esc(Object.entries(index.reach_age_s).map(([k, s]) => `${k} ${Math.round(s / 360) / 10} h ago`).join(", "))}.</p>`;
   }
-  const runs = await get("../../cycle-runs.json");  // data/cycle-runs.json, beside every region
+  const runs = await fetch(new URL("data/cycle-runs.json", location.href), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null));
   if (runs) {
     // Each region's cycles run at their own times (fdmr_runner.schedule): its runs are keyed "kind:region".
     // Before 1 Dec 2026 one run did every region, keyed by kind alone; those show only while the region has none of its own.
