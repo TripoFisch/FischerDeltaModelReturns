@@ -133,8 +133,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the nearer Yuba improve an unseen day above Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-branch-20261231.html) · 2026-12-31 · blocked
 - [Can we time pulses already travelling toward Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-arrival-20261231.html) · 2026-12-31 · completed
 - [Does the archived DSM2 flow already average two solver steps?](https://tripofisch.com/sturgeon/lab-notebook/endpoint-clock-20261231.html) · 2026-12-31 · completed
+- [Can sparse day 14 sampling make a tidal miss look like a salt supply error?](https://tripofisch.com/sturgeon/lab-notebook/delta-sampling-20261231.html) · 2026-12-31 · completed
 - [Will the simulated trend help as a new Delta forecast ages?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · 2026-12-31 · blocked
 - [How long should an observed conductivity departure persist?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-20261231.html) · 2026-12-31 · completed
+- [How much could one gauge change the Delta verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-margin-20261231.html) · 2026-12-31 · completed
 - [Does counting both daily Delta forecasts change the verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-halfday-20261231.html) · 2026-12-31 · completed
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed

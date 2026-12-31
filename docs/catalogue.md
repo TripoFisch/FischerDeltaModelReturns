@@ -4693,6 +4693,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_light_20261230/delta-fish-days.md`](../tools/validation/delta_light_20261230/delta-fish-days.md)
 - [`tools/validation/delta_light_20261230/delta-forecast-light.md`](../tools/validation/delta_light_20261230/delta-forecast-light.md)
 
+## Validation archive / delta_margin_20261231
+
+- [`tools/validation/delta_margin_20261231/README.md`](../tools/validation/delta_margin_20261231/README.md)
+- [`tools/validation/delta_margin_20261231/plan.md`](../tools/validation/delta_margin_20261231/plan.md)
+
 ## Validation archive / delta_marine_air_20261230
 
 - [`tools/validation/delta_marine_air_20261230/README.md`](../tools/validation/delta_marine_air_20261230/README.md)
@@ -4784,6 +4789,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_salt_forward_20261231/README.md`](../tools/validation/delta_salt_forward_20261231/README.md)
 - [`tools/validation/delta_salt_forward_20261231/plan.md`](../tools/validation/delta_salt_forward_20261231/plan.md)
+
+## Validation archive / delta_sampling_20261231
+
+- [`tools/validation/delta_sampling_20261231/README.md`](../tools/validation/delta_sampling_20261231/README.md)
+- [`tools/validation/delta_sampling_20261231/plan.md`](../tools/validation/delta_sampling_20261231/plan.md)
 
 ## Validation archive / delta_series_samples_20261230
 

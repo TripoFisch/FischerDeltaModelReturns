@@ -16,11 +16,13 @@
   ],
   "results": [
     "Both variants of the 01:15 UTC issue had valid receipts at 02:24:41 UTC. The two models shared 59 Delta point mappings. The full watershed had 93 point mappings, which can include more than one quantity per site.",
-    "We recovered 36,480 additional hourly predictions directly from that publication, with an exact match on the previously retained values. No observations from forecast days three through fourteen were available at registration."
+    "We recovered 36,480 additional hourly predictions directly from that publication, with an exact match on the previously retained values. No observations from forecast days three through fourteen were available at registration.",
+    "The 04:45 UTC issue reached the site at 06:37:35 UTC. We retained 22,320 and 14,160 extra hourly predictions from the two delivered versions with 93 station mappings. Their first complete day-three blocks still require later measurements."
   ],
   "limitations": [
     "Forecasts share observations and weather across issues. Repeated errors are correlated. An interpolated prediction can lack the variability of an actual hourly simulation.",
-    "The first issue was archived after publication and before any target in this study. Future numerical results require later measurements. Only matching site and quantity records can enter each head-to-head comparison."
+    "The first issue was archived after publication and before any target in this study. Future numerical results require later measurements. Only matching site and quantity records can enter each head-to-head comparison.",
+    "The routine sampler initially missed this second launch. Its ledger was recovered from both published files with the original publication log and matching file identities. The extra values were extracted from those files by 09:37:36 UTC. We omit any late last-reading baseline. No later forecast, measurement or simulation filled gaps."
   ],
   "reproduction": [
     "Run verify.py STORE ISSUE_RECORD CUTOFF, specifying an observed UTC epoch as cutoff. Repeat with --exclude-provisional. The issue record must have its own matching station ledger and public receipt.",
@@ -40,6 +42,10 @@
     {
       "date": "2026-12-31",
       "note": "Sealed the first hourly issue and verified zero future results. Five scoring checks and five immutable storage checks passed."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Retained the second issue with recovery provenance. No subsequent measurements were read during extraction."
     }
   ],
   "evidence": [
@@ -66,6 +72,10 @@
     {
       "path": "python/tests/test_issued_hours.py",
       "label": "Receipt and identity tests"
+    },
+    {
+      "path": "tools/validation/bay_hourly_verification_20261231/second.json",
+      "label": "Second issue receipt, coverage and digest"
     }
   ]
 }

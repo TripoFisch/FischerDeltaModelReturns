@@ -24,6 +24,8 @@ The 01:15 UTC issue had matching delivery receipts at 02:24:41 UTC. Both variant
 
 No eligible future day had finished at the first check. Three constructed tests passed for the issue window, vertical support and paired hour requirement.
 
+The second release reached the site at 06:37:35 UTC for the 04:45 UTC run. Both versions provided 309 surface and 308 bottom positions among 334 hourly targets after publication. The two registered releases are now frozen. No complete daily comparison is available yet.
+
 ## Physics
 
 Preserve the original channel and near-bed definitions separately.
@@ -40,6 +42,8 @@ Await measured outcomes before any model decision.
 
 Overlapping starts cannot establish general skill. A surface proxy cannot measure fish behavior or bottom habitat.
 
+The routine sampler initially missed this second launch. Its ledger was recovered from both published files with the original publication log and matching file identities. The extra values were extracted from those files by 09:37:36 UTC. We omit any late last-reading baseline. No later forecast, measurement or simulation filled gaps.
+
 ## Reproduction
 
 Use the original private issues, receipt ledger and the numerical extraction protocol.
@@ -48,5 +52,6 @@ Use the original private issues, receipt ledger and the numerical extraction pro
 
 - 2026-12-31 · Registered the two starts and comparison of the surface proxy.
 - 2026-12-31 · The first numerical records were sealed before the first eligible local day had begun. The zero-target verification returned no outcomes.
+- 2026-12-31 · Retained the second issue with recovery provenance. No subsequent measurements were read during extraction.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/delta-front-forward-20261231.json)
