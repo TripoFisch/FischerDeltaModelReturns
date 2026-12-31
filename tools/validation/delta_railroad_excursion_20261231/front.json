@@ -1,0 +1,503 @@
+{
+  "negative": {
+    "coefficients": {
+      "clock_only": {
+        "amplitude_uS_cm": 62.61534766427813,
+        "identified": true
+      },
+      "distributed": {
+        "fraction": 0.8035475016469857,
+        "identified": true
+      },
+      "fixed": {
+        "fraction": 0.7534244779159814,
+        "identified": true
+      },
+      "fixed_spread": {
+        "fraction": 1.0,
+        "identified": true
+      },
+      "frozen_plug": {
+        "fraction": 1.0,
+        "identified": true
+      },
+      "frozen_spread": {
+        "fraction": 1.0,
+        "identified": true
+      },
+      "hold": {
+        "fraction": 0.0,
+        "identified": false
+      },
+      "immediate": {
+        "fraction": 0.2849415395550958,
+        "identified": true
+      },
+      "north": {
+        "fraction": 0.7057248933669498,
+        "identified": true
+      },
+      "report_length": {
+        "fraction": 0.8420199489314459,
+        "identified": true
+      },
+      "shorter": {
+        "fraction": 0.6715090724888849,
+        "identified": true
+      },
+      "south": {
+        "fraction": 0.6984494391158182,
+        "identified": true
+      },
+      "south_spread": {
+        "fraction": 0.7848350263568556,
+        "identified": true
+      },
+      "uniform": {
+        "fraction": 0.7699169691853622,
+        "identified": true
+      },
+      "up_to_121": {
+        "fraction": 0.721708128462712,
+        "identified": true
+      }
+    },
+    "coverage": {
+      "2021-10-01": {
+        "approved": {
+          "down": 1337,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4552980132450331,
+        "moving": 1228,
+        "opposed": 3,
+        "quality": {
+          "down": {
+            "": 7,
+            "A": 1337
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1225,
+        "selection": {
+          "gap": 1,
+          "used": 26
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2021-11-10": {
+        "approved": {
+          "down": 1344,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4473846153846154,
+        "moving": 1245,
+        "opposed": 0,
+        "quality": {
+          "down": {
+            "A": 1344
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1245,
+        "selection": {
+          "unbounded": 2,
+          "used": 26
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2021-12-15": {
+        "approved": {
+          "down": 1344,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4466704119098734,
+        "moving": 1232,
+        "opposed": 0,
+        "quality": {
+          "down": {
+            "A": 1344
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1232,
+        "selection": {
+          "duration": 1,
+          "used": 26
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2022-01-24": {
+        "approved": {
+          "down": 960,
+          "qn": 960,
+          "qs": 960,
+          "un": 960,
+          "up": 960,
+          "us": 960
+        },
+        "median_north_fraction": 0.4339622641509434,
+        "moving": 868,
+        "opposed": 3,
+        "quality": {
+          "down": {
+            "A": 960
+          },
+          "qn": {
+            "A": 960
+          },
+          "qs": {
+            "A": 960
+          },
+          "un": {
+            "A": 960
+          },
+          "up": {
+            "A": 960
+          },
+          "us": {
+            "A": 960
+          }
+        },
+        "quarters": 960,
+        "same_sign": 865,
+        "selection": {
+          "unbounded": 2,
+          "used": 18
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      }
+    },
+    "diagnosis": {
+      "beats_registered_controls": false,
+      "changing_source_indicated": false,
+      "enough_events": true
+    },
+    "south_clipped_readings": 21,
+    "training_events": 52
+  },
+  "path": {
+    "canal_dispersion_m": 18.3,
+    "effective_dispersion_m": 52.087022014264235,
+    "path": {
+      "144": {
+        "distance_to_axis_m": 52.912719116949546,
+        "drawn_length_m": 856.2158385660438,
+        "fraction": 0.26277975047361024,
+        "hydraulic_length_m": 814.7304,
+        "traversed_m": 214.09465121526466
+      },
+      "258": {
+        "drawn_length_m": 1246.1478710936117,
+        "hydraulic_length_m": 1119.8352,
+        "traversed_m": 1119.8352
+      },
+      "259": {
+        "distance_to_axis_m": 97.12409153288044,
+        "drawn_length_m": 1193.4212921812436,
+        "fraction": 0.6553897755715387,
+        "hydraulic_length_m": 1114.6536,
+        "traversed_m": 730.5325727440077
+      }
+    },
+    "to_121_m": 1850.3677727440077,
+    "to_gauge_m": 2064.462423959272
+  },
+  "positive": {
+    "coefficients": {
+      "clock_only": {
+        "amplitude_uS_cm": 0.0,
+        "identified": true
+      },
+      "distributed": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "fixed": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "fixed_spread": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "frozen_plug": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "frozen_spread": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "hold": {
+        "fraction": 0.0,
+        "identified": false
+      },
+      "immediate": {
+        "fraction": 0.27723266722534806,
+        "identified": true
+      },
+      "north": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "report_length": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "shorter": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "south": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "south_spread": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "uniform": {
+        "fraction": 0.0,
+        "identified": true
+      },
+      "up_to_121": {
+        "fraction": 0.0,
+        "identified": true
+      }
+    },
+    "coverage": {
+      "2021-10-01": {
+        "approved": {
+          "down": 1337,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4552980132450331,
+        "moving": 1228,
+        "opposed": 3,
+        "quality": {
+          "down": {
+            "": 7,
+            "A": 1337
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1225,
+        "selection": {
+          "unbounded": 2,
+          "used": 26
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2021-11-10": {
+        "approved": {
+          "down": 1344,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4473846153846154,
+        "moving": 1245,
+        "opposed": 0,
+        "quality": {
+          "down": {
+            "A": 1344
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1245,
+        "selection": {
+          "used": 27
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2021-12-15": {
+        "approved": {
+          "down": 1344,
+          "qn": 1344,
+          "qs": 1344,
+          "un": 1344,
+          "up": 1344,
+          "us": 1344
+        },
+        "median_north_fraction": 0.4466704119098734,
+        "moving": 1232,
+        "opposed": 0,
+        "quality": {
+          "down": {
+            "A": 1344
+          },
+          "qn": {
+            "A": 1344
+          },
+          "qs": {
+            "A": 1344
+          },
+          "un": {
+            "A": 1344
+          },
+          "up": {
+            "A": 1344
+          },
+          "us": {
+            "A": 1344
+          }
+        },
+        "quarters": 1344,
+        "same_sign": 1232,
+        "selection": {
+          "unbounded": 2,
+          "used": 26
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      },
+      "2022-01-24": {
+        "approved": {
+          "down": 960,
+          "qn": 960,
+          "qs": 960,
+          "un": 960,
+          "up": 960,
+          "us": 960
+        },
+        "median_north_fraction": 0.4339622641509434,
+        "moving": 868,
+        "opposed": 3,
+        "quality": {
+          "down": {
+            "A": 960
+          },
+          "qn": {
+            "A": 960
+          },
+          "qs": {
+            "A": 960
+          },
+          "un": {
+            "A": 960
+          },
+          "up": {
+            "A": 960
+          },
+          "us": {
+            "A": 960
+          }
+        },
+        "quarters": 960,
+        "same_sign": 865,
+        "selection": {
+          "used": 19
+        },
+        "velocity_discharge_sign_mismatch": 0,
+        "zone": "PST"
+      }
+    },
+    "diagnosis": {
+      "beats_registered_controls": false,
+      "changing_source_indicated": false,
+      "enough_events": true
+    },
+    "south_clipped_readings": 15,
+    "training_events": 53
+  }
+}

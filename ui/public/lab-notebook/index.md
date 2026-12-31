@@ -122,6 +122,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a separate tidal compartment improve flow at both sloughs?](https://tripofisch.com/sturgeon/lab-notebook/holland-network-20261231.html) · 2026-12-31 · completed
 - [Can a single observation drive a forecast score?](https://tripofisch.com/sturgeon/lab-notebook/gauge-influence-20261231.html) · 2026-12-31 · completed
 - [Should the Golden Gate keep its original water transport and separate depths?](https://tripofisch.com/sturgeon/lab-notebook/gate-resolved-faces-20261231.html) · 2026-12-31 · completed
+- [Can a gradual fallback after the first week protect short-term skill?](https://tripofisch.com/sturgeon/lab-notebook/freeport-transition-20261231.html) · 2026-12-31 · completed
 - [How much of the late Freeport miss predates the constant input?](https://tripofisch.com/sturgeon/lab-notebook/freeport-tail-20261231.html) · 2026-12-31 · completed
 - [How far does an error in the Sacramento supply travel?](https://tripofisch.com/sturgeon/lab-notebook/freeport-routing-20261231.html) · 2026-12-31 · completed
 - [Which river forecast, if any, explains the repeated Freeport rate?](https://tripofisch.com/sturgeon/lab-notebook/freeport-origin-20261231.html) · 2026-12-31 · completed
@@ -156,6 +157,11 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can six-hour forecasts recover the timing of a tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-sparse-tide-20261231.html) · 2026-12-31 · completed
 - [Can sparse day 14 sampling make a tidal miss look like a salt supply error?](https://tripofisch.com/sturgeon/lab-notebook/delta-sampling-20261231.html) · 2026-12-31 · completed
 - [Will the simulated trend help as a new Delta forecast ages?](https://tripofisch.com/sturgeon/lab-notebook/delta-salt-forward-20261231.html) · 2026-12-31 · blocked
+- [Can we preserve local water until the upstream signal arrives?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-turnover-20261231.html) · 2026-12-31 · completed
+- [Can the upstream river tell us when the salt at Mossdale or Freeport will change?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-signal-20261231.html) · 2026-12-31 · completed
+- [Will the same salt forecast beat DSM2 across the whole Delta network on a new issue?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-network-20261231.html) · 2026-12-31 · running
+- [Can a large shared change in upstream flow improve a future Delta salt estimate?](https://tripofisch.com/sturgeon/lab-notebook/delta-river-forward-20261231.html) · 2026-12-31 · running
+- [Can Railroad Cut alone explain the rise in salt at Middle River?](https://tripofisch.com/sturgeon/lab-notebook/delta-railroad-excursion-20261231.html) · 2026-12-31 · completed
 - [How long should an observed conductivity departure persist?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-20261231.html) · 2026-12-31 · completed
 - [How much could one gauge change the Delta verdict?](https://tripofisch.com/sturgeon/lab-notebook/delta-margin-20261231.html) · 2026-12-31 · completed
 - [Which Sturgeon releases made the forecasts we compare with DSM2?](https://tripofisch.com/sturgeon/lab-notebook/delta-issue-editions-20261231.html) · 2026-12-31 · completed
@@ -166,6 +172,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed
 - [When does a river pulse justify carrying a salt trend forward?](https://tripofisch.com/sturgeon/lab-notebook/delta-flow-regime-20261231.html) · 2026-12-31 · completed
 - [Can a change in freshwater supply explain the later salt errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-flow-memory-20261231.html) · 2026-12-31 · completed
+- [Can we test the river-pulse decision on observations that have not arrived?](https://tripofisch.com/sturgeon/lab-notebook/delta-flow-forward-20261231.html) · 2026-12-31 · running
 - [Does a flood forecast call for a different salt rule?](https://tripofisch.com/sturgeon/lab-notebook/delta-flow-event-20261231.html) · 2026-12-31 · completed
 - [How much of the apparent salt gain depends on a particular day or a gauge error?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-margin-20261231.html) · 2026-12-31 · completed
 - [Will the persistent salt signal survive a new measurement window?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-forward-20261231.html) · 2026-12-31 · running
@@ -217,7 +224,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Will the small early temperature gain repeat in a new publication?](https://tripofisch.com/sturgeon/lab-notebook/bay-renewal-forward-20261231.html) · 2026-12-31 · running
 - [Does freezing the last source hour misrepresent the next twelve days of Bay water?](https://tripofisch.com/sturgeon/lab-notebook/bay-quality-tail-20261231.html) · 2026-12-31 · completed
 - [Can the local water history correct the salt supply without losing the tide?](https://tripofisch.com/sturgeon/lab-notebook/bay-quality-inheritance-20261231.html) · 2026-12-31 · completed
+- [Can returning tidewater explain the warm shallows in San Pablo?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-storage-20261231.html) · 2026-12-31 · completed
 - [Can pressure and salt be forecast with only the readings already received?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-receipts-20261231.html) · 2026-12-31 · running
+- [Can a smaller water model carry salt and temperature through the next twelve hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-pressure-march-20261231.html) · 2026-12-31 · completed
 - [Can an earlier tide tell us more than a neighboring sensor?](https://tripofisch.com/sturgeon/lab-notebook/bay-pier-salt-20261231.html) · 2026-12-31 · completed
 - [Why do the Bay and offshore winds disagree at the same place?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-axes-20261231.html) · 2026-12-31 · completed
 - [Can timely weather forecasts fill the missing Bay wind for floating objects?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-20261231.html) · 2026-12-31 · completed

@@ -1,0 +1,13 @@
+# Does falling back gradually after a known lead time protect the first week?
+
+The 19 November held tail, earlier extensive failures and the duration of the archived guidance have already been examined. Treat this as a deliberate development sensitivity, never an independent test. Register before executing any new hydraulic alternatives.
+
+Keep only the six authorized launches in the Freeport routing trial. Preserve immutable original controls, gate schedules, other boundary conditions, all prior states, source settings, solver and gauge locations. No new forecasts, station data or sealed outcomes. The only uncertainty tested here is confidence in the inherited rate once an arbitrary source horizon is exceeded. The earlier schedules were reconstructed and may include realized information after launch. They are reference conditions, not actual as-of forecasts.
+
+* A. Use the inherited instantaneous input unchanged for 168 hours. Over 12 hours blend linearly toward the mean of the 300 five-minute settings ending at issue. Retain this mean afterward.
+* B. Instead use a 24-hour transition beginning at 168 hours.
+* C. Retain the inherited input through 240 hours, then apply the same 24-hour blend.
+
+Seven days roughly matches the airport weather horizon. Ten days is a nominal deterministic flow horizon, not a known issue. The 12- and 24-hour ramps span half or one day. They are sensitivity choices. None depend on observed performance during a specific trajectory. No adaptive gate, storm trigger, lag, location choice or refit. Preserve the inherited raw setting itself until the fixed divergence clock. Show the first difference at native resolution. Independent verification must recover the original through the cutoff and exactly the pre-start mean once the ramp finishes. Check the mean alone with post-start inputs masked.
+
+Require all 18 experiments to pass the original hydraulics, input identity, inactive bank and primary and short water-account checks before scoring. Keep the original verification series and pulse masks. Require exact reproduction including the whole first week at all stations. Report per-start flow and centered stage RMS error on supported clocks, strong direction misses and later leave-one-start-out results using the earlier routing protocol. Gate week two against baseline at every supported position and both launch groups. Require lower later flow error at Freeport, Sutter, Steamboat and the main stem above the Delta Cross Channel in each supported later omission. Reject if any other supported later or earlier site, centered stage or wrong-direction count worsens. Even a favorable score requires a new prospectively issued boundary and matched DSM2 for a genuine head-to-head result.

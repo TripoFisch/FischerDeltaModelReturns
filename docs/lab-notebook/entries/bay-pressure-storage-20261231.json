@@ -1,0 +1,75 @@
+{
+  "id": "bay-pressure-storage-20261231",
+  "title": "Can returning tidewater explain the warm shallows in San Pablo?",
+  "date": "2026-12-31",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Letting outgoing water return later changed the shallow San Pablo temperature discrepancy by only a few thousandths of a degree. The warm shift remained.",
+  "question": "Do shallow temperatures improve if unmatched incoming water first draws on an explicitly limited local store?",
+  "method": [
+    "Keep the same issued water transfers and separate one- and four-group tracer runs. Compare current composition with the original composition, bounded storage at the boundary and half or full storage everywhere. Run twelve uninterrupted hours and three four-hour restarts.",
+    "Start side stores empty. Bound each by the local tidal volume excursion. Track outgoing water kept and spilled, returns, additional external supply and inventory separately. Use the same stable clock for every treatment."
+  ],
+  "measured": [
+    "Volume and area weighted discrepancies from the original forecast, inventories of retained, returned and untreated water, temperature bias and tracer budgets."
+  ],
+  "results": [
+    "In shallow San Pablo the four-group temperature discrepancy was 0.425°C with current local composition and 0.424°C when allowing return at cells touching a boundary. Holding the starting temperature was closer at 0.274°C.",
+    "With storage at every volume, 1.019 of the required 2.722 million cubic metres of unmatched shallow inflow could be returned. The temperature discrepancy was still 0.419°C. The average warm shift accounts for 97% of its square.",
+    "With every volume storing water the salt difference across supported water went from 0.1777 to 0.1770 practical salinity units. The main San Pablo channel and its deeper core both lost ground. In the last four-hour test shallow temperature also lost ground.",
+    "Ten small checks passed. Both complete runs agreed byte for byte. The combined water and tracer budgets include retained contents, return and all unmatched external transfers."
+  ],
+  "limitations": [
+    "The pressure model cannot verify the size or connection of a side marsh. The storage ceiling represents an equal footprint and the same local tidal excursion. Some edges are open boundaries.",
+    "The reference is the originating numerical forecast. No independent observations or additional weather were used."
+  ],
+  "reproduction": [
+    "Use the same frozen forecast and geometry as the pressure-volume march."
+  ],
+  "physics": "Returning temporarily displaced water changes local salt and temperature, but this bounded representation does not explain most of the shallow temperature shift.",
+  "prediction": "No independent forecast score.",
+  "decision": "Leave the forecast unchanged. Test the missing heat sources separately and verify real boundary storage before accepting a mechanism.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered bounded side storage and all controls at 2026-12-31T11:40:43+00:00."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Closed storage tests and preserved losing cases at 2026-12-31T11:47:38+00:00. No forecast change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Storage experiment plan and stopping checks",
+      "path": "tools/validation/bay_pressure_storage_20261231/PLAN.md"
+    },
+    {
+      "label": "Scope, volumes, thermal and salt effects, reproduction",
+      "path": "tools/validation/bay_pressure_storage_20261231/README.md"
+    },
+    {
+      "label": "All transfer, unresolved water and store budgets",
+      "path": "tools/validation/bay_pressure_storage_20261231/probe.json"
+    },
+    {
+      "label": "Bounded mixed return and water accounting",
+      "path": "tools/validation/bay_pressure_storage_20261231/storage.py"
+    },
+    {
+      "label": "Original issue comparisons",
+      "path": "tools/validation/bay_pressure_storage_20261231/probe.py"
+    },
+    {
+      "label": "Ten analytic and failure tests",
+      "path": "tools/validation/bay_pressure_storage_20261231/check_storage.py"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_pressure_storage_20261231/verify.py"
+    }
+  ]
+}
