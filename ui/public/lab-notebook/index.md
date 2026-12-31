@@ -131,6 +131,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Where does the tidal motion on the Miner Slough path go wrong?](https://tripofisch.com/sturgeon/lab-notebook/fork-downstream-20261231.html) · 2026-12-31 · completed
 - [Can moving water between Sutter and Steamboat resolve both current errors?](https://tripofisch.com/sturgeon/lab-notebook/fork-conservation-20261231.html) · 2026-12-31 · completed
 - [Can a tidal fork lose energy without a jump at slack water?](https://tripofisch.com/sturgeon/lab-notebook/fork-blend-20261231.html) · 2026-12-31 · completed
+- [Where does the shared flow miss originate between Freeport and the Delta Cross Channel?](https://tripofisch.com/sturgeon/lab-notebook/fork-balance-20261231.html) · 2026-12-31 · completed
 - [What do issued forecasts get right across the nine regions?](https://tripofisch.com/sturgeon/lab-notebook/forecast-evidence-20261231.html) · 2026-12-31 · completed
 - [Does the Delta carrier end at the correct Pacific midnight?](https://tripofisch.com/sturgeon/lab-notebook/fixed-pst-end-20261231.html) · 2026-12-31 · completed
 - [Can separate travel times improve the first day above Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-transit-20261231.html) · 2026-12-31 · completed
@@ -153,6 +154,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Which Delta channel supplied each gauge comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-element-20261231.html) · 2026-12-31 · completed
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed
+- [Will the persistent salt signal survive a new measurement window?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-forward-20261231.html) · 2026-12-31 · running
+- [What if a steady change lasts for just one tide?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-context-20261231.html) · 2026-12-31 · completed
+- [Should steady salt transport be allowed to outrun local mixing?](https://tripofisch.com/sturgeon/lab-notebook/delta-drift-20261231.html) · 2026-12-31 · completed
 - [Can the connected channels explain where the Delta salt forecast drifts?](https://tripofisch.com/sturgeon/lab-notebook/delta-dispersion-20261231.html) · 2026-12-31 · completed
 - [Can the Delta comparisons survive a missing baseline?](https://tripofisch.com/sturgeon/lab-notebook/delta-comparator-support-20261231.html) · 2026-12-31 · completed
 - [Does a second download erase when we first knew a Delta reading?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-20261231.html) · 2026-12-31 · completed
@@ -160,6 +164,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a depth-aware boundary match both ways of counting flow?](https://tripofisch.com/sturgeon/lab-notebook/delta-bay-linear-depth-20261231.html) · 2026-12-31 · completed
 - [Do the Bay currents follow the selected Delta forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-bay-coupling-20261231.html) · 2026-12-31 · completed
 - [Can a measured conductivity pulse be followed through the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-arrival-20261231.html) · 2026-12-31 · completed
+- [Why did the November 19 run start with closed gates?](https://tripofisch.com/sturgeon/lab-notebook/cross-channel-origin-20261231.html) · 2026-12-31 · completed
+- [Did the Delta Cross Channel carry water while the gates were shut?](https://tripofisch.com/sturgeon/lab-notebook/cross-channel-log-20261231.html) · 2026-12-31 · completed
+- [Can we tell slack water from a closed gate at forecast time?](https://tripofisch.com/sturgeon/lab-notebook/cross-channel-edge-20261231.html) · 2026-12-31 · completed
 - [Does the Pacific grid reach the Point Reyes tide gauge?](https://tripofisch.com/sturgeon/lab-notebook/coast-issued-tide-20261231.html) · 2026-12-31 · running
 - [Does the shallowest water at China Camp explain most of the temperature error?](https://tripofisch.com/sturgeon/lab-notebook/china-camp-depth-20261231.html) · 2026-12-31 · completed
 - [What happens to forecasts of exactly the same low water as the date approaches?](https://tripofisch.com/sturgeon/lab-notebook/china-camp-ages-20261231.html) · 2026-12-31 · completed

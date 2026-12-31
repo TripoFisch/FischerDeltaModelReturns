@@ -1,0 +1,5 @@
+# Separate sampling support from availability
+
+Before reading values, a query confined to the six registered windows found no DLC discharge rows with recorded retrieval no later than the issue. The archived row counts were consistent with hourly support in the earlier starts and 15-minute support on November 19. Nothing in this test has verified issue-time provenance. The as-of answer is unavailable on each start. Do not treat the later downloads as timely, nor as evidence that nobody possessed such measurements earlier.
+
+For a conditional diagnosis use only sampling times at or before each issue. Keep the predeclared edge tests. Report the archived samples as present, separately from retaining the whole hours only. For a quarter-hour series, include each of the other three possible hourly phases separately and use the small sample's full support. Never average across the launch or interpolate a missing reading. Ensure all phase subsamples use the same end cutoff. An off-hour phase that lacks reports is unavailable. This conditional reconstruction cannot set a forecast or override an original gate command.

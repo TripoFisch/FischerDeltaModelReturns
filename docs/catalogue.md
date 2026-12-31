@@ -4217,6 +4217,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md)
 
+## Validation archive / cross_channel_edge_20261231
+
+- [`tools/validation/cross_channel_edge_20261231/intervals.md`](../tools/validation/cross_channel_edge_20261231/intervals.md)
+- [`tools/validation/cross_channel_edge_20261231/plan.md`](../tools/validation/cross_channel_edge_20261231/plan.md)
+- [`tools/validation/cross_channel_edge_20261231/reproduction.md`](../tools/validation/cross_channel_edge_20261231/reproduction.md)
+
+## Validation archive / cross_channel_log_20261231
+
+- [`tools/validation/cross_channel_log_20261231/plan.md`](../tools/validation/cross_channel_log_20261231/plan.md)
+- [`tools/validation/cross_channel_log_20261231/reproduction.md`](../tools/validation/cross_channel_log_20261231/reproduction.md)
+
+## Validation archive / cross_channel_origin_20261231
+
+- [`tools/validation/cross_channel_origin_20261231/plan.md`](../tools/validation/cross_channel_origin_20261231/plan.md)
+- [`tools/validation/cross_channel_origin_20261231/reproduction.md`](../tools/validation/cross_channel_origin_20261231/reproduction.md)
+
 ## Validation archive / delta_arrival_20261231
 
 - [`tools/validation/delta_arrival_20261231/README.md`](../tools/validation/delta_arrival_20261231/README.md)
@@ -4305,6 +4321,21 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_dispersion_20261231/README.md`](../tools/validation/delta_dispersion_20261231/README.md)
 - [`tools/validation/delta_dispersion_20261231/plan.md`](../tools/validation/delta_dispersion_20261231/plan.md)
+
+## Validation archive / delta_drift_20261231
+
+- [`tools/validation/delta_drift_20261231/README.md`](../tools/validation/delta_drift_20261231/README.md)
+- [`tools/validation/delta_drift_20261231/plan.md`](../tools/validation/delta_drift_20261231/plan.md)
+
+## Validation archive / delta_drift_context_20261231
+
+- [`tools/validation/delta_drift_context_20261231/README.md`](../tools/validation/delta_drift_context_20261231/README.md)
+- [`tools/validation/delta_drift_context_20261231/plan.md`](../tools/validation/delta_drift_context_20261231/plan.md)
+
+## Validation archive / delta_drift_forward_20261231
+
+- [`tools/validation/delta_drift_forward_20261231/README.md`](../tools/validation/delta_drift_forward_20261231/README.md)
+- [`tools/validation/delta_drift_forward_20261231/plan.md`](../tools/validation/delta_drift_forward_20261231/plan.md)
 
 ## Validation archive / delta_early_water_20261230
 
@@ -5203,6 +5234,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/forecast_pairing_20261230/README.md`](../tools/validation/forecast_pairing_20261230/README.md)
 - [`tools/validation/forecast_pairing_20261230/plan.md`](../tools/validation/forecast_pairing_20261230/plan.md)
+
+## Validation archive / fork_balance_20261231
+
+- [`tools/validation/fork_balance_20261231/plan.md`](../tools/validation/fork_balance_20261231/plan.md)
+- [`tools/validation/fork_balance_20261231/reproduction.md`](../tools/validation/fork_balance_20261231/reproduction.md)
 
 ## Validation archive / fork_blend_20261231
 
