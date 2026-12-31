@@ -1,0 +1,7 @@
+# Can a change in direction keep the speed bounded?
+
+The cubic and quartic profiles restored all 13,681,248 half-face transfers under the tolerance, but raised the sampled Bay peak by 2.17 percent. This exceeds the one-percent gate. The closure shares a single normal trace across both sides of an interior face. A compatible tangential component is free within each triangle.
+
+Test the same half-face correction while allowing tangential components of the two profile terms. Use the smallest squared tangential edit that keeps every Bernstein control point within 1.01 times the same-hour maximum magnitude of the decoded pressure change on that mesh. Nonnegative Bernstein weights sum to one, so the bound extends throughout a triangle, including between the previous samples. Elevate the degree from eight through sixteen and thirty-two if needed to tighten the convex bound. If still infeasible, try a supplementary cubic interior vector that vanishes on all edges. Keep an exact record of any unresolved element and the effect on velocity and perturbation energy.
+
+Require the original exterior, shared normal and half-face checks, dry and critical support, finite coefficients and the additional same-hour upper bound on all affected triangles. Check the actual polynomial normal after float32 coefficient storage. Keep the independent endpoint and trace failures visible. The strict endpoint criterion remains a separate question. A bounded energy correction still cannot establish better real-world accuracy or be used with the current FDF1 interpolator.

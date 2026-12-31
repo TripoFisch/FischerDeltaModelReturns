@@ -1,0 +1,7 @@
+# Does collecting a reading twice erase what we knew at forecast time?
+
+Compare the retained 02:52 UTC and 07:15 UTC numerical records on 31 December 2026. Use the common ten days ending at the 04:45 UTC forecast origin for buoy, state, federal river and tide observations. Require an unchanged station identity and unit, valid observation time and value and an actual first-snapshot receipt before the origin. For every repeat classify a value or qualifier revision separately from an unchanged copy. Never treat a correction as the older value. Report absent later observations separately and do not infer what happened between collections.
+
+Replay a buoy-only update in a disposable database. For each series keep its last attempted refresh of the latest timestamp separately from the receipt for the present value. Test NULL, partial updates, out-of-order samples, changed quality flags, changes back to earlier values and empty batches. Require the same values, qualifiers, row counts and last-contact behavior as the ordinary store. Require all changed values to take their actual new receipt. Compare changed SQLite rows and elapsed time over five repetitions of each policy in alternating order. Keep all issued forecasts and archives intact.
+
+Count loss of eligible readings and complete series, separately at each source and for the known six-hour lag at the Grizzly Bay salt gauge. Never substitute or manufacture old receipts. A snapshot pair does not establish forecast skill. A change of salt initialization requires its own later verification.
