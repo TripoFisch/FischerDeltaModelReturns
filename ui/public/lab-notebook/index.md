@@ -16,6 +16,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do transport time and storage explain chemistry at four aqueduct stations?](https://tripofisch.com/sturgeon/lab-notebook/watershed-intake-alternatives-20261231.html) · 2026-12-31 · completed
 - [Does each Delta version supply its own water to the export canals?](https://tripofisch.com/sturgeon/lab-notebook/watershed-canals-20261231.html) · 2026-12-31 · completed
 - [Can a model version carry only its own intake water through the canals?](https://tripofisch.com/sturgeon/lab-notebook/watershed-canal-version-20261231.html) · 2026-12-31 · completed
+- [Does the Clifton Court signal repeat through summer and fall?](https://tripofisch.com/sturgeon/lab-notebook/watershed-banks-seasons-20261231.html) · 2026-12-31 · completed
 - [Can the separate tributary clocks transfer to the San Joaquin?](https://tripofisch.com/sturgeon/lab-notebook/vernalis-transfer-20261231.html) · 2026-12-31 · completed
 - [How much of the Vernalis error belongs to a single reading?](https://tripofisch.com/sturgeon/lab-notebook/vernalis-trace-20261231.html) · 2026-12-31 · completed
 - [Can missing adjacent readings conceal large changes at a gauge?](https://tripofisch.com/sturgeon/lab-notebook/vernalis-gap-20261231.html) · 2026-12-31 · completed
@@ -55,11 +56,20 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the Delta comparisons survive a missing baseline?](https://tripofisch.com/sturgeon/lab-notebook/delta-comparator-support-20261231.html) · 2026-12-31 · completed
 - [Can a measured conductivity pulse be followed through the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-arrival-20261231.html) · 2026-12-31 · completed
 - [Does the Pacific grid reach the Point Reyes tide gauge?](https://tripofisch.com/sturgeon/lab-notebook/coast-issued-tide-20261231.html) · 2026-12-31 · running
+- [Will a correction for water already in transit help on later floods?](https://tripofisch.com/sturgeon/lab-notebook/cache-verify-20261231.html) · 2026-12-31 · completed
 - [Did a high-flow pulse move from Rumsey to Yolo?](https://tripofisch.com/sturgeon/lab-notebook/cache-pulse-20261231.html) · 2026-12-31 · completed
 - [Can temporary storage reproduce earlier Cache Creek floods?](https://tripofisch.com/sturgeon/lab-notebook/cache-passage-20261231.html) · 2026-12-31 · completed
+- [Was water already missing between Rumsey and Yolo before the flood?](https://tripofisch.com/sturgeon/lab-notebook/cache-lateral-20261231.html) · 2026-12-31 · completed
+- [Can measured channel sections explain travel time on Cache Creek?](https://tripofisch.com/sturgeon/lab-notebook/cache-geometry-20261231.html) · 2026-12-31 · completed
+- [Does a widening floodplain slow the crest enough to match Yolo?](https://tripofisch.com/sturgeon/lab-notebook/cache-flood-20261231.html) · 2026-12-31 · completed
 - [Does the second Cache Creek crest move faster?](https://tripofisch.com/sturgeon/lab-notebook/cache-crests-20261231.html) · 2026-12-31 · completed
+- [Which flood pulse drove the large rise error at Yolo?](https://tripofisch.com/sturgeon/lab-notebook/cache-clock-20261231.html) · 2026-12-31 · completed
+- [Do older Cache Creek floods rise when the simple storage model predicts?](https://tripofisch.com/sturgeon/lab-notebook/cache-archive-20261231.html) · 2026-12-31 · completed
 - [Which forecast follows observed offshore wind direction after the native forecast ends?](https://tripofisch.com/sturgeon/lab-notebook/bay-wind-verification-20261231.html) · 2026-12-31 · running
 - [Can one weather field continue the Bay and coastal wind across the join?](https://tripofisch.com/sturgeon/lab-notebook/bay-wind-handoff-20261231.html) · 2026-12-31 · completed
+- [How often do issued Bay forecasts miss the water conditions used in the green sturgeon screen?](https://tripofisch.com/sturgeon/lab-notebook/bay-water-windows-20261231.html) · 2026-12-31 · completed
+- [Can sealed histories recover the missing China Camp temperature test?](https://tripofisch.com/sturgeon/lab-notebook/bay-thermal-receipts-20261231.html) · 2026-12-31 · completed
+- [Does the China Camp temperature error repeat with the sun or the tides?](https://tripofisch.com/sturgeon/lab-notebook/bay-thermal-memory-20261231.html) · 2026-12-31 · completed
 - [Why do the Bay and offshore winds disagree at the same place?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-axes-20261231.html) · 2026-12-31 · completed
 - [Can timely weather forecasts fill the missing Bay wind for floating objects?](https://tripofisch.com/sturgeon/lab-notebook/bay-native-wind-20261231.html) · 2026-12-31 · completed
 - [Where does the measured shelf end at Martinez?](https://tripofisch.com/sturgeon/lab-notebook/bay-martinez-shelf-20261231.html) · 2026-12-31 · completed
@@ -69,6 +79,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [What do we miss when we keep one forecast value every six hours?](https://tripofisch.com/sturgeon/lab-notebook/bay-forecast-sampling-20261231.html) · 2026-12-31 · completed
 - [Does the historical Bay current field carry the Delta’s freshwater to sea?](https://tripofisch.com/sturgeon/lab-notebook/bay-exchange-20261231.html) · 2026-12-31 · completed
 - [Can we predict what the current meter actually samples?](https://tripofisch.com/sturgeon/lab-notebook/bay-current-layers-20261231.html) · 2026-12-31 · completed
+- [Can a measured salt gradient separate channel and shoal currents?](https://tripofisch.com/sturgeon/lab-notebook/bay-buoyant-exchange-20261231.html) · 2026-12-31 · completed
 - [Can mapped banks explain gaps in eight regions?](https://tripofisch.com/sturgeon/lab-notebook/water-support-20261230.html) · 2026-12-30 · completed
 - [Are isolated pressure jumps coming from sections where a slow-water equation does not apply?](https://tripofisch.com/sturgeon/lab-notebook/turner-storage-scope-20261230.html) · 2026-12-30 · completed
 - [How much of the apparent level penalty depends on the clock at Turner?](https://tripofisch.com/sturgeon/lab-notebook/turner-shear-guards-20261230.html) · 2026-12-30 · completed

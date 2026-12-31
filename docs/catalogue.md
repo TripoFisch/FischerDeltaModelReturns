@@ -377,6 +377,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_bounded_heat_20261229/reproduce.md`](../tools/validation/bay_bounded_heat_20261229/reproduce.md)
 - [`tools/validation/bay_bounded_heat_20261229/shared-plan.md`](../tools/validation/bay_bounded_heat_20261229/shared-plan.md)
 
+## Validation archive / bay_buoyant_exchange_20261231
+
+- [`tools/validation/bay_buoyant_exchange_20261231/BANKS.md`](../tools/validation/bay_buoyant_exchange_20261231/BANKS.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/BOUNDS.md`](../tools/validation/bay_buoyant_exchange_20261231/BOUNDS.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/DELTA.md`](../tools/validation/bay_buoyant_exchange_20261231/DELTA.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/FRONT.md`](../tools/validation/bay_buoyant_exchange_20261231/FRONT.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/GAUGES.md`](../tools/validation/bay_buoyant_exchange_20261231/GAUGES.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/HORIZON.md`](../tools/validation/bay_buoyant_exchange_20261231/HORIZON.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/PLAN.md`](../tools/validation/bay_buoyant_exchange_20261231/PLAN.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/PRESSURE.md`](../tools/validation/bay_buoyant_exchange_20261231/PRESSURE.md)
+- [`tools/validation/bay_buoyant_exchange_20261231/README.md`](../tools/validation/bay_buoyant_exchange_20261231/README.md)
+
 ## Validation archive / bay_cadence_20261227
 
 - [`tools/validation/bay_cadence_20261227/README.md`](../tools/validation/bay_cadence_20261227/README.md)
@@ -3272,6 +3284,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_thermal_gaps_20261229/warm-plan.md`](../tools/validation/bay_thermal_gaps_20261229/warm-plan.md)
 - [`tools/validation/bay_thermal_gaps_20261229/week-plan.md`](../tools/validation/bay_thermal_gaps_20261229/week-plan.md)
 
+## Validation archive / bay_thermal_memory_20261231
+
+- [`tools/validation/bay_thermal_memory_20261231/plan.md`](../tools/validation/bay_thermal_memory_20261231/plan.md)
+
+## Validation archive / bay_thermal_receipts_20261231
+
+- [`tools/validation/bay_thermal_receipts_20261231/plan.md`](../tools/validation/bay_thermal_receipts_20261231/plan.md)
+
 ## Validation archive / bay_thermal_source_20261229
 
 - [`tools/validation/bay_thermal_source_20261229/README.md`](../tools/validation/bay_thermal_source_20261229/README.md)
@@ -3542,6 +3562,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_wake_transport_20261229/wake-transport-slack-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-slack-plan.md)
 - [`tools/validation/bay_wake_transport_20261229/wake-transport-split-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-split-plan.md)
 - [`tools/validation/bay_wake_transport_20261229/wake-transport-wave-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-wave-plan.md)
+
+## Validation archive / bay_water_windows_20261231
+
+- [`tools/validation/bay_water_windows_20261231/plan.md`](../tools/validation/bay_water_windows_20261231/plan.md)
 
 ## Validation archive / bay_west_delta_20261228
 
@@ -3893,9 +3917,31 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/buoy10_returns_20261227/protocol.md`](../tools/validation/buoy10_returns_20261227/protocol.md)
 - [`tools/validation/buoy10_returns_20261227/return-rate.md`](../tools/validation/buoy10_returns_20261227/return-rate.md)
 
+## Validation archive / cache_archive_20261231
+
+- [`tools/validation/cache_archive_20261231/README.md`](../tools/validation/cache_archive_20261231/README.md)
+- [`tools/validation/cache_archive_20261231/plan.md`](../tools/validation/cache_archive_20261231/plan.md)
+
+## Validation archive / cache_clock_20261231
+
+- [`tools/validation/cache_clock_20261231/plan.md`](../tools/validation/cache_clock_20261231/plan.md)
+
 ## Validation archive / cache_crests_20261231
 
 - [`tools/validation/cache_crests_20261231/plan.md`](../tools/validation/cache_crests_20261231/plan.md)
+
+## Validation archive / cache_flood_20261231
+
+- [`tools/validation/cache_flood_20261231/README.md`](../tools/validation/cache_flood_20261231/README.md)
+- [`tools/validation/cache_flood_20261231/plan.md`](../tools/validation/cache_flood_20261231/plan.md)
+
+## Validation archive / cache_geometry_20261231
+
+- [`tools/validation/cache_geometry_20261231/plan.md`](../tools/validation/cache_geometry_20261231/plan.md)
+
+## Validation archive / cache_lateral_20261231
+
+- [`tools/validation/cache_lateral_20261231/plan.md`](../tools/validation/cache_lateral_20261231/plan.md)
 
 ## Validation archive / cache_passage_20261231
 
@@ -3904,6 +3950,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / cache_pulse_20261231
 
 - [`tools/validation/cache_pulse_20261231/plan.md`](../tools/validation/cache_pulse_20261231/plan.md)
+
+## Validation archive / cache_verify_20261231
+
+- [`tools/validation/cache_verify_20261231/compatibility.md`](../tools/validation/cache_verify_20261231/compatibility.md)
+- [`tools/validation/cache_verify_20261231/plan.md`](../tools/validation/cache_verify_20261231/plan.md)
+
+## Validation archive / canal_banks_seasons_20261231
+
+- [`tools/validation/canal_banks_seasons_20261231/README.md`](../tools/validation/canal_banks_seasons_20261231/README.md)
 
 ## Validation archive / canal_pump_views_20261231
 

@@ -1,0 +1,63 @@
+{
+  "id": "cache-clock-20261231",
+  "title": "Which flood pulse drove the large rise error at Yolo?",
+  "date": "2026-12-31",
+  "status": "completed",
+  "phase": "River routing",
+  "summary": "One storm caused 31 of the 34 hours of total first-rise error with two stores. On 3 January 2026, a first pulse at Yolo crossed half-height. The model only crossed during the second pulse.",
+  "question": "Did routing put the crest in the wrong place, or did an earlier pulse change which hour crossed half-height?",
+  "method": [
+    "We reproduced the four dates, all hydrograph errors and earlier clocks before checking the number of half-height crossings. We retained missing edge peaks. We measured the first crossing of the observed threshold and the last rise to each curve’s half-height before its maximum."
+  ],
+  "measured": [
+    "Signed errors in hours, all upward half-height crossings within each window, edge availability and contribution to aggregate first-rise error."
+  ],
+  "results": [
+    "In the event starting 3 January, Yolo crossed half-height at hours 38 and 67. With two stores the first and only crossing came at hour 69. The peak was too close to the edge to score. The early pulse still matters even though the later rise was only two hours late.",
+    "Across four storms the two-store first-rise absolute error was 8.50 hours against 1.75 hours for a fixed shift. On the rise nearest the maximum both had 1.25 hours of error. At the common observed threshold both missed the early January pulse by over 30 hours. Average error at that threshold was 8.75 hours with two stores and 9.25 with a fixed shift."
+  ],
+  "limitations": [
+    "These four storms were already examined. The end of the January window censors the crest. The comparison diagnoses the threshold failure and does not isolate an intervening source of water."
+  ],
+  "reproduction": [
+    "Run the private reproduction in cache_archive_20261231/README.md. The earlier aggregate digest is checked against the full local recalculation."
+  ],
+  "physics": "Smoothing reduced one early pulse below the threshold. The large timing difference therefore combines a height error with two separate flood pulses. The fixed shift also missed the measured threshold in that event.",
+  "prediction": "The earlier timing regression is genuine for the first crossing. It does not establish that travel of the later pulse was 31 hours too slow.",
+  "decision": "Keep all four clocks. Investigate water gain or loss between stations alongside wave speed. Preserve the current operational model.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered the protocol before opening new results."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Keep all four clocks. Investigate water gain or loss between stations alongside wave speed. Preserve the current operational model."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/cache_archive_20261231/README.md"
+    },
+    {
+      "label": "clock.json",
+      "path": "tools/validation/cache_clock_20261231/clock.json"
+    },
+    {
+      "label": "crossings.py",
+      "path": "tools/validation/cache_clock_20261231/crossings.py"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/cache_clock_20261231/plan.md"
+    },
+    {
+      "label": "result.json",
+      "path": "tools/validation/cache_passage_20261231/result.json"
+    }
+  ]
+}

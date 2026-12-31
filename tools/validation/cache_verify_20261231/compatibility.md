@@ -1,0 +1,5 @@
+# Numerical compatibility amendment, 31 December 2026 UTC
+
+The initial registration is retained in registered_initial.json. Loading the later controls stopped before generating output or running a new routing method. The exact comparison with the previously published first crossing failed. Two mathematically equivalent half-height expressions can round to opposite sides of an exactly equal sample. The archive had evaluated (peak + base) / 2. The earlier published routing.py added (peak - base) / 2 to the base instead.
+
+Use the original routing.timing result directly for the hourly first crossing only, preserving that definition at the bit level. Keep all other clocks and the quarter-hour calculation unchanged. Reproduce every earlier score and event from the unmodified archive, rerun synthetic ties and preserve both initial and updated hashes before attempting this comparison again. No station readings, storm dates, model scores or clocks from the later test were printed or inspected. No changes to the candidates, thresholds or event screen.

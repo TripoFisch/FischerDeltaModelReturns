@@ -1,0 +1,21 @@
+# Can a measured density gradient drive different currents in a shoal and in its channel?
+
+Registered 31 December 2026 before computing any density contrasts, pressure response or scores. The initial source inspection checked station listings, ranges, timestamps and prior experiments.
+
+## Why this is different
+
+Earlier work at Bay Point, Toland and other sites tested vertical pressure, signed overturning and lateral density observations. The [previous Bay profile experiment](../bay_current_layers_20261231/README.md) compared lateral and vertical velocity models individually. The new experiment couples the two dimensions under one prescribed section transport at the PORTS meters. A second phase will test whether differences in salt advection generate lateral pressure instead of imposing it externally.
+
+The working hypotheses come from measurements of [shoal and channel exchange in South Bay](https://doi.org/10.1175/JPO-D-11-065.1) and [lateral fronts in northern San Francisco Bay](https://doi.org/10.1029/2002JC001392). They motivate a test and do not determine our parameter values. See also the [previous signed shear result](../bay_bed_density_20261229/README.md).
+
+## Eligible inputs
+
+Use the archived two-hour current vectors, deployment metadata, meter observations and registered bathymetry classes in the previous profile experiment. Use the frozen 15-minute USGS specific conductance and water temperature readings over the shared interval from 5 November 2026 at 02 UTC through 16 December at 22 UTC. These are provisional measurements made during the test period. They can support a diagnostic reconstruction only. Verify lengths, checksums, missing readings, ranges, qualifiers and pair counts.
+
+Use the same station order for both archive sources. For Martinez use Carquinez Bridge (11455820) to Benicia (11455780). For Southampton Shoal use Alcatraz (374938122251801) to the Richmond–San Rafael Bridge (375607122264701). For both Oakland meters use Pier 17 (374811122235001) to Dumbarton Bridge (373015122071000) as a regional South Bay sensitivity only. These southern instruments do not lie on the direct line between those gauges. At Alcatraz and Pier 17 the only available observation stands for both levels. With two observations, use the upper and lower records separately. Preserve gaps. Compute practical salinity from specific conductance at 25 °C with the existing PSS-78 helper and surface density with the model's EOS-80 implementation and measured temperatures. Keep observations that contradict the expected pressure sign. Compare an alternative using the common fixed 15 °C for all densities, and a separate trailing 25-hour estimate. Treat the local horizontal distance as a chord and test doubling it. Do not use measured currents in the forcing or to choose a reversal time.
+
+## Score and controls
+
+Use the real-time primary bins, the same eligibility checks for upper and lower coverage as the profile study, and report default-bin vector error in cm/s, secondary paired-bin contrast, sign near reversals and total flux error. The Martinez sensor scans distance at a fixed height. Its range contrast cannot validate vertical stratification. Discard the first seven days. Divide the scored period into two equal halves by clock. Split the phases using the Sturgeon archive mean projected on the published positive flood axis. Keep a separate all-observation score when a paired gradient is unavailable. Only report error where at least 24 matched times exist. No forecast claim from this short overlap.
+
+The primary test is whether the time-varying pressure reduces vector error at both northern meters relative to the same conservative two-layer calculation without density forcing, in both halves and both section widths. Include the coarsened depth-mean NOAA archive and its historical Sturgeon correction. Apply every operator identically to each. Compare against a uniform column, a normalized log profile, the previous density-free two-band calculation and reversed pressure. Show measured bed support explicitly. Withhold any operational recommendation if geometry or sensor support is missing, comparison at the other sites degrades materially, timing is unconfirmed or the identically sampled source is stronger.
