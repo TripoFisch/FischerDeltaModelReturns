@@ -2616,6 +2616,8 @@ Used in:
 - `docs/lab-notebook/snapshots/impedance-shear-20261229/python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `docs/lab-notebook/snapshots/impedance-tangent-20261229/python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `docs/lab-notebook/snapshots/impedance-wave-20261229/python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
+- `docs/lab-notebook/snapshots/watershed-native-fields-20261231/docs/format.md:180`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
+- `docs/lab-notebook/snapshots/watershed-native-fields-20261231/docs/format.md:245`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/biology/sidecar.py:38`: SYNODIC_MONTH_DAYS = 29.530_588_853  # mean synodic lunar month, days (ref:godin1972)
 - `python/fdmr_plugins/fvcom/correct.py:247`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:83`: ref:godin1972), so of two closer than that the smaller (later in `names`)
@@ -3075,6 +3077,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 Used in:
 
 - `docs/format.md:159`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
+- `docs/lab-notebook/snapshots/watershed-native-fields-20261231/docs/format.md:159`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:477`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
@@ -3304,11 +3307,13 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
+- `docs/lab-notebook/snapshots/bay-native-wind-20261231/python/fdmr_runner/bay.py:721`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 - `docs/lab-notebook/snapshots/bayfvcom-archive-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/bayfvcom-balance-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/bayfvcom-coastal-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/bayfvcom-grid-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/bayfvcom-tidal-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
+- `docs/lab-notebook/snapshots/berms-corners-20261229/python/fdmr_runner/bay.py:721`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 - `docs/lab-notebook/snapshots/impedance-arithmetic-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/impedance-engine-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/impedance-interior-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
@@ -3321,6 +3326,8 @@ Used in:
 - `docs/lab-notebook/snapshots/impedance-shear-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/impedance-tangent-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `docs/lab-notebook/snapshots/impedance-wave-20261229/python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
+- `docs/lab-notebook/snapshots/outlet-fallback-20261229/python/fdmr_runner/bay.py:721`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
+- `docs/lab-notebook/snapshots/wcofs-wind-frame-20261231/python/fdmr_runner/coast.py:851`: vector difference, complex correlation, ref:kundu1976); each one's mean
 - `python/fdmr_plugins/fvcom/correct.py:468`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `python/fdmr_runner/bay.py:721`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
 - `python/fdmr_runner/coast.py:851`: vector difference, complex correlation, ref:kundu1976); each one's mean
@@ -3335,6 +3342,7 @@ Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
 
 Used in:
 
+- `docs/lab-notebook/snapshots/wcofs-wind-frame-20261231/python/fdmr_runner/coast.py:811`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `python/fdmr_plugins/registry.py:312`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
 - `python/fdmr_runner/coast.py:811`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
@@ -4085,6 +4093,7 @@ Checked: OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB
 
 Used in:
 
+- `docs/lab-notebook/snapshots/wcofs-wind-frame-20261231/python/fdmr_runner/coast.py:77`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `docs/specification.md:689`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_runner/coast.py:77`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
@@ -5799,7 +5808,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3529)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3535)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6945,7 +6954,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3529)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3535)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

@@ -62,6 +62,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`docs/lab-notebook/README.md`](lab-notebook/README.md)
 - [`docs/lab-notebook/snapshots/report-card-audit-20261227/docs/current-model.md`](lab-notebook/snapshots/report-card-audit-20261227/docs/current-model.md)
+- [`docs/lab-notebook/snapshots/watershed-native-fields-20261231/docs/format.md`](lab-notebook/snapshots/watershed-native-fields-20261231/docs/format.md)
 
 ## Guides / operations
 
@@ -4206,6 +4207,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_barrier_clock_20261231/README.md`](../tools/validation/delta_barrier_clock_20261231/README.md)
 
+## Validation archive / delta_bay_coupling_20261231
+
+- [`tools/validation/delta_bay_coupling_20261231/CLOCK.md`](../tools/validation/delta_bay_coupling_20261231/CLOCK.md)
+- [`tools/validation/delta_bay_coupling_20261231/FORWARD.md`](../tools/validation/delta_bay_coupling_20261231/FORWARD.md)
+- [`tools/validation/delta_bay_coupling_20261231/HANDOFF.md`](../tools/validation/delta_bay_coupling_20261231/HANDOFF.md)
+- [`tools/validation/delta_bay_coupling_20261231/MIXED.md`](../tools/validation/delta_bay_coupling_20261231/MIXED.md)
+- [`tools/validation/delta_bay_coupling_20261231/PLAN.md`](../tools/validation/delta_bay_coupling_20261231/PLAN.md)
+- [`tools/validation/delta_bay_coupling_20261231/README.md`](../tools/validation/delta_bay_coupling_20261231/README.md)
+- [`tools/validation/delta_bay_coupling_20261231/ROUND.md`](../tools/validation/delta_bay_coupling_20261231/ROUND.md)
+
 ## Validation archive / delta_bed_heat_20261230
 
 - [`tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md`](../tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md)
@@ -4870,6 +4881,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_tide_clock_20261231/README.md`](../tools/validation/delta_tide_clock_20261231/README.md)
 
+## Validation archive / delta_tide_endpoint_20261231
+
+- [`tools/validation/delta_tide_endpoint_20261231/README.md`](../tools/validation/delta_tide_endpoint_20261231/README.md)
+
+## Validation archive / delta_tide_tail_20261231
+
+- [`tools/validation/delta_tide_tail_20261231/README.md`](../tools/validation/delta_tide_tail_20261231/README.md)
+
 ## Validation archive / delta_travel_heat_20261230
 
 - [`tools/validation/delta_travel_heat_20261230/README.md`](../tools/validation/delta_travel_heat_20261230/README.md)
@@ -5021,6 +5040,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / fish_history
 
 - [`tools/validation/fish_history/README.md`](../tools/validation/fish_history/README.md)
+
+## Validation archive / fixed_pst_end_20261231
+
+- [`tools/validation/fixed_pst_end_20261231/PLAN.md`](../tools/validation/fixed_pst_end_20261231/PLAN.md)
+- [`tools/validation/fixed_pst_end_20261231/README.md`](../tools/validation/fixed_pst_end_20261231/README.md)
 
 ## Validation archive / flooded_ground
 
@@ -6027,6 +6051,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_causal/README.md`](../tools/validation/river_causal/README.md)
 
+## Validation archive / river_duplicate_columns_20261231
+
+- [`tools/validation/river_duplicate_columns_20261231/README.md`](../tools/validation/river_duplicate_columns_20261231/README.md)
+- [`tools/validation/river_duplicate_columns_20261231/plan.md`](../tools/validation/river_duplicate_columns_20261231/plan.md)
+
 ## Validation archive / river_forcing_20261227
 
 - [`tools/validation/river_forcing_20261227/README.md`](../tools/validation/river_forcing_20261227/README.md)
@@ -6084,6 +6113,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_pulse_volume_20261231/README.md`](../tools/validation/river_pulse_volume_20261231/README.md)
 - [`tools/validation/river_pulse_volume_20261231/plan.md`](../tools/validation/river_pulse_volume_20261231/plan.md)
+
+## Validation archive / river_recession_20261231
+
+- [`tools/validation/river_recession_20261231/README.md`](../tools/validation/river_recession_20261231/README.md)
+- [`tools/validation/river_recession_20261231/plan.md`](../tools/validation/river_recession_20261231/plan.md)
 
 ## Validation archive / river_residual_20261231
 

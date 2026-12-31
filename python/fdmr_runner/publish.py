@@ -442,7 +442,8 @@ def _version_series(vid, own):
 
 
 def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: dict[str, list[Path]], store: Store,
-                     problems: list[dict], ledger_path: Path | None = None) -> None:
+                     problems: list[dict], ledger_path: Path | None = None, *,
+                     version_currents: bool = False) -> None:
     """Every model version the region declares (region.toml [versions]) beside
     the default one, which is this cycle as built (docs/format.md, "Model
     versions"). Each other version is a whole cycle in `versions/<id>/`: the
@@ -462,6 +463,7 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
     by_id = {r["id"]: r for r in index["reaches"]}
     listed: list[dict] = []
     made: dict[str, tuple[Path, dict, set[str]]] = {}
+    velocity_only: dict[str, set[str]] = {}
     for vid in decl["versions"]:
         if vid == default:
             continue
@@ -527,6 +529,12 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                 vproblems += [{"step": f"{e['id']} {p['step']}", "error": p["error"]} for p in e.get("problems", [])]
             vindex["reaches"] = [next((e for e in own if e["id"] == r["id"]), r) for r in vindex["reaches"]]
             version_handoffs(region, vdir, vindex, mine)
+            # The regular ledger records only the version's original predictors.
+            # A partial, currents-only dependency belongs in the field catalogue.
+            if version_currents:
+                from . import version_exchange
+
+                velocity_only[vid] = version_exchange.derive(region, cdir, index, vdir, vindex, mine)
             derived(region_dir, vdir, vindex, store, vproblems)
             if ledger_path is not None:
                 try:
@@ -548,13 +556,21 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     vproblems.append({"step": "prediction ledger", "error": str(e)[:300]})
             if vproblems:
                 vindex["problems"], vindex["status"] = vproblems, "degraded"
-            made[vid] = (vdir, vindex, mine)
+            made[vid] = (vdir, vindex, mine | velocity_only.get(vid, set()))
         except Exception as e:  # noqa: BLE001  the default is published whatever happens to another version
             print(f"version {vid}: left out: {e}", flush=True)
             problems.append({"step": f"version {vid} (left out of this cycle)", "error": str(e)[:300]})
             shutil.rmtree(vdir, ignore_errors=True)
+            if version_currents:
+                # A requested coupled publication is indivisible. Leave the old
+                # issue available, without installing a reference-only fallback.
+                raise
     # The default's own reaches are those another version publishes in their place.
     replaced = set().union(*(m for _, _, m in made.values()))
+    velocity_only[default] = set().union(*velocity_only.values())
+    for vid, (_, _, own_ids) in made.items():
+        # A full replacement by any version takes precedence in the default.
+        velocity_only[default] -= own_ids - velocity_only.get(vid, set())
     for vid, v in decl["versions"].items():
         if vid != default and vid not in made:
             continue
@@ -567,13 +583,18 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                          "were rerun for the full window with the original inflow at the junction. "
                          "The upstream river stays separate.")
         kind = _version_series(vid, [r for r in reaches if r["id"] in own_ids])
+        if velocity_only.get(vid) and vid != default:
+            about += (" Forecast currents downstream follow the change in network flow. "
+                      "Downstream water levels and water quality still use the reference forecast.")
         listed.append({"id": vid, "name": name, "about": about,
                        **({"ledger_kind": kind} if vid != default and kind != f"live:{vid}" else {}),
                        "path": "" if vid == default else f"versions/{vid}/",
                        **({"release": index["release"]} if index.get("release") else {}),
                        "model_version": index.get("model_version"),
                        "own": sorted(own_ids),
-                       "layers": {r["id"]: version_layers(r) for r in reaches if r["id"] in own_ids}})
+                       "layers": {r["id"]: (["u", "v"] if r["id"] in velocity_only.get(vid, set())
+                                            else version_layers(r))
+                                  for r in reaches if r["id"] in own_ids}})
     block = {"default": default, "list": listed}
     index["version"], index["versions"] = default, block
     for vid, (vdir, vindex, _) in made.items():
@@ -1177,6 +1198,7 @@ def publish(
     whatif: dict | None = None,
     versions: dict[str, list[Path]] | None = None,
     native_fields: bool = False,
+    version_currents: bool = False,
 ) -> Path:
     """Publish a cycle. With `as_of` (a hindcast), the cycle's "now" is that
     time: nothing measured after it is read; river forecasts are the issue in
@@ -1466,10 +1488,13 @@ def publish(
         index["places"] = "places.json"
     # The region's other model versions beside this one, the default (#172):
     # a live cycle's only; a hindcast, a trial and a what-if are the default's.
+    if version_currents and (not region.versions or not versions or hindcast or trial or whatif):
+        raise ValueError("version currents require a live cycle with a declared network alternative")
     if region.versions:
         if not (hindcast or trial or whatif):
             publish_versions(region, Path(region_dir), cdir, index, versions or {}, store, problems,
-                             beside / "ledger" / f"{index['region']}.sqlite" if beside else None)
+                             beside / "ledger" / f"{index['region']}.sqlite" if beside else None,
+                             version_currents=version_currents)
     elif versions:
         problems.append({"step": "versions", "error": f"given {sorted(versions)}, but the region declares none ([versions])"})
     if problems:
@@ -1578,6 +1603,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="validate and publish each version through the native prescribed cell interface")
     ap.add_argument("--with-reach", action="append", default=[], help="a reach published on its own schedule, to include (repeatable)")
     ap.add_argument("--as-of", help="a hindcast: publish as of this past time (UTC, 2026-11-21T00:00)")
+    ap.add_argument("--version-currents", action="store_true",
+                    help="project an alternative network's forecast flow change through shared hourly meshes")
     ap.add_argument("--version", action="append", default=[], metavar="ID=DIR",
                     help="a reach another model version publishes itself, as a linked reach's folder (repeatable; #172)")
     args = ap.parse_args(argv)
@@ -1597,6 +1624,7 @@ def main(argv: list[str] | None = None) -> int:
     extra = [Path(p) for p in args.with_reach]  # one not there is a problem the cycle reports (#55)
     cdir = publish(Path(args.region), store, out, args.days, datums=datums, ahead=args.ahead,
                    calibration=calibration, extra_reaches=extra, versions=versions, native_fields=args.native_fields,
+                   version_currents=args.version_currents,
                    as_of=int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp()) if args.as_of else None)
     # Each file once: a version's folder hard-links the default's.
     size = sum({(s.st_dev, s.st_ino): s.st_size for s in (f.stat() for f in cdir.rglob("*") if f.is_file())}.values())

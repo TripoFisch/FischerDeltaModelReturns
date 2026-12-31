@@ -1,6 +1,7 @@
 """Coverage clocks and extents are metadata, not supplied forcing or finite values."""
 
 from copy import deepcopy
+from datetime import datetime, time, timedelta, timezone
 import struct
 
 import pytest
@@ -113,7 +114,7 @@ def test_pst_end_after_eliminates_19_hour_carrier_shortfall_and_right_open_miss(
         w = Window(origin, 14 * DAY, 900)
         end_pst = pst_end_after(origin + 14 * DAY)
         # Must land on an exact fixed-PST midnight (08:00 UTC) and include the final closed target in right-open [start, end)
-        assert (end_pst + 28_800) % DAY == 0
+        assert datetime.fromtimestamp(end_pst, timezone.utc).time() == time(8)
         assert end_pst >= w.metadata()["last_target_utc_s"] + 900
         published = [Axis(origin, 900, (end_pst - origin) // 900)]
         native = Axis(origin, 300, (end_pst - origin) // 300 + 1)
@@ -154,3 +155,42 @@ def test_per_source_forcing_provenance_distinguishes_supplied_from_held_repeated
     assert rep["sources"]["weather"]["counts_by_policy"]["repeated"] == 3
     assert rep["sources"]["bay_mesh"]["continuous_supplied_horizon_s"] == 1800
     assert rep["sources"]["bay_mesh"]["segments"][-1]["policy"] == "extended"
+
+
+@pytest.mark.parametrize("day", ["2026-03-08", "2026-11-01", "2026-12-31", "2028-02-29"])
+def test_fixed_pst_midnight_matches_the_dss_clock_and_covers_each_last_hour(day):
+    from fdmr_plugins.dsm2 import dss
+    from fdmr_runner.forecast_coverage import pst_coupled_end, pst_end_after
+
+    pst = timezone(timedelta(hours=-8))
+    midnight = datetime.fromisoformat(day).replace(tzinfo=timezone.utc)
+    for n in range(96):
+        origin = int((midnight + timedelta(minutes=15*n)).timestamp())
+        target = origin + 14*DAY
+        exact = pst_end_after(target)
+        assert target < exact <= target + DAY
+        assert datetime.fromtimestamp(exact, pst).time() == time(0)
+        assert dss.label(exact)[1] == "2400"
+        assert dss.label(exact-900)[1] == "2345"
+        assert dss.label(exact+900)[1] == "0015"
+
+        # The scheduled 06:20 and 18:20 launches are five minutes into
+        # a quarter. An hourly ocean file must bracket the final fraction.
+        end = pst_coupled_end(origin + 300, 14*DAY)
+        assert end == pst_coupled_end(origin, 14*DAY)
+        assert datetime.fromtimestamp(end, timezone.utc).time() == time(8)
+        assert end - 3600 >= target
+        assert end - DAY - 3600 < target
+        assert (end - 900) >= target
+
+
+def test_midnight_and_fractional_last_hour_need_the_next_pst_day():
+    from fdmr_runner.forecast_coverage import pst_coupled_end, pst_end_after
+
+    t = int(datetime(2026, 12, 31, 8, tzinfo=timezone.utc).timestamp())
+    assert pst_end_after(t-1) == t
+    assert pst_end_after(t) == t+DAY
+    assert pst_coupled_end(t-3600, 0) == t
+    assert pst_coupled_end(t-2700, 0) == t+DAY
+    with pytest.raises(ValueError):
+        pst_coupled_end(t, -1)

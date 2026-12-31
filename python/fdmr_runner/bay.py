@@ -1277,9 +1277,9 @@ def main(argv: list[str] | None = None) -> int:
             if fit is not None and fit.has_wind and (work / "extension_check.json").exists():
                 extras["extension_check"] = json.loads((work / "extension_check.json").read_text(encoding="utf-8"))
             if fit is not None:
-                from .forecast_coverage import pst_end_after
+                from .forecast_coverage import pst_coupled_end
 
-                end = pst_end_after(now // HOUR * HOUR + args.end * DAY)
+                end = pst_coupled_end(now, args.end * DAY)
                 hours = {**hours, **extension_hours(cfg, fit, hours, latest, end, args.store,
                                                     Path(args.delta).resolve() if args.delta else None, coarse, edges)}
         except Exception as e:  # without the extension the Bay still has NOAA's 48 hours

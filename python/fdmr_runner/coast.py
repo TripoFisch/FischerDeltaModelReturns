@@ -1156,9 +1156,9 @@ def main(argv: list[str] | None = None) -> int:
                 f, _, _, check = r
                 if check:
                     extras["extension_check"] = check
-                from .forecast_coverage import pst_end_after
+                from .forecast_coverage import pst_coupled_end
 
-                end = pst_end_after(now // HOUR * HOUR + args.end * DAY)
+                end = pst_coupled_end(now, args.end * DAY)
                 hours = {**hours, **extension_hours(cfg, f, hours, held_wind(cfg, g, boxes), end, args.store)}
                 extras["extension_from"] = utc(ts[-1] + HOUR)
                 assumed.append({"input": "the coast past the model's forecast", "how": f"from {extras['extension_from']}: tides"

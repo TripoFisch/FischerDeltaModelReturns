@@ -15,6 +15,8 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can every reach use the same Sturgeon field interface without changing the water?](https://tripofisch.com/sturgeon/lab-notebook/watershed-native-fields-20261231.html) · 2026-12-31 · completed
 - [Do transport time and storage explain chemistry at four aqueduct stations?](https://tripofisch.com/sturgeon/lab-notebook/watershed-intake-alternatives-20261231.html) · 2026-12-31 · completed
 - [Which early measurements actually match the locked forecasts?](https://tripofisch.com/sturgeon/lab-notebook/watershed-first-readings-20261231.html) · 2026-12-31 · completed
+- [Does the last quarter-hour of the Delta tide disappear at the forecast edge?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-tail-20261231.html) · 2026-12-31 · completed
+- [Can we restore five-minute tidal propagation without moving already resolved peaks?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-endpoint-20261231.html) · 2026-12-31 · completed
 - [Does rounding near zero hide the crossing time between tide gauges?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-clock-20261231.html) · 2026-12-31 · completed
 - [Do the daily and twice-daily tides need different travel times?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-tide-bands-20261231.html) · 2026-12-31 · completed
 - [Where does the water reaching the Tom Paine pump sensor come from?](https://tripofisch.com/sturgeon/lab-notebook/watershed-delta-terminal-sources-20261231.html) · 2026-12-31 · completed
@@ -72,12 +74,14 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a better flow estimate at Gridley carry down the Feather?](https://tripofisch.com/sturgeon/lab-notebook/river-route-20261231.html) · 2026-12-31 · completed
 - [Can past errors separate a persistent flow deficit from a distorted tide?](https://tripofisch.com/sturgeon/lab-notebook/river-response-20261231.html) · 2026-12-31 · completed
 - [Can an observed supply difference persist through a second wave?](https://tripofisch.com/sturgeon/lab-notebook/river-residual-20261231.html) · 2026-12-31 · completed
+- [What happens when the river forecast ends on a falling wave?](https://tripofisch.com/sturgeon/lab-notebook/river-recession-20261231.html) · 2026-12-31 · completed
 - [Can we adjust the time a river pulse arrives without losing any of its water?](https://tripofisch.com/sturgeon/lab-notebook/river-pulse-volume-20261231.html) · 2026-12-31 · completed
 - [Can river history distinguish a moving pulse from a tidal reversal?](https://tripofisch.com/sturgeon/lab-notebook/river-passage-20261231.html) · 2026-12-31 · completed
 - [Can a quieter reach retain a real flow offset without missing a surge?](https://tripofisch.com/sturgeon/lab-notebook/river-offset-20261231.html) · 2026-12-31 · completed
 - [Can a rise in measured river flow improve a forecast without mistiming its recession?](https://tripofisch.com/sturgeon/lab-notebook/river-memory-20261231.html) · 2026-12-31 · completed
 - [Which river misses come from the wrong level, the wrong swing or a late pulse?](https://tripofisch.com/sturgeon/lab-notebook/river-loss-20261231.html) · 2026-12-31 · completed
 - [What does Sturgeon add to the river forecast it receives?](https://tripofisch.com/sturgeon/lab-notebook/river-guidance-20261231.html) · 2026-12-31 · completed
+- [Do repeated agency columns mean we have to omit a river?](https://tripofisch.com/sturgeon/lab-notebook/river-duplicate-columns-20261231.html) · 2026-12-31 · completed
 - [Can spring tides reach the high-level connection at Prospect Island?](https://tripofisch.com/sturgeon/lab-notebook/prospect-weir-20261231.html) · 2026-12-31 · completed
 - [Does the Prospect Island result survive two more later river conditions?](https://tripofisch.com/sturgeon/lab-notebook/prospect-transfer-20261231.html) · 2026-12-31 · completed
 - [Did the wetland change average flow or the tidal swings?](https://tripofisch.com/sturgeon/lab-notebook/prospect-tide-20261231.html) · 2026-12-31 · completed
@@ -111,6 +115,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Where does the tidal motion on the Miner Slough path go wrong?](https://tripofisch.com/sturgeon/lab-notebook/fork-downstream-20261231.html) · 2026-12-31 · completed
 - [Can a tidal fork lose energy without a jump at slack water?](https://tripofisch.com/sturgeon/lab-notebook/fork-blend-20261231.html) · 2026-12-31 · completed
 - [What do issued forecasts get right across the nine regions?](https://tripofisch.com/sturgeon/lab-notebook/forecast-evidence-20261231.html) · 2026-12-31 · completed
+- [Does the Delta carrier end at the correct Pacific midnight?](https://tripofisch.com/sturgeon/lab-notebook/fixed-pst-end-20261231.html) · 2026-12-31 · completed
 - [Can separate travel times improve the first day above Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-transit-20261231.html) · 2026-12-31 · completed
 - [Does the river join improve a new Feather forecast?](https://tripofisch.com/sturgeon/lab-notebook/feather-forward-20261231.html) · 2026-12-31 · blocked
 - [Does the nearer Yuba improve an unseen day above Star Bend?](https://tripofisch.com/sturgeon/lab-notebook/feather-branch-20261231.html) · 2026-12-31 · blocked
@@ -120,6 +125,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How far inland will the surface salt front reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-forward-20261231.html) · 2026-12-31 · running
 - [Does the surface salt-front check cover a full tide at the gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-front-clock-20261231.html) · 2026-12-31 · completed
 - [Can the Delta comparisons survive a missing baseline?](https://tripofisch.com/sturgeon/lab-notebook/delta-comparator-support-20261231.html) · 2026-12-31 · completed
+- [Do the Bay currents follow the selected Delta forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-bay-coupling-20261231.html) · 2026-12-31 · completed
 - [Can a measured conductivity pulse be followed through the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-arrival-20261231.html) · 2026-12-31 · completed
 - [Does the Pacific grid reach the Point Reyes tide gauge?](https://tripofisch.com/sturgeon/lab-notebook/coast-issued-tide-20261231.html) · 2026-12-31 · running
 - [Does the shallowest water at China Camp explain most of the temperature error?](https://tripofisch.com/sturgeon/lab-notebook/china-camp-depth-20261231.html) · 2026-12-31 · completed

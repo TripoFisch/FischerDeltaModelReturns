@@ -125,7 +125,24 @@ def pst_end_after(target_end_utc_s: int) -> int:
     date boundaries and daylight-saving transitions.
     """
     _integer(target_end_utc_s, "target end")
-    return ((target_end_utc_s - PST_OFFSET_S) // DAY_S + 1) * DAY_S + PST_OFFSET_S
+    local = target_end_utc_s + PST_OFFSET_S
+    return (local // DAY_S + 1) * DAY_S - PST_OFFSET_S
+
+
+def pst_coupled_end(clock_utc_s: int, duration_s: int) -> int:
+    """Right-open fixed-PST bound for a quarter-hour network and hourly sea.
+
+    Both meshes and their network must include the hourly sample on or
+    immediately after the final public target. The public quarter-hour clock
+    can be later than the floor of the hour used for the ocean metadata.
+    Keep scoring and source timestamps on their original grids.
+    """
+    _integer(clock_utc_s, "clock")
+    _integer(duration_s, "duration", 0)
+    quarter, hour = 900, 3600
+    target = clock_utc_s // quarter * quarter + duration_s
+    bracket = (target + hour - 1) // hour * hour
+    return pst_end_after(bracket)
 
 
 def assess_forcing(window: Window, sources: Mapping[str, Mapping[int, str]]) -> dict:

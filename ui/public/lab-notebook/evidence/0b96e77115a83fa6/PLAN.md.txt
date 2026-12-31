@@ -1,0 +1,7 @@
+# Clock and coverage checks
+
+The archive stores timestamps in UTC and the Delta boundary uses fixed Pacific Standard Time all year. Inspection of the code revealed an offset with the opposite sign from the DSS date helper. The original unit assertion repeats the same sign. The archived 01:15 issue stops at 16:00 UTC, which is 08:00 PST. Treat that issue as immutable.
+
+Check the next fixed-PST midnight against timezone-aware datetimes and the DSM2 DSS writer and reader. Exercise ordinary scheduled 06:20 and 18:20 UTC publications, delayed cases, exact and neighbouring target hours, leap days, year changes and dates on both sides of Pacific daylight-saving transitions. Test actual 15-minute and hourly endpoint coverage of right-open records. Any out-of-range sample, apparent extra or missing day, timestamp shift, or offset in the wrong direction blocks a repair. Keep all 14-day targets from the public model clock covered, including any hourly field bracket necessary to interpolate the last target. Distinguish creation and activation from the forecast's model origin. Preserve the scoring rule that qualification depends on the issued receipt and observed times. A boundary clock correction is not evidence of forecast skill.
+
+A change in the remaining portion of the *last* forecast day is intentional only if required by the tested calendar convention. Quantify the extent and do not treat added dates as extra forecast coverage. Preserve all released issues and handwritten scientific run records.

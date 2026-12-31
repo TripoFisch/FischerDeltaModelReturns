@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import struct
 from dataclasses import dataclass
+from io import BytesIO
 from typing import BinaryIO
 
 import numpy as np
@@ -24,6 +25,7 @@ class Column:
     quantized: bool
     scale: float
     offset: float
+    descriptor: int = -1
 
     @property
     def dtype(self):
@@ -83,6 +85,31 @@ class Layout:
             raise ValueError("frame outside the FDF day")
         return {col.name: col.decode(self.raw(data, col)[index]) for col in self.columns}
 
+    def replace_velocities(self, raw: bytes, u: np.ndarray, v: np.ndarray) -> bytes:
+        """Make only the two velocities lossless. Preserve every other code.
+
+        The FDF2 transport polynomials depend on the complete water field.
+        Editing the nodal velocities alone would leave a stale second carrier.
+        """
+        if (self.version != 1 or len(raw) != self.size or layout(BytesIO(raw)) != self or
+                any(c.name.startswith("transport_") for c in self.columns)):
+            raise ValueError("velocity replacement requires a valid FDF1 day")
+        header = bytearray(raw[:self.columns[0].at])
+        parts = []
+        for name, values in (("u", u), ("v", v)):
+            col = self.column(name)
+            if (col.descriptor < 0 or col.unit != "m/s" or values.dtype != np.dtype("<f4")
+                    or values.shape != (self.steps, self.layers, self.elements)):
+                raise ValueError("velocity type, unit or dimensions disagree")
+            old = col.decode(self.raw(raw, col))
+            if np.isinf(values).any() or not np.array_equal(np.isnan(values), np.isnan(old)):
+                raise ValueError("velocity mask changed")
+            struct.pack_into("<Bdd", header, col.descriptor, 0, 1., 0.)
+        for col in self.columns:
+            values = u if col.name == "u" else v if col.name == "v" else self.raw(raw, col)
+            parts.append(values.tobytes())
+        return bytes(header) + b"".join(parts)
+
 
 def layout(stream: BinaryIO) -> Layout:
     """Read the small descriptor block only. Reject corrupt or partial days."""
@@ -110,12 +137,13 @@ def layout(stream: BinaryIO) -> Layout:
     fields = {}
     for _ in range(count):
         name, unit = string(), string()
+        descriptor = stream.tell()
         encoding, scale, offset = unpack("Bdd")
         if not name or name in fields or encoding not in (0, 1):
             raise ValueError("duplicate field or unknown FDF encoding")
         if encoding and not (np.isfinite(offset) and np.isfinite(scale) and scale > 0):
             raise ValueError("invalid quantization scale or offset")
-        fields[name] = unit, bool(encoding), scale, offset
+        fields[name] = unit, bool(encoding), scale, offset, descriptor
     transport = {name for name in fields if name.startswith("transport_")}
     carrier = {"u": "m/s", "v": "m/s", "level": "m"}
     if (major == 1 and transport) or (major == 2 and
@@ -125,8 +153,8 @@ def layout(stream: BinaryIO) -> Layout:
         raise ValueError("invalid compatible transport field set")
     position = stream.tell()
     columns = []
-    for name, (unit, quantized, scale, offset) in fields.items():
-        col = Column(name, unit, position, quantized, scale, offset)
+    for name, (unit, quantized, scale, offset, descriptor) in fields.items():
+        col = Column(name, unit, position, quantized, scale, offset, descriptor)
         columns.append(col)
         position += elements * layers * steps * col.dtype.itemsize
     if stream.seek(0, 2) != position:
