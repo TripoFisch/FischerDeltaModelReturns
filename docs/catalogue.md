@@ -1506,6 +1506,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_island_return_20261229/survey.md`](../tools/validation/bay_island_return_20261229/survey.md)
 - [`tools/validation/bay_island_return_20261229/underflow-plan.md`](../tools/validation/bay_island_return_20261229/underflow-plan.md)
 
+## Validation archive / bay_issued_memory_20261231
+
+- [`tools/validation/bay_issued_memory_20261231/plan.md`](../tools/validation/bay_issued_memory_20261231/plan.md)
+
 ## Validation archive / bay_issued_tides_20261231
 
 - [`tools/validation/bay_issued_tides_20261231/plan.md`](../tools/validation/bay_issued_tides_20261231/plan.md)
@@ -2639,6 +2643,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/verification.md`](../tools/validation/bay_reaches_20261229/verification.md)
 - [`tools/validation/bay_reaches_20261229/western-replay.md`](../tools/validation/bay_reaches_20261229/western-replay.md)
 
+## Validation archive / bay_renewal_forward_20261231
+
+- [`tools/validation/bay_renewal_forward_20261231/plan.md`](../tools/validation/bay_renewal_forward_20261231/plan.md)
+
 ## Validation archive / bay_riffle_control_20261229
 
 - [`tools/validation/bay_riffle_control_20261229/README.md`](../tools/validation/bay_riffle_control_20261229/README.md)
@@ -3328,6 +3336,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/bay_thermal_receipts_20261231/plan.md`](../tools/validation/bay_thermal_receipts_20261231/plan.md)
 
+## Validation archive / bay_thermal_renewal_20261231
+
+- [`tools/validation/bay_thermal_renewal_20261231/plan.md`](../tools/validation/bay_thermal_renewal_20261231/plan.md)
+
 ## Validation archive / bay_thermal_source_20261229
 
 - [`tools/validation/bay_thermal_source_20261229/README.md`](../tools/validation/bay_thermal_source_20261229/README.md)
@@ -3602,6 +3614,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / bay_water_forward_20261231
 
 - [`tools/validation/bay_water_forward_20261231/plan.md`](../tools/validation/bay_water_forward_20261231/plan.md)
+
+## Validation archive / bay_water_memory_20261231
+
+- [`tools/validation/bay_water_memory_20261231/plan.md`](../tools/validation/bay_water_memory_20261231/plan.md)
 
 ## Validation archive / bay_water_windows_20261231
 
@@ -4713,6 +4729,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_ssc_field_20261230/sites.md`](../tools/validation/delta_ssc_field_20261230/sites.md)
 - [`tools/validation/delta_ssc_field_20261230/transfer.md`](../tools/validation/delta_ssc_field_20261230/transfer.md)
 
+## Validation archive / delta_survey_sections_20261231
+
+- [`tools/validation/delta_survey_sections_20261231/README.md`](../tools/validation/delta_survey_sections_20261231/README.md)
+
 ## Validation archive / delta_temp_checks_20261230
 
 - [`tools/validation/delta_temp_checks_20261230/README.md`](../tools/validation/delta_temp_checks_20261230/README.md)
@@ -4945,6 +4965,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / fork_blend_20261231
 
 - [`tools/validation/fork_blend_20261231/plan.md`](../tools/validation/fork_blend_20261231/plan.md)
+
+## Validation archive / fork_downstream_20261231
+
+- [`tools/validation/fork_downstream_20261231/direction.md`](../tools/validation/fork_downstream_20261231/direction.md)
+- [`tools/validation/fork_downstream_20261231/plan.md`](../tools/validation/fork_downstream_20261231/plan.md)
 
 ## Validation archive / fork_heads_20261231
 
@@ -5742,6 +5767,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / portsplit_coupled_lanes
 
 - [`tools/validation/portsplit_coupled_lanes/RESULTS.md`](../tools/validation/portsplit_coupled_lanes/RESULTS.md)
+
+## Validation archive / prospect_clock_20261231
+
+- [`tools/validation/prospect_clock_20261231/plan.md`](../tools/validation/prospect_clock_20261231/plan.md)
+
+## Validation archive / prospect_passage_20261231
+
+- [`tools/validation/prospect_passage_20261231/plan.md`](../tools/validation/prospect_passage_20261231/plan.md)
+
+## Validation archive / prospect_storage_20261231
+
+- [`tools/validation/prospect_storage_20261231/plan.md`](../tools/validation/prospect_storage_20261231/plan.md)
 
 ## Validation archive / python_pipeline_audit
 

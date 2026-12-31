@@ -1,0 +1,98 @@
+{
+  "static": {
+    "checks": {
+      "pooled": false,
+      "direction": false,
+      "dsm": false,
+      "sep03": false,
+      "oct03": false,
+      "nov02": false,
+      "SSS_discharge": true,
+      "SSS_gage_height": true,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  },
+  "both": {
+    "checks": {
+      "pooled": true,
+      "direction": true,
+      "dsm": true,
+      "sep03": false,
+      "oct03": true,
+      "nov02": true,
+      "SSS_discharge": false,
+      "SSS_gage_height": false,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  },
+  "upper": {
+    "checks": {
+      "pooled": true,
+      "direction": true,
+      "dsm": true,
+      "sep03": false,
+      "oct03": true,
+      "nov02": true,
+      "SSS_discharge": false,
+      "SSS_gage_height": false,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  },
+  "lower": {
+    "checks": {
+      "pooled": true,
+      "direction": true,
+      "dsm": true,
+      "sep03": false,
+      "oct03": true,
+      "nov02": true,
+      "SSS_discharge": false,
+      "SSS_gage_height": false,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  },
+  "spread": {
+    "checks": {
+      "pooled": true,
+      "direction": true,
+      "dsm": true,
+      "sep03": false,
+      "oct03": true,
+      "nov02": true,
+      "SSS_discharge": false,
+      "SSS_gage_height": false,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  },
+  "restricted": {
+    "checks": {
+      "pooled": true,
+      "direction": true,
+      "dsm": true,
+      "sep03": false,
+      "oct03": true,
+      "nov02": true,
+      "SSS_discharge": true,
+      "SSS_gage_height": false,
+      "GES_discharge": true,
+      "GES_gage_height": true,
+      "GES_public_discharge": true
+    },
+    "passes": false
+  }
+}

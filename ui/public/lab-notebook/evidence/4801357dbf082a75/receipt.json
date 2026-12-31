@@ -1,0 +1,664 @@
+{
+  "cases": {
+    "sep03": {
+      "pools": [
+        "clifton_court",
+        "decker_island",
+        "discovery_bay",
+        "franks_tract",
+        "liberty",
+        "little_franks_tract",
+        "mccormack_williamson",
+        "mildred",
+        "tule_red",
+        "yolo_flyway"
+      ],
+      "nodes": [
+        {
+          "node": 302,
+          "channels": [
+            381,
+            382,
+            388
+          ],
+          "sources": [
+            "dicu_div_302",
+            "dicu_drain_302",
+            "dicu_seep_302"
+          ]
+        },
+        {
+          "node": 307,
+          "channels": [
+            388,
+            389
+          ],
+          "sources": [
+            "dicu_div_307",
+            "dicu_drain_307",
+            "dicu_seep_307"
+          ]
+        },
+        {
+          "node": 308,
+          "channels": [
+            389,
+            390
+          ],
+          "sources": [
+            "dicu_div_308",
+            "dicu_drain_308",
+            "dicu_seep_308"
+          ]
+        },
+        {
+          "node": 316,
+          "channels": [
+            390,
+            397,
+            398,
+            405
+          ],
+          "sources": [
+            "yolo",
+            "dicu_div_316",
+            "dicu_drain_316",
+            "dicu_seep_316"
+          ]
+        }
+      ],
+      "source": "aad3a2ba5924c2f56ec8fc3d2badd3ba4e2a05e9898c004fd9dbce44e656787e",
+      "downstream": "5c24596789319c8a8ce8270d39c9ed7189b0b7a32ff32bd51c52c6f83a16e4ed",
+      "water": "47eed268c6ea6ed1f431057a8cdd95d3d9f9d2432d35c20b9a491b6384de3100",
+      "field": "66e04ef275e43da89ac70c2102e8482076769cf43a0fe293f915149374b92d6e",
+      "checks": {
+        "static": {
+          "continuity": 0.0,
+          "momentum": 0.0,
+          "volume_error": 0.0,
+          "balance": 0.0,
+          "peak_head": 0.0,
+          "peak_flow": [
+            0.0,
+            0.0
+          ],
+          "min_volume": [
+            0.0,
+            0.0
+          ],
+          "max_volume": [
+            0.0,
+            0.0
+          ],
+          "net_volume": [
+            0.0,
+            0.0
+          ],
+          "dissipation": 0.0
+        },
+        "both": {
+          "continuity": 1.1937117960769683e-12,
+          "momentum": 1.6653345369377348e-16,
+          "volume_error": 8.96397978067398e-09,
+          "balance": 3.872317669493494e-16,
+          "peak_head": 0.2679484633071272,
+          "peak_flow": [
+            186.39767278400822,
+            185.09352753033238
+          ],
+          "min_volume": [
+            -1586736.091927089,
+            -1552807.1854820303
+          ],
+          "max_volume": [
+            2192444.6300334013,
+            2514306.2231645943
+          ],
+          "net_volume": [
+            535848.6321934508,
+            369754.99710020574
+          ],
+          "dissipation": 131170.1352428744
+        },
+        "upper": {
+          "continuity": 2.5011104298755527e-12,
+          "momentum": 1.6653345369377348e-16,
+          "volume_error": 2.3283064365386963e-09,
+          "balance": 2.3008451265281297e-15,
+          "peak_head": 0.30674100858861997,
+          "peak_flow": [
+            305.80880201880814,
+            0.0
+          ],
+          "min_volume": [
+            -2722320.1487806886,
+            0.0
+          ],
+          "max_volume": [
+            4057896.6654323693,
+            0.0
+          ],
+          "net_volume": [
+            1346861.1161135389,
+            0.0
+          ],
+          "dissipation": 150449.96463452815
+        },
+        "lower": {
+          "continuity": 1.9895196601282805e-12,
+          "momentum": 2.220446049250313e-16,
+          "volume_error": 1.5133991837501526e-09,
+          "balance": 3.963447027769898e-16,
+          "peak_head": 0.22487675704776663,
+          "peak_flow": [
+            0.0,
+            402.5932473123205
+          ],
+          "min_volume": [
+            0.0,
+            -3221532.4576078802
+          ],
+          "max_volume": [
+            0.0,
+            5106090.979795251
+          ],
+          "net_volume": [
+            0.0,
+            908265.1038018268
+          ],
+          "dissipation": 143849.32410225985
+        },
+        "spread": {
+          "continuity": 1.1652900866465643e-12,
+          "momentum": 1.5265566588595902e-16,
+          "volume_error": 7.2177499532699585e-09,
+          "balance": 2.1296672425968507e-15,
+          "peak_head": 0.24785406275144578,
+          "peak_flow": [
+            185.22681442652666,
+            218.37698699146816
+          ],
+          "min_volume": [
+            -1589294.6878279215,
+            -1632134.4428173418
+          ],
+          "max_volume": [
+            2143700.961663795,
+            2657139.713065522
+          ],
+          "net_volume": [
+            465829.3800304822,
+            209174.81282094296
+          ],
+          "dissipation": 105619.20558535795
+        },
+        "restricted": {
+          "continuity": 2.8591018441659344e-13,
+          "momentum": 1.1102230246251565e-16,
+          "volume_error": 7.8580342233181e-10,
+          "balance": 4.736652889852382e-16,
+          "peak_head": 0.159953776179715,
+          "peak_flow": [
+            107.60337462985393,
+            112.80662433364486
+          ],
+          "min_volume": [
+            -851456.0814019225,
+            -839299.8855830762
+          ],
+          "max_volume": [
+            1152738.8078811457,
+            1310033.5419971799
+          ],
+          "net_volume": [
+            107304.16534298912,
+            69134.3191030949
+          ],
+          "dissipation": 40328.01809527847
+        }
+      },
+      "predictions": "c24ac72ad1ab44acea930a4f08a1064c9b159f6e087875ccc955742d460f945b",
+      "secondary": "448db11c36348615ea3073020472e3c66927441931517dccc2c0a5777d514ac4"
+    },
+    "oct03": {
+      "pools": [
+        "clifton_court",
+        "decker_island",
+        "discovery_bay",
+        "franks_tract",
+        "liberty",
+        "little_franks_tract",
+        "mccormack_williamson",
+        "mildred",
+        "tule_red",
+        "yolo_flyway"
+      ],
+      "nodes": [
+        {
+          "node": 302,
+          "channels": [
+            381,
+            382,
+            388
+          ],
+          "sources": [
+            "dicu_div_302",
+            "dicu_drain_302",
+            "dicu_seep_302"
+          ]
+        },
+        {
+          "node": 307,
+          "channels": [
+            388,
+            389
+          ],
+          "sources": [
+            "dicu_div_307",
+            "dicu_drain_307",
+            "dicu_seep_307"
+          ]
+        },
+        {
+          "node": 308,
+          "channels": [
+            389,
+            390
+          ],
+          "sources": [
+            "dicu_div_308",
+            "dicu_drain_308",
+            "dicu_seep_308"
+          ]
+        },
+        {
+          "node": 316,
+          "channels": [
+            390,
+            397,
+            398,
+            405
+          ],
+          "sources": [
+            "yolo",
+            "dicu_div_316",
+            "dicu_drain_316",
+            "dicu_seep_316"
+          ]
+        }
+      ],
+      "source": "cde1137aaec72df35f948b9ad6784e4a71058cff1680e229039c72fc235f5a5d",
+      "downstream": "50d4567398af9f452bc0bdf550f8d41572ee246eab3fcb98acf701a7c272a944",
+      "water": "9d03e40e80b3c4babd669abf275950eb2e54a26669fc4c072d7cbfcd8e21f71b",
+      "field": "8b3b9038682bc70997da75b5e04fce8a10abd4d71083c4a74cc078491e4fd9d6",
+      "checks": {
+        "static": {
+          "continuity": 0.0,
+          "momentum": 0.0,
+          "volume_error": 0.0,
+          "balance": 0.0,
+          "peak_head": 0.0,
+          "peak_flow": [
+            0.0,
+            0.0
+          ],
+          "min_volume": [
+            0.0,
+            0.0
+          ],
+          "max_volume": [
+            0.0,
+            0.0
+          ],
+          "net_volume": [
+            0.0,
+            0.0
+          ],
+          "dissipation": 0.0
+        },
+        "both": {
+          "continuity": 1.3926637620897964e-12,
+          "momentum": 1.942890293094024e-16,
+          "volume_error": 4.249159246683121e-09,
+          "balance": 2.8506967975730952e-15,
+          "peak_head": 0.25344034097779083,
+          "peak_flow": [
+            206.48795402866477,
+            196.21768527993663
+          ],
+          "min_volume": [
+            -2327860.4685446215,
+            -2175915.522542893
+          ],
+          "max_volume": [
+            1760951.748172476,
+            2057518.5580633164
+          ],
+          "net_volume": [
+            -260818.62886651774,
+            -403611.10571687063
+          ],
+          "dissipation": 127166.20380910659
+        },
+        "upper": {
+          "continuity": 2.6716406864579767e-12,
+          "momentum": 1.457167719820518e-16,
+          "volume_error": 9.66247171163559e-09,
+          "balance": 7.520818477869736e-16,
+          "peak_head": 0.2980707603389903,
+          "peak_flow": [
+            345.6473225010222,
+            0.0
+          ],
+          "min_volume": [
+            -4308754.317379515,
+            0.0
+          ],
+          "max_volume": [
+            3191135.1387862293,
+            0.0
+          ],
+          "net_volume": [
+            -202528.22273724125,
+            0.0
+          ],
+          "dissipation": 155507.48724621814
+        },
+        "lower": {
+          "continuity": 1.7621459846850485e-12,
+          "momentum": 2.220446049250313e-16,
+          "volume_error": 5.587935447692871e-09,
+          "balance": 1.0112745735407325e-15,
+          "peak_head": 0.21813024626945654,
+          "peak_flow": [
+            0.0,
+            433.7576575724853
+          ],
+          "min_volume": [
+            0.0,
+            -4465454.8338300735
+          ],
+          "max_volume": [
+            0.0,
+            4214661.149498447
+          ],
+          "net_volume": [
+            0.0,
+            -671716.9785109475
+          ],
+          "dissipation": 135403.1101564748
+        },
+        "spread": {
+          "continuity": 1.1368683772161603e-12,
+          "momentum": 1.1102230246251565e-16,
+          "volume_error": 1.3969838619232178e-09,
+          "balance": 2.9610538690469207e-15,
+          "peak_head": 0.23275202923955302,
+          "peak_flow": [
+            206.27664124773702,
+            218.4244321815248
+          ],
+          "min_volume": [
+            -2349666.5283031845,
+            -2192247.5068031834
+          ],
+          "max_volume": [
+            1710229.0816081455,
+            2193866.7059301953
+          ],
+          "net_volume": [
+            -323978.2428592574,
+            -542734.8060626311
+          ],
+          "dissipation": 102167.84075090644
+        },
+        "restricted": {
+          "continuity": 2.948752353404416e-13,
+          "momentum": 1.249000902703301e-16,
+          "volume_error": 5.820766091346741e-10,
+          "balance": 5.752045201848401e-16,
+          "peak_head": 0.16219643966633035,
+          "peak_flow": [
+            115.98002609801539,
+            118.77260889186256
+          ],
+          "min_volume": [
+            -1205159.7406182133,
+            -1136485.745372597
+          ],
+          "max_volume": [
+            931096.8908236405,
+            1080561.0212823767
+          ],
+          "net_volume": [
+            -278101.5517777996,
+            -308462.74038879655
+          ],
+          "dissipation": 37392.22209534701
+        }
+      },
+      "predictions": "4c6bd2a0858182267c497a94bdea8227a00537c6a71d75e1c00abb81cbf85aef",
+      "secondary": "eb821ecf11bb13109a1c20be3ff9adee64144d0512057b4b64890ca28d5a1e28"
+    },
+    "nov02": {
+      "pools": [
+        "clifton_court",
+        "decker_island",
+        "discovery_bay",
+        "franks_tract",
+        "liberty",
+        "little_franks_tract",
+        "mccormack_williamson",
+        "mildred",
+        "tule_red",
+        "yolo_flyway"
+      ],
+      "nodes": [
+        {
+          "node": 302,
+          "channels": [
+            381,
+            382,
+            388
+          ],
+          "sources": [
+            "dicu_div_302",
+            "dicu_drain_302",
+            "dicu_seep_302"
+          ]
+        },
+        {
+          "node": 307,
+          "channels": [
+            388,
+            389
+          ],
+          "sources": [
+            "dicu_div_307",
+            "dicu_drain_307",
+            "dicu_seep_307"
+          ]
+        },
+        {
+          "node": 308,
+          "channels": [
+            389,
+            390
+          ],
+          "sources": [
+            "dicu_div_308",
+            "dicu_drain_308",
+            "dicu_seep_308"
+          ]
+        },
+        {
+          "node": 316,
+          "channels": [
+            390,
+            397,
+            398,
+            405
+          ],
+          "sources": [
+            "yolo",
+            "dicu_div_316",
+            "dicu_drain_316",
+            "dicu_seep_316"
+          ]
+        }
+      ],
+      "source": "b914345d5a101557b11935e57efc983a06335617b21bd01eb1c903971499199e",
+      "downstream": "31ab8cbedeb1fead362306ae4ef53e8a93fdace0573abd16fed95d026b15f459",
+      "water": "eada0dec80c8da8e2033bc7d4cb1c9857a9979b31009021e7a39bc7f497000dd",
+      "field": "d4f2c4e26dfc9eb85641ba508c688de4f7b7c4c72ab38cd225a6c868566ac3b9",
+      "checks": {
+        "static": {
+          "continuity": 0.0,
+          "momentum": 0.0,
+          "volume_error": 0.0,
+          "balance": 0.0,
+          "peak_head": 0.0,
+          "peak_flow": [
+            0.0,
+            0.0
+          ],
+          "min_volume": [
+            0.0,
+            0.0
+          ],
+          "max_volume": [
+            0.0,
+            0.0
+          ],
+          "net_volume": [
+            0.0,
+            0.0
+          ],
+          "dissipation": 0.0
+        },
+        "both": {
+          "continuity": 1.3642420526593924e-12,
+          "momentum": 1.8041124150158794e-16,
+          "volume_error": 2.6775524020195007e-09,
+          "balance": 5.448060823346061e-15,
+          "peak_head": 0.23514149426179892,
+          "peak_flow": [
+            200.2935885739506,
+            194.0839165002189
+          ],
+          "min_volume": [
+            -2647911.4715815284,
+            -2568828.1192635037
+          ],
+          "max_volume": [
+            2176485.119598363,
+            2380231.84565032
+          ],
+          "net_volume": [
+            -493013.61695229885,
+            -711878.6607985313
+          ],
+          "dissipation": 121935.79092523866
+        },
+        "upper": {
+          "continuity": 2.2737367544323206e-12,
+          "momentum": 2.0816681711721685e-16,
+          "volume_error": 8.149072527885437e-10,
+          "balance": 1.9755437507832173e-15,
+          "peak_head": 0.2873790480130266,
+          "peak_flow": [
+            344.96209282495374,
+            0.0
+          ],
+          "min_volume": [
+            -4910068.333389056,
+            0.0
+          ],
+          "max_volume": [
+            4113648.0377686336,
+            0.0
+          ],
+          "net_volume": [
+            -660748.7600533098,
+            0.0
+          ],
+          "dissipation": 152377.81038406625
+        },
+        "lower": {
+          "continuity": 1.8189894035458565e-12,
+          "momentum": 2.220446049250313e-16,
+          "volume_error": 1.3271346688270569e-08,
+          "balance": 2.184879113046e-15,
+          "peak_head": 0.21130343114264885,
+          "peak_flow": [
+            0.0,
+            423.9480060957462
+          ],
+          "min_volume": [
+            0.0,
+            -5261604.000628923
+          ],
+          "max_volume": [
+            0.0,
+            4835646.017703866
+          ],
+          "net_volume": [
+            0.0,
+            -1297260.4087648676
+          ],
+          "dissipation": 128819.95847528646
+        },
+        "spread": {
+          "continuity": 1.1368683772161603e-12,
+          "momentum": 1.8041124150158794e-16,
+          "volume_error": 2.6775524020195007e-09,
+          "balance": 1.1504674504860847e-15,
+          "peak_head": 0.21579941043423395,
+          "peak_flow": [
+            199.49820937457287,
+            214.43729985323134
+          ],
+          "min_volume": [
+            -2654161.741033729,
+            -2619674.264441217
+          ],
+          "max_volume": [
+            2141757.8859642,
+            2475612.47173019
+          ],
+          "net_volume": [
+            -537112.1939576444,
+            -869013.0206945192
+          ],
+          "dissipation": 97910.0738182537
+        },
+        "restricted": {
+          "continuity": 2.984279490192421e-13,
+          "momentum": 1.1102230246251565e-16,
+          "volume_error": 2.7939677238464355e-09,
+          "balance": 3.439945277355157e-15,
+          "peak_head": 0.15715200795924372,
+          "peak_flow": [
+            113.06731385295706,
+            116.73835454426322
+          ],
+          "min_volume": [
+            -1370111.2540552877,
+            -1338778.149017141
+          ],
+          "max_volume": [
+            1123590.9847548795,
+            1227325.1448721415
+          ],
+          "net_volume": [
+            -389520.1162193054,
+            -458777.21894164436
+          ],
+          "dissipation": 35305.533673905695
+        }
+      },
+      "predictions": "0acabca080448ea20843279096bc667adc31cbb6c6e361cdd42f4a02cd33a747",
+      "secondary": "9bc8ebfb1a7af2c52f599061982d7abc07cb1c49f25e214e71fec500ab627e66"
+    }
+  }
+}
