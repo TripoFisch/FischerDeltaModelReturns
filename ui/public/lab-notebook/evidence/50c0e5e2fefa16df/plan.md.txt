@@ -1,0 +1,7 @@
+# Does a missing comparison discard valid measurements?
+
+Register before perturbing any archived comparison. The persistence benchmark and the DSM2 comparison are different questions. Sturgeon and DSM2 should remain paired when the snapshot used to hold a previous reading is absent. A missing measurement or competitor should contribute neither a win nor a loss.
+
+Start with the frozen 31 December 00 UTC issue ledger and the original station summary from the 30-day window. Remove only copies in memory. Withhold the persistence history at a single station for a complete quantity. Withhold all of that baseline for another quantity. Withhold all DSM2 pairs for a third quantity. Also test a blank matched cohort. The direct comparison must preserve all supported measurement pairs and every original matched value exactly. The persistence count must reflect only the supported population. A missing comparator is explicitly unavailable. An incomplete 14-day row set, ambiguous identities or a false provenance claim is invalid data and must still fail. Do not patch observations, synthesize a measurement or modify the original forecast record.
+
+Check complete data against the original archived report before accepting any change. Use day-, station- and measurement-level summaries to detect lost stations. A change to the inclusion of valid DSM2 pairs is a change to comparison eligibility, not to modeled accuracy.

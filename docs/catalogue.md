@@ -3893,6 +3893,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/buoy10_returns_20261227/protocol.md`](../tools/validation/buoy10_returns_20261227/protocol.md)
 - [`tools/validation/buoy10_returns_20261227/return-rate.md`](../tools/validation/buoy10_returns_20261227/return-rate.md)
 
+## Validation archive / cache_crests_20261231
+
+- [`tools/validation/cache_crests_20261231/plan.md`](../tools/validation/cache_crests_20261231/plan.md)
+
+## Validation archive / cache_passage_20261231
+
+- [`tools/validation/cache_passage_20261231/plan.md`](../tools/validation/cache_passage_20261231/plan.md)
+
+## Validation archive / cache_pulse_20261231
+
+- [`tools/validation/cache_pulse_20261231/plan.md`](../tools/validation/cache_pulse_20261231/plan.md)
+
+## Validation archive / canal_pump_views_20261231
+
+- [`tools/validation/canal_pump_views_20261231/README.md`](../tools/validation/canal_pump_views_20261231/README.md)
+
 ## Validation archive / cdfw_sturgeon
 
 - [`tools/validation/cdfw_sturgeon/README.md`](../tools/validation/cdfw_sturgeon/README.md)
@@ -3987,6 +4003,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md)
 
+## Validation archive / delta_arrival_20261231
+
+- [`tools/validation/delta_arrival_20261231/README.md`](../tools/validation/delta_arrival_20261231/README.md)
+- [`tools/validation/delta_arrival_20261231/direction-check.md`](../tools/validation/delta_arrival_20261231/direction-check.md)
+- [`tools/validation/delta_arrival_20261231/plan.md`](../tools/validation/delta_arrival_20261231/plan.md)
+
 ## Validation archive / delta_bed_heat_20261230
 
 - [`tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md`](../tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md)
@@ -4006,6 +4028,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_cdec_screen_20261230/README.md`](../tools/validation/delta_cdec_screen_20261230/README.md)
 - [`tools/validation/delta_cdec_screen_20261230/plan.md`](../tools/validation/delta_cdec_screen_20261230/plan.md)
+
+## Validation archive / delta_comparator_support_20261231
+
+- [`tools/validation/delta_comparator_support_20261231/plan.md`](../tools/validation/delta_comparator_support_20261231/plan.md)
 
 ## Validation archive / delta_early_water_20261230
 
@@ -4415,6 +4441,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_marine_air_20261230/join.md`](../tools/validation/delta_marine_air_20261230/join.md)
 - [`tools/validation/delta_marine_air_20261230/plan.md`](../tools/validation/delta_marine_air_20261230/plan.md)
 - [`tools/validation/delta_marine_air_20261230/source-note.md`](../tools/validation/delta_marine_air_20261230/source-note.md)
+
+## Validation archive / delta_memory_20261231
+
+- [`tools/validation/delta_memory_20261231/README.md`](../tools/validation/delta_memory_20261231/README.md)
+- [`tools/validation/delta_memory_20261231/plan.md`](../tools/validation/delta_memory_20261231/plan.md)
 
 ## Validation archive / delta_mud_age_20261230
 
@@ -4849,6 +4880,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/gate_transport_controls/README.md`](../tools/validation/gate_transport_controls/README.md)
 - [`tools/validation/gate_transport_controls/RESULTS.md`](../tools/validation/gate_transport_controls/RESULTS.md)
 - [`tools/validation/gate_transport_controls/evidence/next-transport-candidate.md`](../tools/validation/gate_transport_controls/evidence/next-transport-candidate.md)
+
+## Validation archive / gauge_influence_20261231
+
+- [`tools/validation/gauge_influence_20261231/plan.md`](../tools/validation/gauge_influence_20261231/plan.md)
 
 ## Validation archive / gefs_weather
 
@@ -5343,6 +5378,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/martinez_filtering/README.md`](../tools/validation/martinez_filtering/README.md)
 - [`tools/validation/martinez_filtering/RESULTS.md`](../tools/validation/martinez_filtering/RESULTS.md)
+
+## Validation archive / martinez_shelf_20261231
+
+- [`tools/validation/martinez_shelf_20261231/DYNAMICS.md`](../tools/validation/martinez_shelf_20261231/DYNAMICS.md)
+- [`tools/validation/martinez_shelf_20261231/HEIGHT.md`](../tools/validation/martinez_shelf_20261231/HEIGHT.md)
+- [`tools/validation/martinez_shelf_20261231/PLAN.md`](../tools/validation/martinez_shelf_20261231/PLAN.md)
+- [`tools/validation/martinez_shelf_20261231/PORTABILITY.md`](../tools/validation/martinez_shelf_20261231/PORTABILITY.md)
+- [`tools/validation/martinez_shelf_20261231/README.md`](../tools/validation/martinez_shelf_20261231/README.md)
+- [`tools/validation/martinez_shelf_20261231/SUPPORT.md`](../tools/validation/martinez_shelf_20261231/SUPPORT.md)
+- [`tools/validation/martinez_shelf_20261231/TRACES.md`](../tools/validation/martinez_shelf_20261231/TRACES.md)
 
 ## Validation archive / maryland_dye
 

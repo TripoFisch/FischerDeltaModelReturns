@@ -1,0 +1,364 @@
+{
+  "counts": {
+    "selected": 4,
+    "nearby": 5
+  },
+  "performance": {
+    "all": {
+      "hold": {
+        "count": 4,
+        "rmse": 37.69798429679944,
+        "mae": 30.116662411716003,
+        "wins": 0,
+        "absVolume": 7794490.237465767,
+        "maxResidual": 0.0,
+        "clipVolume": 0.0,
+        "rise": {
+          "n": 0,
+          "mae": null
+        },
+        "peak": {
+          "n": 0,
+          "mae": null
+        }
+      },
+      "fixed": {
+        "count": 4,
+        "rmse": 14.315090556159024,
+        "mae": 8.244533459287203,
+        "wins": 0,
+        "absVolume": 1990384.7756611975,
+        "maxResidual": 0.0,
+        "clipVolume": 591.2557568409628,
+        "rise": {
+          "n": 4,
+          "mae": 1.75
+        },
+        "peak": {
+          "n": 3,
+          "mae": 1.3333333333333333
+        }
+      },
+      "store": {
+        "count": 4,
+        "rmse": 11.680606922555688,
+        "mae": 7.634827919077549,
+        "wins": 3,
+        "absVolume": 1809200.876415674,
+        "maxResidual": 9.208633855450898e-10,
+        "clipVolume": 77.38224404032555,
+        "rise": {
+          "n": 4,
+          "mae": 8.75
+        },
+        "peak": {
+          "n": 3,
+          "mae": 0.6666666666666666
+        }
+      },
+      "cascade": {
+        "count": 4,
+        "rmse": 11.673917316623047,
+        "mae": 7.603383725734655,
+        "wins": 3,
+        "absVolume": 1793106.122838726,
+        "maxResidual": 1.2278178473934531e-09,
+        "clipVolume": 96.55510900712189,
+        "rise": {
+          "n": 4,
+          "mae": 8.5
+        },
+        "peak": {
+          "n": 3,
+          "mae": 1.3333333333333333
+        }
+      }
+    },
+    "first": {
+      "hold": {
+        "count": 4,
+        "rmse": 37.69798429679944,
+        "mae": 30.116662411716003,
+        "wins": 0,
+        "absVolume": 7794490.237465767,
+        "maxResidual": 0.0,
+        "clipVolume": 0.0,
+        "rise": {
+          "n": 0,
+          "mae": null
+        },
+        "peak": {
+          "n": 0,
+          "mae": null
+        }
+      },
+      "fixed": {
+        "count": 4,
+        "rmse": 14.315090556159024,
+        "mae": 8.244533459287203,
+        "wins": 0,
+        "absVolume": 1990384.7756611975,
+        "maxResidual": 0.0,
+        "clipVolume": 591.2557568409628,
+        "rise": {
+          "n": 4,
+          "mae": 1.75
+        },
+        "peak": {
+          "n": 3,
+          "mae": 1.3333333333333333
+        }
+      },
+      "store": {
+        "count": 4,
+        "rmse": 11.680606922555688,
+        "mae": 7.634827919077549,
+        "wins": 3,
+        "absVolume": 1809200.876415674,
+        "maxResidual": 9.208633855450898e-10,
+        "clipVolume": 77.38224404032555,
+        "rise": {
+          "n": 4,
+          "mae": 8.75
+        },
+        "peak": {
+          "n": 3,
+          "mae": 0.6666666666666666
+        }
+      },
+      "cascade": {
+        "count": 4,
+        "rmse": 11.673917316623047,
+        "mae": 7.603383725734655,
+        "wins": 3,
+        "absVolume": 1793106.122838726,
+        "maxResidual": 1.2278178473934531e-09,
+        "clipVolume": 96.55510900712189,
+        "rise": {
+          "n": 4,
+          "mae": 8.5
+        },
+        "peak": {
+          "n": 3,
+          "mae": 1.3333333333333333
+        }
+      }
+    },
+    "second": {
+      "hold": {
+        "count": 0
+      },
+      "fixed": {
+        "count": 0
+      },
+      "store": {
+        "count": 0
+      },
+      "cascade": {
+        "count": 0
+      }
+    }
+  },
+  "events": [
+    {
+      "date": "2025-12-22T10:00:00+00:00",
+      "half": 0,
+      "methods": {
+        "hold": {
+          "rmse": 15.677233933230587,
+          "mae": 11.505980342832002,
+          "volumeError": -2982350.104862055,
+          "balance": 0.0,
+          "actualRise": 15,
+          "estimatedRise": null,
+          "actualPeak": 17,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "fixed": {
+          "rmse": 7.625456983713387,
+          "mae": 4.058374386460802,
+          "volumeError": 610853.8463672833,
+          "balance": 0.0,
+          "actualRise": 15,
+          "estimatedRise": 14,
+          "actualPeak": 17,
+          "estimatedPeak": 17,
+          "clipVolume": 591.2557568409628
+        },
+        "store": {
+          "rmse": 8.527353073943754,
+          "mae": 4.058645015097621,
+          "volumeError": 706982.2560546723,
+          "balance": -3.069544618483633e-10,
+          "actualRise": 15,
+          "estimatedRise": 11,
+          "actualPeak": 17,
+          "estimatedPeak": 16,
+          "clipVolume": 77.38224404032555
+        },
+        "cascade": {
+          "rmse": 8.741398843099764,
+          "mae": 4.431636408458674,
+          "volumeError": 720321.2132614421,
+          "balance": -2.5579538487363607e-10,
+          "actualRise": 15,
+          "estimatedRise": 12,
+          "actualPeak": 17,
+          "estimatedPeak": 16,
+          "clipVolume": 96.55510900712189
+        }
+      }
+    },
+    {
+      "date": "2026-01-03T14:00:00+00:00",
+      "half": 0,
+      "methods": {
+        "hold": {
+          "rmse": 60.60719141563008,
+          "mae": 54.90361251513601,
+          "volumeError": -14231016.363923253,
+          "balance": 0.0,
+          "actualRise": 38,
+          "estimatedRise": null,
+          "actualPeak": null,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "fixed": {
+          "rmse": 25.496750196280328,
+          "mae": 19.827102023136003,
+          "volumeError": -5139184.844396852,
+          "balance": 0.0,
+          "actualRise": 38,
+          "estimatedRise": 34,
+          "actualPeak": null,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "store": {
+          "rmse": 19.294995777576283,
+          "mae": 16.879435235261738,
+          "volumeError": -4375149.612979843,
+          "balance": 8.185452315956354e-10,
+          "actualRise": 38,
+          "estimatedRise": 68,
+          "actualPeak": null,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "cascade": {
+          "rmse": 19.28419289189026,
+          "mae": 16.88787967222979,
+          "volumeError": -4377338.411041961,
+          "balance": 1.2278178473934531e-09,
+          "actualRise": 38,
+          "estimatedRise": 69,
+          "actualPeak": null,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        }
+      }
+    },
+    {
+      "date": "2026-02-16T11:00:00+00:00",
+      "half": 0,
+      "methods": {
+        "hold": {
+          "rmse": 31.633507042839796,
+          "mae": 28.531975968192,
+          "volumeError": -7395488.170955366,
+          "balance": 0.0,
+          "actualRise": 12,
+          "estimatedRise": null,
+          "actualPeak": 16,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "fixed": {
+          "rmse": 10.151926563772838,
+          "mae": 7.504750925952,
+          "volumeError": -1926933.093739008,
+          "balance": 0.0,
+          "actualRise": 12,
+          "estimatedRise": 13,
+          "actualPeak": 16,
+          "estimatedPeak": 17,
+          "clipVolume": 0.0
+        },
+        "store": {
+          "rmse": 9.897064905869343,
+          "mae": 8.175586713865616,
+          "volumeError": -1921512.5223448293,
+          "balance": 2.8137492336099967e-10,
+          "actualRise": 12,
+          "estimatedRise": 12,
+          "actualPeak": 16,
+          "estimatedPeak": 17,
+          "clipVolume": 0.0
+        },
+        "cascade": {
+          "rmse": 9.748216326741009,
+          "mae": 7.951301531316375,
+          "volumeError": -1887310.352419344,
+          "balance": 5.115907697472721e-10,
+          "actualRise": 12,
+          "estimatedRise": 12,
+          "actualPeak": 16,
+          "estimatedPeak": 17,
+          "clipVolume": 0.0
+        }
+      }
+    },
+    {
+      "date": "2026-03-05T00:00:00+00:00",
+      "half": 0,
+      "methods": {
+        "hold": {
+          "rmse": 27.656210825951764,
+          "mae": 25.52508082070401,
+          "volumeError": -6569106.310122395,
+          "balance": 0.0,
+          "actualRise": 12,
+          "estimatedRise": null,
+          "actualPeak": 39,
+          "estimatedPeak": null,
+          "clipVolume": 0.0
+        },
+        "fixed": {
+          "rmse": 2.8972043051728873,
+          "mae": 1.5879065016000036,
+          "volumeError": -284567.3181416466,
+          "balance": 0.0,
+          "actualRise": 12,
+          "estimatedRise": 13,
+          "actualPeak": 39,
+          "estimatedPeak": 42,
+          "clipVolume": 0.0
+        },
+        "store": {
+          "rmse": 1.6678747140143226,
+          "mae": 1.425644712085221,
+          "volumeError": -233159.1142833513,
+          "balance": -9.208633855450898e-10,
+          "actualRise": 12,
+          "estimatedRise": 11,
+          "actualPeak": 39,
+          "estimatedPeak": 39,
+          "clipVolume": 0.0
+        },
+        "cascade": {
+          "rmse": 1.342203890133381,
+          "mae": 1.1427172909337768,
+          "volumeError": -187454.51463215708,
+          "balance": 1.0231815394945443e-10,
+          "actualRise": 12,
+          "estimatedRise": 12,
+          "actualPeak": 39,
+          "estimatedPeak": 41,
+          "clipVolume": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1969 @@
+{
+  "sources": {
+    "datums.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415102/datums.json?units=metric",
+      "sha256": "bb84090a6595b70cfdf8ab704b7b148dc2ec26b0fa99b40edc07093b3faad9b9",
+      "bytes": 2284,
+      "retrieved_utc": "2026-12-31T04:28:31.091182+00:00"
+    },
+    "header_june.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=currents_header&station=s06010&begin_date=20260620&end_date=20260620&time_zone=gmt&format=json&units=metric&application=SturgeonBay",
+      "sha256": "bbde2f3e1d8d5d9e12b461c5836eff6e48f69fc4f29dd5e28d0dc8e72bd00c6e",
+      "bytes": 30045,
+      "retrieved_utc": "2026-12-31T04:28:32.240321+00:00"
+    },
+    "layer3.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3?f=json",
+      "sha256": "594aec38a6fbc387d054d8cd10d4484ae7c18087d5b7654f3cfd2a3e889f41de",
+      "bytes": 26268,
+      "retrieved_utc": "2026-12-31T04:28:54.925355+00:00"
+    },
+    "count3.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&returnCountOnly=true",
+      "sha256": "e3232a88a7a6a0a97b84c1656d2f3e7c7e4a96aa7a5d1acf9cdbe6fa5dce5e28",
+      "bytes": 14,
+      "retrieved_utc": "2026-12-31T04:28:55.879611+00:00"
+    },
+    "first3.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=%2A&resultRecordCount=3",
+      "sha256": "4b5343bd806fa39133e51052627ca259fbd70b97ba98dc830c6099d2682c58e2",
+      "bytes": 2823,
+      "retrieved_utc": "2026-12-31T04:28:56.724912+00:00"
+    },
+    "layer11.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/11?f=json",
+      "sha256": "d2c74bf597603ac4d766a5412d80d5fce48438f0caae92cb0ae4cd58709ac15d",
+      "bytes": 22365,
+      "retrieved_utc": "2026-12-31T04:28:57.490473+00:00"
+    },
+    "first11.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/11/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=%2A&resultRecordCount=3",
+      "sha256": "d5a90c0b2c945ce06574d34d7f0f755af0222dc919a1bceb4c484b8cbcf04c1c",
+      "bytes": 2806,
+      "retrieved_utc": "2026-12-31T04:29:44.173219+00:00"
+    },
+    "soundings0.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CX%2CY%2CZ%2CDate_Data_Refers_To%2Csource&resultOffset=0&resultRecordCount=1000&orderByFields=OBJECTID+ASC",
+      "sha256": "b770e1deaf373b7206ef136db29cc4716bb3b0458738235dbaf8de187cf9096d",
+      "bytes": 181226,
+      "retrieved_utc": "2026-12-31T04:30:40.049325+00:00"
+    },
+    "soundings1000.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CX%2CY%2CZ%2CDate_Data_Refers_To%2Csource&resultOffset=1000&resultRecordCount=1000&orderByFields=OBJECTID+ASC",
+      "sha256": "65a2c3de0e5a4dde8824c4ece99df0408d4d4b4364a9e83e5c41266c72d1a54b",
+      "bytes": 181677,
+      "retrieved_utc": "2026-12-31T04:30:20.859592+00:00"
+    },
+    "soundings2000.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CX%2CY%2CZ%2CDate_Data_Refers_To%2Csource&resultOffset=2000&resultRecordCount=1000&orderByFields=OBJECTID+ASC",
+      "sha256": "47682ae189e71f9b4fa73423f8843f4bd6c8ab6323a0949bf87fe6b7d0f16e11",
+      "bytes": 182120,
+      "retrieved_utc": "2026-12-31T04:30:21.758363+00:00"
+    },
+    "soundings3000.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CX%2CY%2CZ%2CDate_Data_Refers_To%2Csource&resultOffset=3000&resultRecordCount=1000&orderByFields=OBJECTID+ASC",
+      "sha256": "8a768dacc055d086135187a1eac673e81b6e90a73fd69cd8d044f47492d5340e",
+      "bytes": 181959,
+      "retrieved_utc": "2026-12-31T04:30:22.623439+00:00"
+    },
+    "soundings4000.json": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/query?f=json&geometry=-122.13525177001954%2C38.024629821777346%2C-122.11525177001953%2C38.04462982177734&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CX%2CY%2CZ%2CDate_Data_Refers_To%2Csource&resultOffset=4000&resultRecordCount=1000&orderByFields=OBJECTID+ASC",
+      "sha256": "945a43c53ae2bd797c3b9e4b00d4e6574ddb69d203d3c987091525922881675d",
+      "bytes": 152693,
+      "retrieved_utc": "2026-12-31T04:30:23.509987+00:00"
+    },
+    "naip.jpg": {
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?f=image&size=800%2C800&bbox=-122.12799393%2C38.03246999%2C-122.12250961%2C38.03678965&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&format=jpg&bandIds=0%2C1%2C2&compressionQuality=95",
+      "sha256": "8f206040ded59d5e7f31774c90b76beaa86aba57a5a1b6ab34268bfe9545fe75",
+      "bytes": 243095,
+      "retrieved_utc": "2026-12-31T04:30:17.283292+00:00"
+    },
+    "survey.xml": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/FeatureServer/3/metadata?format=default",
+      "sha256": "ca7f00522fadc72a13b5c817d1b15ccd7a276cf9dfb9f04eac095d283bf214d0",
+      "bytes": 63363,
+      "retrieved_utc": "2026-12-31T04:30:18.565295+00:00"
+    },
+    "map.xml": {
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/MapServer/3/metadata?format=default",
+      "sha256": "ca7f00522fadc72a13b5c817d1b15ccd7a276cf9dfb9f04eac095d283bf214d0",
+      "bytes": 63363,
+      "retrieved_utc": "2026-12-31T04:30:19.815298+00:00"
+    }
+  },
+  "header": {
+    "header_june": {
+      "first": "2026-06-20 00:03:00",
+      "last": "2026-06-20 23:57:00",
+      "h": {
+        "n": 240,
+        "mean": 56.79999999999998,
+        "min": 56.8,
+        "max": 56.8,
+        "median": 56.8
+      },
+      "p": {
+        "n": 240,
+        "mean": 0.8725000000000003,
+        "min": 0.7,
+        "max": 1.0,
+        "median": 0.9
+      },
+      "r": {
+        "n": 240,
+        "mean": -3.1950000000000007,
+        "min": -3.3,
+        "max": -3.1,
+        "median": -3.2
+      },
+      "d": {
+        "n": 240,
+        "mean": 28.62,
+        "min": 28.62,
+        "max": 28.62,
+        "median": 28.62
+      }
+    }
+  },
+  "wharf_degrees": 59.90707225522911,
+  "axis_pixels": [
+    [
+      408,
+      389
+    ],
+    [
+      779,
+      174
+    ]
+  ],
+  "epoch": "1983-2001",
+  "water_level_navd88_m": 1.0459999999999994,
+  "lower_low_water_navd88_m": 0.17499999999999893,
+  "msl_vs_gate_m": 0.0769999999999994,
+  "support": {
+    "records": 4838,
+    "unique_xyz": 3744,
+    "unique_xy": 3742,
+    "extra_xyz_copies": 1094,
+    "repeated_xy": 1095,
+    "dates": [
+      "200201"
+    ],
+    "horizontal_residual_m": {
+      "2226": {
+        "n": 4838,
+        "mean": 1.2844514005970031,
+        "min": 1.2842985630526187,
+        "max": 1.284648462355054,
+        "median": 1.2844462786036948
+      },
+      "2227": {
+        "n": 4838,
+        "mean": 185517.025393102,
+        "min": 185504.46946703922,
+        "max": 185538.77982598366,
+        "median": 185514.5859269895
+      }
+    }
+  },
+  "comparison": {
+    "measured": {
+      "n": 3273,
+      "feet": {
+        "bias": 0.11714088234110347,
+        "median_abs": 0.4460453646783158,
+        "rmse": 0.8379818521954653,
+        "percentile90_abs": 1.2647565966182963
+      },
+      "metres": {
+        "bias": -30.637396886789432,
+        "median_abs": 30.359999847412112,
+        "rmse": 31.84447628721558,
+        "percentile90_abs": 41.237999801635745
+      }
+    },
+    "other": {
+      "n": 469,
+      "feet": {
+        "bias": -0.4736839269390024,
+        "median_abs": 1.2361795271838822,
+        "rmse": 1.8939064899969942,
+        "percentile90_abs": 2.9730734824407574
+      },
+      "metres": {
+        "bias": -30.052579934581765,
+        "median_abs": 32.77000015258789,
+        "rmse": 34.47303612272408,
+        "percentile90_abs": 48.01400007629395
+      }
+    }
+  },
+  "nominal": [
+    {
+      "n": 256,
+      "along_range_m": [
+        982.4596527438606,
+        996.4486570186882
+      ],
+      "cross_range_m": [
+        -22.031888785950795,
+        678.4889257588777
+      ],
+      "cross_channel": true,
+      "nearest_m": 991.3340945401987,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 11,
+            "along_m": 987.4943653115937,
+            "cross_m": 477.95729219366797,
+            "bracket_m": [
+              476.8811923423119,
+              479.69784746308324
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 987.4943653115937,
+            "cross_m": 519.7266661834735,
+            "bracket_m": [
+              519.0,
+              520.0
+            ]
+          },
+          "difference_m": -41.76937398980556
+        }
+      }
+    },
+    {
+      "n": 162,
+      "along_range_m": [
+        1106.872257651736,
+        1114.899853930414
+      ],
+      "cross_range_m": [
+        181.16428231222142,
+        643.1082830672249
+      ],
+      "cross_channel": true,
+      "nearest_m": 1120.9342093064722,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 3,
+            "along_m": 1107.002045890959,
+            "cross_m": 614.5141245988267,
+            "bracket_m": [
+              613.8458168241281,
+              616.1935823985915
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 1107.002045890959,
+            "cross_m": 537.9153875904162,
+            "bracket_m": [
+              537.0,
+              538.0
+            ]
+          },
+          "difference_m": 76.59873700841047
+        }
+      }
+    },
+    {
+      "n": 44,
+      "along_range_m": [
+        1229.7368149816655,
+        1231.518370709151
+      ],
+      "cross_range_m": [
+        384.79787411811253,
+        510.82417976471476
+      ],
+      "cross_channel": false,
+      "nearest_m": 1272.3031135154918
+    },
+    {
+      "n": 107,
+      "along_range_m": [
+        1063.6193262090624,
+        1193.9117851215437
+      ],
+      "cross_range_m": [
+        385.1124737400949,
+        668.8441279785826
+      ],
+      "cross_channel": true,
+      "nearest_m": 1218.6985906846799,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 3,
+            "along_m": 1089.0773692935677,
+            "cross_m": 614.3426250401496,
+            "bracket_m": [
+              614.3361598523074,
+              616.8598218432143
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 1089.0773692935677,
+            "cross_m": 596.7029422073624,
+            "bracket_m": [
+              596.0,
+              597.0
+            ]
+          },
+          "difference_m": 17.63968283278723
+        }
+      }
+    },
+    {
+      "n": 158,
+      "along_range_m": [
+        880.3572875466001,
+        1053.7470579712276
+      ],
+      "cross_range_m": [
+        394.40002099448077,
+        774.4330225495379
+      ],
+      "cross_channel": true,
+      "nearest_m": 1095.7908805777045,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 12,
+            "along_m": 1008.5362344831148,
+            "cross_m": 497.29047052360875,
+            "bracket_m": [
+              497.27112047550946,
+              499.7076427965284
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 1008.5362344831148,
+            "cross_m": 545.665217464137,
+            "bracket_m": [
+              545.0,
+              546.0
+            ]
+          },
+          "difference_m": -48.37474694052821
+        }
+      }
+    },
+    {
+      "n": 172,
+      "along_range_m": [
+        759.508822753465,
+        929.4843952279263
+      ],
+      "cross_range_m": [
+        383.3720130073542,
+        828.4925703716239
+      ],
+      "cross_channel": true,
+      "nearest_m": 973.9555864668935,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 4,
+            "along_m": 860.7850013079816,
+            "cross_m": 526.9371731784887,
+            "bracket_m": [
+              524.8887934038091,
+              527.5863116848283
+            ]
+          },
+          "chart": {
+            "n": 2,
+            "along_m": 860.7850013079816,
+            "cross_m": 603.0499977588632,
+            "bracket_m": [
+              603.0,
+              604.0
+            ]
+          },
+          "difference_m": -76.11282458037454
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 10,
+            "along_m": 894.8030268754679,
+            "cross_m": 450.22553873754094,
+            "bracket_m": [
+              448.71092883908096,
+              451.4426005138623
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 894.8030268754679,
+            "cross_m": 555.7449986839345,
+            "bracket_m": [
+              555.0,
+              556.0
+            ]
+          },
+          "difference_m": -105.51945994639351
+        }
+      }
+    },
+    {
+      "n": 16,
+      "along_range_m": [
+        712.8800032781093,
+        750.4107841593003
+      ],
+      "cross_range_m": [
+        848.3799200183247,
+        870.8956043379397
+      ],
+      "cross_channel": false,
+      "nearest_m": 1073.4630885734157
+    },
+    {
+      "n": 32,
+      "along_range_m": [
+        1246.973705346298,
+        1284.12076645193
+      ],
+      "cross_range_m": [
+        478.65316313992196,
+        561.8928790664063
+      ],
+      "cross_channel": false,
+      "nearest_m": 1342.3248553663889
+    },
+    {
+      "n": 138,
+      "along_range_m": [
+        -817.9191867517571,
+        -805.2048723674218
+      ],
+      "cross_range_m": [
+        -13.912399429226413,
+        332.525729539133
+      ],
+      "cross_channel": true,
+      "nearest_m": 807.5095887006331,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 294,
+      "along_range_m": [
+        -526.5845852725131,
+        -503.76403019184954
+      ],
+      "cross_range_m": [
+        5.362061980580702,
+        837.7984867533899
+      ],
+      "cross_channel": true,
+      "nearest_m": 505.12398579886104,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 3,
+      "along_range_m": [
+        -228.97915936570487,
+        -228.84742491096634
+      ],
+      "cross_range_m": [
+        1094.0612744190926,
+        1094.2957798973212
+      ],
+      "cross_channel": false,
+      "nearest_m": 1054.1905279748719
+    },
+    {
+      "n": 438,
+      "along_range_m": [
+        -230.02126497658386,
+        -197.62272290482
+      ],
+      "cross_range_m": [
+        -75.49467336589707,
+        1094.2957798973212
+      ],
+      "cross_channel": true,
+      "nearest_m": 201.56513976009322,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.64005726203382,
+            "cross_m": -23.429655734853583,
+            "bracket_m": [
+              -24.66261629583587,
+              -21.68736706684373
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.64005726203382,
+            "cross_m": -32.491176465237665,
+            "bracket_m": [
+              -33.0,
+              -32.0
+            ]
+          },
+          "difference_m": 9.061520730384082
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.65034932059666,
+            "cross_m": -20.427313698189355,
+            "bracket_m": [
+              -21.68736706684373,
+              -18.87081860379959
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.65034932059666,
+            "cross_m": -30.94117593600287,
+            "bracket_m": [
+              -31.0,
+              -30.0
+            ]
+          },
+          "difference_m": 10.513862237813516
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.6898245782001,
+            "cross_m": -18.6567150907856,
+            "bracket_m": [
+              -18.87081860379959,
+              -15.834960365918228
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.6898245782001,
+            "cross_m": -27.037255259231003,
+            "bracket_m": [
+              -28.0,
+              -27.0
+            ]
+          },
+          "difference_m": 8.380540168445403
+        }
+      }
+    },
+    {
+      "n": 22,
+      "along_range_m": [
+        98.64804059170044,
+        104.68285678207386
+      ],
+      "cross_range_m": [
+        50.45911528318405,
+        80.35290395915807
+      ],
+      "cross_channel": false,
+      "nearest_m": 99.83406540095282
+    },
+    {
+      "n": 386,
+      "along_range_m": [
+        73.24548404182508,
+        103.54804844547874
+      ],
+      "cross_range_m": [
+        54.89881507632724,
+        1118.278831903268
+      ],
+      "cross_channel": true,
+      "nearest_m": 101.78537967479991,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 423,
+      "along_range_m": [
+        378.7852380709572,
+        413.5747079842302
+      ],
+      "cross_range_m": [
+        -100.90371660465318,
+        1062.758801577334
+      ],
+      "cross_channel": true,
+      "nearest_m": 407.3991416950095,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 410.05367225354627,
+            "cross_m": -23.32848564646637,
+            "bracket_m": [
+              -23.509299691995835,
+              -20.616879158035935
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 410.05367225354627,
+            "cross_m": -28.600257699538243,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 5.271772053071874
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 409.8232111537531,
+            "cross_m": -19.589539479539294,
+            "bracket_m": [
+              -20.616879158035935,
+              -17.974083347672035
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 409.8232111537531,
+            "cross_m": -28.32294610280826,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 8.733406623268966
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": 409.71184100957015,
+            "cross_m": -16.41968442267042,
+            "bracket_m": [
+              -17.974083347672035,
+              -15.157448580886012
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 409.71184100957015,
+            "cross_m": -28.09320104293615,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 11.67351662026573
+        }
+      }
+    },
+    {
+      "n": 249,
+      "along_range_m": [
+        534.9727378914974,
+        791.5693718792579
+      ],
+      "cross_range_m": [
+        380.23581854632744,
+        973.8480563546854
+      ],
+      "cross_channel": true,
+      "nearest_m": 851.6693708334989,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 2,
+            "along_m": 759.5658055020239,
+            "cross_m": 458.2294966554189,
+            "bracket_m": [
+              457.38937418221036,
+              460.1766904860241
+            ]
+          },
+          "chart": {
+            "n": 14,
+            "along_m": 759.5658055020239,
+            "cross_m": 388.8059703990913,
+            "bracket_m": [
+              388.0,
+              389.0
+            ]
+          },
+          "difference_m": 69.42352625632765
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 10,
+            "along_m": 787.4176768986806,
+            "cross_m": 390.44937506498627,
+            "bracket_m": [
+              388.08127619484026,
+              390.84633212715005
+            ]
+          },
+          "chart": {
+            "n": 12,
+            "along_m": 787.4176768986806,
+            "cross_m": 409.6357119093194,
+            "bracket_m": [
+              409.0,
+              410.0
+            ]
+          },
+          "difference_m": -19.18633684433314
+        }
+      }
+    },
+    {
+      "n": 222,
+      "along_range_m": [
+        859.0055681595567,
+        876.0301562590149
+      ],
+      "cross_range_m": [
+        -75.91459621001995,
+        512.5247375777365
+      ],
+      "cross_channel": true,
+      "nearest_m": 869.9173825166988,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 871.561445989451,
+            "cross_m": -34.04261078181601,
+            "bracket_m": [
+              -36.200921158420805,
+              -33.76222432280414
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 871.561445989451,
+            "cross_m": -35.80793630062231,
+            "bracket_m": [
+              -36.0,
+              -35.0
+            ]
+          },
+          "difference_m": 1.7653255188063
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 871.1201111179532,
+            "cross_m": -20.191694053489506,
+            "bracket_m": [
+              -20.245946565744962,
+              -17.194838670886732
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 871.1201111179532,
+            "cross_m": -30.444444750561605,
+            "bracket_m": [
+              -31.0,
+              -30.0
+            ]
+          },
+          "difference_m": 10.252750697072099
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 12,
+            "along_m": 870.6117317662275,
+            "cross_m": -8.06133215224451,
+            "bracket_m": [
+              -11.03208270546094,
+              -7.981005729334422
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 870.6117317662275,
+            "cross_m": -11.979246136267532,
+            "bracket_m": [
+              -12.0,
+              -11.0
+            ]
+          },
+          "difference_m": 3.9179139840230217
+        }
+      }
+    },
+    {
+      "n": 255,
+      "along_range_m": [
+        666.9563124424506,
+        769.158410974641
+      ],
+      "cross_range_m": [
+        -62.34546875626934,
+        589.4679542043292
+      ],
+      "cross_channel": true,
+      "nearest_m": 681.6072164063559,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 755.4611987611462,
+            "cross_m": -48.22414375418482,
+            "bracket_m": [
+              -48.81133563678526,
+              -46.73441563311972
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 755.4611987611462,
+            "cross_m": -46.76538401496534,
+            "bracket_m": [
+              -47.0,
+              -46.0
+            ]
+          },
+          "difference_m": -1.4587597392194809
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 750.8598803396927,
+            "cross_m": -38.1143442845248,
+            "bracket_m": [
+              -40.382909310141315,
+              -38.07144624948737
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 750.8598803396927,
+            "cross_m": -29.913042836470083,
+            "bracket_m": [
+              -30.0,
+              -29.0
+            ]
+          },
+          "difference_m": -8.201301448054714
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 5,
+            "along_m": 746.1361132696312,
+            "cross_m": -8.246095258914796,
+            "bracket_m": [
+              -8.372128908463127,
+              -6.214449514249845
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 746.1361132696312,
+            "cross_m": -8.497058039470877,
+            "bracket_m": [
+              -9.0,
+              -8.0
+            ]
+          },
+          "difference_m": 0.25096278055608146
+        }
+      }
+    },
+    {
+      "n": 367,
+      "along_range_m": [
+        606.932731022209,
+        622.7039982715713
+      ],
+      "cross_range_m": [
+        -71.63590273974663,
+        927.6145714310727
+      ],
+      "cross_channel": true,
+      "nearest_m": 616.5725174442962,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 621.4845037066889,
+            "cross_m": -33.96324942516681,
+            "bracket_m": [
+              -36.06152830768924,
+              -33.7209648882495
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 621.4845037066889,
+            "cross_m": -39.69499938726513,
+            "bracket_m": [
+              -40.0,
+              -39.0
+            ]
+          },
+          "difference_m": 5.73174996209832
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 620.609907120408,
+            "cross_m": -22.14425580573465,
+            "bracket_m": [
+              -23.667309573383545,
+              -21.243801310755035
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 620.609907120408,
+            "cross_m": -22.842105379395267,
+            "bracket_m": [
+              -23.0,
+              -22.0
+            ]
+          },
+          "difference_m": 0.6978495736606156
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": 620.1904270535732,
+            "cross_m": -12.57911562988941,
+            "bracket_m": [
+              -13.126370942880062,
+              -10.233990177713489
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 620.1904270535732,
+            "cross_m": -17.835135805842157,
+            "bracket_m": [
+              -18.0,
+              -17.0
+            ]
+          },
+          "difference_m": 5.256020175952747
+        }
+      }
+    }
+  ],
+  "narrow": [
+    {
+      "n": 256,
+      "along_range_m": [
+        982.4596527438606,
+        996.4486570186882
+      ],
+      "cross_range_m": [
+        -22.031888785950795,
+        678.4889257588777
+      ],
+      "cross_channel": true,
+      "nearest_m": 991.3340945401987,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 11,
+            "along_m": 987.4943653115937,
+            "cross_m": 477.95729219366797,
+            "bracket_m": [
+              476.8811923423119,
+              479.69784746308324
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 987.4943653115937,
+            "cross_m": 519.7266661834735,
+            "bracket_m": [
+              519.0,
+              520.0
+            ]
+          },
+          "difference_m": -41.76937398980556
+        }
+      }
+    },
+    {
+      "n": 162,
+      "along_range_m": [
+        1106.872257651736,
+        1114.899853930414
+      ],
+      "cross_range_m": [
+        181.16428231222142,
+        643.1082830672249
+      ],
+      "cross_channel": true,
+      "nearest_m": 1120.9342093064722,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 3,
+            "along_m": 1107.002045890959,
+            "cross_m": 614.5141245988267,
+            "bracket_m": [
+              613.8458168241281,
+              616.1935823985915
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 1107.002045890959,
+            "cross_m": 537.9153875904162,
+            "bracket_m": [
+              537.0,
+              538.0
+            ]
+          },
+          "difference_m": 76.59873700841047
+        }
+      }
+    },
+    {
+      "n": 44,
+      "along_range_m": [
+        1229.7368149816655,
+        1231.518370709151
+      ],
+      "cross_range_m": [
+        384.79787411811253,
+        510.82417976471476
+      ],
+      "cross_channel": false,
+      "nearest_m": 1272.3031135154918
+    },
+    {
+      "n": 107,
+      "along_range_m": [
+        1063.6193262090624,
+        1193.9117851215437
+      ],
+      "cross_range_m": [
+        385.1124737400949,
+        668.8441279785826
+      ],
+      "cross_channel": true,
+      "nearest_m": 1218.6985906846799,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 3,
+            "along_m": 1089.0773692935677,
+            "cross_m": 614.3426250401496,
+            "bracket_m": [
+              614.3361598523074,
+              616.8598218432143
+            ]
+          },
+          "chart": {
+            "n": 3,
+            "along_m": 1089.0773692935677,
+            "cross_m": 596.7029422073624,
+            "bracket_m": [
+              596.0,
+              597.0
+            ]
+          },
+          "difference_m": 17.63968283278723
+        }
+      }
+    },
+    {
+      "n": 158,
+      "along_range_m": [
+        880.3572875466001,
+        1053.7470579712276
+      ],
+      "cross_range_m": [
+        394.40002099448077,
+        774.4330225495379
+      ],
+      "cross_channel": true,
+      "nearest_m": 1095.7908805777045,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 12,
+            "along_m": 1008.5362344831148,
+            "cross_m": 497.29047052360875,
+            "bracket_m": [
+              497.27112047550946,
+              499.7076427965284
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 1008.5362344831148,
+            "cross_m": 545.665217464137,
+            "bracket_m": [
+              545.0,
+              546.0
+            ]
+          },
+          "difference_m": -48.37474694052821
+        }
+      }
+    },
+    {
+      "n": 172,
+      "along_range_m": [
+        759.508822753465,
+        929.4843952279263
+      ],
+      "cross_range_m": [
+        383.3720130073542,
+        828.4925703716239
+      ],
+      "cross_channel": true,
+      "nearest_m": 973.9555864668935,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 4,
+            "along_m": 860.7850013079816,
+            "cross_m": 526.9371731784887,
+            "bracket_m": [
+              524.8887934038091,
+              527.5863116848283
+            ]
+          },
+          "chart": {
+            "n": 2,
+            "along_m": 860.7850013079816,
+            "cross_m": 603.0499977588632,
+            "bracket_m": [
+              603.0,
+              604.0
+            ]
+          },
+          "difference_m": -76.11282458037454
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 10,
+            "along_m": 894.8030268754679,
+            "cross_m": 450.22553873754094,
+            "bracket_m": [
+              448.71092883908096,
+              451.4426005138623
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 894.8030268754679,
+            "cross_m": 555.7449986839345,
+            "bracket_m": [
+              555.0,
+              556.0
+            ]
+          },
+          "difference_m": -105.51945994639351
+        }
+      }
+    },
+    {
+      "n": 16,
+      "along_range_m": [
+        712.8800032781093,
+        750.4107841593003
+      ],
+      "cross_range_m": [
+        848.3799200183247,
+        870.8956043379397
+      ],
+      "cross_channel": false,
+      "nearest_m": 1073.4630885734157
+    },
+    {
+      "n": 32,
+      "along_range_m": [
+        1246.973705346298,
+        1284.12076645193
+      ],
+      "cross_range_m": [
+        478.65316313992196,
+        561.8928790664063
+      ],
+      "cross_channel": false,
+      "nearest_m": 1342.3248553663889
+    },
+    {
+      "n": 138,
+      "along_range_m": [
+        -817.9191867517571,
+        -805.2048723674218
+      ],
+      "cross_range_m": [
+        -13.912399429226413,
+        332.525729539133
+      ],
+      "cross_channel": true,
+      "nearest_m": 807.5095887006331,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 294,
+      "along_range_m": [
+        -526.5845852725131,
+        -503.76403019184954
+      ],
+      "cross_range_m": [
+        5.362061980580702,
+        837.7984867533899
+      ],
+      "cross_channel": true,
+      "nearest_m": 505.12398579886104,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 3,
+      "along_range_m": [
+        -228.97915936570487,
+        -228.84742491096634
+      ],
+      "cross_range_m": [
+        1094.0612744190926,
+        1094.2957798973212
+      ],
+      "cross_channel": false,
+      "nearest_m": 1054.1905279748719
+    },
+    {
+      "n": 438,
+      "along_range_m": [
+        -230.02126497658386,
+        -197.62272290482
+      ],
+      "cross_range_m": [
+        -75.49467336589707,
+        1094.2957798973212
+      ],
+      "cross_channel": true,
+      "nearest_m": 201.56513976009322,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.64005726203382,
+            "cross_m": -23.429655734853583,
+            "bracket_m": [
+              -24.66261629583587,
+              -21.68736706684373
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.64005726203382,
+            "cross_m": -32.491176465237665,
+            "bracket_m": [
+              -33.0,
+              -32.0
+            ]
+          },
+          "difference_m": 9.061520730384082
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.65034932059666,
+            "cross_m": -20.427313698189355,
+            "bracket_m": [
+              -21.68736706684373,
+              -18.87081860379959
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.65034932059666,
+            "cross_m": -30.94117593600287,
+            "bracket_m": [
+              -31.0,
+              -30.0
+            ]
+          },
+          "difference_m": 10.513862237813516
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": -197.6898245782001,
+            "cross_m": -18.6567150907856,
+            "bracket_m": [
+              -18.87081860379959,
+              -15.834960365918228
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": -197.6898245782001,
+            "cross_m": -27.037255259231003,
+            "bracket_m": [
+              -28.0,
+              -27.0
+            ]
+          },
+          "difference_m": 8.380540168445403
+        }
+      }
+    },
+    {
+      "n": 22,
+      "along_range_m": [
+        98.64804059170044,
+        104.68285678207386
+      ],
+      "cross_range_m": [
+        50.45911528318405,
+        80.35290395915807
+      ],
+      "cross_channel": false,
+      "nearest_m": 99.83406540095282
+    },
+    {
+      "n": 386,
+      "along_range_m": [
+        73.24548404182508,
+        103.54804844547874
+      ],
+      "cross_range_m": [
+        54.89881507632724,
+        1118.278831903268
+      ],
+      "cross_channel": true,
+      "nearest_m": 101.78537967479991,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": null
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": null
+        }
+      }
+    },
+    {
+      "n": 423,
+      "along_range_m": [
+        378.7852380709572,
+        413.5747079842302
+      ],
+      "cross_range_m": [
+        -100.90371660465318,
+        1062.758801577334
+      ],
+      "cross_channel": true,
+      "nearest_m": 407.3991416950095,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 410.05367225354627,
+            "cross_m": -23.32848564646637,
+            "bracket_m": [
+              -23.509299691995835,
+              -20.616879158035935
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 410.05367225354627,
+            "cross_m": -28.600257699538243,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 5.271772053071874
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 409.8232111537531,
+            "cross_m": -19.589539479539294,
+            "bracket_m": [
+              -20.616879158035935,
+              -17.974083347672035
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 409.8232111537531,
+            "cross_m": -28.32294610280826,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 8.733406623268966
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": 409.71184100957015,
+            "cross_m": -16.41968442267042,
+            "bracket_m": [
+              -17.974083347672035,
+              -15.157448580886012
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 409.71184100957015,
+            "cross_m": -28.09320104293615,
+            "bracket_m": [
+              -29.0,
+              -28.0
+            ]
+          },
+          "difference_m": 11.67351662026573
+        }
+      }
+    },
+    {
+      "n": 249,
+      "along_range_m": [
+        534.9727378914974,
+        791.5693718792579
+      ],
+      "cross_range_m": [
+        380.23581854632744,
+        973.8480563546854
+      ],
+      "cross_channel": true,
+      "nearest_m": 851.6693708334989,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": null
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 2,
+            "along_m": 759.5658055020239,
+            "cross_m": 458.2294966554189,
+            "bracket_m": [
+              457.38937418221036,
+              460.1766904860241
+            ]
+          },
+          "chart": {
+            "n": 14,
+            "along_m": 759.5658055020239,
+            "cross_m": 388.8059703990913,
+            "bracket_m": [
+              388.0,
+              389.0
+            ]
+          },
+          "difference_m": 69.42352625632765
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 10,
+            "along_m": 787.4176768986806,
+            "cross_m": 390.44937506498627,
+            "bracket_m": [
+              388.08127619484026,
+              390.84633212715005
+            ]
+          },
+          "chart": {
+            "n": 12,
+            "along_m": 787.4176768986806,
+            "cross_m": 409.6357119093194,
+            "bracket_m": [
+              409.0,
+              410.0
+            ]
+          },
+          "difference_m": -19.18633684433314
+        }
+      }
+    },
+    {
+      "n": 222,
+      "along_range_m": [
+        859.0055681595567,
+        876.0301562590149
+      ],
+      "cross_range_m": [
+        -75.91459621001995,
+        512.5247375777365
+      ],
+      "cross_channel": true,
+      "nearest_m": 869.9173825166988,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 871.561445989451,
+            "cross_m": -34.04261078181601,
+            "bracket_m": [
+              -36.200921158420805,
+              -33.76222432280414
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 871.561445989451,
+            "cross_m": -35.80793630062231,
+            "bracket_m": [
+              -36.0,
+              -35.0
+            ]
+          },
+          "difference_m": 1.7653255188063
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 871.1201111179532,
+            "cross_m": -20.191694053489506,
+            "bracket_m": [
+              -20.245946565744962,
+              -17.194838670886732
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 871.1201111179532,
+            "cross_m": -30.444444750561605,
+            "bracket_m": [
+              -31.0,
+              -30.0
+            ]
+          },
+          "difference_m": 10.252750697072099
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 12,
+            "along_m": 870.6117317662275,
+            "cross_m": -8.06133215224451,
+            "bracket_m": [
+              -11.03208270546094,
+              -7.981005729334422
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 870.6117317662275,
+            "cross_m": -11.979246136267532,
+            "bracket_m": [
+              -12.0,
+              -11.0
+            ]
+          },
+          "difference_m": 3.9179139840230217
+        }
+      }
+    },
+    {
+      "n": 255,
+      "along_range_m": [
+        666.9563124424506,
+        769.158410974641
+      ],
+      "cross_range_m": [
+        -62.34546875626934,
+        589.4679542043292
+      ],
+      "cross_channel": true,
+      "nearest_m": 681.6072164063559,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 755.4611987611462,
+            "cross_m": -48.22414375418482,
+            "bracket_m": [
+              -48.81133563678526,
+              -46.73441563311972
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 755.4611987611462,
+            "cross_m": -46.76538401496534,
+            "bracket_m": [
+              -47.0,
+              -46.0
+            ]
+          },
+          "difference_m": -1.4587597392194809
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 750.8598803396927,
+            "cross_m": -38.1143442845248,
+            "bracket_m": [
+              -40.382909310141315,
+              -38.07144624948737
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 750.8598803396927,
+            "cross_m": -29.913042836470083,
+            "bracket_m": [
+              -30.0,
+              -29.0
+            ]
+          },
+          "difference_m": -8.201301448054714
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 5,
+            "along_m": 746.1361132696312,
+            "cross_m": -8.246095258914796,
+            "bracket_m": [
+              -8.372128908463127,
+              -6.214449514249845
+            ]
+          },
+          "chart": {
+            "n": 6,
+            "along_m": 746.1361132696312,
+            "cross_m": -8.497058039470877,
+            "bracket_m": [
+              -9.0,
+              -8.0
+            ]
+          },
+          "difference_m": 0.25096278055608146
+        }
+      }
+    },
+    {
+      "n": 367,
+      "along_range_m": [
+        606.932731022209,
+        622.7039982715713
+      ],
+      "cross_range_m": [
+        -71.63590273974663,
+        927.6145714310727
+      ],
+      "cross_channel": true,
+      "nearest_m": 616.5725174442962,
+      "crossings": {
+        "8.0": {
+          "under_local_msl_m": 8.076999999999998,
+          "sounded": {
+            "n": 1,
+            "along_m": 621.4845037066889,
+            "cross_m": -33.96324942516681,
+            "bracket_m": [
+              -36.06152830768924,
+              -33.7209648882495
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 621.4845037066889,
+            "cross_m": -39.69499938726513,
+            "bracket_m": [
+              -40.0,
+              -39.0
+            ]
+          },
+          "difference_m": 5.73174996209832
+        },
+        "9.189": {
+          "under_local_msl_m": 9.266,
+          "sounded": {
+            "n": 1,
+            "along_m": 620.609907120408,
+            "cross_m": -22.14425580573465,
+            "bracket_m": [
+              -23.667309573383545,
+              -21.243801310755035
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 620.609907120408,
+            "cross_m": -22.842105379395267,
+            "bracket_m": [
+              -23.0,
+              -22.0
+            ]
+          },
+          "difference_m": 0.6978495736606156
+        },
+        "10.0": {
+          "under_local_msl_m": 10.077,
+          "sounded": {
+            "n": 1,
+            "along_m": 620.1904270535732,
+            "cross_m": -12.57911562988941,
+            "bracket_m": [
+              -13.126370942880062,
+              -10.233990177713489
+            ]
+          },
+          "chart": {
+            "n": 1,
+            "along_m": 620.1904270535732,
+            "cross_m": -17.835135805842157,
+            "bracket_m": [
+              -18.0,
+              -17.0
+            ]
+          },
+          "difference_m": 5.256020175952747
+        }
+      }
+    }
+  ],
+  "bearing_sensitivity": {
+    "315": {
+      "distance_m": 116.80111119001877
+    },
+    "325": {
+      "distance_m": 105.47262689729558
+    },
+    "326.8": {
+      "distance_m": 103.43649990229174
+    },
+    "330": {
+      "distance_m": 99.83406540095285
+    },
+    "335": {
+      "distance_m": 94.27999719086638
+    },
+    "345": {
+      "distance_m": 83.68488789554536
+    }
+  },
+  "fixed_points": {
+    "pier": {
+      "point_m": [
+        0.0,
+        0.0
+      ],
+      "distance_m": 114.03840540226878
+    },
+    "6715": {
+      "point_m": [
+        406.3631265643324,
+        34.8606873277761
+      ],
+      "distance_m": 4.590407012380844
+    },
+    "5957": {
+      "point_m": [
+        -28.153834111091633,
+        287.0122747798446
+      ],
+      "distance_m": 124.01994524051794
+    },
+    "2576": {
+      "point_m": [
+        -31.257475880555774,
+        -402.78848222403457
+      ],
+      "distance_m": 367.5525025118068
+    }
+  }
+}

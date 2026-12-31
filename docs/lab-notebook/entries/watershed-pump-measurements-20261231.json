@@ -1,0 +1,63 @@
+{
+  "id": "watershed-pump-measurements-20261231",
+  "title": "Does stored forebay water better explain measured conductivity and temperature at Banks?",
+  "date": "2026-12-31",
+  "phase": "Canal transport",
+  "status": "completed",
+  "summary": "The legacy Banks sensor HRO returned only missing data. At Jones, water supplied by Sturgeon was closer on temperature and farther away on conductance than the DSM2-fed reconstruction.",
+  "question": "At Banks can a parcel drawn from the resolved forebay reproduce measured conductance and water temperature more closely than the connected channels? How well do the two Delta versions supply Jones?",
+  "physics": "The forebay stores, mixes and releases water to the aqueduct. Its concentration can differ from incoming channels. The recorded instrument sits several kilometres down the pumping route, so both hypotheses must include transit through the actual intake geometry before comparison.",
+  "prediction": "A stored donor should alter a pulse’s timing and amplitude at Banks. If the connection represents intake water more faithfully, both conductivity and temperature errors should fall on shared valid hours, without just improving a single day. A mixed outcome requires retaining the separate alternatives for further tests.",
+  "decision": "Keep HRO unscored. Register a different verified station at Banks as its own experiment. Treat follow-up work at Jones as exploratory.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "method": [
+    "Use hourly electrical conductance and water temperature from DWR CDEC HRO and TRP, sensors 100 and 146 in reported units. Retrieve only historical dates and compare exact UTC hours from 24 December 16 UTC to 31 December 00 UTC inclusive, ending before the Delta issue. CDEC times use Pacific standard time. Keep source URLs, hashes, flags and acquisition times. Reject missing, invalid, conflicting or flagged readings. Inspect any excluded counts and report a sensitivity to isolated jumps, without revising accepted values.",
+    "Use published station coordinates and project onto the declared intake route only. Require a distance no larger than 500 m. The closest modeled segment is primary. Also check the adjacent plausible segment where both are within 500 m of the instrument. Respect travel time to each segment’s midpoint. Exclude any source with insufficient delivered water. Compare at strictly identical times and keep the number of usable pairs and time support for every source visible.",
+    "Compare the original canal version, the Sturgeon connected-channel donor and an independent alternative using Sturgeon’s exported storage-pool state where available. Hold flow and geometry fixed for the latter pair and check transit sign, concentration support, conversion units and alignment. No mixture is adjusted to fit the data. Jones has no corresponding pool and is a comparison of the first two branches only.",
+    "Report RMSE, signed bias and median absolute error, separately for each site and quantity. Inspect day-sized blocks of 24 hours from the common clock and flag the short last block. Require a minimum of four blocks with at least 18 paired hours each and lower aggregate RMS and absolute bias on both quantities, with lower daily RMS on a majority of supported blocks, before suggesting an independently repeated trial. Check both admissible Banks segments. This historical diagnostic cannot promote a new donor rule by itself."
+  ],
+  "measured": [
+    "Matched historical errors, usable and rejected observations, sensor location, geometry and parcel travel support. Maintain separate hypotheses for physical provenance and measured skill."
+  ],
+  "results": [
+    "Registered after consulting the station catalog and map distances and before collecting or inspecting measured conductance or temperature. This study uses no observation after the 00:15 UTC Delta issue.",
+    "All 153 HRO values per sensor were missing. Jones TRP supplied 152 usable pairs per variable. Sturgeon channels against DSM2-fed canal water had RMS errors of 144.01 against 140.97 µS/cm and 1.155 against 1.646 °C. The temperature gain covered five of six qualifying daily blocks. Conductance did not improve in any block."
+  ],
+  "limitations": [
+    "A cycle’s reconstructed past can already include other contemporary observations and model adjustments. Named pump flows are input data. Exclude them from any skill comparison. The sensor depths and exact within-channel position are uncertain."
+  ],
+  "reproduction": [
+    "Use the same privately retained issue as the native field experiment and publish code and aggregate receipts only.",
+    "Use the archived 01:15 UTC regional cycle and station receipts. Follow the commands in tools/validation/canal_pump_views_20261231/README.md. Verify the sealed vectors before scoring."
+  ],
+  "evidence": [
+    {
+      "label": "Existing export canal publisher",
+      "path": "python/fdmr_runner/canals.py"
+    },
+    {
+      "label": "Canal geometry and transport",
+      "path": "python/fdmr_plugins/canal/__init__.py"
+    },
+    {
+      "label": "HRO and TRP comparison",
+      "path": "tools/validation/canal_pump_views_20261231/pump-comparison.json"
+    },
+    {
+      "label": "Station references and replay instructions",
+      "path": "tools/validation/canal_pump_views_20261231/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Recorded both stations, pre-issue hours, branches, travel rules and comparison criteria before observing this window."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "Retained the original HRO result after confirming the second Banks station in DWR’s monitoring inventory."
+    }
+  ]
+}

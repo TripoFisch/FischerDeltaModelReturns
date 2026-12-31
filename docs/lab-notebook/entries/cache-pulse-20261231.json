@@ -1,0 +1,57 @@
+{
+  "id": "cache-pulse-20261231",
+  "date": "2026-12-31",
+  "title": "Did a high-flow pulse move from Rumsey to Yolo?",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "A larger event three days later dominated the seven-day timing check. A single time offset cannot yet explain the two earlier readings.",
+  "question": "Were these isolated readings, or did sustained high flows pass both stations in sequence?",
+  "method": [
+    "Compare the timing of local discharge peaks and high-flow duration over seven days. Compare the complete hydrographs and their changes with both upstream and reversed lags.",
+    "Check other measurements separately. Flow and stage can share a rating curve."
+  ],
+  "measured": [
+    "Sustained hours, peak timing and offset, and correlations of event shapes."
+  ],
+  "results": [
+    "The largest median flow hours fell on 30 December, 80 and 75 hours after the selected Rumsey and Yolo readings. Neither selected five-hour neighborhood exceeded half the largest excursion. The registered event test failed.",
+    "The largest correlation of the two station flows occurred at an 11-hour delay, with r = 0.928. Three-hour changes aligned at 12 hours with r = 0.690, below the required 0.7.",
+    "Each location had 168 usable flow hours and corresponding water levels. Temperature, conductivity and turbidity could not supply 72 co-supported hours at both locations under the sampling rule."
+  ],
+  "limitations": [
+    "The scores selected this event. A possible common storm and intermediate inflows or losses can affect the interpretation."
+  ],
+  "reproduction": [
+    "Use the USGS station series from the frozen score snapshot."
+  ],
+  "physics": "Flood travel time is distinct from the speed of parcels.",
+  "prediction": "Neither these correlations nor the location of the largest crest can establish a forecast gain.",
+  "decision": "Retain both readings. Test separate pulses and faster passage at higher flows before assuming one travel time or blaming a gauge.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-31",
+      "note": "Registered a paired-site timing check before reviewing the discharge hydrographs."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "The largest crest and the target readings were different events. The full-week test failed its duration, timing and change criteria."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/cache_pulse_20261231/plan.md",
+      "label": "Pulse and alternative evidence protocol"
+    },
+    {
+      "path": "tools/validation/cache_pulse_20261231/pulse.py",
+      "label": "Hydrograph and reversed-lag check"
+    },
+    {
+      "path": "tools/validation/cache_pulse_20261231/event.json",
+      "label": "Support and correlations"
+    }
+  ]
+}

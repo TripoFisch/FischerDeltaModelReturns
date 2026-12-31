@@ -1,0 +1,7 @@
+# How often can one reading dominate a score?
+
+The separate Vernalis river trial showed how one jump after a gap can dominate squared error. Before looking at the official report, test this across every geography, keeping the original measurements, qualification, leads, station assignments and scores untouched.
+
+Use the 30-day frozen verification snapshot at 31 December 2026 00 UTC. Run the exact nine-region matching logic with separate whole-fortnight and other windows. Group all forecasts at a station by measurement timestamp so a repeated observation is removed once across every issue that verified against it. Compute the share of squared error for the single largest contributing time and for the largest UTC day. Compute the resulting error if that one time were unavailable and compare to both unedited RMSE and unedited mean absolute error. Report also the unedited hit rate and the change dropping that single timestamp, for each existing band.
+
+Report which station and quantity checks with at least 24 distinct observations are majority driven by one reading. For every regional quantity, calculate the largest absolute change in the median site RMSE after withholding that one leading reading at only one eligible site. Use a five percent change as an investigation trigger. Report short records separately. Check the station counts and original errors against the production scoring logic. Never use this screen to remove a real reading, infer equipment failure or tune the physics. A genuine extreme event is possible. Compare the full scores first.

@@ -1,0 +1,17 @@
+# Isolate the shelf location from the meter's elevation
+
+The bracketed historical sections and the two-beam velocity operator both worsened the primary comparison. Test two alternatives with different physical assumptions. The instrument still has no confirmed vertical reference, and the actual local break was not sounded. No solution is eligible for operational use from this record alone.
+
+## Relocate a contour, keep the modern deep survey
+
+The two ship tracks independently suggest the bank's nominal contour lies about ten metres closer to the water than the old chart there. Use the crossing differences at 8 m, 9.189 m and 10 m, measured separately on each bracketing line. Interpolate those **differences** to the pier using the along-axis crossing locations. Compare each with its no-displacement case. As an independent alternative, linearly interpolate the two actual contour locations instead, ignoring any common chart bias. Keep the original BlueTopo elevations on the section.
+
+Move the chart's original threshold crossing to the proposed position while retaining ordered coordinates. Anchor the change between the closest measured chart depths outside both positions. If one side lacks a measured point, pin that end of the connected chart section and explicitly flag the weaker support. Deform only the coordinate axis between these anchors and retain the elevation values. Do not move measured chart cells. If the proposed move spans such cells, retain the original profile and report why. Use both widths. These are sensitivity tests and cannot restore missing measured bathymetry. Preserve both horizontally integrated transports.
+
+## Look along a beam from a fixed elevation
+
+The original operator held the beam at 7.5 m above the bed using a single 12.1 m column. On a fixed pier, the sensor could instead stay at a fixed elevation relative to the local mean surface, while the bed changes along a beam. Keep the same independent pressure solution and normalized log law. Vary only the observation height. Test each alternative at all 32 ranges. Use the chart and the independently bracketed cross-section, both widths.
+
+- A transducer at −4.6 m relative to mean sea level stays at that elevation. Compute each bin's height above its own bed from its range-specific survey depth. The water column follows the archived surface anomaly. Also test a floating reference 4.6 m below the instantaneous surface. Use the physical depth at the range for the profile, preserving the modeled depth-mean speed.
+- Diagnose a possible roll-induced tilt in each direction. Use absolute June header median roll of 3.2° about the inferred along-wharf axis. Shift elevation by plus or minus range times tangent of that angle. Hold a separate June-only check on the day of the available header. Exclude no hardware data from the main comparisons. Count predicted cases above water or below the bed when the meter returned readings. Report conditional errors on matched wet support only against the old and flat alternatives. If a tilt would put a working aperture outside the water, do not treat a lower conditional score as evidence for it.
+- Keep the earlier clock and both chronological halves. Preserve the raw and Sturgeon parent columns, range contrast, reversal scores and 14-day paired block intervals. Distinguish the depth sampling approximation from actual support for a different drag or a lateral correction. This is an instrument test and cannot authorize a bed change.

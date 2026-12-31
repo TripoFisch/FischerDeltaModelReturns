@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "same": true,
+    "daily": 42,
+    "stations": 420
+  },
+  "oneFlowHold": {
+    "data": {
+      "discharge": {
+        "DSM2": 5,
+        "hold": 4,
+        "pairs": 4693
+      },
+      "salinity": {
+        "DSM2": 2,
+        "hold": 2,
+        "pairs": 1888
+      },
+      "specific_conductance": {
+        "DSM2": 23,
+        "hold": 23,
+        "pairs": 21628
+      }
+    },
+    "daily": 42,
+    "stationDays": 420
+  },
+  "noSalinityHold": {
+    "data": {
+      "discharge": {
+        "DSM2": 5,
+        "hold": 5,
+        "pairs": 4693
+      },
+      "salinity": {
+        "DSM2": 2,
+        "hold": 0,
+        "pairs": 1888
+      },
+      "specific_conductance": {
+        "DSM2": 23,
+        "hold": 23,
+        "pairs": 21628
+      }
+    },
+    "daily": 42,
+    "stationDays": 420
+  },
+  "noConductivityDsm2": {
+    "data": {
+      "discharge": {
+        "DSM2": 5,
+        "hold": 5,
+        "pairs": 4693
+      },
+      "salinity": {
+        "DSM2": 2,
+        "hold": 2,
+        "pairs": 1888
+      },
+      "specific_conductance": "unavailable"
+    },
+    "daily": 28,
+    "stationDays": 98
+  },
+  "noComparisons": {
+    "data": {
+      "discharge": "unavailable",
+      "salinity": "unavailable",
+      "specific_conductance": "unavailable"
+    },
+    "daily": 0,
+    "stationDays": 0
+  },
+  "damagedDay": {
+    "error": "ValueError"
+  },
+  "duplicate": {
+    "error": "ValueError"
+  }
+}

@@ -79,11 +79,18 @@ def prepare(rows, names, end):
         # The chart represents the area where every comparison has coverage.
         # The separate station report retains the wider, unpaired forecast population.
         populations = [{(r[3], r[4]) for r in selected if r[1] == test} for test in ("DSM2", "hold")]
-        sites = sorted(set.intersection(*populations))
-        if not sites or len({s for _, s in sites}) != len(sites):
-            raise ValueError(f"Missing or ambiguous common stations for {param}")
-        if set(sites) != populations[0]:
-            raise ValueError(f"Incomplete supporting hold series for {param}. Review the new comparison cohort.")
+        # Persistence has its own data requirements. Missing snapshots cannot
+        # disqualify a matched forecast from the head-to-head comparison.
+        sites = sorted(populations[0])
+        if len({s for _, s in sites}) != len(sites):
+            raise ValueError(f"Ambiguous physical sites for {param}")
+        if not sites:
+            cards.append(dict(parameter=param, label=label, unit=unit, complete=False,
+                              unavailable="no-complete-matches", days=[], sites={}, names={}, dates=[]))
+            continue
+        for test, population in zip(("DSM2", "hold"), populations):
+            if any((day, test, p, s) not in by_key for p, s in population for day in range(1, 15)):
+                raise ValueError(f"Incomplete {test} series for {param}")
         dates = sorted({utc(a[0])[:10] for r in selected if r[1] == "DSM2" for a in r[15]})
         card = dict(parameter=param, label=label, unit=unit, complete=True,
                     days=[], dates=dates, sites={s: [] for _, s in sites},
@@ -98,10 +105,14 @@ def prepare(rows, names, end):
             point = dict(error=base["sturgeon_rmse"], stations=len(sites), pairs=base["pairs"],
                          targets=base["observed_site_times"], minDates=base["min_starts"], maxDates=base["max_starts"])
             for test in ("DSM2", "hold"):
-                values = stats([by_key[day, test, p, s] for p, s in sites])
+                available = [by_key[day, test, p, s] for p, s in sites if (day, test, p, s) in by_key]
+                if not available:
+                    point[test] = None
+                    continue
+                values = stats(available)
                 summary.update({test + "_" + k: v for k, v in values.items()})
                 point[test] = dict(ours=values["sturgeon_rmse"], theirs=values["comparator_rmse"],
-                                   wins=values["wins"], ties=values["ties"], stations=len(sites))
+                                   wins=values["wins"], ties=values["ties"], stations=len(available))
             daily.append(summary)
             card["days"].append(point)
             for provider, site in sites:
@@ -110,7 +121,9 @@ def prepare(rows, names, end):
                 output = dict(**info, source=provider, site_id=site, station=names[provider, site],
                               sturgeon_rmse=row[11], signed_error_p10=row[13], signed_error_p90=row[14])
                 for test in ("DSM2", "hold"):
-                    r = by_key[day, test, provider, site]
+                    r = by_key.get((day, test, provider, site))
+                    if r is None:
+                        continue
                     values = stats([r])
                     prefix = test + "_"
                     for k in ("pairs", "observed_site_times", "sturgeon_rmse", "comparator_rmse", "gap", "gap_percent"):
@@ -146,7 +159,10 @@ def main():
         raise ValueError("choose an empty destination for this snapshot")
     for filename, table in (("daily.csv", daily), ("stations.csv", stations)):
         with (args.output / filename).open("x", encoding="utf-8-sig", newline="") as f:
-            writer = csv.DictWriter(f, table[0].keys(), lineterminator="\n")
+            # Only missing baselines produce blank cells. Even an empty
+            # report has an explicit header, never an invented zero.
+            fields = list(dict.fromkeys(k for row in table for k in row))
+            writer = csv.DictWriter(f, fields or ["quantity", "unit", "day"], lineterminator="\n")
             writer.writeheader()
             writer.writerows(table)
     with (args.output / "sturgeon-dsm2.json").open("x", encoding="utf8") as f:

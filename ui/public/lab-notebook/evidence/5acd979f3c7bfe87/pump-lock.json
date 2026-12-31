@@ -1,0 +1,307 @@
+{
+  "archive": [
+    {
+      "built": "2026-12-31T02:23Z",
+      "inputs": {
+        "canals": {
+          "files": 87,
+          "geometry": "f7f598e66d28a1ac547e2ccbc5a7f625066493f70d3710ddd07462116bf13e5d",
+          "provider": "the delta reach's exports (dsm2 run 20261231T0024Z)",
+          "sha256": "1f6e07198203cad654a0788a86d08430c24e16b41b0b29060d6f0b15e535614b"
+        },
+        "delta": {
+          "files": 87,
+          "geometry": "e3ecdc72bb56dc77e2f4a86a2d9b15aa02f24bdd49b90417dbe10fcb74f67108",
+          "provider": "dsm2 run 20261231T0024Z",
+          "sha256": "30b4fbb8dcf559e52c5b5989e78263124f053d6cd4fec684b1c50b48d2c6bbe7"
+        }
+      },
+      "issued": "2026-12-31T01:15Z",
+      "model": "dsm2"
+    },
+    {
+      "built": "2026-12-31T02:23Z",
+      "inputs": {
+        "canals": {
+          "files": 87,
+          "geometry": "f7f598e66d28a1ac547e2ccbc5a7f625066493f70d3710ddd07462116bf13e5d",
+          "provider": "the delta reach's exports (dsm2 run 20261231T0024Z)",
+          "sha256": "1f6e07198203cad654a0788a86d08430c24e16b41b0b29060d6f0b15e535614b"
+        },
+        "delta": {
+          "files": 66,
+          "geometry": "244807555b135abbde28f75175c58c4054aa0a8bfc1ead752955ff66f5d9ffa8",
+          "provider": "our Saint-Venant solver beside reference run 20261231T0024Z",
+          "sha256": "178e966886b6f0a12b0bfd9bb1bbbc29b5e4ee12f9589fdd8c4d078f5ace20f8"
+        }
+      },
+      "issued": "2026-12-31T01:15Z",
+      "model": "ours"
+    }
+  ],
+  "code": {
+    "python/fdmr_plugins/canal/__init__.py": "84c3f9505827972ee524181e569dc83c0b9b6248f5d51af5cea95a662d4e6393",
+    "python/fdmr_runner/canals.py": "cac5c89e05dda45054262c483b63da63acd54616bb2c84aace636cead2b61376",
+    "python/fdmr_runner/version_canals.py": "26315903d791531579e462eafe68309420ef1912c14d794111fbd08f5b882f55",
+    "regions/sf-bay-delta/canals.json": "f049a471d33f49db0c880083266451b57887c27d684668673bdeadf219c406c2",
+    "regions/sf-bay-delta/canals.toml": "5228070a41abcd2756c15b24ddabd4f11f4329a786a0addbd6eabf8cdee07e02",
+    "tools/validation/canal_pump_views_20261231/checks.py": "f8fb14d402258b4bb3a5d990398f2f83f5677d3b1128f54b0c311f9370891015",
+    "tools/validation/canal_pump_views_20261231/compare_pumps.py": "e51ed6339d583c408ca4792cb992ff9a1cc051cd0f51fdf7458aa14ad8237f56",
+    "tools/validation/canal_pump_views_20261231/issue.py": "bc1f8d0213d34039b6bf2eb04282534e232b674f7b9df5b4fdc2edc2e8795855",
+    "tools/validation/canal_pump_views_20261231/measurements.py": "5e2ba317fc4dc945bed130205725e03acaa99ffb5d824f6c8609968830ca561d",
+    "tools/validation/canal_pump_views_20261231/pump_archive.py": "1d5db7e726ba9f2160eb81dfc1fc80ddc972d43a2151095c66152b597f11570a",
+    "tools/validation/canal_pump_views_20261231/pumps.py": "9cd19f301377566c1fb22d4f6e1c5431c2ecfa50cef9ac998b06320ed5a62dfe",
+    "tools/validation/canal_pump_views_20261231/verify.py": "279c647c298ca22b8f6ecede38c7f72e7fd7848132f6c2dbbc5f9b582c161bda",
+    "tools/validation/watershed_support_20261231/canal_replay.py": "82a9f7222a95becfa2ad31956de6f1979319fe8abbbd551fd8b385f07af709b0",
+    "tools/validation/watershed_support_20261231/support.py": "0cd7905952615a39947ee1b1db61135c3f02b476e940badbe3975a14333347a0"
+  },
+  "forecast_sha256": "17f7de73620f70716926bd099ddf27e99ae94436287e0f70cf990a9ef81adde5",
+  "initial": 1798691883,
+  "locked_at": 1798691997,
+  "prior": "64fbae87799a4aca1a3e7365c60b9f4ae73de32393df2289f7997051c6e04e26",
+  "routes": {
+    "donor": "mean of connected channels",
+    "end_s": 1799941500,
+    "geometry_sha256": "244807555b135abbde28f75175c58c4054aa0a8bfc1ead752955ff66f5d9ffa8",
+    "intake_files_sha256": "9e09aa3e1f5fb6dc209e0c8ff49a4699ecad1f3f14ef11733ff700cd9353c9f8",
+    "now": "2026-12-31T00:15Z",
+    "reach": "delta",
+    "slots": {
+      "ccc": 205,
+      "cvp": 181,
+      "north_bay": 325,
+      "swp": 6447
+    },
+    "source_steps": 2016,
+    "start_s": 1798128000,
+    "step_s": 900,
+    "unknown_history": {
+      "ccc": {
+        "after_network_issue": 24,
+        "midpoints": 754
+      },
+      "cvp": {
+        "after_network_issue": 0,
+        "midpoints": 5633
+      },
+      "north_bay": {
+        "after_network_issue": 0,
+        "midpoints": 630
+      },
+      "swp": {
+        "after_network_issue": 0,
+        "midpoints": 5151
+      }
+    },
+    "version": "ours"
+  },
+  "sites": {
+    "BKS": {
+      "cells": [
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            }
+          },
+          "distance_m": 36.669835938910936,
+          "lag_h": [
+            0.4020390957593918,
+            0.4020390957593918
+          ],
+          "segment": 230
+        }
+      ],
+      "lat": 38.2759,
+      "lon": -121.7965,
+      "persistence_times": {},
+      "project": "north_bay",
+      "source": {
+        "channel": 406,
+        "donors": [
+          407,
+          492,
+          493
+        ],
+        "junction": 324,
+        "length_m": 2795.016,
+        "upstream": "down"
+      }
+    },
+    "CPP": {
+      "cells": [
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            }
+          },
+          "distance_m": 1.3733596403411097,
+          "lag_h": [
+            21.946734961337512,
+            21.946734961337512
+          ],
+          "segment": 265
+        },
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "half_cell": 0,
+              "junction": 0,
+              "reference": 336
+            }
+          },
+          "distance_m": 29.5473575513442,
+          "lag_h": [
+            21.619080233838822,
+            21.619080233838822
+          ],
+          "segment": 264
+        }
+      ],
+      "lat": 38.2276,
+      "lon": -122.1347,
+      "persistence_times": {},
+      "project": "north_bay",
+      "source": {
+        "channel": 406,
+        "donors": [
+          407,
+          492,
+          493
+        ],
+        "junction": 324,
+        "length_m": 2795.016,
+        "upstream": "down"
+      }
+    },
+    "HBP": {
+      "cells": [
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "persistence": 336,
+              "pool": 336,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "persistence": 336,
+              "pool": 336,
+              "reference": 336
+            }
+          },
+          "distance_m": 55.43767152941925,
+          "lag_h": [
+            4.5500029402308995,
+            4.5500029402308995
+          ],
+          "segment": 6
+        },
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "persistence": 336,
+              "pool": 336,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "persistence": 336,
+              "pool": 336,
+              "reference": 336
+            }
+          },
+          "distance_m": 493.32309864315323,
+          "lag_h": [
+            5.016716601517466,
+            5.016716601517466
+          ],
+          "segment": 7
+        }
+      ],
+      "lat": 37.801944,
+      "lon": -121.620278,
+      "persistence_times": {
+        "ec": 1798689600,
+        "temperature": 1798689600
+      },
+      "project": "swp",
+      "source": {
+        "pool": "clifton_court"
+      }
+    },
+    "TRP": {
+      "cells": [
+        {
+          "counts": {
+            "ec": {
+              "channels": 336,
+              "half_cell": 336,
+              "junction": 336,
+              "persistence": 336,
+              "reference": 336
+            },
+            "temperature": {
+              "channels": 336,
+              "half_cell": 336,
+              "junction": 336,
+              "persistence": 336,
+              "reference": 336
+            }
+          },
+          "distance_m": 345.59448471994716,
+          "lag_h": [
+            0.16225117795997196,
+            0.16225117795997196
+          ],
+          "segment": 110
+        }
+      ],
+      "lat": 37.8,
+      "lon": -121.585,
+      "persistence_times": {
+        "ec": 1798686000,
+        "temperature": 1798686000
+      },
+      "project": "cvp",
+      "source": {
+        "channel": 216,
+        "donors": [
+          214
+        ],
+        "junction": 179,
+        "length_m": 2255.8248000000003,
+        "upstream": "down"
+      }
+    }
+  },
+  "values_sha256": "6fb8e5afbba889b1f8e0c1215491da3fdc24ce0e09975fa7e6e3acbe819c8b2d"
+}
